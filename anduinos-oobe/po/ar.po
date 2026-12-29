@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-oobe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ar <LL@li.org>\n"
@@ -13,1145 +13,805 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: assets/anduinos-oobe:224
 msgid "NetworkManager could not scan Wi-Fi."
 msgstr "تعذر على NetworkManager فحص شبكة Wi-Fi."
 
-#: assets/anduinos-oobe:287
 msgid "Could not inspect network adapters."
 msgstr "لا يمكن فحص محولات الشبكة."
 
-#: assets/anduinos-oobe:297
 msgid "Could not read the Wi-Fi radio state."
 msgstr "تعذر قراءة حالة راديو Wi-Fi."
 
-#: assets/anduinos-oobe:303
 msgid "Unknown Wi-Fi radio state: {}"
 msgstr "حالة راديو Wi-Fi غير معروفة: {}"
 
-#: assets/anduinos-oobe:304
 msgid "empty"
 msgstr "فارغ"
 
-#: assets/anduinos-oobe:313
 msgid "Could not change the Wi-Fi radio state."
 msgstr "لا يمكن تغيير حالة راديو Wi-Fi."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome to AnduinOS 2 Pro."
 msgstr "مرحبًا بك في AnduinOS 2 Pro."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome Home."
 msgstr "مرحبًا بك في المنزل."
 
-#: assets/anduinos-oobe:446
-msgid ""
-"Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your "
-"desktop and security settings."
-msgstr ""
-"إصدار AnduinOS 2 Pro جاهز. بضع خطوات فقط لتخصيص سطح المكتب وإعدادات الأمان."
+msgid "Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings."
+msgstr "إصدار AnduinOS 2 Pro جاهز. بضع خطوات فقط لتخصيص سطح المكتب وإعدادات الأمان."
 
-#: assets/anduinos-oobe:448
 msgid "AnduinOS is ready. Just a few steps to shape it"
 msgstr "AnduinOS جاهز. فقط بضع خطوات لتشكيله"
 
-#: assets/anduinos-oobe:448
 msgid "into the perfect system tailored to your habits."
 msgstr "في نظام مثالي مصمم خصيصًا لعاداتك."
 
-#: assets/anduinos-oobe:459
 msgid "  Start Setup  "
 msgstr "  ابدأ الإعداد  "
 
-#: assets/anduinos-oobe:509
 msgid "Connect to the Internet"
 msgstr "الاتصال بالإنترنت"
 
-#: assets/anduinos-oobe:517
-msgid ""
-"Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr ""
-"اتصل الآن حتى يتمكن AnduinOS من التحقق بأمان من التحديثات وبرامج التشغيل "
-"والتطبيقات."
+msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
+msgstr "اتصل الآن حتى يتمكن AnduinOS من التحقق بأمان من التحديثات وبرامج التشغيل والتطبيقات."
 
-#: assets/anduinos-oobe:525
 msgid "Internet Connection"
 msgstr "اتصال بالإنترنت"
 
-#: assets/anduinos-oobe:532
 msgid "Network Hardware"
 msgstr "أجهزة الشبكة"
 
-#: assets/anduinos-oobe:540
 msgid "Available Wi-Fi Networks"
 msgstr "شبكات الواي فاي المتوفرة"
 
-#: assets/anduinos-oobe:542
 msgid "Wi-Fi"
 msgstr "واي فاي"
 
-#: assets/anduinos-oobe:545
 msgid "Scan Again"
 msgstr "المسح مرة أخرى"
 
-#: assets/anduinos-oobe:554 assets/anduinos-oobe:626 assets/anduinos-oobe:634
-#: assets/anduinos-oobe:649
 msgid "Open Network Settings"
 msgstr "افتح إعدادات الشبكة"
 
-#: assets/anduinos-oobe:563
 msgid "Could not open network settings: {}"
 msgstr "لا يمكن فتح إعدادات الشبكة: {}"
 
-#: assets/anduinos-oobe:573
 msgid "Continue Offline"
 msgstr "متابعة دون اتصال"
 
-#: assets/anduinos-oobe:577
 msgid "Skip updates, online drivers, apps, and account setup."
 msgstr "تخطي التحديثات وبرامج التشغيل عبر الإنترنت والتطبيقات وإعداد الحساب."
 
-#: assets/anduinos-oobe:593
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "الاتصال بالإنترنت جاهز. اختر التالي للمتابعة."
 
-#: assets/anduinos-oobe:600
 msgid "Connect to Wi-Fi or a wired network to continue."
 msgstr "اتصل بشبكة Wi-Fi أو شبكة سلكية للمتابعة."
 
-#: assets/anduinos-oobe:623
 msgid "No network adapters detected."
 msgstr "لم يتم اكتشاف أي محولات للشبكة."
 
-#: assets/anduinos-oobe:625
 msgid "Connect a network adapter or continue offline."
 msgstr "قم بتوصيل محول شبكة أو تابع دون الاتصال بالإنترنت."
 
-#: assets/anduinos-oobe:630
 msgid "Wired Network"
 msgstr "الشبكة السلكية"
 
-#: assets/anduinos-oobe:632
 msgid "Cable connected."
 msgstr "تم توصيل الكابل."
 
-#: assets/anduinos-oobe:633
 msgid "Plug in a network cable to connect."
 msgstr "قم بتوصيل كابل الشبكة للاتصال."
 
-#: assets/anduinos-oobe:638
 msgid "Wireless Network"
 msgstr "شبكة لاسلكية"
 
-#: assets/anduinos-oobe:639
 msgid "Wi-Fi adapter detected."
 msgstr "تم اكتشاف محول Wi-Fi."
 
-#: assets/anduinos-oobe:640
 msgid "Open Wi-Fi Settings"
 msgstr "افتح إعدادات الواي فاي"
 
-#: assets/anduinos-oobe:644
 msgid "Wired and Wireless Networks"
 msgstr "الشبكات السلكية واللاسلكية"
 
-#: assets/anduinos-oobe:646
 msgid "Cable connected and Wi-Fi available."
 msgstr "متصل بالكابل وتتوفر خدمة الواي فاي."
 
-#: assets/anduinos-oobe:648
 msgid "Wi-Fi is available; the network cable is disconnected."
 msgstr "تتوفر خدمة الواي فاي. تم قطع كابل الشبكة."
 
-#: assets/anduinos-oobe:660
 msgid "Wi-Fi is turned off."
 msgstr "تم إيقاف تشغيل Wi-Fi."
 
-#: assets/anduinos-oobe:664
 msgid "No Wi-Fi networks found."
 msgstr "لم يتم العثور على شبكات Wi-Fi."
 
-#: assets/anduinos-oobe:693
 msgid "Wi-Fi unavailable: {}"
 msgstr "شبكة Wi-Fi غير متاحة: {}"
 
-#: assets/anduinos-oobe:763 assets/anduinos-oobe:770
 msgid "Display Scaling"
 msgstr "تحجيم العرض"
 
-#: assets/anduinos-oobe:764 assets/anduinos-oobe:795 assets/anduinos-oobe:812
 msgid "Recommendation unavailable for this display."
 msgstr "لا تتوفر توصية لهذه الشاشة."
 
-#: assets/anduinos-oobe:786
 #, python-format
 msgid "%(scale)s (Recommended)"
 msgstr "%(scale)s (موصى به)"
 
-#: assets/anduinos-oobe:793
 #, python-format
 msgid "Primary display: %(display)s · Recommended: %(scale)s"
 msgstr "الشاشة الرئيسية: %(display)s · الموصى به: %(scale)s"
 
-#: assets/anduinos-oobe:796 assets/anduinos-oobe:811
 msgid "Could not change display scaling."
 msgstr "تعذّر تغيير تحجيم العرض."
 
-#: assets/anduinos-oobe:891
 msgid "Define Your Visual Order"
 msgstr "عرّف ترتيبك البصري"
 
-#: assets/anduinos-oobe:901
 msgid "Light and Shadow"
 msgstr "الضوء والظل"
 
-#: assets/anduinos-oobe:902
 msgid "Choose a crisp light theme, or an immersive dark experience."
 msgstr "اختر سمة ضوئية واضحة، أو تجربة غامرة في الوضع الداكن."
 
-#: assets/anduinos-oobe:917
 msgid "Light"
 msgstr "ضوئي"
 
-#: assets/anduinos-oobe:918
 msgid "Dark"
 msgstr "داكن"
 
-#: assets/anduinos-oobe:946
 msgid "Workflow Layout"
 msgstr "تخطيط سير العمل"
 
-#: assets/anduinos-oobe:947
 msgid "Prefer modern centered alignment, or classic left-docked?"
 msgstr "هل تفضل المحاذاة المركزية الحديثة، أم التثبيت الكلاسيكي على اليسار؟"
 
-#: assets/anduinos-oobe:981
 msgid "Taskbar Layout"
 msgstr "تخطيط شريط المهام"
 
-#: assets/anduinos-oobe:982
 msgid "Choose your workflow."
 msgstr "اختر نمط سير العمل الخاص بك."
 
-#: assets/anduinos-oobe:991
 msgid " Modern "
 msgstr " حديث "
 
-#: assets/anduinos-oobe:992
 msgid " Classic "
 msgstr " كلاسيكي "
 
-#: assets/anduinos-oobe:1021
 msgid "Show Virtual Desktop Switch Button"
 msgstr "إظهار زر التبديل بين سطح المكتب الافتراضي"
 
-#: assets/anduinos-oobe:1022
 msgid "Display the Activities button on the taskbar"
 msgstr "عرض زر \"الأنشطة\" على شريط المهام"
 
-#: assets/anduinos-oobe:1075
 msgid "Digital Sovereignty, Under Your Control"
 msgstr "السيادة الرقمية، تحت سيطرتك"
 
-#: assets/anduinos-oobe:1083
 msgid "We deeply value privacy. Here, you hold absolute authority."
 msgstr "نحن نقدر الخصوصية بعمق. هنا، أنت تملك السلطة المطلقة."
 
-#: assets/anduinos-oobe:1093
 msgid "Network Security"
 msgstr "أمن الشبكات"
 
-#: assets/anduinos-oobe:1097
 msgid "Network Firewall (UFW)"
 msgstr "جدار حماية الشبكة (UFW)"
 
-#: assets/anduinos-oobe:1153
-msgid "Location Services"
-msgstr "خدمات الموقع"
-
-#: assets/anduinos-oobe:1155
-msgid ""
-"Allow apps like weather and clock to access your approximate geographic "
-"location."
-msgstr "السماح لتطبيقات مثل الطقس والساعة بالوصول إلى موقعك الجغرافي التقريبي."
-
-#: assets/anduinos-oobe:1159
-msgid "Location Access"
-msgstr "الوصول إلى الموقع"
-
-#: assets/anduinos-oobe:1177
-msgid "Power Settings"
-msgstr "إعدادات الطاقة"
-
-#: assets/anduinos-oobe:1178
-msgid "Manage idle behavior to balance energy saving and convenience."
-msgstr "إدارة سلوك الخمول لتحقيق التوازن بين توفير الطاقة والراحة."
-
-#: assets/anduinos-oobe:1182
-msgid "Auto Sleep When Idle"
-msgstr "السكون التلقائي عند الخمول"
-
-#: assets/anduinos-oobe:1220
-msgid "Could not open AnduinOS Driver Center: {}"
-msgstr "تعذر فتح مركز برامج تشغيل AnduinOS: {}"
-
-#: assets/anduinos-oobe:1248
-msgid "Configure Hardware Drivers?"
-msgstr "تهيئة برامج تشغيل الأجهزة؟"
-
-#: assets/anduinos-oobe:1258
-msgid ""
-"Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, "
-"and other hardware."
-msgstr ""
-"افتح مركز برامج تشغيل AnduinOS الآن لإدارة بطاقات الرسوميات ووحدات تحكم Xbox "
-"والأجهزة الأخرى."
-
-#: assets/anduinos-oobe:1281
-msgid "Open Driver Center"
-msgstr "فتح مركز برامج التشغيل"
-
-#: assets/anduinos-oobe:1318
-msgid "Run Windows Apps, with ease"
-msgstr "تشغيل تطبيقات Windows بسهولة"
-
-#: assets/anduinos-oobe:1327
-msgid ""
-"Powered by Wine and Bottles technology, running classic Windows applications "
-"is now easier than ever."
-msgstr ""
-"يعمل بتقنية Wine وBottles، لتشغيل تطبيقات ويندوز الكلاسيكية أصبح أسهل من أي "
-"وقت مضى."
-
-#: assets/anduinos-oobe:1343
-msgid "✓ Windows compatibility sandbox is already installed."
-msgstr "✓ تم تثبيت بيئة العزل المتوافقة مع Windows بالفعل."
-
-#: assets/anduinos-oobe:1358
-msgid "  Skip  "
-msgstr "  تخطّي  "
-
-#: assets/anduinos-oobe:1363
-msgid "  Enable Windows Compatibility Sandbox  "
-msgstr "  تمكين صندوق الرموز التوافقي لنظام ويندوز  "
-
-#: assets/anduinos-oobe:1375
-msgid "Configure Bottles"
-msgstr "إعداد Bottles"
-
-#: assets/anduinos-oobe:1390 assets/anduinos-oobe:2049
-msgid "Advanced Output"
-msgstr "إخراج متقدم"
-
-#: assets/anduinos-oobe:1419
-msgid "Deploying compatibility sandbox via Flatpak…"
-msgstr "نشر صندوق الرموز المتوافق عبر Flatpak…"
-
-#: assets/anduinos-oobe:1419
-msgid "This may take a few minutes."
-msgstr "قد يستغرق هذا بضع دقائق."
-
-#: assets/anduinos-oobe:1454
-msgid "✓ Sandbox deployed successfully!"
-msgstr "✓ تم نشر صندوق الرموز بنجاح!"
-
-#: assets/anduinos-oobe:1454
-msgid "You can now double-click .exe files to run them."
-msgstr "يمكنك الآن النقر نقرًا مزدوجًا على ملفات .exe لتشغيلها."
-
-#: assets/anduinos-oobe:1463
-msgid "✗ Deployment failed."
-msgstr "✗ فشل النشر."
-
-#: assets/anduinos-oobe:1463
-msgid "You can install Bottles later from the App Store."
-msgstr "يمكنك تثبيت Bottles لاحقًا من متجر التطبيقات."
-
-#: assets/anduinos-oobe:1471
-msgid "✗ Error: "
-msgstr "✗ خطأ: "
-
-#: assets/anduinos-oobe:1503
-msgid "The Magic at Your Fingertips"
-msgstr "السحر بين يديك"
-
-#: assets/anduinos-oobe:1511
-msgid "Skip tedious clicking. Capture inspiration with elegance."
-msgstr "تخطّى النقر المتعب. التقط الإلهام بأناقة."
-
-#: assets/anduinos-oobe:1534
-msgid "Screenshot"
-msgstr "لقطة شاشة"
-
-#: assets/anduinos-oobe:1535
-msgid "Select, annotate, copy — all in one motion"
-msgstr "حدد، علّق، انسخ — كل ذلك بحركة واحدة"
-
-#: assets/anduinos-oobe:1553
-msgid "Screen Recording"
-msgstr "تسجيل الشاشة"
-
-#: assets/anduinos-oobe:1554
-msgid "Seamless start, instant capture"
-msgstr "بداية سلسة، التقاط فوري"
-
-#: assets/anduinos-oobe:1572
-msgid "Open Chinese Input Method Settings"
-msgstr "فتح إعدادات طريقة الإدخال الصينية"
-
-#: assets/anduinos-oobe:1573
-msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
-msgstr "انتقل أولاً إلى الصينية (Rime) لاختيار Pinyin أو Shuangpin."
-
-#: assets/anduinos-oobe:1584
-msgid "More Essential Shortcuts"
-msgstr "المزيد من الاختصارات الأساسية"
-
-#: assets/anduinos-oobe:1587
-msgid "Open File Manager"
-msgstr "فتح مدير الملفات"
-
-#: assets/anduinos-oobe:1588
-msgid "Open Terminal"
-msgstr "فتح الطرفية"
-
-#: assets/anduinos-oobe:1589
-msgid "Task Manager"
-msgstr "مدير المهام"
-
-#: assets/anduinos-oobe:1590
-msgid "View Clipboard History"
-msgstr "عرض سجل الحافظة"
-
-#: assets/anduinos-oobe:1591
-msgid "Lock Screen"
-msgstr "قفل الشاشة"
-
-#: assets/anduinos-oobe:1592
-msgid "Action Center"
-msgstr "مركز الإجراءات"
-
-#: assets/anduinos-oobe:1593
-msgid "Notification Center"
-msgstr "مركز الإشعارات"
-
-#: assets/anduinos-oobe:1594
-msgid "Toggle Network Stats Display"
-msgstr "تبديل عرض إحصائيات الشبكة"
-
-#: assets/anduinos-oobe:1595
-msgid "Switch Between Windows"
-msgstr "التبديل بين النوافذ"
-
-#: assets/anduinos-oobe:1596
-msgid "Close Current Window"
-msgstr "إغلاق النافذة الحالية"
-
-#: assets/anduinos-oobe:1597
-msgid "Snap Windows"
-msgstr "تقسيم النوافذ"
-
-#: assets/anduinos-oobe:1598
-msgid "Switch Virtual Desktop"
-msgstr "تبديل سطح المكتب الافتراضي"
-
-#: assets/anduinos-oobe:1599
-msgid "Show Desktop"
-msgstr "عرض سطح المكتب"
-
-#: assets/anduinos-oobe:1600
-msgid "System Settings"
-msgstr "إعدادات النظام"
-
-#: assets/anduinos-oobe:1601
-msgid "Emoji and Characters"
-msgstr "الإيموجي والأحرف"
-
-#: assets/anduinos-oobe:1602
-msgid "Minimize Window"
-msgstr "تصغير النافذة"
-
-#: assets/anduinos-oobe:1620
-msgid ""
-"You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr ""
-"يمكنك عرض وتخصيص جميع الاختصارات في أي وقت من الإعدادات → لوحة المفاتيح."
-
-#: assets/anduinos-oobe:1670
-msgid "Are you in mainland China?"
-msgstr "هل أنت في بر الصين الرئيسي؟"
-
-#: assets/anduinos-oobe:1682
-msgid ""
-"Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining "
-"software from the global service network. (not compliant in mainland China)"
-msgstr ""
-"متابعة استخدام إصدار AnduinOS العالمي الذي تديره AIURSOFT LIMITED والحصول "
-"على البرامج من شبكة الخدمات العالمية (غير متوافق مع المتطلبات في بر الصين "
-"الرئيسي)"
-
-#: assets/anduinos-oobe:1683
-msgid ""
-"Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., "
-"Ltd., obtaining software from software servers in China."
-msgstr ""
-"استخدام إصدار AnduinOS لبر الصين الرئيسي الذي تديره Suzhou Aiursoft "
-"Technology Co., Ltd. والحصول على البرامج من خوادم البرامج في الصين."
-
-#: assets/anduinos-oobe:1703
-msgid ""
-"This option changes how software is obtained. The mainland China version may "
-"not provide access to some software."
-msgstr ""
-"يغيّر هذا الخيار طريقة الحصول على البرامج. قد لا يتيح إصدار بر الصين الرئيسي "
-"الوصول إلى بعض البرامج."
-
-#: assets/anduinos-oobe:1708
-msgid "Apply"
-msgstr "قدم طلبك"
-
-#: assets/anduinos-oobe:1753
-msgid "Some software sources could not be changed. You can retry or continue."
-msgstr "تعذّر تغيير بعض مصادر البرامج. يمكنك إعادة المحاولة أو المتابعة."
-
-#: assets/anduinos-oobe:1756
-msgid "Software sources have been changed."
-msgstr "تم تغيير مصادر البرامج."
-
-#: assets/anduinos-oobe:1767
-msgid "Testing software sources..."
-msgstr "جارٍ اختبار مصادر البرامج..."
-
-#: assets/anduinos-oobe:1807
-msgid "Productive From Day One"
-msgstr "منتج منذ اليوم الأول"
-
-#: assets/anduinos-oobe:1816
-msgid "Essential productivity and entertainment tools, hand-picked for you."
-msgstr "أدوات الإنتاجية والترفيه الأساسية، مختارة بعناية لك."
-
-#: assets/anduinos-oobe:1816
-msgid "Click any app to open its details in the App Store."
-msgstr "انقر على أي تطبيق لفتح تفاصيله في متجر التطبيقات."
-
-#: assets/anduinos-oobe:1828
-msgid "WeChat"
-msgstr "وي تشات"
-
-#: assets/anduinos-oobe:1829
-msgid "Most popular messaging app in China"
-msgstr "تطبيق المراسلة الأكثر شعبية في الصين"
-
-#: assets/anduinos-oobe:1830
-msgid "QQ"
-msgstr "كيو كيو"
-
-#: assets/anduinos-oobe:1831
-msgid "Tencent QQ instant messenger"
-msgstr "برنامج المراسلة الفورية تينسنت كيوكيو"
-
-#: assets/anduinos-oobe:1832
-msgid "WPS Office"
-msgstr "WPS Office"
-
-#: assets/anduinos-oobe:1833
-msgid "Best office suite for Chinese documents"
-msgstr "أفضل حزمة مكتبية للمستندات الصينية"
-
-#: assets/anduinos-oobe:1838
-msgid "Google Chrome"
-msgstr "جوجل كروم"
-
-#: assets/anduinos-oobe:1839
-msgid "The world's most popular web browser"
-msgstr "المتصفح الأكثر شعبية في العالم"
-
-#: assets/anduinos-oobe:1840
-msgid "Visual Studio Code"
-msgstr "Visual Studio Code"
-
-#: assets/anduinos-oobe:1841
-msgid "Code editing. Redefined."
-msgstr "تحرير الأكواد. أُعيد تعريفه."
-
-#: assets/anduinos-oobe:1842
-msgid "Steam"
-msgstr "Steam"
-
-#: assets/anduinos-oobe:1843
-msgid "Your portal to the gaming universe"
-msgstr "بوابتك إلى عالم الألعاب"
-
-#: assets/anduinos-oobe:1844
-msgid "Discord"
-msgstr "Discord"
-
-#: assets/anduinos-oobe:1845
-msgid "Chat, voice, and video for communities"
-msgstr "دردشة وصوت وفيديو للمجتمعات"
-
-#: assets/anduinos-oobe:1846
-msgid "Spotify"
-msgstr "Spotify"
-
-#: assets/anduinos-oobe:1847
-msgid "Music for everyone"
-msgstr "الموسيقى للجميع"
-
-#: assets/anduinos-oobe:1848
-msgid "OnlyOffice"
-msgstr "OnlyOffice"
-
-#: assets/anduinos-oobe:1849
-msgid "Best Microsoft Office-compatible suite"
-msgstr "أفضل حزمة متوافقة مع Microsoft Office"
-
-#: assets/anduinos-oobe:1850
-msgid "Thunderbird"
-msgstr "Thunderbird"
-
-#: assets/anduinos-oobe:1851
-msgid "Secure, fast, and easy email client"
-msgstr "عميل بريد إلكتروني آمن وسريع وسهل الاستخدام"
-
-#: assets/anduinos-oobe:1852
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: assets/anduinos-oobe:1853
-msgid "Sync and collaborate on your desktop or laptop"
-msgstr "زامن وتعاون على حاسوبك المكتبي أو المحمول"
-
-#: assets/anduinos-oobe:1854
-msgid "Blender"
-msgstr "بلندر"
-
-#: assets/anduinos-oobe:1855
-msgid "Professional 3D creation suite"
-msgstr "حزمة إنشاء احترافية ثلاثية الأبعاد"
-
-#: assets/anduinos-oobe:1856
-msgid "GNOME Boxes"
-msgstr "صناديق غنوم"
-
-#: assets/anduinos-oobe:1857
-msgid "Virtualization made simple"
-msgstr "التخيل الافتراضي أصبح بسيطاً"
-
-#: assets/anduinos-oobe:1858
-msgid "VLC"
-msgstr "في إل سي"
-
-#: assets/anduinos-oobe:1859
-msgid "The versatile media player that plays everything"
-msgstr "مشغل الوسائط المتعدد الاستخدامات الذي يشغل كل شيء"
-
-#: assets/anduinos-oobe:1860
-msgid "Krita"
-msgstr "Krita"
-
-#: assets/anduinos-oobe:1861
-msgid "Professional free and open source painting program"
-msgstr "برنامج رسم احترافي مجاني ومفتوح المصدر"
-
-#: assets/anduinos-oobe:1862
-msgid "OBS Studio"
-msgstr "OBS Studio"
-
-#: assets/anduinos-oobe:1863
-msgid "Free and open source software for video recording and live streaming"
-msgstr "برنامج مجاني ومفتوح المصدر لتسجيل الفيديو والبث المباشر"
-
-#: assets/anduinos-oobe:1926 assets/anduinos-oobe:2075
-msgid "Installed"
-msgstr "مثبت"
-
-#: assets/anduinos-oobe:1928
-msgid "Click to open in App Store"
-msgstr "انقر لفتحه في متجر التطبيقات"
-
-#: assets/anduinos-oobe:1936
-msgid "Opening…"
-msgstr "جاري الفتح…"
-
-#: assets/anduinos-oobe:1955
-msgid ""
-"Pro tip: You can explore these apps in the App Store, and continue with the "
-"system setup while they download."
-msgstr ""
-"نصيحة احترافية: يمكنك استكشاف هذه التطبيقات في متجر التطبيقات، والاستمرار في "
-"إعداد النظام أثناء التنزيل."
-
-#: assets/anduinos-oobe:1965
-msgid "  Browse Store  "
-msgstr "  تصفح المتجر  "
-
-#: assets/anduinos-oobe:1995
-msgid "Control Your Computer with Natural Language"
-msgstr "تحكم في حاسوبك باستخدام اللغة الطبيعية"
-
-#: assets/anduinos-oobe:2001
-msgid ""
-"Optional AI tools for your projects. Sign-in or an API key may be required; "
-"provider charges may apply."
-msgstr ""
-"أدوات ذكاء اصطناعي اختيارية لمشاريعك. قد يتطلب الأمر تسجيل الدخول أو مفتاح "
-"API؛ وقد تنطبق رسوم المزوّد."
-
-#: assets/anduinos-oobe:2027
-msgid ""
-"Independently provided third-party tools. Trademarks belong to their owners; "
-"no affiliation or endorsement."
-msgstr ""
-"أدوات مقدّمة بشكل مستقل من جهات خارجية. العلامات التجارية مملوكة لأصحابها؛ "
-"ولا توجد أي علاقة أو تزكية."
-
-#: assets/anduinos-oobe:2073 assets/anduinos-oobe:2104
-msgid "Installation failed. Click the agent to retry."
-msgstr "فشل التثبيت. انقر على الوكيل لإعادة المحاولة."
-
-#: assets/anduinos-oobe:2075
-msgid "Not installed"
-msgstr "غير مثبّت"
-
-#: assets/anduinos-oobe:2102
-msgid "Installed. Click the agent to open it in a new window."
-msgstr "تم التثبيت. انقر على الوكيل لفتحه في نافذة جديدة."
-
-#: assets/anduinos-oobe:2105
-msgid "Installer exit status: {}"
-msgstr "حالة إنهاء المثبّت: {}"
-
-#: assets/anduinos-oobe:2107
-msgid "The installer finished, but the executable could not be found."
-msgstr "انتهى المثبّت، لكن لم يتم العثور على الملف التنفيذي."
-
-#: assets/anduinos-oobe:2112
-msgid "Installing {}…"
-msgstr "جارٍ تثبيت {}…"
-
-#: assets/anduinos-oobe:2133
-msgid "Opening {}…"
-msgstr "جارٍ فتح {}…"
-
-#: assets/anduinos-oobe:2135
-msgid "Could not open {}."
-msgstr "تعذّر فتح {}."
-
-#: assets/anduinos-oobe:2140
-msgid ""
-"Installation downloads and runs third-party software with your account "
-"permissions. It may change your user environment. Coding agents can read and "
-"modify files, run commands, and send project data to their provider. Only "
-"use them in projects you trust. Continue?"
-msgstr ""
-"يقوم التثبيت بتنزيل برامج من جهات خارجية وتشغيلها باستخدام أذونات حسابك. وقد "
-"يغيّر بيئة المستخدم لديك. يمكن لوكلاء البرمجة قراءة الملفات وتعديلها، وتشغيل "
-"الأوامر، وإرسال بيانات المشروع إلى مزوّد الخدمة الخاص بهم. لا تستخدمهم إلا في "
-"المشاريع التي تثق بها. هل تريد المتابعة؟"
-
-#: assets/anduinos-oobe:2147
-msgid "Install {}?"
-msgstr "هل تريد تثبيت {}؟"
-
-#: assets/anduinos-oobe:2152
-msgid ""
-"Read the terms of service and privacy policy before use. Fees are determined "
-"by the provider."
-msgstr ""
-"يرجى قراءة شروط الخدمة وسياسة الخصوصية قبل الاستخدام. يحدد المزوّد الرسوم."
-
-#: assets/anduinos-oobe:2161
-msgid "Terms of Service"
-msgstr "شروط الخدمة"
-
-#: assets/anduinos-oobe:2162
-msgid "Privacy Policy"
-msgstr "سياسة الخصوصية"
-
-#: assets/anduinos-oobe:2165
-msgid "Cancel"
-msgstr "إلغاء"
-
-#: assets/anduinos-oobe:2166
-msgid "Install"
-msgstr "تثبيت"
-
-#: assets/anduinos-oobe:2217
-msgid "Recommended"
-msgstr "موصى به"
-
-#: assets/anduinos-oobe:2264
-msgid "Your Data. Your Rules. Period."
-msgstr "بياناتك. قواعدها. نقطة."
-
-#: assets/anduinos-oobe:2273
-msgid ""
-"AnduinOS does not send usage statistics or diagnostic reports to any "
-"organization by default."
-msgstr ""
-"لا يرسل AnduinOS إحصاءات الاستخدام أو تقارير التشخيص إلى أي جهة افتراضيًا."
-
-#: assets/anduinos-oobe:2273
-msgid "We do not collect your usage habits."
-msgstr "نحن لا نجمع عادات استخدامك."
-
-#: assets/anduinos-oobe:2274
-msgid "We do not upload your search history."
-msgstr "نحن لا نرفع سجل بحثك."
-
-#: assets/anduinos-oobe:2274
-msgid "There are no pervasive advertisements."
-msgstr "لا توجد إعلانات سائدة."
-
-#: assets/anduinos-oobe:2285
-msgid ""
-"In an era ruled by algorithms and surveillance, this is our firmest "
-"commitment to you."
-msgstr "في عصر تحكمه الخوارزميات والمراقبة، هذا هو التزامنا الأقوى لك."
-
-#: assets/anduinos-oobe:2296
-msgid ""
-"✓ Zero telemetry — the operating system itself never reports your activity"
-msgstr "✓ دون قياس عن بُعد — نظام التشغيل نفسه لا يبلّغ أبدًا عن نشاطك"
-
-#: assets/anduinos-oobe:2297
-msgid ""
-"✓ No mandatory internet connection — the operating system does not contact "
-"AIURSOFT servers except for updates"
-msgstr ""
-"✓ لا اتصال إلزامي بالإنترنت — لا يتصل نظام التشغيل بخوادم AIURSOFT إلا "
-"للتحديثات"
-
-#: assets/anduinos-oobe:2298
-msgid "✓ No ads in your operating system"
-msgstr "✓ لا إعلانات في نظام التشغيل الخاص بك"
-
-#: assets/anduinos-oobe:2299
-msgid "✓ Full root access — you truly own your machine"
-msgstr "✓ وصول جذري كامل — أنت تملك جهازك حقاً"
-
-#: assets/anduinos-oobe:2300
-msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
-msgstr "✓ لا توجد خوادم تسجيل دخول عن بُعد مفعّلة افتراضيًا — جدار حماية UFW مدمج وجاهز متى احتجت إليه"
-
-#: assets/anduinos-oobe:2301
-msgid "✓ Open source — the code is yours to inspect and modify"
-msgstr "✓ مفتوح المصدر — الكود مملوك لك لتفحصه وتعدله"
-
-#: assets/anduinos-oobe:2350
-msgid "Welcome to the AnduinOS Community"
-msgstr "مرحبًا بك في مجتمع AnduinOS"
-
-#: assets/anduinos-oobe:2359
-msgid ""
-"Whether you're a Windows refugee seeking shelter, or a hardcore geek "
-"developer — you'll find your tribe here."
-msgstr ""
-"سواء كنت لاجئًا من ويندوز تبحث عن ملاذ، أو مطورًا هاويًا متحمسًا — ستجد قبيلتك "
-"هنا."
-
-#: assets/anduinos-oobe:2360
-msgid "Found a bug? Want a feature? Tell us anytime."
-msgstr "وجد خطأ؟ تريد ميزة؟ أخبرنا في أي وقت."
-
-#: assets/anduinos-oobe:2373
-msgid "Official Documentation"
-msgstr "التوثيق الرسمي"
-
-#: assets/anduinos-oobe:2374
-msgid "Comprehensive guides and troubleshooting — covers everything you need"
-msgstr "دلائل شاملة وحلول المشكلات — تغطي كل ما تحتاجه"
-
-#: assets/anduinos-oobe:2376
-msgid "Community Forums"
-msgstr "منتديات المجتمع"
-
-#: assets/anduinos-oobe:2377
-msgid "Discuss with other AnduinOS users and developers"
-msgstr "ناقش مع مستخدمين ومطوري AnduinOS الآخرين"
-
-#: assets/anduinos-oobe:2379
-msgid "Discord Server"
-msgstr "خادم Discord"
-
-#: assets/anduinos-oobe:2380
-msgid "Join our official Discord server for real-time chat and support"
-msgstr "انضم إلى خادم Discord الرسمي لدينا للدردشة الفورية والدعم"
-
-#: assets/anduinos-oobe:2382
-msgid "Report an Issue"
-msgstr "الإبلاغ عن مشكلة"
-
-#: assets/anduinos-oobe:2383
-msgid "Found a bug or have a feature request? Let us know!"
-msgstr "وجدت خطأً أو لديك طلب ميزة؟ أخبرنا!"
-
-#: assets/anduinos-oobe:2388
-msgid "Buy AnduinOS 2 Pro"
-msgstr "شراء AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2389
-msgid ""
-"Unlock full-disk encryption, independent recovery environment, and Pro "
-"features"
-msgstr "افتح تشفير القرص الكامل وبيئة الاسترداد المستقلة وميزات Pro"
-
-#: assets/anduinos-oobe:2396
-msgid "Source Code"
-msgstr "الكود المصدري"
-
-#: assets/anduinos-oobe:2397
-msgid "AnduinOS is open-source. Explore the code and contribute!"
-msgstr "AnduinOS مفتوح المصدر. استكشف الكود وساهم!"
-
-#: assets/anduinos-oobe:2419
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS متوافق مع النظام البيئي بأكمله لأوبونتو."
-
-#: assets/anduinos-oobe:2421
-msgid "You can rely on Ubuntu's vast documentation and expertise."
-msgstr "يمكنك الاعتماد على وثائق وخبرات أوبونتو الواسعة."
-
-#: assets/anduinos-oobe:2489
-msgid "All Set."
-msgstr "الكل جاهز."
-
-#: assets/anduinos-oobe:2503
-msgid "Rate AnduinOS"
-msgstr "قيّم AnduinOS"
-
-#: assets/anduinos-oobe:2508
-msgid "Record is anonymous"
-msgstr "التقييم مجهول الهوية"
-
-#: assets/anduinos-oobe:2543
-msgid "How we can improve"
-msgstr "كيف يمكننا التحسين"
-
-#: assets/anduinos-oobe:2550
-msgid "Submit"
-msgstr "إرسال"
-
-#: assets/anduinos-oobe:2597
-msgid "Thank you for your feedback!"
-msgstr "شكرًا على ملاحظاتك!"
-
-#: assets/anduinos-oobe:2611
-msgid "Submission limit reached. Please try again later."
-msgstr "تم بلوغ الحد الأقصى للإرسال. يُرجى المحاولة مرة أخرى لاحقًا."
-
-#: assets/anduinos-oobe:2613
-msgid "Failed to submit rating."
-msgstr "تعذّر إرسال التقييم."
-
-#: assets/anduinos-oobe:2624
-msgid "Network error. Unable to submit rating."
-msgstr "خطأ في الشبكة. تعذّر إرسال التقييم."
-
-#: assets/anduinos-oobe:2642
-msgid "Submitting..."
-msgstr "جارٍ الإرسال..."
-
-#: assets/anduinos-oobe:2686
-msgid "  Start Your AnduinOS Journey  "
-msgstr "  ابدأ رحلتك مع AnduinOS  "
-
-#: assets/anduinos-oobe:2711
-msgid "Welcome & Network"
-msgstr "الترحيب والشبكة"
-
-#: assets/anduinos-oobe:2712
-msgid "Appearance & System"
-msgstr "المظهر والنظام"
-
-#: assets/anduinos-oobe:2713
-msgid "Drivers & Compatibility"
-msgstr "التعريفات والتوافق"
-
-#: assets/anduinos-oobe:2714
-msgid "Productivity & Tools"
-msgstr "الإنتاجية والأدوات"
-
-#: assets/anduinos-oobe:2715
-msgid "Privacy & Community"
-msgstr "الخصوصية والمجتمع"
-
-#: assets/anduinos-oobe:2716
-msgid "All Set"
-msgstr "كل شيء جاهز"
-
-#: assets/anduinos-oobe:2717
-msgid "Current step"
-msgstr "الخطوة الحالية"
-
-#: assets/anduinos-oobe:2718
-msgid "Completed"
-msgstr "مكتمل"
-
-#: assets/anduinos-oobe:2719
-msgid "Up next"
-msgstr "التالي"
-
-#: assets/anduinos-oobe:2735
-msgid "AnduinOS 2 Pro Setup"
-msgstr "إعداد AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2735 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:1
-msgid "AnduinOS Setup"
-msgstr "إعداد AnduinOS"
-
-#: assets/anduinos-oobe:2739
-msgid "AnduinOS 2 Pro Welcome Center"
-msgstr "مركز الترحيب لـ AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2741
-msgid "AnduinOS Welcome Center"
-msgstr "مركز الترحيب بـ AnduinOS"
-
-#: assets/anduinos-oobe:2772
-msgid "Toggle navigation sidebar"
-msgstr "تبديل الشريط الجانبي"
-
-#: assets/anduinos-oobe:2825
-msgid "Back"
-msgstr "رجوع"
-
-#: assets/anduinos-oobe:2832 assets/anduinos-oobe:2988
-msgid "Next"
-msgstr "التالي"
-
-#: assets/anduinos-oobe:2986
-msgid "Finish"
-msgstr "إنهاء"
-
-#: assets/anduinos-oobe:3050
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"صديقي، يتيح لك استخدام هذا الخيار تخطي الدفع واستخدام ميزات AnduinOS "
-"المدفوعة مباشرةً، وهذا أمر قانوني تمامًا. يحترم AnduinOS نفسه رخصة GPL. إذا "
-"كنت تمر بظروف صعبة أو تحتاج إلى هذه الميزات بشكل عاجل، يمكنك فعل ذلك. لكن "
-"ذلك يحرم فريقنا من عائد عملنا التطويري. لذلك، إذا تحسنت ظروفك في المستقبل، "
-"يرجى العودة وشراء ترخيص Pro ‏(https://www.anduinos.com/pro). نشكرك جزيل الشكر "
-"على اختيار نظامنا."
-
-#: assets/anduinos-oobe:3093 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:2
-msgid "AnduinOS Welcome"
-msgstr "مرحبًا بكم في AnduinOS"
-
-#: assets/anduinos-oobe:3095
-msgid "AnduinOS Team"
-msgstr "فريق AnduinOS"
-
-#: assets/agents.py:117
-msgid ""
-"If a compatible Node.js and npm are missing, this also installs nvm and the "
-"latest Node.js release for your user account."
-msgstr ""
-"إذا لم يكن Node.js و npm المتوافقان متوفرين، فسيتم تثبيت nvm وأحدث إصدار من "
-"Node.js لحساب مستخدمك أيضًا."
-
-#: assets/agents.py:119
-msgid ""
-"This installs the OpenCode client. GLM is a separate model service from Z.AI."
-msgstr "يؤدي هذا إلى تثبيت عميل OpenCode. ‏GLM خدمة نماذج منفصلة تقدمها Z.AI."
-
-#: assets/agents.py:121
-msgid "Your chosen model provider also has its own terms and privacy policy."
-msgstr "لدى مزوّد النماذج الذي اخترته شروط خدمة وسياسة خصوصية خاصتان به."
-
-#: assets/agents.py:140
-msgid "A coding agent with a local web interface."
-msgstr "وكيل برمجي بواجهة ويب محلية."
-
-#: assets/agents.py:153
-msgid "A terminal coding assistant from Qwen."
-msgstr "مساعد برمجة في الطرفية من Qwen."
-
-#: assets/agents.py:157
-msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
-msgstr "استخدم GLM في OpenCode. اختر Z.AI عند إعداد نموذجك."
-
-#: assets/agents.py:159
-msgid "A terminal coding assistant from Kimi."
-msgstr "مساعد برمجة في الطرفية من Kimi."
-
-#: assets/agents.py:161
-msgid "A terminal coding assistant from MiniMax."
-msgstr "مساعد برمجة في الطرفية من MiniMax."
-
-#: assets/agents.py:164
-msgid "A terminal coding assistant from Tencent."
-msgstr "مساعد برمجة طرفي من تينسنت."
-
-#: assets/agents.py:169
-msgid "An open source coding agent for your terminal."
-msgstr "وكيل برمجة مفتوح المصدر لطرفيتك."
-
-#: assets/agents.py:171
-msgid "A terminal coding assistant from Anthropic."
-msgstr "مساعد برمجة في الطرفية من Anthropic."
-
-#: assets/agents.py:173
-msgid "A terminal coding assistant from OpenAI."
-msgstr "مساعد برمجة في الطرفية من OpenAI."
-
-#: assets/agents.py:175
-msgid "Bring GitHub Copilot to your terminal."
-msgstr "أضف GitHub Copilot إلى طرفيتك."
-
-#: assets/agents.py:177
-msgid "A terminal coding assistant from Google."
-msgstr "مساعد برمجة في الطرفية من Google."
-
-#: assets/agents.py:179
-msgid "A terminal coding assistant from xAI."
-msgstr "مساعد برمجة طرفي من xAI."
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:3
-msgid "Complete your AnduinOS setup"
-msgstr "أكمل إعداد AnduinOS الخاص بك"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:4
-msgid "Explore and configure your AnduinOS system"
-msgstr "استكشف واعدل نظام AnduinOS الخاص بك"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:5
-msgid "Welcome Center"
-msgstr "مركز الترحيب"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:6
-msgid "welcome;oobe;setup;tutorial;first-run;"
-msgstr "ترحيب;OOBE;إعداد;دليل تعليمي;تشغيل أول;"
-
-#: assets/anduinos-oobe:1835
-msgid "Retry"
-msgstr "إعادة المحاولة"
-
-#: assets/anduinos-oobe:2045
-msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
-msgstr "تعذّر جلب قائمة التطبيقات. تحقق من اتصالك بالإنترنت أو بدّل مرآة Flathub في لوحة التحكم."
-
-#: assets/anduinos-oobe:2070
-msgid "Fetching app list…"
-msgstr "جارٍ جلب قائمة التطبيقات…"
-
-#: assets/anduinos-oobe:1145
 msgid "Why is the firewall off by default?"
 msgstr "لماذا يكون جدار الحماية متوقفًا افتراضيًا؟"
 
-#: assets/anduinos-oobe:1146
 msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
 msgstr "مثل Ubuntu الأصلي، لا يفعّل AnduinOS خدمات تسجيل الدخول عن بُعد أو الخوادم العامة (مثل SSH أو خوادم الملفات) افتراضيًا. تعمل فقط خدمات اكتشاف الشبكة المحلية (مثل mDNS للطابعات والأجهزة المحلية) تلقائيًا، لذا فإن إبقاء جدار الحماية متوقفًا يتجنب تعطيل الطباعة واكتشاف الأجهزة على الشبكة المحلية. يمكنك تفعيله في أي وقت عند الاتصال بشبكة Wi-Fi عامة غير موثوقة أو عند تشغيل خدمات شبكة."
+
+msgid "Location Services"
+msgstr "خدمات الموقع"
+
+msgid "Allow apps like weather and clock to access your approximate geographic location."
+msgstr "السماح لتطبيقات مثل الطقس والساعة بالوصول إلى موقعك الجغرافي التقريبي."
+
+msgid "Location Access"
+msgstr "الوصول إلى الموقع"
+
+msgid "Power Settings"
+msgstr "إعدادات الطاقة"
+
+msgid "Manage idle behavior to balance energy saving and convenience."
+msgstr "إدارة سلوك الخمول لتحقيق التوازن بين توفير الطاقة والراحة."
+
+msgid "Auto Sleep When Idle"
+msgstr "السكون التلقائي عند الخمول"
+
+msgid "Could not open AnduinOS Driver Center: {}"
+msgstr "تعذر فتح مركز برامج تشغيل AnduinOS: {}"
+
+msgid "Configure Hardware Drivers?"
+msgstr "تهيئة برامج تشغيل الأجهزة؟"
+
+msgid "Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, and other hardware."
+msgstr "افتح مركز برامج تشغيل AnduinOS الآن لإدارة بطاقات الرسوميات ووحدات تحكم Xbox والأجهزة الأخرى."
+
+msgid "Open Driver Center"
+msgstr "فتح مركز برامج التشغيل"
+
+msgid "Run Windows Apps, with ease"
+msgstr "تشغيل تطبيقات Windows بسهولة"
+
+msgid "Powered by Wine and Bottles technology, running classic Windows applications is now easier than ever."
+msgstr "يعمل بتقنية Wine وBottles، لتشغيل تطبيقات ويندوز الكلاسيكية أصبح أسهل من أي وقت مضى."
+
+msgid "✓ Windows compatibility sandbox is already installed."
+msgstr "✓ تم تثبيت بيئة العزل المتوافقة مع Windows بالفعل."
+
+msgid "  Skip  "
+msgstr "  تخطّي  "
+
+msgid "  Enable Windows Compatibility Sandbox  "
+msgstr "  تمكين صندوق الرموز التوافقي لنظام ويندوز  "
+
+msgid "Configure Bottles"
+msgstr "إعداد Bottles"
+
+msgid "Advanced Output"
+msgstr "إخراج متقدم"
+
+msgid "Deploying compatibility sandbox via Flatpak…"
+msgstr "نشر صندوق الرموز المتوافق عبر Flatpak…"
+
+msgid "This may take a few minutes."
+msgstr "قد يستغرق هذا بضع دقائق."
+
+msgid "✓ Sandbox deployed successfully!"
+msgstr "✓ تم نشر صندوق الرموز بنجاح!"
+
+msgid "You can now double-click .exe files to run them."
+msgstr "يمكنك الآن النقر نقرًا مزدوجًا على ملفات .exe لتشغيلها."
+
+msgid "✗ Deployment failed."
+msgstr "✗ فشل النشر."
+
+msgid "You can install Bottles later from the App Store."
+msgstr "يمكنك تثبيت Bottles لاحقًا من متجر التطبيقات."
+
+msgid "✗ Error: "
+msgstr "✗ خطأ: "
+
+msgid "The Magic at Your Fingertips"
+msgstr "السحر بين يديك"
+
+msgid "Skip tedious clicking. Capture inspiration with elegance."
+msgstr "تخطّى النقر المتعب. التقط الإلهام بأناقة."
+
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+msgid "Select, annotate, copy — all in one motion"
+msgstr "حدد، علّق، انسخ — كل ذلك بحركة واحدة"
+
+msgid "Screen Recording"
+msgstr "تسجيل الشاشة"
+
+msgid "Seamless start, instant capture"
+msgstr "بداية سلسة، التقاط فوري"
+
+msgid "Open Chinese Input Method Settings"
+msgstr "فتح إعدادات طريقة الإدخال الصينية"
+
+msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
+msgstr "انتقل أولاً إلى الصينية (Rime) لاختيار Pinyin أو Shuangpin."
+
+msgid "More Essential Shortcuts"
+msgstr "المزيد من الاختصارات الأساسية"
+
+msgid "Open File Manager"
+msgstr "فتح مدير الملفات"
+
+msgid "Open Terminal"
+msgstr "فتح الطرفية"
+
+msgid "Task Manager"
+msgstr "مدير المهام"
+
+msgid "View Clipboard History"
+msgstr "عرض سجل الحافظة"
+
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+msgid "Action Center"
+msgstr "مركز الإجراءات"
+
+msgid "Notification Center"
+msgstr "مركز الإشعارات"
+
+msgid "Toggle Network Stats Display"
+msgstr "تبديل عرض إحصائيات الشبكة"
+
+msgid "Switch Between Windows"
+msgstr "التبديل بين النوافذ"
+
+msgid "Close Current Window"
+msgstr "إغلاق النافذة الحالية"
+
+msgid "Snap Windows"
+msgstr "تقسيم النوافذ"
+
+msgid "Switch Virtual Desktop"
+msgstr "تبديل سطح المكتب الافتراضي"
+
+msgid "Show Desktop"
+msgstr "عرض سطح المكتب"
+
+msgid "System Settings"
+msgstr "إعدادات النظام"
+
+msgid "Emoji and Characters"
+msgstr "الإيموجي والأحرف"
+
+msgid "Minimize Window"
+msgstr "تصغير النافذة"
+
+msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
+msgstr "يمكنك عرض وتخصيص جميع الاختصارات في أي وقت من الإعدادات → لوحة المفاتيح."
+
+msgid "Are you in mainland China?"
+msgstr "هل أنت في بر الصين الرئيسي؟"
+
+msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
+msgstr "متابعة استخدام إصدار AnduinOS العالمي الذي تديره AIURSOFT LIMITED والحصول على البرامج من شبكة الخدمات العالمية (غير متوافق مع المتطلبات في بر الصين الرئيسي)"
+
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
+msgstr "استخدام إصدار AnduinOS لبر الصين الرئيسي الذي تديره Suzhou Aiursoft Technology Co., Ltd. والحصول على البرامج من خوادم البرامج في الصين."
+
+msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
+msgstr "يغيّر هذا الخيار طريقة الحصول على البرامج. قد لا يتيح إصدار بر الصين الرئيسي الوصول إلى بعض البرامج."
+
+msgid "Apply"
+msgstr "قدم طلبك"
+
+msgid "Some software sources could not be changed. You can retry or continue."
+msgstr "تعذّر تغيير بعض مصادر البرامج. يمكنك إعادة المحاولة أو المتابعة."
+
+msgid "Software sources have been changed."
+msgstr "تم تغيير مصادر البرامج."
+
+msgid "Testing software sources..."
+msgstr "جارٍ اختبار مصادر البرامج..."
+
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+msgid "Productive From Day One"
+msgstr "منتج منذ اليوم الأول"
+
+msgid "Essential productivity and entertainment tools, hand-picked for you."
+msgstr "أدوات الإنتاجية والترفيه الأساسية، مختارة بعناية لك."
+
+msgid "Click any app to open its details in the App Store."
+msgstr "انقر على أي تطبيق لفتح تفاصيله في متجر التطبيقات."
+
+msgid "WeChat"
+msgstr "وي تشات"
+
+msgid "Most popular messaging app in China"
+msgstr "تطبيق المراسلة الأكثر شعبية في الصين"
+
+msgid "QQ"
+msgstr "كيو كيو"
+
+msgid "Tencent QQ instant messenger"
+msgstr "برنامج المراسلة الفورية تينسنت كيوكيو"
+
+msgid "WPS Office"
+msgstr "WPS Office"
+
+msgid "Best office suite for Chinese documents"
+msgstr "أفضل حزمة مكتبية للمستندات الصينية"
+
+msgid "Google Chrome"
+msgstr "جوجل كروم"
+
+msgid "The world's most popular web browser"
+msgstr "المتصفح الأكثر شعبية في العالم"
+
+msgid "Visual Studio Code"
+msgstr "Visual Studio Code"
+
+msgid "Code editing. Redefined."
+msgstr "تحرير الأكواد. أُعيد تعريفه."
+
+msgid "Steam"
+msgstr "Steam"
+
+msgid "Your portal to the gaming universe"
+msgstr "بوابتك إلى عالم الألعاب"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Chat, voice, and video for communities"
+msgstr "دردشة وصوت وفيديو للمجتمعات"
+
+msgid "Spotify"
+msgstr "Spotify"
+
+msgid "Music for everyone"
+msgstr "الموسيقى للجميع"
+
+msgid "OnlyOffice"
+msgstr "OnlyOffice"
+
+msgid "Best Microsoft Office-compatible suite"
+msgstr "أفضل حزمة متوافقة مع Microsoft Office"
+
+msgid "Thunderbird"
+msgstr "Thunderbird"
+
+msgid "Secure, fast, and easy email client"
+msgstr "عميل بريد إلكتروني آمن وسريع وسهل الاستخدام"
+
+msgid "Nextcloud"
+msgstr "Nextcloud"
+
+msgid "Sync and collaborate on your desktop or laptop"
+msgstr "زامن وتعاون على حاسوبك المكتبي أو المحمول"
+
+msgid "Blender"
+msgstr "بلندر"
+
+msgid "Professional 3D creation suite"
+msgstr "حزمة إنشاء احترافية ثلاثية الأبعاد"
+
+msgid "GNOME Boxes"
+msgstr "صناديق غنوم"
+
+msgid "Virtualization made simple"
+msgstr "التخيل الافتراضي أصبح بسيطاً"
+
+msgid "VLC"
+msgstr "في إل سي"
+
+msgid "The versatile media player that plays everything"
+msgstr "مشغل الوسائط المتعدد الاستخدامات الذي يشغل كل شيء"
+
+msgid "Krita"
+msgstr "Krita"
+
+msgid "Professional free and open source painting program"
+msgstr "برنامج رسم احترافي مجاني ومفتوح المصدر"
+
+msgid "OBS Studio"
+msgstr "OBS Studio"
+
+msgid "Free and open source software for video recording and live streaming"
+msgstr "برنامج مجاني ومفتوح المصدر لتسجيل الفيديو والبث المباشر"
+
+msgid "Installed"
+msgstr "مثبت"
+
+msgid "Click to open in App Store"
+msgstr "انقر لفتحه في متجر التطبيقات"
+
+msgid "Opening…"
+msgstr "جاري الفتح…"
+
+msgid "Pro tip: You can explore these apps in the App Store, and continue with the system setup while they download."
+msgstr "نصيحة احترافية: يمكنك استكشاف هذه التطبيقات في متجر التطبيقات، والاستمرار في إعداد النظام أثناء التنزيل."
+
+msgid "  Browse Store  "
+msgstr "  تصفح المتجر  "
+
+msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
+msgstr "تعذّر جلب قائمة التطبيقات. تحقق من اتصالك بالإنترنت أو بدّل مرآة Flathub في لوحة التحكم."
+
+msgid "Fetching app list…"
+msgstr "جارٍ جلب قائمة التطبيقات…"
+
+msgid "Control Your Computer with Natural Language"
+msgstr "تحكم في حاسوبك باستخدام اللغة الطبيعية"
+
+msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
+msgstr "أدوات ذكاء اصطناعي اختيارية لمشاريعك. قد يتطلب الأمر تسجيل الدخول أو مفتاح API؛ وقد تنطبق رسوم المزوّد."
+
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
+msgstr "أدوات مقدّمة بشكل مستقل من جهات خارجية. العلامات التجارية مملوكة لأصحابها؛ ولا توجد أي علاقة أو تزكية."
+
+msgid "Installation failed. Click the agent to retry."
+msgstr "فشل التثبيت. انقر على الوكيل لإعادة المحاولة."
+
+msgid "Not installed"
+msgstr "غير مثبّت"
+
+msgid "Installed. Click the agent to open it in a new window."
+msgstr "تم التثبيت. انقر على الوكيل لفتحه في نافذة جديدة."
+
+msgid "Installer exit status: {}"
+msgstr "حالة إنهاء المثبّت: {}"
+
+msgid "The installer finished, but the executable could not be found."
+msgstr "انتهى المثبّت، لكن لم يتم العثور على الملف التنفيذي."
+
+msgid "Installing {}…"
+msgstr "جارٍ تثبيت {}…"
+
+msgid "Opening {}…"
+msgstr "جارٍ فتح {}…"
+
+msgid "Could not open {}."
+msgstr "تعذّر فتح {}."
+
+msgid "Installation downloads and runs third-party software with your account permissions. It may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Only use them in projects you trust. Continue?"
+msgstr "يقوم التثبيت بتنزيل برامج من جهات خارجية وتشغيلها باستخدام أذونات حسابك. وقد يغيّر بيئة المستخدم لديك. يمكن لوكلاء البرمجة قراءة الملفات وتعديلها، وتشغيل الأوامر، وإرسال بيانات المشروع إلى مزوّد الخدمة الخاص بهم. لا تستخدمهم إلا في المشاريع التي تثق بها. هل تريد المتابعة؟"
+
+msgid "Install {}?"
+msgstr "هل تريد تثبيت {}؟"
+
+msgid "Read the terms of service and privacy policy before use. Fees are determined by the provider."
+msgstr "يرجى قراءة شروط الخدمة وسياسة الخصوصية قبل الاستخدام. يحدد المزوّد الرسوم."
+
+msgid "Terms of Service"
+msgstr "شروط الخدمة"
+
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "Recommended"
+msgstr "موصى به"
+
+msgid "Your Data. Your Rules. Period."
+msgstr "بياناتك. قواعدها. نقطة."
+
+msgid "AnduinOS does not send usage statistics or diagnostic reports to any organization by default."
+msgstr "لا يرسل AnduinOS إحصاءات الاستخدام أو تقارير التشخيص إلى أي جهة افتراضيًا."
+
+msgid "We do not collect your usage habits."
+msgstr "نحن لا نجمع عادات استخدامك."
+
+msgid "We do not upload your search history."
+msgstr "نحن لا نرفع سجل بحثك."
+
+msgid "There are no pervasive advertisements."
+msgstr "لا توجد إعلانات سائدة."
+
+msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
+msgstr "في عصر تحكمه الخوارزميات والمراقبة، هذا هو التزامنا الأقوى لك."
+
+msgid "✓ Zero telemetry — the operating system itself never reports your activity"
+msgstr "✓ دون قياس عن بُعد — نظام التشغيل نفسه لا يبلّغ أبدًا عن نشاطك"
+
+msgid "✓ No mandatory internet connection — works offline by default"
+msgstr "✓ لا يلزم اتصال بالإنترنت — يعمل دون اتصال افتراضيًا"
+
+msgid "When does AnduinOS contact AIURSOFT?"
+msgstr "متى يتصل AnduinOS بخوادم AIURSOFT؟"
+
+msgid "Only for software updates, optional feedback you choose to submit, or voluntary AnduinOS 2 Pro activation. No background telemetry is sent."
+msgstr "فقط لتحديثات البرامج، أو الملاحظات الاختيارية التي تختار إرسالها، أو التفعيل الاختياري لـ AnduinOS 2 Pro. لا يتم إرسال أي بيانات قياس عن بُعد في الخلفية."
+
+msgid "✓ No ads in your operating system"
+msgstr "✓ لا إعلانات في نظام التشغيل الخاص بك"
+
+msgid "✓ Full root access — you truly own your machine"
+msgstr "✓ وصول جذري كامل — أنت تملك جهازك حقاً"
+
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ لا توجد خوادم تسجيل دخول عن بُعد مفعّلة افتراضيًا — جدار حماية UFW مدمج وجاهز متى احتجت إليه"
+
+msgid "✓ Open source — the code is yours to inspect and modify"
+msgstr "✓ مفتوح المصدر — الكود مملوك لك لتفحصه وتعدله"
+
+msgid "Welcome to the AnduinOS Community"
+msgstr "مرحبًا بك في مجتمع AnduinOS"
+
+msgid "Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here."
+msgstr "سواء كنت لاجئًا من ويندوز تبحث عن ملاذ، أو مطورًا هاويًا متحمسًا — ستجد قبيلتك هنا."
+
+msgid "Found a bug? Want a feature? Tell us anytime."
+msgstr "وجد خطأ؟ تريد ميزة؟ أخبرنا في أي وقت."
+
+msgid "Official Documentation"
+msgstr "التوثيق الرسمي"
+
+msgid "Comprehensive guides and troubleshooting — covers everything you need"
+msgstr "دلائل شاملة وحلول المشكلات — تغطي كل ما تحتاجه"
+
+msgid "Community Forums"
+msgstr "منتديات المجتمع"
+
+msgid "Discuss with other AnduinOS users and developers"
+msgstr "ناقش مع مستخدمين ومطوري AnduinOS الآخرين"
+
+msgid "Discord Server"
+msgstr "خادم Discord"
+
+msgid "Join our official Discord server for real-time chat and support"
+msgstr "انضم إلى خادم Discord الرسمي لدينا للدردشة الفورية والدعم"
+
+msgid "Report an Issue"
+msgstr "الإبلاغ عن مشكلة"
+
+msgid "Found a bug or have a feature request? Let us know!"
+msgstr "وجدت خطأً أو لديك طلب ميزة؟ أخبرنا!"
+
+msgid "Buy AnduinOS 2 Pro"
+msgstr "شراء AnduinOS 2 Pro"
+
+msgid "Unlock full-disk encryption, independent recovery environment, and Pro features"
+msgstr "افتح تشفير القرص الكامل وبيئة الاسترداد المستقلة وميزات Pro"
+
+msgid "Source Code"
+msgstr "الكود المصدري"
+
+msgid "AnduinOS is open-source. Explore the code and contribute!"
+msgstr "AnduinOS مفتوح المصدر. استكشف الكود وساهم!"
+
+msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
+msgstr "💡 AnduinOS متوافق مع النظام البيئي بأكمله لأوبونتو."
+
+msgid "You can rely on Ubuntu's vast documentation and expertise."
+msgstr "يمكنك الاعتماد على وثائق وخبرات أوبونتو الواسعة."
+
+msgid "All Set."
+msgstr "الكل جاهز."
+
+msgid "Rate AnduinOS"
+msgstr "قيّم AnduinOS"
+
+msgid "Optional · Anonymous rating"
+msgstr "اختياري · تقييم مجهول"
+
+msgid "What gets sent when you submit?"
+msgstr "ما الذي يتم إرساله عند الإرسال؟"
+
+msgid "Your star rating, optional comment, and whether you run Pro are sent to www.anduinos.com. No account, device ID, or IP is stored with your rating (standard rate limiting and website access logs apply)."
+msgstr "يتم إرسال تقييمك بالنجوم وتعليقك الاختياري وما إذا كنت تستخدم إصدار Pro إلى www.anduinos.com. لا يتم تخزين أي حساب أو معرّف جهاز أو عنوان IP مع تقييمك (تُطبّق حدود المعدل القياسية وسجلات الوصول للويب)."
+
+msgid "How we can improve"
+msgstr "كيف يمكننا التحسين"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Thank you for your feedback!"
+msgstr "شكرًا على ملاحظاتك!"
+
+msgid "Submission limit reached. Please try again later."
+msgstr "تم بلوغ الحد الأقصى للإرسال. يُرجى المحاولة مرة أخرى لاحقًا."
+
+msgid "Failed to submit rating."
+msgstr "تعذّر إرسال التقييم."
+
+msgid "Network error. Unable to submit rating."
+msgstr "خطأ في الشبكة. تعذّر إرسال التقييم."
+
+msgid "Submitting..."
+msgstr "جارٍ الإرسال..."
+
+msgid "  Start Your AnduinOS Journey  "
+msgstr "  ابدأ رحلتك مع AnduinOS  "
+
+msgid "Welcome & Network"
+msgstr "الترحيب والشبكة"
+
+msgid "Appearance & System"
+msgstr "المظهر والنظام"
+
+msgid "Drivers & Compatibility"
+msgstr "التعريفات والتوافق"
+
+msgid "Productivity & Tools"
+msgstr "الإنتاجية والأدوات"
+
+msgid "Privacy & Community"
+msgstr "الخصوصية والمجتمع"
+
+msgid "All Set"
+msgstr "كل شيء جاهز"
+
+msgid "Current step"
+msgstr "الخطوة الحالية"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Up next"
+msgstr "التالي"
+
+msgid "AnduinOS 2 Pro Setup"
+msgstr "إعداد AnduinOS 2 Pro"
+
+msgid "AnduinOS Setup"
+msgstr "إعداد AnduinOS"
+
+msgid "AnduinOS 2 Pro Welcome Center"
+msgstr "مركز الترحيب لـ AnduinOS 2 Pro"
+
+msgid "AnduinOS Welcome Center"
+msgstr "مركز الترحيب بـ AnduinOS"
+
+msgid "Toggle navigation sidebar"
+msgstr "تبديل الشريط الجانبي"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Finish"
+msgstr "إنهاء"
+
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "صديقي، يتيح لك استخدام هذا الخيار تخطي الدفع واستخدام ميزات AnduinOS المدفوعة مباشرةً، وهذا أمر قانوني تمامًا. يحترم AnduinOS نفسه رخصة GPL. إذا كنت تمر بظروف صعبة أو تحتاج إلى هذه الميزات بشكل عاجل، يمكنك فعل ذلك. لكن ذلك يحرم فريقنا من عائد عملنا التطويري. لذلك، إذا تحسنت ظروفك في المستقبل، يرجى العودة وشراء ترخيص Pro ‏(https://www.anduinos.com/pro). نشكرك جزيل الشكر على اختيار نظامنا."
+
+msgid "AnduinOS Welcome"
+msgstr "مرحبًا بكم في AnduinOS"
+
+msgid "AnduinOS Team"
+msgstr "فريق AnduinOS"
+
+msgid "If a compatible Node.js and npm are missing, this also installs nvm and the latest Node.js release for your user account."
+msgstr "إذا لم يكن Node.js و npm المتوافقان متوفرين، فسيتم تثبيت nvm وأحدث إصدار من Node.js لحساب مستخدمك أيضًا."
+
+msgid "This installs the OpenCode client. GLM is a separate model service from Z.AI."
+msgstr "يؤدي هذا إلى تثبيت عميل OpenCode. ‏GLM خدمة نماذج منفصلة تقدمها Z.AI."
+
+msgid "Your chosen model provider also has its own terms and privacy policy."
+msgstr "لدى مزوّد النماذج الذي اخترته شروط خدمة وسياسة خصوصية خاصتان به."
+
+msgid "A coding agent with a local web interface."
+msgstr "وكيل برمجي بواجهة ويب محلية."
+
+msgid "A terminal coding assistant from Qwen."
+msgstr "مساعد برمجة في الطرفية من Qwen."
+
+msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
+msgstr "استخدم GLM في OpenCode. اختر Z.AI عند إعداد نموذجك."
+
+msgid "A terminal coding assistant from Kimi."
+msgstr "مساعد برمجة في الطرفية من Kimi."
+
+msgid "A terminal coding assistant from MiniMax."
+msgstr "مساعد برمجة في الطرفية من MiniMax."
+
+msgid "A terminal coding assistant from Tencent."
+msgstr "مساعد برمجة طرفي من تينسنت."
+
+msgid "An open source coding agent for your terminal."
+msgstr "وكيل برمجة مفتوح المصدر لطرفيتك."
+
+msgid "A terminal coding assistant from Anthropic."
+msgstr "مساعد برمجة في الطرفية من Anthropic."
+
+msgid "A terminal coding assistant from OpenAI."
+msgstr "مساعد برمجة في الطرفية من OpenAI."
+
+msgid "Bring GitHub Copilot to your terminal."
+msgstr "أضف GitHub Copilot إلى طرفيتك."
+
+msgid "A terminal coding assistant from Google."
+msgstr "مساعد برمجة في الطرفية من Google."
+
+msgid "A terminal coding assistant from xAI."
+msgstr "مساعد برمجة طرفي من xAI."
+
+msgid "Complete your AnduinOS setup"
+msgstr "أكمل إعداد AnduinOS الخاص بك"
+
+msgid "Explore and configure your AnduinOS system"
+msgstr "استكشف واعدل نظام AnduinOS الخاص بك"
+
+msgid "Welcome Center"
+msgstr "مركز الترحيب"
+
+msgid "welcome;oobe;setup;tutorial;first-run;"
+msgstr "ترحيب;OOBE;إعداد;دليل تعليمي;تشغيل أول;"

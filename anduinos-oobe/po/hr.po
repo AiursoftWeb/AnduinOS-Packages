@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-oobe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: 2026-11-23 04:07+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian\n"
@@ -14,1169 +14,804 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: assets/anduinos-oobe:224
 msgid "NetworkManager could not scan Wi-Fi."
 msgstr "NetworkManager nije mogao pretražiti Wi-Fi mreže."
 
-#: assets/anduinos-oobe:287
 msgid "Could not inspect network adapters."
 msgstr "Nije moguće pregledati mrežne prilagodnike."
 
-#: assets/anduinos-oobe:297
 msgid "Could not read the Wi-Fi radio state."
 msgstr "Nije moguće očitati stanje Wi-Fi veze."
 
-#: assets/anduinos-oobe:303
 msgid "Unknown Wi-Fi radio state: {}"
 msgstr "Nepoznato stanje Wi-Fi veze: {}"
 
-#: assets/anduinos-oobe:304
 msgid "empty"
 msgstr "prazno"
 
-#: assets/anduinos-oobe:313
 msgid "Could not change the Wi-Fi radio state."
 msgstr "Nije moguće promijeniti stanje Wi-Fi veze."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome to AnduinOS 2 Pro."
 msgstr "Dobrodošli u AnduinOS 2 Pro."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome Home."
 msgstr "Dobro došli kući."
 
-#: assets/anduinos-oobe:446
-msgid ""
-"Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your "
-"desktop and security settings."
-msgstr ""
-"Vaš AnduinOS 2 Pro je spreman. Prilagodite radnu površinu i sigurnost u "
-"nekoliko koraka."
+msgid "Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings."
+msgstr "Vaš AnduinOS 2 Pro je spreman. Prilagodite radnu površinu i sigurnost u nekoliko koraka."
 
-#: assets/anduinos-oobe:448
 msgid "AnduinOS is ready. Just a few steps to shape it"
 msgstr "AnduinOS je spreman. Još samo nekoliko koraka"
 
-#: assets/anduinos-oobe:448
 msgid "into the perfect system tailored to your habits."
 msgstr "do sustava prilagođenog vašim navikama."
 
-#: assets/anduinos-oobe:459
 msgid "  Start Setup  "
 msgstr "  Pokreni postavljanje  "
 
-#: assets/anduinos-oobe:509
 msgid "Connect to the Internet"
 msgstr "Povežite se s internetom"
 
-#: assets/anduinos-oobe:517
-msgid ""
-"Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr ""
-"Povežite se sada kako bi AnduinOS mogao sigurno provjeriti ažuriranja, "
-"upravljačke programe i aplikacije."
+msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
+msgstr "Povežite se sada kako bi AnduinOS mogao sigurno provjeriti ažuriranja, upravljačke programe i aplikacije."
 
-#: assets/anduinos-oobe:525
 msgid "Internet Connection"
 msgstr "Internetska veza"
 
-#: assets/anduinos-oobe:532
 msgid "Network Hardware"
 msgstr "Mrežni hardver"
 
-#: assets/anduinos-oobe:540
 msgid "Available Wi-Fi Networks"
 msgstr "Dostupne Wi-Fi mreže"
 
-#: assets/anduinos-oobe:542
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: assets/anduinos-oobe:545
 msgid "Scan Again"
 msgstr "Ponovno pretraži"
 
-#: assets/anduinos-oobe:554 assets/anduinos-oobe:626 assets/anduinos-oobe:634
-#: assets/anduinos-oobe:649
 msgid "Open Network Settings"
 msgstr "Otvori mrežne postavke"
 
-#: assets/anduinos-oobe:563
 msgid "Could not open network settings: {}"
 msgstr "Nije moguće otvoriti mrežne postavke: {}"
 
-#: assets/anduinos-oobe:573
 msgid "Continue Offline"
 msgstr "Nastavi bez interneta"
 
-#: assets/anduinos-oobe:577
 msgid "Skip updates, online drivers, apps, and account setup."
-msgstr ""
-"Preskočite ažuriranja, preuzimanje upravljačkih programa i aplikacija te "
-"postavljanje računa."
+msgstr "Preskočite ažuriranja, preuzimanje upravljačkih programa i aplikacija te postavljanje računa."
 
-#: assets/anduinos-oobe:593
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Internetska veza je spremna. Odaberite Dalje za nastavak."
 
-#: assets/anduinos-oobe:600
 msgid "Connect to Wi-Fi or a wired network to continue."
 msgstr "Povežite se s Wi-Fi ili žičnom mrežom za nastavak."
 
-#: assets/anduinos-oobe:623
 msgid "No network adapters detected."
 msgstr "Nisu otkriveni mrežni prilagodnici."
 
-#: assets/anduinos-oobe:625
 msgid "Connect a network adapter or continue offline."
 msgstr "Povežite mrežni prilagodnik ili nastavite bez interneta."
 
-#: assets/anduinos-oobe:630
 msgid "Wired Network"
 msgstr "Žična mreža"
 
-#: assets/anduinos-oobe:632
 msgid "Cable connected."
 msgstr "Kabel je povezan."
 
-#: assets/anduinos-oobe:633
 msgid "Plug in a network cable to connect."
 msgstr "Priključite mrežni kabel za povezivanje."
 
-#: assets/anduinos-oobe:638
 msgid "Wireless Network"
 msgstr "Bežična mreža"
 
-#: assets/anduinos-oobe:639
 msgid "Wi-Fi adapter detected."
 msgstr "Otkriven je Wi-Fi prilagodnik."
 
-#: assets/anduinos-oobe:640
 msgid "Open Wi-Fi Settings"
 msgstr "Otvori Wi-Fi postavke"
 
-#: assets/anduinos-oobe:644
 msgid "Wired and Wireless Networks"
 msgstr "Žične i bežične mreže"
 
-#: assets/anduinos-oobe:646
 msgid "Cable connected and Wi-Fi available."
 msgstr "Kabel je povezan i Wi-Fi je dostupan."
 
-#: assets/anduinos-oobe:648
 msgid "Wi-Fi is available; the network cable is disconnected."
 msgstr "Wi-Fi je dostupan; mrežni kabel nije povezan."
 
-#: assets/anduinos-oobe:660
 msgid "Wi-Fi is turned off."
 msgstr "Wi-Fi je isključen."
 
-#: assets/anduinos-oobe:664
 msgid "No Wi-Fi networks found."
 msgstr "Nisu pronađene Wi-Fi mreže."
 
-#: assets/anduinos-oobe:693
 msgid "Wi-Fi unavailable: {}"
 msgstr "Wi-Fi nije dostupan: {}"
 
-#: assets/anduinos-oobe:763 assets/anduinos-oobe:770
 msgid "Display Scaling"
 msgstr "Skaliranje zaslona"
 
-#: assets/anduinos-oobe:764 assets/anduinos-oobe:795 assets/anduinos-oobe:812
 msgid "Recommendation unavailable for this display."
 msgstr "Preporuka nije dostupna za ovaj zaslon."
 
-#: assets/anduinos-oobe:786
 #, python-format
 msgid "%(scale)s (Recommended)"
 msgstr "%(scale)s (preporučeno)"
 
-#: assets/anduinos-oobe:793
 #, python-format
 msgid "Primary display: %(display)s · Recommended: %(scale)s"
 msgstr "Glavni zaslon: %(display)s · Preporučeno: %(scale)s"
 
-#: assets/anduinos-oobe:796 assets/anduinos-oobe:811
 msgid "Could not change display scaling."
 msgstr "Nije moguće promijeniti skaliranje zaslona."
 
-#: assets/anduinos-oobe:891
 msgid "Define Your Visual Order"
 msgstr "Prilagodite izgled"
 
-#: assets/anduinos-oobe:901
 msgid "Light and Shadow"
 msgstr "Svjetlo i sjena"
 
-#: assets/anduinos-oobe:902
 msgid "Choose a crisp light theme, or an immersive dark experience."
 msgstr "Odaberite svijetlu ili tamnu temu."
 
-#: assets/anduinos-oobe:917
 msgid "Light"
 msgstr "Svijetla"
 
-#: assets/anduinos-oobe:918
 msgid "Dark"
 msgstr "Tamna"
 
-#: assets/anduinos-oobe:946
 msgid "Workflow Layout"
 msgstr "Raspored radnog prostora"
 
-#: assets/anduinos-oobe:947
 msgid "Prefer modern centered alignment, or classic left-docked?"
 msgstr "Želite li moderan središnji ili klasičan lijevi raspored?"
 
-#: assets/anduinos-oobe:981
 msgid "Taskbar Layout"
 msgstr "Raspored programske trake"
 
-#: assets/anduinos-oobe:982
 msgid "Choose your workflow."
 msgstr "Odaberite način rada."
 
-#: assets/anduinos-oobe:991
 msgid " Modern "
 msgstr " Moderan "
 
-#: assets/anduinos-oobe:992
 msgid " Classic "
 msgstr " Klasičan "
 
-#: assets/anduinos-oobe:1021
 msgid "Show Virtual Desktop Switch Button"
 msgstr "Prikaži gumb za promjenu virtualne radne površine"
 
-#: assets/anduinos-oobe:1022
 msgid "Display the Activities button on the taskbar"
 msgstr "Prikaži gumb Aktivnosti na programskoj traci"
 
-#: assets/anduinos-oobe:1075
 msgid "Digital Sovereignty, Under Your Control"
 msgstr "Digitalna neovisnost pod vašom kontrolom"
 
-#: assets/anduinos-oobe:1083
 msgid "We deeply value privacy. Here, you hold absolute authority."
 msgstr "Privatnost nam je važna. Ovdje vi imate potpunu kontrolu."
 
-#: assets/anduinos-oobe:1093
 msgid "Network Security"
 msgstr "Sigurnost mreže"
 
-#: assets/anduinos-oobe:1097
 msgid "Network Firewall (UFW)"
 msgstr "Mrežni vatrozid (UFW)"
 
-#: assets/anduinos-oobe:1153
-msgid "Location Services"
-msgstr "Usluge lokacije"
-
-#: assets/anduinos-oobe:1155
-msgid ""
-"Allow apps like weather and clock to access your approximate geographic "
-"location."
-msgstr ""
-"Dopustite aplikacijama poput vremena i sata pristup vašoj približnoj "
-"geografskoj lokaciji."
-
-#: assets/anduinos-oobe:1159
-msgid "Location Access"
-msgstr "Pristup lokaciji"
-
-#: assets/anduinos-oobe:1177
-msgid "Power Settings"
-msgstr "Postavke napajanja"
-
-#: assets/anduinos-oobe:1178
-msgid "Manage idle behavior to balance energy saving and convenience."
-msgstr ""
-"Upravljajte ponašanjem tijekom mirovanja radi ravnoteže između uštede "
-"energije i praktičnosti."
-
-#: assets/anduinos-oobe:1182
-msgid "Auto Sleep When Idle"
-msgstr "Automatski prijeđi u mirovanje"
-
-#: assets/anduinos-oobe:1220
-msgid "Could not open AnduinOS Driver Center: {}"
-msgstr "Nije moguće otvoriti AnduinOS centar upravljačkih programa: {}"
-
-#: assets/anduinos-oobe:1248
-msgid "Configure Hardware Drivers?"
-msgstr "Konfigurirati upravljačke programe?"
-
-#: assets/anduinos-oobe:1258
-msgid ""
-"Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, "
-"and other hardware."
-msgstr ""
-"Otvorite AnduinOS centar upravljačkih programa za upravljanje grafičkim "
-"karticama, Xbox kontrolerima i drugim hardverom."
-
-#: assets/anduinos-oobe:1281
-msgid "Open Driver Center"
-msgstr "Otvori centar upravljačkih programa"
-
-#: assets/anduinos-oobe:1318
-msgid "Run Windows Apps, with ease"
-msgstr "Jednostavno pokrećite aplikacije sustava Windows"
-
-#: assets/anduinos-oobe:1327
-msgid ""
-"Powered by Wine and Bottles technology, running classic Windows applications "
-"is now easier than ever."
-msgstr ""
-"Zahvaljujući tehnologijama Wine i Bottles, pokretanje klasičnih aplikacija "
-"sustava Windows sada je jednostavnije nego ikad."
-
-#: assets/anduinos-oobe:1343
-msgid "✓ Windows compatibility sandbox is already installed."
-msgstr ""
-"✓ Izolirano okruženje za kompatibilnost sa sustavom Windows već je "
-"instalirano."
-
-#: assets/anduinos-oobe:1358
-msgid "  Skip  "
-msgstr "  Preskoči  "
-
-#: assets/anduinos-oobe:1363
-msgid "  Enable Windows Compatibility Sandbox  "
-msgstr "  Omogući izolirano okruženje za kompatibilnost sa sustavom Windows  "
-
-#: assets/anduinos-oobe:1375
-msgid "Configure Bottles"
-msgstr "Konfiguriraj Bottles"
-
-#: assets/anduinos-oobe:1390 assets/anduinos-oobe:2049
-msgid "Advanced Output"
-msgstr "Detaljan ispis"
-
-#: assets/anduinos-oobe:1419
-msgid "Deploying compatibility sandbox via Flatpak…"
-msgstr "Postavljanje izoliranog okruženja za kompatibilnost putem Flatpaka…"
-
-#: assets/anduinos-oobe:1419
-msgid "This may take a few minutes."
-msgstr "To može potrajati nekoliko minuta."
-
-#: assets/anduinos-oobe:1454
-msgid "✓ Sandbox deployed successfully!"
-msgstr "✓ Izolirano okruženje uspješno je postavljeno!"
-
-#: assets/anduinos-oobe:1454
-msgid "You can now double-click .exe files to run them."
-msgstr "Sada možete pokretati .exe datoteke dvostrukim klikom."
-
-#: assets/anduinos-oobe:1463
-msgid "✗ Deployment failed."
-msgstr "✗ Postavljanje nije uspjelo."
-
-#: assets/anduinos-oobe:1463
-msgid "You can install Bottles later from the App Store."
-msgstr "Bottles možete instalirati kasnije iz trgovine aplikacija."
-
-#: assets/anduinos-oobe:1471
-msgid "✗ Error: "
-msgstr "✗ Pogreška: "
-
-#: assets/anduinos-oobe:1503
-msgid "The Magic at Your Fingertips"
-msgstr "Mogućnosti na dohvat ruke"
-
-#: assets/anduinos-oobe:1511
-msgid "Skip tedious clicking. Capture inspiration with elegance."
-msgstr "Preskočite suvišne klikove i jednostavno zabilježite inspiraciju."
-
-#: assets/anduinos-oobe:1534
-msgid "Screenshot"
-msgstr "Snimka zaslona"
-
-#: assets/anduinos-oobe:1535
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Odaberite, označite i kopirajte u jednom potezu"
-
-#: assets/anduinos-oobe:1553
-msgid "Screen Recording"
-msgstr "Snimanje zaslona"
-
-#: assets/anduinos-oobe:1554
-msgid "Seamless start, instant capture"
-msgstr "Jednostavno pokretanje, trenutačno snimanje"
-
-#: assets/anduinos-oobe:1572
-msgid "Open Chinese Input Method Settings"
-msgstr "Otvori postavke kineskog načina unosa"
-
-#: assets/anduinos-oobe:1573
-msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
-msgstr ""
-"Najprije prijeđite na kineski (Rime) kako biste odabrali Pinyin ili "
-"Shuangpin."
-
-#: assets/anduinos-oobe:1584
-msgid "More Essential Shortcuts"
-msgstr "Još korisnih prečaca"
-
-#: assets/anduinos-oobe:1587
-msgid "Open File Manager"
-msgstr "Otvori upravitelj datoteka"
-
-#: assets/anduinos-oobe:1588
-msgid "Open Terminal"
-msgstr "Otvori terminal"
-
-#: assets/anduinos-oobe:1589
-msgid "Task Manager"
-msgstr "Upravitelj zadataka"
-
-#: assets/anduinos-oobe:1590
-msgid "View Clipboard History"
-msgstr "Prikaži povijest međuspremnika"
-
-#: assets/anduinos-oobe:1591
-msgid "Lock Screen"
-msgstr "Zaključaj zaslon"
-
-#: assets/anduinos-oobe:1592
-msgid "Action Center"
-msgstr "Centar radnji"
-
-#: assets/anduinos-oobe:1593
-msgid "Notification Center"
-msgstr "Centar obavijesti"
-
-#: assets/anduinos-oobe:1594
-msgid "Toggle Network Stats Display"
-msgstr "Uključi ili isključi prikaz mrežne statistike"
-
-#: assets/anduinos-oobe:1595
-msgid "Switch Between Windows"
-msgstr "Prebaci između prozora"
-
-#: assets/anduinos-oobe:1596
-msgid "Close Current Window"
-msgstr "Zatvori trenutačni prozor"
-
-#: assets/anduinos-oobe:1597
-msgid "Snap Windows"
-msgstr "Prisloni prozore"
-
-#: assets/anduinos-oobe:1598
-msgid "Switch Virtual Desktop"
-msgstr "Promijeni virtualnu radnu površinu"
-
-#: assets/anduinos-oobe:1599
-msgid "Show Desktop"
-msgstr "Prikaži radnu površinu"
-
-#: assets/anduinos-oobe:1600
-msgid "System Settings"
-msgstr "Postavke sustava"
-
-#: assets/anduinos-oobe:1601
-msgid "Emoji and Characters"
-msgstr "Emotikoni i znakovi"
-
-#: assets/anduinos-oobe:1602
-msgid "Minimize Window"
-msgstr "Minimiziraj prozor"
-
-#: assets/anduinos-oobe:1620
-msgid ""
-"You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr ""
-"Sve prečace možete pregledati i prilagoditi u bilo kojem trenutku u Postavke "
-"→ Tipkovnica."
-
-#: assets/anduinos-oobe:1670
-msgid "Are you in mainland China?"
-msgstr "Nalazite li se u kontinentalnoj Kini?"
-
-#: assets/anduinos-oobe:1682
-msgid ""
-"Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining "
-"software from the global service network. (not compliant in mainland China)"
-msgstr ""
-"Nastavite s globalnim AnduinOS-om kojim upravlja AIURSOFT LIMITED i "
-"nabavljajte softver iz globalne mreže usluga. (Nije usklađeno s propisima "
-"kontinentalne Kine.)"
-
-#: assets/anduinos-oobe:1683
-msgid ""
-"Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., "
-"Ltd., obtaining software from software servers in China."
-msgstr ""
-"Upotrijebite AnduinOS za kontinentalnu Kinu kojim upravlja Suzhou Aiursoft "
-"Technology Co., Ltd. i nabavljajte softver s poslužitelja u Kini."
-
-#: assets/anduinos-oobe:1703
-msgid ""
-"This option changes how software is obtained. The mainland China version may "
-"not provide access to some software."
-msgstr ""
-"Ova mogućnost mijenja način nabave softvera. Verzija za kontinentalnu Kinu "
-"možda ne omogućuje pristup određenom softveru."
-
-#: assets/anduinos-oobe:1708
-msgid "Apply"
-msgstr "Primijeni"
-
-#: assets/anduinos-oobe:1753
-msgid "Some software sources could not be changed. You can retry or continue."
-msgstr ""
-"Neke izvore softvera nije moguće promijeniti. Možete pokušati ponovno ili "
-"nastaviti."
-
-#: assets/anduinos-oobe:1756
-msgid "Software sources have been changed."
-msgstr "Izvori softvera promijenjeni su."
-
-#: assets/anduinos-oobe:1767
-msgid "Testing software sources..."
-msgstr "Testiranje izvora softvera..."
-
-#: assets/anduinos-oobe:1807
-msgid "Productive From Day One"
-msgstr "Produktivni od prvog dana"
-
-#: assets/anduinos-oobe:1816
-msgid "Essential productivity and entertainment tools, hand-picked for you."
-msgstr "Odabrani osnovni alati za produktivnost i zabavu."
-
-#: assets/anduinos-oobe:1816
-msgid "Click any app to open its details in the App Store."
-msgstr "Kliknite aplikaciju za prikaz pojedinosti u trgovini aplikacija."
-
-#: assets/anduinos-oobe:1828
-msgid "WeChat"
-msgstr "WeChat"
-
-#: assets/anduinos-oobe:1829
-msgid "Most popular messaging app in China"
-msgstr "Najpopularnija aplikacija za razmjenu poruka u Kini"
-
-#: assets/anduinos-oobe:1830
-msgid "QQ"
-msgstr "QQ"
-
-#: assets/anduinos-oobe:1831
-msgid "Tencent QQ instant messenger"
-msgstr "Tencent QQ za razmjenu brzih poruka"
-
-#: assets/anduinos-oobe:1832
-msgid "WPS Office"
-msgstr "WPS Office"
-
-#: assets/anduinos-oobe:1833
-msgid "Best office suite for Chinese documents"
-msgstr "Uredski paket za dokumente na kineskom"
-
-#: assets/anduinos-oobe:1838
-msgid "Google Chrome"
-msgstr "Google Chrome"
-
-#: assets/anduinos-oobe:1839
-msgid "The world's most popular web browser"
-msgstr "Najpopularniji internetski preglednik na svijetu"
-
-#: assets/anduinos-oobe:1840
-msgid "Visual Studio Code"
-msgstr "Visual Studio Code"
-
-#: assets/anduinos-oobe:1841
-msgid "Code editing. Redefined."
-msgstr "Uređivanje koda na nov način."
-
-#: assets/anduinos-oobe:1842
-msgid "Steam"
-msgstr "Steam"
-
-#: assets/anduinos-oobe:1843
-msgid "Your portal to the gaming universe"
-msgstr "Vaš ulaz u svijet igara"
-
-#: assets/anduinos-oobe:1844
-msgid "Discord"
-msgstr "Discord"
-
-#: assets/anduinos-oobe:1845
-msgid "Chat, voice, and video for communities"
-msgstr "Tekstualni, glasovni i videorazgovori za zajednice"
-
-#: assets/anduinos-oobe:1846
-msgid "Spotify"
-msgstr "Spotify"
-
-#: assets/anduinos-oobe:1847
-msgid "Music for everyone"
-msgstr "Glazba za svakoga"
-
-#: assets/anduinos-oobe:1848
-msgid "OnlyOffice"
-msgstr "OnlyOffice"
-
-#: assets/anduinos-oobe:1849
-msgid "Best Microsoft Office-compatible suite"
-msgstr "Uredski paket kompatibilan s Microsoft Officeom"
-
-#: assets/anduinos-oobe:1850
-msgid "Thunderbird"
-msgstr "Thunderbird"
-
-#: assets/anduinos-oobe:1851
-msgid "Secure, fast, and easy email client"
-msgstr "Siguran, brz i jednostavan klijent e-pošte"
-
-#: assets/anduinos-oobe:1852
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: assets/anduinos-oobe:1853
-msgid "Sync and collaborate on your desktop or laptop"
-msgstr "Sinkronizirajte i surađujte na stolnom ili prijenosnom računalu"
-
-#: assets/anduinos-oobe:1854
-msgid "Blender"
-msgstr "Blender"
-
-#: assets/anduinos-oobe:1855
-msgid "Professional 3D creation suite"
-msgstr "Profesionalni paket za 3D stvaranje"
-
-#: assets/anduinos-oobe:1856
-msgid "GNOME Boxes"
-msgstr "GNOME Boxes"
-
-#: assets/anduinos-oobe:1857
-msgid "Virtualization made simple"
-msgstr "Jednostavna virtualizacija"
-
-#: assets/anduinos-oobe:1858
-msgid "VLC"
-msgstr "VLC"
-
-#: assets/anduinos-oobe:1859
-msgid "The versatile media player that plays everything"
-msgstr "Svestrani multimedijski reproduktor"
-
-#: assets/anduinos-oobe:1860
-msgid "Krita"
-msgstr "Krita"
-
-#: assets/anduinos-oobe:1861
-msgid "Professional free and open source painting program"
-msgstr "Profesionalni slobodni program otvorenog koda za digitalno slikanje"
-
-#: assets/anduinos-oobe:1862
-msgid "OBS Studio"
-msgstr "OBS Studio"
-
-#: assets/anduinos-oobe:1863
-msgid "Free and open source software for video recording and live streaming"
-msgstr "Slobodni softver otvorenog koda za snimanje i prijenos videa uživo"
-
-#: assets/anduinos-oobe:1926 assets/anduinos-oobe:2075
-msgid "Installed"
-msgstr "Instalirano"
-
-#: assets/anduinos-oobe:1928
-msgid "Click to open in App Store"
-msgstr "Kliknite za otvaranje u trgovini aplikacija"
-
-#: assets/anduinos-oobe:1936
-msgid "Opening…"
-msgstr "Otvaranje…"
-
-#: assets/anduinos-oobe:1955
-msgid ""
-"Pro tip: You can explore these apps in the App Store, and continue with the "
-"system setup while they download."
-msgstr ""
-"Savjet: možete istražiti ove aplikacije u trgovini i nastaviti s "
-"postavljanjem sustava dok se preuzimaju."
-
-#: assets/anduinos-oobe:1965
-msgid "  Browse Store  "
-msgstr "  Pregledaj trgovinu  "
-
-#: assets/anduinos-oobe:1995
-msgid "Control Your Computer with Natural Language"
-msgstr "Upravljajte računalom prirodnim jezikom"
-
-#: assets/anduinos-oobe:2001
-msgid ""
-"Optional AI tools for your projects. Sign-in or an API key may be required; "
-"provider charges may apply."
-msgstr ""
-"Neobavezni alati umjetne inteligencije za vaše projekte. Možda će biti "
-"potrebna prijava ili API ključ; pružatelj može naplaćivati usluge."
-
-#: assets/anduinos-oobe:2027
-msgid ""
-"Independently provided third-party tools. Trademarks belong to their owners; "
-"no affiliation or endorsement."
-msgstr ""
-"Neovisni alati trećih strana. Zaštitni znakovi pripadaju njihovim "
-"vlasnicima; nema povezanosti ni potvrde podrške."
-
-#: assets/anduinos-oobe:2073 assets/anduinos-oobe:2104
-msgid "Installation failed. Click the agent to retry."
-msgstr "Instalacija nije uspjela. Kliknite agenta za ponovni pokušaj."
-
-#: assets/anduinos-oobe:2075
-msgid "Not installed"
-msgstr "Nije instalirano"
-
-#: assets/anduinos-oobe:2102
-msgid "Installed. Click the agent to open it in a new window."
-msgstr "Instalirano. Kliknite agenta za otvaranje u novom prozoru."
-
-#: assets/anduinos-oobe:2105
-msgid "Installer exit status: {}"
-msgstr "Izlazni status instalacijskog programa: {}"
-
-#: assets/anduinos-oobe:2107
-msgid "The installer finished, but the executable could not be found."
-msgstr "Instalacijski program je završio, ali izvršna datoteka nije pronađena."
-
-#: assets/anduinos-oobe:2112
-msgid "Installing {}…"
-msgstr "Instaliranje: {}…"
-
-#: assets/anduinos-oobe:2133
-msgid "Opening {}…"
-msgstr "Otvaranje: {}…"
-
-#: assets/anduinos-oobe:2135
-msgid "Could not open {}."
-msgstr "Nije moguće otvoriti {}."
-
-#: assets/anduinos-oobe:2140
-msgid ""
-"Installation downloads and runs third-party software with your account "
-"permissions. It may change your user environment. Coding agents can read and "
-"modify files, run commands, and send project data to their provider. Only "
-"use them in projects you trust. Continue?"
-msgstr ""
-"Instalacija preuzima i pokreće softver trećih strana s dopuštenjima vašeg "
-"računa. Može promijeniti vaše korisničko okruženje. Agenti za programiranje "
-"mogu čitati i mijenjati datoteke, izvršavati naredbe i slati podatke "
-"projekta svojem pružatelju usluge. Upotrebljavajte ih samo u projektima "
-"kojima vjerujete. Nastaviti?"
-
-#: assets/anduinos-oobe:2147
-msgid "Install {}?"
-msgstr "Instalirati {}?"
-
-#: assets/anduinos-oobe:2152
-msgid ""
-"Read the terms of service and privacy policy before use. Fees are determined "
-"by the provider."
-msgstr ""
-"Prije upotrebe pročitajte uvjete pružanja usluge i pravila privatnosti. "
-"Naknade određuje pružatelj usluge."
-
-#: assets/anduinos-oobe:2161
-msgid "Terms of Service"
-msgstr "Uvjeti pružanja usluge"
-
-#: assets/anduinos-oobe:2162
-msgid "Privacy Policy"
-msgstr "Pravila privatnosti"
-
-#: assets/anduinos-oobe:2165
-msgid "Cancel"
-msgstr "Odustani"
-
-#: assets/anduinos-oobe:2166
-msgid "Install"
-msgstr "Instaliraj"
-
-#: assets/anduinos-oobe:2217
-msgid "Recommended"
-msgstr "Preporučeno"
-
-#: assets/anduinos-oobe:2264
-msgid "Your Data. Your Rules. Period."
-msgstr "Vaši podaci. Vaša pravila."
-
-#: assets/anduinos-oobe:2273
-msgid ""
-"AnduinOS does not send usage statistics or diagnostic reports to any "
-"organization by default."
-msgstr ""
-"AnduinOS prema zadanim postavkama ne šalje statistiku korištenja ni "
-"dijagnostička izvješća nijednoj organizaciji."
-
-#: assets/anduinos-oobe:2273
-msgid "We do not collect your usage habits."
-msgstr "Ne prikupljamo vaše navike korištenja."
-
-#: assets/anduinos-oobe:2274
-msgid "We do not upload your search history."
-msgstr "Ne prenosimo vašu povijest pretraživanja."
-
-#: assets/anduinos-oobe:2274
-msgid "There are no pervasive advertisements."
-msgstr "Nema nametljivih oglasa."
-
-#: assets/anduinos-oobe:2285
-msgid ""
-"In an era ruled by algorithms and surveillance, this is our firmest "
-"commitment to you."
-msgstr "U doba algoritama i nadzora ovo je naše čvrsto obećanje."
-
-#: assets/anduinos-oobe:2296
-msgid ""
-"✓ Zero telemetry — the operating system itself never reports your activity"
-msgstr ""
-"✓ Bez telemetrije — sam operacijski sustav nikada ne izvještava o vašim "
-"aktivnostima"
-
-#: assets/anduinos-oobe:2297
-msgid ""
-"✓ No mandatory internet connection — the operating system does not contact "
-"AIURSOFT servers except for updates"
-msgstr ""
-"✓ Internetska veza nije obavezna — operacijski sustav ne kontaktira "
-"poslužitelje AIURSOFT-a osim radi ažuriranja"
-
-#: assets/anduinos-oobe:2298
-msgid "✓ No ads in your operating system"
-msgstr "✓ Bez oglasa u operacijskom sustavu"
-
-#: assets/anduinos-oobe:2299
-msgid "✓ Full root access — you truly own your machine"
-msgstr "✓ Potpun administratorski pristup — vi upravljate svojim računalom"
-
-#: assets/anduinos-oobe:2300
-msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
-msgstr "✓ Nema omogućenih poslužitelja za udaljenu prijavu prema zadanim postavkama — ugrađeni UFW vatrozid spreman kad god zatreba"
-
-#: assets/anduinos-oobe:2301
-msgid "✓ Open source — the code is yours to inspect and modify"
-msgstr "✓ Otvoreni kod — možete ga pregledavati i mijenjati"
-
-#: assets/anduinos-oobe:2350
-msgid "Welcome to the AnduinOS Community"
-msgstr "Dobro došli u zajednicu AnduinOS-a"
-
-#: assets/anduinos-oobe:2359
-msgid ""
-"Whether you're a Windows refugee seeking shelter, or a hardcore geek "
-"developer — you'll find your tribe here."
-msgstr ""
-"Bez obzira na to dolazite li iz sustava Windows ili ste iskusni zaljubljenik "
-"u programiranje, ovdje ćete pronaći svoju zajednicu."
-
-#: assets/anduinos-oobe:2360
-msgid "Found a bug? Want a feature? Tell us anytime."
-msgstr "Pronašli ste grešku ili želite novu značajku? Javite nam."
-
-#: assets/anduinos-oobe:2373
-msgid "Official Documentation"
-msgstr "Službena dokumentacija"
-
-#: assets/anduinos-oobe:2374
-msgid "Comprehensive guides and troubleshooting — covers everything you need"
-msgstr "Sveobuhvatni vodiči i pomoć pri rješavanju problema"
-
-#: assets/anduinos-oobe:2376
-msgid "Community Forums"
-msgstr "Forumi zajednice"
-
-#: assets/anduinos-oobe:2377
-msgid "Discuss with other AnduinOS users and developers"
-msgstr "Razgovarajte s drugim korisnicima i razvijateljima AnduinOS-a"
-
-#: assets/anduinos-oobe:2379
-msgid "Discord Server"
-msgstr "Discord poslužitelj"
-
-#: assets/anduinos-oobe:2380
-msgid "Join our official Discord server for real-time chat and support"
-msgstr ""
-"Pridružite se službenom Discord poslužitelju za razgovor i podršku u "
-"stvarnom vremenu"
-
-#: assets/anduinos-oobe:2382
-msgid "Report an Issue"
-msgstr "Prijavi problem"
-
-#: assets/anduinos-oobe:2383
-msgid "Found a bug or have a feature request? Let us know!"
-msgstr "Pronašli ste grešku ili imate prijedlog značajke? Javite nam!"
-
-#: assets/anduinos-oobe:2388
-msgid "Buy AnduinOS 2 Pro"
-msgstr "Kupi AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2389
-msgid ""
-"Unlock full-disk encryption, independent recovery environment, and Pro "
-"features"
-msgstr "Otključajte enkripciju diska, neovisno oporavljanje i Pro značajke"
-
-#: assets/anduinos-oobe:2396
-msgid "Source Code"
-msgstr "Izvorni kod"
-
-#: assets/anduinos-oobe:2397
-msgid "AnduinOS is open-source. Explore the code and contribute!"
-msgstr "AnduinOS je otvorenog koda. Istražite kod i pridonesite!"
-
-#: assets/anduinos-oobe:2419
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS je kompatibilan s cijelim Ubuntuovim ekosustavom."
-
-#: assets/anduinos-oobe:2421
-msgid "You can rely on Ubuntu's vast documentation and expertise."
-msgstr ""
-"Možete se osloniti na opsežnu dokumentaciju i znanje zajednice Ubuntua."
-
-#: assets/anduinos-oobe:2489
-msgid "All Set."
-msgstr "Sve je spremno."
-
-#: assets/anduinos-oobe:2503
-msgid "Rate AnduinOS"
-msgstr "Ocijenite AnduinOS"
-
-#: assets/anduinos-oobe:2508
-msgid "Record is anonymous"
-msgstr "Zapis je anoniman"
-
-#: assets/anduinos-oobe:2543
-msgid "How we can improve"
-msgstr "Kako se možemo poboljšati"
-
-#: assets/anduinos-oobe:2550
-msgid "Submit"
-msgstr "Pošalji"
-
-#: assets/anduinos-oobe:2597
-msgid "Thank you for your feedback!"
-msgstr "Hvala na povratnim informacijama!"
-
-#: assets/anduinos-oobe:2611
-msgid "Submission limit reached. Please try again later."
-msgstr "Dosegnuto je ograničenje slanja. Pokušajte ponovno kasnije."
-
-#: assets/anduinos-oobe:2613
-msgid "Failed to submit rating."
-msgstr "Slanje ocjene nije uspjelo."
-
-#: assets/anduinos-oobe:2624
-msgid "Network error. Unable to submit rating."
-msgstr "Mrežna pogreška. Nije moguće poslati ocjenu."
-
-#: assets/anduinos-oobe:2642
-msgid "Submitting..."
-msgstr "Slanje..."
-
-#: assets/anduinos-oobe:2686
-msgid "  Start Your AnduinOS Journey  "
-msgstr "  Započnite svoje putovanje s AnduinOS-om  "
-
-#: assets/anduinos-oobe:2711
-msgid "Welcome & Network"
-msgstr "Dobrodošli i mreža"
-
-#: assets/anduinos-oobe:2712
-msgid "Appearance & System"
-msgstr "Izgled i sustav"
-
-#: assets/anduinos-oobe:2713
-msgid "Drivers & Compatibility"
-msgstr "Upravljački programi"
-
-#: assets/anduinos-oobe:2714
-msgid "Productivity & Tools"
-msgstr "Produktivnost i alati"
-
-#: assets/anduinos-oobe:2715
-msgid "Privacy & Community"
-msgstr "Privatnost i zajednica"
-
-#: assets/anduinos-oobe:2716
-msgid "All Set"
-msgstr "Sve je spremno"
-
-#: assets/anduinos-oobe:2717
-msgid "Current step"
-msgstr "Trenutni korak"
-
-#: assets/anduinos-oobe:2718
-msgid "Completed"
-msgstr "Dovršeno"
-
-#: assets/anduinos-oobe:2719
-msgid "Up next"
-msgstr "Sljedeće"
-
-#: assets/anduinos-oobe:2735
-msgid "AnduinOS 2 Pro Setup"
-msgstr "Postavljanje AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2735 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:1
-msgid "AnduinOS Setup"
-msgstr "Postavljanje AnduinOS-a"
-
-#: assets/anduinos-oobe:2739
-msgid "AnduinOS 2 Pro Welcome Center"
-msgstr "AnduinOS 2 Pro centar dobrodošlice"
-
-#: assets/anduinos-oobe:2741
-msgid "AnduinOS Welcome Center"
-msgstr "Centar dobrodošlice AnduinOS-a"
-
-#: assets/anduinos-oobe:2772
-msgid "Toggle navigation sidebar"
-msgstr "Prebaci bočnu traku"
-
-#: assets/anduinos-oobe:2825
-msgid "Back"
-msgstr "Natrag"
-
-#: assets/anduinos-oobe:2832 assets/anduinos-oobe:2988
-msgid "Next"
-msgstr "Dalje"
-
-#: assets/anduinos-oobe:2986
-msgid "Finish"
-msgstr "Završi"
-
-#: assets/anduinos-oobe:3050
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Prijatelju, korištenje ove opcije omogućuje vam da preskočite plaćanje i "
-"izravno koristite plaćene značajke AnduinOS-a, i to je potpuno zakonito. Sam "
-"AnduinOS poštuje GPL licencu. Ako prolazite kroz teška vremena ili hitno "
-"trebate ove značajke, slobodno to učinite. Međutim, to naš tim ostavlja bez "
-"naknade za razvojni rad. Stoga, ako vam u budućnosti krene nabolje, vratite "
-"se i kupite Pro licencu (https://www.anduinos.com/pro). Iskreno vam "
-"zahvaljujemo što ste odabrali naš sustav."
-
-#: assets/anduinos-oobe:3093 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:2
-msgid "AnduinOS Welcome"
-msgstr "Dobro došli u AnduinOS"
-
-#: assets/anduinos-oobe:3095
-msgid "AnduinOS Team"
-msgstr "Tim AnduinOS-a"
-
-#: assets/agents.py:117
-msgid ""
-"If a compatible Node.js and npm are missing, this also installs nvm and the "
-"latest Node.js release for your user account."
-msgstr ""
-"Ako nedostaju kompatibilni Node.js i npm, ovo također instalira nvm i "
-"najnovije izdanje Node.js-a za vaš korisnički račun."
-
-#: assets/agents.py:119
-msgid ""
-"This installs the OpenCode client. GLM is a separate model service from Z.AI."
-msgstr ""
-"Ovo instalira klijent OpenCode. GLM je zasebna usluga modela tvrtke Z.AI."
-
-#: assets/agents.py:121
-msgid "Your chosen model provider also has its own terms and privacy policy."
-msgstr ""
-"Odabrani pružatelj modela također ima vlastite uvjete i pravila privatnosti."
-
-#: assets/agents.py:140
-msgid "A coding agent with a local web interface."
-msgstr "Agent za programiranje s lokalnim web-sučeljem."
-
-#: assets/agents.py:153
-msgid "A terminal coding assistant from Qwen."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke Qwen."
-
-#: assets/agents.py:157
-msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
-msgstr "Upotrijebite GLM u OpenCodeu. Pri konfiguraciji modela odaberite Z.AI."
-
-#: assets/agents.py:159
-msgid "A terminal coding assistant from Kimi."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke Kimi."
-
-#: assets/agents.py:161
-msgid "A terminal coding assistant from MiniMax."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke MiniMax."
-
-#: assets/agents.py:164
-msgid "A terminal coding assistant from Tencent."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke Tencent."
-
-#: assets/agents.py:169
-msgid "An open source coding agent for your terminal."
-msgstr "Agent otvorenog koda za programiranje u terminalu."
-
-#: assets/agents.py:171
-msgid "A terminal coding assistant from Anthropic."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke Anthropic."
-
-#: assets/agents.py:173
-msgid "A terminal coding assistant from OpenAI."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke OpenAI."
-
-#: assets/agents.py:175
-msgid "Bring GitHub Copilot to your terminal."
-msgstr "Upotrebljavajte GitHub Copilot u terminalu."
-
-#: assets/agents.py:177
-msgid "A terminal coding assistant from Google."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke Google."
-
-#: assets/agents.py:179
-msgid "A terminal coding assistant from xAI."
-msgstr "Pomoćnik za programiranje u terminalu tvrtke xAI."
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:3
-msgid "Complete your AnduinOS setup"
-msgstr "Dovršite postavljanje AnduinOS-a"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:4
-msgid "Explore and configure your AnduinOS system"
-msgstr "Istražite i konfigurirajte svoj sustav AnduinOS"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:5
-msgid "Welcome Center"
-msgstr "Centar dobrodošlice"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:6
-msgid "welcome;oobe;setup;tutorial;first-run;"
-msgstr "dobrodošlica;oobe;postavljanje;vodič;prvo pokretanje;"
-
-#: assets/anduinos-oobe:1835
-msgid "Retry"
-msgstr "Pokušaj ponovo"
-
-#: assets/anduinos-oobe:2045
-msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
-msgstr "Nije uspjelo dohvaćanje popisa aplikacija. Provjerite mrežnu vezu ili promijenite Flathub zrcalo u Upravljačkoj ploči."
-
-#: assets/anduinos-oobe:2070
-msgid "Fetching app list…"
-msgstr "Dohvaćanje popisa aplikacija…"
-
-#: assets/anduinos-oobe:1145
 msgid "Why is the firewall off by default?"
 msgstr "Zašto je vatrozid prema zadanim postavkama isključen?"
 
-#: assets/anduinos-oobe:1146
 msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
 msgstr "Kao i izvorni Ubuntu, AnduinOS prema zadanim postavkama ne omogućuje usluge udaljene prijave ni javne poslužiteljske usluge (poput SSH-a ili poslužitelja datoteka). Unaprijed radi samo otkrivanje u lokalnoj mreži (poput mDNS-a za pisače i lokalne uređaje), pa ostavljanje vatrozida isključenim sprječava prekid LAN ispisa i otkrivanja uređaja. Uključite ga u bilo kojem trenutku ako se spajate na nepouzdanu javnu Wi-Fi mrežu ili planirate pokretati mrežne usluge."
+
+msgid "Location Services"
+msgstr "Usluge lokacije"
+
+msgid "Allow apps like weather and clock to access your approximate geographic location."
+msgstr "Dopustite aplikacijama poput vremena i sata pristup vašoj približnoj geografskoj lokaciji."
+
+msgid "Location Access"
+msgstr "Pristup lokaciji"
+
+msgid "Power Settings"
+msgstr "Postavke napajanja"
+
+msgid "Manage idle behavior to balance energy saving and convenience."
+msgstr "Upravljajte ponašanjem tijekom mirovanja radi ravnoteže između uštede energije i praktičnosti."
+
+msgid "Auto Sleep When Idle"
+msgstr "Automatski prijeđi u mirovanje"
+
+msgid "Could not open AnduinOS Driver Center: {}"
+msgstr "Nije moguće otvoriti AnduinOS centar upravljačkih programa: {}"
+
+msgid "Configure Hardware Drivers?"
+msgstr "Konfigurirati upravljačke programe?"
+
+msgid "Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, and other hardware."
+msgstr "Otvorite AnduinOS centar upravljačkih programa za upravljanje grafičkim karticama, Xbox kontrolerima i drugim hardverom."
+
+msgid "Open Driver Center"
+msgstr "Otvori centar upravljačkih programa"
+
+msgid "Run Windows Apps, with ease"
+msgstr "Jednostavno pokrećite aplikacije sustava Windows"
+
+msgid "Powered by Wine and Bottles technology, running classic Windows applications is now easier than ever."
+msgstr "Zahvaljujući tehnologijama Wine i Bottles, pokretanje klasičnih aplikacija sustava Windows sada je jednostavnije nego ikad."
+
+msgid "✓ Windows compatibility sandbox is already installed."
+msgstr "✓ Izolirano okruženje za kompatibilnost sa sustavom Windows već je instalirano."
+
+msgid "  Skip  "
+msgstr "  Preskoči  "
+
+msgid "  Enable Windows Compatibility Sandbox  "
+msgstr "  Omogući izolirano okruženje za kompatibilnost sa sustavom Windows  "
+
+msgid "Configure Bottles"
+msgstr "Konfiguriraj Bottles"
+
+msgid "Advanced Output"
+msgstr "Detaljan ispis"
+
+msgid "Deploying compatibility sandbox via Flatpak…"
+msgstr "Postavljanje izoliranog okruženja za kompatibilnost putem Flatpaka…"
+
+msgid "This may take a few minutes."
+msgstr "To može potrajati nekoliko minuta."
+
+msgid "✓ Sandbox deployed successfully!"
+msgstr "✓ Izolirano okruženje uspješno je postavljeno!"
+
+msgid "You can now double-click .exe files to run them."
+msgstr "Sada možete pokretati .exe datoteke dvostrukim klikom."
+
+msgid "✗ Deployment failed."
+msgstr "✗ Postavljanje nije uspjelo."
+
+msgid "You can install Bottles later from the App Store."
+msgstr "Bottles možete instalirati kasnije iz trgovine aplikacija."
+
+msgid "✗ Error: "
+msgstr "✗ Pogreška: "
+
+msgid "The Magic at Your Fingertips"
+msgstr "Mogućnosti na dohvat ruke"
+
+msgid "Skip tedious clicking. Capture inspiration with elegance."
+msgstr "Preskočite suvišne klikove i jednostavno zabilježite inspiraciju."
+
+msgid "Screenshot"
+msgstr "Snimka zaslona"
+
+msgid "Select, annotate, copy — all in one motion"
+msgstr "Odaberite, označite i kopirajte u jednom potezu"
+
+msgid "Screen Recording"
+msgstr "Snimanje zaslona"
+
+msgid "Seamless start, instant capture"
+msgstr "Jednostavno pokretanje, trenutačno snimanje"
+
+msgid "Open Chinese Input Method Settings"
+msgstr "Otvori postavke kineskog načina unosa"
+
+msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
+msgstr "Najprije prijeđite na kineski (Rime) kako biste odabrali Pinyin ili Shuangpin."
+
+msgid "More Essential Shortcuts"
+msgstr "Još korisnih prečaca"
+
+msgid "Open File Manager"
+msgstr "Otvori upravitelj datoteka"
+
+msgid "Open Terminal"
+msgstr "Otvori terminal"
+
+msgid "Task Manager"
+msgstr "Upravitelj zadataka"
+
+msgid "View Clipboard History"
+msgstr "Prikaži povijest međuspremnika"
+
+msgid "Lock Screen"
+msgstr "Zaključaj zaslon"
+
+msgid "Action Center"
+msgstr "Centar radnji"
+
+msgid "Notification Center"
+msgstr "Centar obavijesti"
+
+msgid "Toggle Network Stats Display"
+msgstr "Uključi ili isključi prikaz mrežne statistike"
+
+msgid "Switch Between Windows"
+msgstr "Prebaci između prozora"
+
+msgid "Close Current Window"
+msgstr "Zatvori trenutačni prozor"
+
+msgid "Snap Windows"
+msgstr "Prisloni prozore"
+
+msgid "Switch Virtual Desktop"
+msgstr "Promijeni virtualnu radnu površinu"
+
+msgid "Show Desktop"
+msgstr "Prikaži radnu površinu"
+
+msgid "System Settings"
+msgstr "Postavke sustava"
+
+msgid "Emoji and Characters"
+msgstr "Emotikoni i znakovi"
+
+msgid "Minimize Window"
+msgstr "Minimiziraj prozor"
+
+msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
+msgstr "Sve prečace možete pregledati i prilagoditi u bilo kojem trenutku u Postavke → Tipkovnica."
+
+msgid "Are you in mainland China?"
+msgstr "Nalazite li se u kontinentalnoj Kini?"
+
+msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
+msgstr "Nastavite s globalnim AnduinOS-om kojim upravlja AIURSOFT LIMITED i nabavljajte softver iz globalne mreže usluga. (Nije usklađeno s propisima kontinentalne Kine.)"
+
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
+msgstr "Upotrijebite AnduinOS za kontinentalnu Kinu kojim upravlja Suzhou Aiursoft Technology Co., Ltd. i nabavljajte softver s poslužitelja u Kini."
+
+msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
+msgstr "Ova mogućnost mijenja način nabave softvera. Verzija za kontinentalnu Kinu možda ne omogućuje pristup određenom softveru."
+
+msgid "Apply"
+msgstr "Primijeni"
+
+msgid "Some software sources could not be changed. You can retry or continue."
+msgstr "Neke izvore softvera nije moguće promijeniti. Možete pokušati ponovno ili nastaviti."
+
+msgid "Software sources have been changed."
+msgstr "Izvori softvera promijenjeni su."
+
+msgid "Testing software sources..."
+msgstr "Testiranje izvora softvera..."
+
+msgid "Retry"
+msgstr "Pokušaj ponovo"
+
+msgid "Productive From Day One"
+msgstr "Produktivni od prvog dana"
+
+msgid "Essential productivity and entertainment tools, hand-picked for you."
+msgstr "Odabrani osnovni alati za produktivnost i zabavu."
+
+msgid "Click any app to open its details in the App Store."
+msgstr "Kliknite aplikaciju za prikaz pojedinosti u trgovini aplikacija."
+
+msgid "WeChat"
+msgstr "WeChat"
+
+msgid "Most popular messaging app in China"
+msgstr "Najpopularnija aplikacija za razmjenu poruka u Kini"
+
+msgid "QQ"
+msgstr "QQ"
+
+msgid "Tencent QQ instant messenger"
+msgstr "Tencent QQ za razmjenu brzih poruka"
+
+msgid "WPS Office"
+msgstr "WPS Office"
+
+msgid "Best office suite for Chinese documents"
+msgstr "Uredski paket za dokumente na kineskom"
+
+msgid "Google Chrome"
+msgstr "Google Chrome"
+
+msgid "The world's most popular web browser"
+msgstr "Najpopularniji internetski preglednik na svijetu"
+
+msgid "Visual Studio Code"
+msgstr "Visual Studio Code"
+
+msgid "Code editing. Redefined."
+msgstr "Uređivanje koda na nov način."
+
+msgid "Steam"
+msgstr "Steam"
+
+msgid "Your portal to the gaming universe"
+msgstr "Vaš ulaz u svijet igara"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Chat, voice, and video for communities"
+msgstr "Tekstualni, glasovni i videorazgovori za zajednice"
+
+msgid "Spotify"
+msgstr "Spotify"
+
+msgid "Music for everyone"
+msgstr "Glazba za svakoga"
+
+msgid "OnlyOffice"
+msgstr "OnlyOffice"
+
+msgid "Best Microsoft Office-compatible suite"
+msgstr "Uredski paket kompatibilan s Microsoft Officeom"
+
+msgid "Thunderbird"
+msgstr "Thunderbird"
+
+msgid "Secure, fast, and easy email client"
+msgstr "Siguran, brz i jednostavan klijent e-pošte"
+
+msgid "Nextcloud"
+msgstr "Nextcloud"
+
+msgid "Sync and collaborate on your desktop or laptop"
+msgstr "Sinkronizirajte i surađujte na stolnom ili prijenosnom računalu"
+
+msgid "Blender"
+msgstr "Blender"
+
+msgid "Professional 3D creation suite"
+msgstr "Profesionalni paket za 3D stvaranje"
+
+msgid "GNOME Boxes"
+msgstr "GNOME Boxes"
+
+msgid "Virtualization made simple"
+msgstr "Jednostavna virtualizacija"
+
+msgid "VLC"
+msgstr "VLC"
+
+msgid "The versatile media player that plays everything"
+msgstr "Svestrani multimedijski reproduktor"
+
+msgid "Krita"
+msgstr "Krita"
+
+msgid "Professional free and open source painting program"
+msgstr "Profesionalni slobodni program otvorenog koda za digitalno slikanje"
+
+msgid "OBS Studio"
+msgstr "OBS Studio"
+
+msgid "Free and open source software for video recording and live streaming"
+msgstr "Slobodni softver otvorenog koda za snimanje i prijenos videa uživo"
+
+msgid "Installed"
+msgstr "Instalirano"
+
+msgid "Click to open in App Store"
+msgstr "Kliknite za otvaranje u trgovini aplikacija"
+
+msgid "Opening…"
+msgstr "Otvaranje…"
+
+msgid "Pro tip: You can explore these apps in the App Store, and continue with the system setup while they download."
+msgstr "Savjet: možete istražiti ove aplikacije u trgovini i nastaviti s postavljanjem sustava dok se preuzimaju."
+
+msgid "  Browse Store  "
+msgstr "  Pregledaj trgovinu  "
+
+msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
+msgstr "Nije uspjelo dohvaćanje popisa aplikacija. Provjerite mrežnu vezu ili promijenite Flathub zrcalo u Upravljačkoj ploči."
+
+msgid "Fetching app list…"
+msgstr "Dohvaćanje popisa aplikacija…"
+
+msgid "Control Your Computer with Natural Language"
+msgstr "Upravljajte računalom prirodnim jezikom"
+
+msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
+msgstr "Neobavezni alati umjetne inteligencije za vaše projekte. Možda će biti potrebna prijava ili API ključ; pružatelj može naplaćivati usluge."
+
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
+msgstr "Neovisni alati trećih strana. Zaštitni znakovi pripadaju njihovim vlasnicima; nema povezanosti ni potvrde podrške."
+
+msgid "Installation failed. Click the agent to retry."
+msgstr "Instalacija nije uspjela. Kliknite agenta za ponovni pokušaj."
+
+msgid "Not installed"
+msgstr "Nije instalirano"
+
+msgid "Installed. Click the agent to open it in a new window."
+msgstr "Instalirano. Kliknite agenta za otvaranje u novom prozoru."
+
+msgid "Installer exit status: {}"
+msgstr "Izlazni status instalacijskog programa: {}"
+
+msgid "The installer finished, but the executable could not be found."
+msgstr "Instalacijski program je završio, ali izvršna datoteka nije pronađena."
+
+msgid "Installing {}…"
+msgstr "Instaliranje: {}…"
+
+msgid "Opening {}…"
+msgstr "Otvaranje: {}…"
+
+msgid "Could not open {}."
+msgstr "Nije moguće otvoriti {}."
+
+msgid "Installation downloads and runs third-party software with your account permissions. It may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Only use them in projects you trust. Continue?"
+msgstr "Instalacija preuzima i pokreće softver trećih strana s dopuštenjima vašeg računa. Može promijeniti vaše korisničko okruženje. Agenti za programiranje mogu čitati i mijenjati datoteke, izvršavati naredbe i slati podatke projekta svojem pružatelju usluge. Upotrebljavajte ih samo u projektima kojima vjerujete. Nastaviti?"
+
+msgid "Install {}?"
+msgstr "Instalirati {}?"
+
+msgid "Read the terms of service and privacy policy before use. Fees are determined by the provider."
+msgstr "Prije upotrebe pročitajte uvjete pružanja usluge i pravila privatnosti. Naknade određuje pružatelj usluge."
+
+msgid "Terms of Service"
+msgstr "Uvjeti pružanja usluge"
+
+msgid "Privacy Policy"
+msgstr "Pravila privatnosti"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Install"
+msgstr "Instaliraj"
+
+msgid "Recommended"
+msgstr "Preporučeno"
+
+msgid "Your Data. Your Rules. Period."
+msgstr "Vaši podaci. Vaša pravila."
+
+msgid "AnduinOS does not send usage statistics or diagnostic reports to any organization by default."
+msgstr "AnduinOS prema zadanim postavkama ne šalje statistiku korištenja ni dijagnostička izvješća nijednoj organizaciji."
+
+msgid "We do not collect your usage habits."
+msgstr "Ne prikupljamo vaše navike korištenja."
+
+msgid "We do not upload your search history."
+msgstr "Ne prenosimo vašu povijest pretraživanja."
+
+msgid "There are no pervasive advertisements."
+msgstr "Nema nametljivih oglasa."
+
+msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
+msgstr "U doba algoritama i nadzora ovo je naše čvrsto obećanje."
+
+msgid "✓ Zero telemetry — the operating system itself never reports your activity"
+msgstr "✓ Bez telemetrije — sam operacijski sustav nikada ne izvještava o vašim aktivnostima"
+
+msgid "✓ No mandatory internet connection — works offline by default"
+msgstr "✓ Nije potrebna internetska veza — zadano radi izvan mreže"
+
+msgid "When does AnduinOS contact AIURSOFT?"
+msgstr "Kada AnduinOS kontaktira AIURSOFT?"
+
+msgid "Only for software updates, optional feedback you choose to submit, or voluntary AnduinOS 2 Pro activation. No background telemetry is sent."
+msgstr "Samo za ažuriranja softvera, neobavezne povratne informacije koje sami pošaljete ili dobrovoljnu aktivaciju AnduinOS 2 Pro. Pozadinska telemetrija se ne šalje."
+
+msgid "✓ No ads in your operating system"
+msgstr "✓ Bez oglasa u operacijskom sustavu"
+
+msgid "✓ Full root access — you truly own your machine"
+msgstr "✓ Potpun administratorski pristup — vi upravljate svojim računalom"
+
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Nema omogućenih poslužitelja za udaljenu prijavu prema zadanim postavkama — ugrađeni UFW vatrozid spreman kad god zatreba"
+
+msgid "✓ Open source — the code is yours to inspect and modify"
+msgstr "✓ Otvoreni kod — možete ga pregledavati i mijenjati"
+
+msgid "Welcome to the AnduinOS Community"
+msgstr "Dobro došli u zajednicu AnduinOS-a"
+
+msgid "Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here."
+msgstr "Bez obzira na to dolazite li iz sustava Windows ili ste iskusni zaljubljenik u programiranje, ovdje ćete pronaći svoju zajednicu."
+
+msgid "Found a bug? Want a feature? Tell us anytime."
+msgstr "Pronašli ste grešku ili želite novu značajku? Javite nam."
+
+msgid "Official Documentation"
+msgstr "Službena dokumentacija"
+
+msgid "Comprehensive guides and troubleshooting — covers everything you need"
+msgstr "Sveobuhvatni vodiči i pomoć pri rješavanju problema"
+
+msgid "Community Forums"
+msgstr "Forumi zajednice"
+
+msgid "Discuss with other AnduinOS users and developers"
+msgstr "Razgovarajte s drugim korisnicima i razvijateljima AnduinOS-a"
+
+msgid "Discord Server"
+msgstr "Discord poslužitelj"
+
+msgid "Join our official Discord server for real-time chat and support"
+msgstr "Pridružite se službenom Discord poslužitelju za razgovor i podršku u stvarnom vremenu"
+
+msgid "Report an Issue"
+msgstr "Prijavi problem"
+
+msgid "Found a bug or have a feature request? Let us know!"
+msgstr "Pronašli ste grešku ili imate prijedlog značajke? Javite nam!"
+
+msgid "Buy AnduinOS 2 Pro"
+msgstr "Kupi AnduinOS 2 Pro"
+
+msgid "Unlock full-disk encryption, independent recovery environment, and Pro features"
+msgstr "Otključajte enkripciju diska, neovisno oporavljanje i Pro značajke"
+
+msgid "Source Code"
+msgstr "Izvorni kod"
+
+msgid "AnduinOS is open-source. Explore the code and contribute!"
+msgstr "AnduinOS je otvorenog koda. Istražite kod i pridonesite!"
+
+msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
+msgstr "💡 AnduinOS je kompatibilan s cijelim Ubuntuovim ekosustavom."
+
+msgid "You can rely on Ubuntu's vast documentation and expertise."
+msgstr "Možete se osloniti na opsežnu dokumentaciju i znanje zajednice Ubuntua."
+
+msgid "All Set."
+msgstr "Sve je spremno."
+
+msgid "Rate AnduinOS"
+msgstr "Ocijenite AnduinOS"
+
+msgid "Optional · Anonymous rating"
+msgstr "Neobavezno · Anonimna ocjena"
+
+msgid "What gets sent when you submit?"
+msgstr "Što se šalje prilikom slanja?"
+
+msgid "Your star rating, optional comment, and whether you run Pro are sent to www.anduinos.com. No account, device ID, or IP is stored with your rating (standard rate limiting and website access logs apply)."
+msgstr "Vaša ocjena zvjezdicama, neobavezni komentar i podatak koristite li Pro šalju se na www.anduinos.com. Uz vašu ocjenu ne pohranjuju se račun, ID uređaja ni IP adresa (primjenjuju se standardno ograničenje učestalosti i zapisi pristupa webu)."
+
+msgid "How we can improve"
+msgstr "Kako se možemo poboljšati"
+
+msgid "Submit"
+msgstr "Pošalji"
+
+msgid "Thank you for your feedback!"
+msgstr "Hvala na povratnim informacijama!"
+
+msgid "Submission limit reached. Please try again later."
+msgstr "Dosegnuto je ograničenje slanja. Pokušajte ponovno kasnije."
+
+msgid "Failed to submit rating."
+msgstr "Slanje ocjene nije uspjelo."
+
+msgid "Network error. Unable to submit rating."
+msgstr "Mrežna pogreška. Nije moguće poslati ocjenu."
+
+msgid "Submitting..."
+msgstr "Slanje..."
+
+msgid "  Start Your AnduinOS Journey  "
+msgstr "  Započnite svoje putovanje s AnduinOS-om  "
+
+msgid "Welcome & Network"
+msgstr "Dobrodošli i mreža"
+
+msgid "Appearance & System"
+msgstr "Izgled i sustav"
+
+msgid "Drivers & Compatibility"
+msgstr "Upravljački programi"
+
+msgid "Productivity & Tools"
+msgstr "Produktivnost i alati"
+
+msgid "Privacy & Community"
+msgstr "Privatnost i zajednica"
+
+msgid "All Set"
+msgstr "Sve je spremno"
+
+msgid "Current step"
+msgstr "Trenutni korak"
+
+msgid "Completed"
+msgstr "Dovršeno"
+
+msgid "Up next"
+msgstr "Sljedeće"
+
+msgid "AnduinOS 2 Pro Setup"
+msgstr "Postavljanje AnduinOS 2 Pro"
+
+msgid "AnduinOS Setup"
+msgstr "Postavljanje AnduinOS-a"
+
+msgid "AnduinOS 2 Pro Welcome Center"
+msgstr "AnduinOS 2 Pro centar dobrodošlice"
+
+msgid "AnduinOS Welcome Center"
+msgstr "Centar dobrodošlice AnduinOS-a"
+
+msgid "Toggle navigation sidebar"
+msgstr "Prebaci bočnu traku"
+
+msgid "Back"
+msgstr "Natrag"
+
+msgid "Next"
+msgstr "Dalje"
+
+msgid "Finish"
+msgstr "Završi"
+
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Prijatelju, korištenje ove opcije omogućuje vam da preskočite plaćanje i izravno koristite plaćene značajke AnduinOS-a, i to je potpuno zakonito. Sam AnduinOS poštuje GPL licencu. Ako prolazite kroz teška vremena ili hitno trebate ove značajke, slobodno to učinite. Međutim, to naš tim ostavlja bez naknade za razvojni rad. Stoga, ako vam u budućnosti krene nabolje, vratite se i kupite Pro licencu (https://www.anduinos.com/pro). Iskreno vam zahvaljujemo što ste odabrali naš sustav."
+
+msgid "AnduinOS Welcome"
+msgstr "Dobro došli u AnduinOS"
+
+msgid "AnduinOS Team"
+msgstr "Tim AnduinOS-a"
+
+msgid "If a compatible Node.js and npm are missing, this also installs nvm and the latest Node.js release for your user account."
+msgstr "Ako nedostaju kompatibilni Node.js i npm, ovo također instalira nvm i najnovije izdanje Node.js-a za vaš korisnički račun."
+
+msgid "This installs the OpenCode client. GLM is a separate model service from Z.AI."
+msgstr "Ovo instalira klijent OpenCode. GLM je zasebna usluga modela tvrtke Z.AI."
+
+msgid "Your chosen model provider also has its own terms and privacy policy."
+msgstr "Odabrani pružatelj modela također ima vlastite uvjete i pravila privatnosti."
+
+msgid "A coding agent with a local web interface."
+msgstr "Agent za programiranje s lokalnim web-sučeljem."
+
+msgid "A terminal coding assistant from Qwen."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke Qwen."
+
+msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
+msgstr "Upotrijebite GLM u OpenCodeu. Pri konfiguraciji modela odaberite Z.AI."
+
+msgid "A terminal coding assistant from Kimi."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke Kimi."
+
+msgid "A terminal coding assistant from MiniMax."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke MiniMax."
+
+msgid "A terminal coding assistant from Tencent."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke Tencent."
+
+msgid "An open source coding agent for your terminal."
+msgstr "Agent otvorenog koda za programiranje u terminalu."
+
+msgid "A terminal coding assistant from Anthropic."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke Anthropic."
+
+msgid "A terminal coding assistant from OpenAI."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke OpenAI."
+
+msgid "Bring GitHub Copilot to your terminal."
+msgstr "Upotrebljavajte GitHub Copilot u terminalu."
+
+msgid "A terminal coding assistant from Google."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke Google."
+
+msgid "A terminal coding assistant from xAI."
+msgstr "Pomoćnik za programiranje u terminalu tvrtke xAI."
+
+msgid "Complete your AnduinOS setup"
+msgstr "Dovršite postavljanje AnduinOS-a"
+
+msgid "Explore and configure your AnduinOS system"
+msgstr "Istražite i konfigurirajte svoj sustav AnduinOS"
+
+msgid "Welcome Center"
+msgstr "Centar dobrodošlice"
+
+msgid "welcome;oobe;setup;tutorial;first-run;"
+msgstr "dobrodošlica;oobe;postavljanje;vodič;prvo pokretanje;"

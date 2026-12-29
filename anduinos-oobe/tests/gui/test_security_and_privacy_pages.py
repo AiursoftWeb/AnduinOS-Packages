@@ -133,6 +133,38 @@ class SecurityAndPrivacyPageGuiTests(unittest.TestCase):
             f"Stale defended claim still present in labels: {labels}",
         )
 
+    def test_privacy_page_offline_pledge_has_info_popover(self):
+        page = oobe.create_privacy_page()
+        labels = [
+            w.get_label() for w in _walk(page)
+            if isinstance(w, oobe.Gtk.Label)
+        ]
+        self.assertTrue(
+            any("No mandatory internet connection — works offline by default" in lbl for lbl in labels),
+            f"Expected concise offline pledge in labels: {labels}",
+        )
+        self.assertFalse(
+            any("does not contact AIURSOFT servers except for updates" in lbl for lbl in labels),
+            f"Overbroad claim still present in labels: {labels}",
+        )
+
+        info_buttons = [
+            w for w in _walk(page)
+            if isinstance(w, oobe.Gtk.MenuButton)
+            and w.has_css_class("oobe-info-btn")
+        ]
+        self.assertEqual(len(info_buttons), 1)
+        info_btn = info_buttons[0]
+        self.assertEqual(info_btn.get_icon_name(), "info-outline-symbolic")
+        popover = info_btn.get_popover()
+        self.assertIsNotNone(popover)
+        popover_labels = [
+            w.get_label() for w in _walk(popover)
+            if isinstance(w, oobe.Gtk.Label)
+        ]
+        self.assertTrue(any("When does AnduinOS contact AIURSOFT?" in lbl for lbl in popover_labels))
+        self.assertTrue(any("optional feedback" in lbl and "Pro activation" in lbl for lbl in popover_labels))
+
 
 if __name__ == "__main__":
     unittest.main()

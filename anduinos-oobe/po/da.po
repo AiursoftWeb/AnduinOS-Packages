@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-oobe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: da <LL@li.org>\n"
@@ -16,1160 +16,802 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: assets/anduinos-oobe:224
 msgid "NetworkManager could not scan Wi-Fi."
 msgstr "NetworkManager kunne ikke scanne Wi-Fi."
 
-#: assets/anduinos-oobe:287
 msgid "Could not inspect network adapters."
 msgstr "Kunne ikke inspicere netværksadaptere."
 
-#: assets/anduinos-oobe:297
 msgid "Could not read the Wi-Fi radio state."
 msgstr "Kunne ikke læse Wi-Fi-radiotilstanden."
 
-#: assets/anduinos-oobe:303
 msgid "Unknown Wi-Fi radio state: {}"
 msgstr "Ukendt Wi-Fi-radiotilstand: {}"
 
-#: assets/anduinos-oobe:304
 msgid "empty"
 msgstr "tom"
 
-#: assets/anduinos-oobe:313
 msgid "Could not change the Wi-Fi radio state."
 msgstr "Kunne ikke ændre Wi-Fi-radiotilstanden."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome to AnduinOS 2 Pro."
 msgstr "Velkommen til AnduinOS 2 Pro."
 
-#: assets/anduinos-oobe:435
 msgid "Welcome Home."
 msgstr "Velkommen hjem."
 
-#: assets/anduinos-oobe:446
-msgid ""
-"Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your "
-"desktop and security settings."
+msgid "Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings."
 msgstr "Din AnduinOS 2 Pro er klar. Tilpas skrivebord og sikkerhed på få trin."
 
-#: assets/anduinos-oobe:448
 msgid "AnduinOS is ready. Just a few steps to shape it"
 msgstr "AnduinOS er klar. Bare et par trin til at forme den"
 
-#: assets/anduinos-oobe:448
 msgid "into the perfect system tailored to your habits."
 msgstr "ind i det perfekte system skræddersyet til dine vaner."
 
-#: assets/anduinos-oobe:459
 msgid "  Start Setup  "
 msgstr "  Start opsætning  "
 
-#: assets/anduinos-oobe:509
 msgid "Connect to the Internet"
 msgstr "Opret forbindelse til internettet"
 
-#: assets/anduinos-oobe:517
-msgid ""
-"Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr ""
-"Tilslut nu, så AnduinOS sikkert kan søge efter opdateringer, drivere og apps."
+msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
+msgstr "Tilslut nu, så AnduinOS sikkert kan søge efter opdateringer, drivere og apps."
 
-#: assets/anduinos-oobe:525
 msgid "Internet Connection"
 msgstr "Internetforbindelse"
 
-#: assets/anduinos-oobe:532
 msgid "Network Hardware"
 msgstr "Netværkshardware"
 
-#: assets/anduinos-oobe:540
 msgid "Available Wi-Fi Networks"
 msgstr "Tilgængelige Wi-Fi-netværk"
 
-#: assets/anduinos-oobe:542
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: assets/anduinos-oobe:545
 msgid "Scan Again"
 msgstr "Scan igen"
 
-#: assets/anduinos-oobe:554 assets/anduinos-oobe:626 assets/anduinos-oobe:634
-#: assets/anduinos-oobe:649
 msgid "Open Network Settings"
 msgstr "Åbn Netværksindstillinger"
 
-#: assets/anduinos-oobe:563
 msgid "Could not open network settings: {}"
 msgstr "Kunne ikke åbne netværksindstillinger: {}"
 
-#: assets/anduinos-oobe:573
 msgid "Continue Offline"
 msgstr "Fortsæt offline"
 
-#: assets/anduinos-oobe:577
 msgid "Skip updates, online drivers, apps, and account setup."
 msgstr "Spring over opdateringer, online drivere, apps og kontoopsætning."
 
-#: assets/anduinos-oobe:593
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Internetforbindelsen er klar. Vælg Næste for at fortsætte."
 
-#: assets/anduinos-oobe:600
 msgid "Connect to Wi-Fi or a wired network to continue."
 msgstr "Opret forbindelse til Wi-Fi eller et kablet netværk for at fortsætte."
 
-#: assets/anduinos-oobe:623
 msgid "No network adapters detected."
 msgstr "Ingen netværksadaptere fundet."
 
-#: assets/anduinos-oobe:625
 msgid "Connect a network adapter or continue offline."
 msgstr "Tilslut en netværksadapter, eller fortsæt offline."
 
-#: assets/anduinos-oobe:630
 msgid "Wired Network"
 msgstr "Kablet netværk"
 
-#: assets/anduinos-oobe:632
 msgid "Cable connected."
 msgstr "Kabel tilsluttet."
 
-#: assets/anduinos-oobe:633
 msgid "Plug in a network cable to connect."
 msgstr "Tilslut et netværkskabel for at tilslutte."
 
-#: assets/anduinos-oobe:638
 msgid "Wireless Network"
 msgstr "Trådløst netværk"
 
-#: assets/anduinos-oobe:639
 msgid "Wi-Fi adapter detected."
 msgstr "Wi-Fi-adapter fundet."
 
-#: assets/anduinos-oobe:640
 msgid "Open Wi-Fi Settings"
 msgstr "Åbn Wi-Fi-indstillinger"
 
-#: assets/anduinos-oobe:644
 msgid "Wired and Wireless Networks"
 msgstr "Kablede og trådløse netværk"
 
-#: assets/anduinos-oobe:646
 msgid "Cable connected and Wi-Fi available."
 msgstr "Kabel tilsluttet og Wi-Fi tilgængelig."
 
-#: assets/anduinos-oobe:648
 msgid "Wi-Fi is available; the network cable is disconnected."
 msgstr "Wi-Fi er tilgængeligt; netværkskablet er frakoblet."
 
-#: assets/anduinos-oobe:660
 msgid "Wi-Fi is turned off."
 msgstr "Wi-Fi er slået fra."
 
-#: assets/anduinos-oobe:664
 msgid "No Wi-Fi networks found."
 msgstr "Der blev ikke fundet nogen Wi-Fi-netværk."
 
-#: assets/anduinos-oobe:693
 msgid "Wi-Fi unavailable: {}"
 msgstr "Wi-Fi er ikke tilgængeligt: ​​{}"
 
-#: assets/anduinos-oobe:763 assets/anduinos-oobe:770
 msgid "Display Scaling"
 msgstr "Skærmskalering"
 
-#: assets/anduinos-oobe:764 assets/anduinos-oobe:795 assets/anduinos-oobe:812
 msgid "Recommendation unavailable for this display."
 msgstr "Ingen anbefaling til denne skærm."
 
-#: assets/anduinos-oobe:786
 #, python-format
 msgid "%(scale)s (Recommended)"
 msgstr "%(scale)s (Anbefalet)"
 
-#: assets/anduinos-oobe:793
 #, python-format
 msgid "Primary display: %(display)s · Recommended: %(scale)s"
 msgstr "Primær skærm: %(display)s · Anbefalet: %(scale)s"
 
-#: assets/anduinos-oobe:796 assets/anduinos-oobe:811
 msgid "Could not change display scaling."
 msgstr "Kunne ikke ændre skærmskalering."
 
-#: assets/anduinos-oobe:891
 msgid "Define Your Visual Order"
 msgstr "Definér din visuelle orden"
 
-#: assets/anduinos-oobe:901
 msgid "Light and Shadow"
 msgstr "Lys og skygge"
 
-#: assets/anduinos-oobe:902
 msgid "Choose a crisp light theme, or an immersive dark experience."
 msgstr "Vælg et klart lyse tema eller en dybdykkende mørk oplevelse."
 
-#: assets/anduinos-oobe:917
 msgid "Light"
 msgstr "Lys"
 
-#: assets/anduinos-oobe:918
 msgid "Dark"
 msgstr "Mørk"
 
-#: assets/anduinos-oobe:946
 msgid "Workflow Layout"
 msgstr "Arbejdsflydselslayout"
 
-#: assets/anduinos-oobe:947
 msgid "Prefer modern centered alignment, or classic left-docked?"
-msgstr ""
-"Eller du foretrækker moderne centrering eller klassisk venstre-docking?"
+msgstr "Eller du foretrækker moderne centrering eller klassisk venstre-docking?"
 
-#: assets/anduinos-oobe:981
 msgid "Taskbar Layout"
 msgstr "Opgavelinje-layout"
 
-#: assets/anduinos-oobe:982
 msgid "Choose your workflow."
 msgstr "Vælg din arbejdsflow."
 
-#: assets/anduinos-oobe:991
 msgid " Modern "
 msgstr " Moderne "
 
-#: assets/anduinos-oobe:992
 msgid " Classic "
 msgstr " Klassisk "
 
-#: assets/anduinos-oobe:1021
 msgid "Show Virtual Desktop Switch Button"
 msgstr "Vis knap til skift af virtuelle skriveborde"
 
-#: assets/anduinos-oobe:1022
 msgid "Display the Activities button on the taskbar"
 msgstr "Vis aktivitetsknap på opgavelinjen"
 
-#: assets/anduinos-oobe:1075
 msgid "Digital Sovereignty, Under Your Control"
 msgstr "Digital suverænitet, under din kontrol"
 
-#: assets/anduinos-oobe:1083
 msgid "We deeply value privacy. Here, you hold absolute authority."
 msgstr "Vi værdsætter privatliv dybt. Her har du absolut autoritet."
 
-#: assets/anduinos-oobe:1093
 msgid "Network Security"
 msgstr "Netværkssikkerhed"
 
-#: assets/anduinos-oobe:1097
 msgid "Network Firewall (UFW)"
 msgstr "Nettværksbrandvæg (UFW)"
 
-#: assets/anduinos-oobe:1153
-msgid "Location Services"
-msgstr "Lokationstjenester"
-
-#: assets/anduinos-oobe:1155
-msgid ""
-"Allow apps like weather and clock to access your approximate geographic "
-"location."
-msgstr ""
-"Tillad apps som vejr og ur at få adgang til din omtrentlige geografiske "
-"placering."
-
-#: assets/anduinos-oobe:1159
-msgid "Location Access"
-msgstr "Lokationsadgang"
-
-#: assets/anduinos-oobe:1177
-msgid "Power Settings"
-msgstr "Strømindstillinger"
-
-#: assets/anduinos-oobe:1178
-msgid "Manage idle behavior to balance energy saving and convenience."
-msgstr ""
-"Administrer inaktiv adfærd for at balancere energibesparelse og "
-"bekvemmelighed."
-
-#: assets/anduinos-oobe:1182
-msgid "Auto Sleep When Idle"
-msgstr "Automatisk dvale ved inaktivitet"
-
-#: assets/anduinos-oobe:1220
-msgid "Could not open AnduinOS Driver Center: {}"
-msgstr "AnduinOS Driver Center kunne ikke åbnes: {}"
-
-#: assets/anduinos-oobe:1248
-msgid "Configure Hardware Drivers?"
-msgstr "Konfigurer hardwaredrivere?"
-
-#: assets/anduinos-oobe:1258
-msgid ""
-"Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, "
-"and other hardware."
-msgstr ""
-"Åbn AnduinOS Driver Center nu for at administrere grafikkort, Xbox-"
-"controllere og anden hardware."
-
-#: assets/anduinos-oobe:1281
-msgid "Open Driver Center"
-msgstr "Åbn Driver Center"
-
-#: assets/anduinos-oobe:1318
-msgid "Run Windows Apps, with ease"
-msgstr "Kør Windows-apps med lethed"
-
-#: assets/anduinos-oobe:1327
-msgid ""
-"Powered by Wine and Bottles technology, running classic Windows applications "
-"is now easier than ever."
-msgstr ""
-"Drevet af Wine- og Bottles-teknologi, der kører klassiske Windows-"
-"applikationer er nu nemmere end nogensinde før."
-
-#: assets/anduinos-oobe:1343
-msgid "✓ Windows compatibility sandbox is already installed."
-msgstr "✓ Windows-compatibility-sandboxen er allerede installeret."
-
-#: assets/anduinos-oobe:1358
-msgid "  Skip  "
-msgstr "  Spring over  "
-
-#: assets/anduinos-oobe:1363
-msgid "  Enable Windows Compatibility Sandbox  "
-msgstr "  Aktiver Windows-kompatibilitetsmiljøet  "
-
-#: assets/anduinos-oobe:1375
-msgid "Configure Bottles"
-msgstr "Konfigurer Bottles"
-
-#: assets/anduinos-oobe:1390 assets/anduinos-oobe:2049
-msgid "Advanced Output"
-msgstr "Avanceret output"
-
-#: assets/anduinos-oobe:1419
-msgid "Deploying compatibility sandbox via Flatpak…"
-msgstr "Implementerer kompatibilitetssandbox via Flatpak…"
-
-#: assets/anduinos-oobe:1419
-msgid "This may take a few minutes."
-msgstr "Dette kan tage et par minutter."
-
-#: assets/anduinos-oobe:1454
-msgid "✓ Sandbox deployed successfully!"
-msgstr "✓ Sandbox implementeret med succes!"
-
-#: assets/anduinos-oobe:1454
-msgid "You can now double-click .exe files to run them."
-msgstr "Du kan nu dobbeltklikke på .exe-filer for at køre dem."
-
-#: assets/anduinos-oobe:1463
-msgid "✗ Deployment failed."
-msgstr "✗ Implementering mislykkedes."
-
-#: assets/anduinos-oobe:1463
-msgid "You can install Bottles later from the App Store."
-msgstr "Du kan installere Bottles senere fra App Store."
-
-#: assets/anduinos-oobe:1471
-msgid "✗ Error: "
-msgstr "✗ Fejl: "
-
-#: assets/anduinos-oobe:1503
-msgid "The Magic at Your Fingertips"
-msgstr "Magien ved din fingertips"
-
-#: assets/anduinos-oobe:1511
-msgid "Skip tedious clicking. Capture inspiration with elegance."
-msgstr "Skip kedelig klikken. Få inspiration med elegance."
-
-#: assets/anduinos-oobe:1534
-msgid "Screenshot"
-msgstr "Skærmbillede"
-
-#: assets/anduinos-oobe:1535
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Vælg, annotér, kopier — alt i én bevægelse"
-
-#: assets/anduinos-oobe:1553
-msgid "Screen Recording"
-msgstr "Optagelse af skærm"
-
-#: assets/anduinos-oobe:1554
-msgid "Seamless start, instant capture"
-msgstr "Hurtig start, øjeblikkelig optagelse"
-
-#: assets/anduinos-oobe:1572
-msgid "Open Chinese Input Method Settings"
-msgstr "Åbn indstillinger for kinesisk inputmetode"
-
-#: assets/anduinos-oobe:1573
-msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
-msgstr "Skift først til kinesisk (Rime) for at vælge Pinyin eller Shuangpin."
-
-#: assets/anduinos-oobe:1584
-msgid "More Essential Shortcuts"
-msgstr "Mere essentielle genveje"
-
-#: assets/anduinos-oobe:1587
-msgid "Open File Manager"
-msgstr "Åbn filhåndtering"
-
-#: assets/anduinos-oobe:1588
-msgid "Open Terminal"
-msgstr "Åbn terminal"
-
-#: assets/anduinos-oobe:1589
-msgid "Task Manager"
-msgstr "Opgavehåndtering"
-
-#: assets/anduinos-oobe:1590
-msgid "View Clipboard History"
-msgstr "Vis udklipsholderhistorik"
-
-#: assets/anduinos-oobe:1591
-msgid "Lock Screen"
-msgstr "Lås skærm"
-
-#: assets/anduinos-oobe:1592
-msgid "Action Center"
-msgstr "Aktionscenter"
-
-#: assets/anduinos-oobe:1593
-msgid "Notification Center"
-msgstr "Notifikationscenter"
-
-#: assets/anduinos-oobe:1594
-msgid "Toggle Network Stats Display"
-msgstr "Slå netværksstatistikvisning til/fra"
-
-#: assets/anduinos-oobe:1595
-msgid "Switch Between Windows"
-msgstr "Skift mellem vinduer"
-
-#: assets/anduinos-oobe:1596
-msgid "Close Current Window"
-msgstr "Luk nuværende vindue"
-
-#: assets/anduinos-oobe:1597
-msgid "Snap Windows"
-msgstr "Snap-vinduer"
-
-#: assets/anduinos-oobe:1598
-msgid "Switch Virtual Desktop"
-msgstr "Skift virtuel skrivebord"
-
-#: assets/anduinos-oobe:1599
-msgid "Show Desktop"
-msgstr "Vis skrivebord"
-
-#: assets/anduinos-oobe:1600
-msgid "System Settings"
-msgstr "Systemindstillinger"
-
-#: assets/anduinos-oobe:1601
-msgid "Emoji and Characters"
-msgstr "Emoji og tegn"
-
-#: assets/anduinos-oobe:1602
-msgid "Minimize Window"
-msgstr "Minimer vindue"
-
-#: assets/anduinos-oobe:1620
-msgid ""
-"You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr ""
-"Du kan se og tilpasse alle genveje når som helst under Indstillinger → "
-"Tastatur."
-
-#: assets/anduinos-oobe:1670
-msgid "Are you in mainland China?"
-msgstr "Er du på det kinesiske fastland?"
-
-#: assets/anduinos-oobe:1682
-msgid ""
-"Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining "
-"software from the global service network. (not compliant in mainland China)"
-msgstr ""
-"Fortsæt med global AnduinOS drevet af AIURSOFT LIMITED, og hent software fra "
-"det globale servicenetværk (ikke i overensstemmelse med kravene på det "
-"kinesiske fastland)"
-
-#: assets/anduinos-oobe:1683
-msgid ""
-"Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., "
-"Ltd., obtaining software from software servers in China."
-msgstr ""
-"Brug AnduinOS til det kinesiske fastland drevet af Suzhou Aiursoft "
-"Technology Co., Ltd., og hent software fra softwareservere i Kina."
-
-#: assets/anduinos-oobe:1703
-msgid ""
-"This option changes how software is obtained. The mainland China version may "
-"not provide access to some software."
-msgstr ""
-"Dette valg ændrer, hvordan software hentes. Versionen til det kinesiske "
-"fastland giver muligvis ikke adgang til al software."
-
-#: assets/anduinos-oobe:1708
-msgid "Apply"
-msgstr "Ansøg"
-
-#: assets/anduinos-oobe:1753
-msgid "Some software sources could not be changed. You can retry or continue."
-msgstr ""
-"Nogle softwarekilder kunne ikke ændres. Du kan prøve igen eller fortsætte."
-
-#: assets/anduinos-oobe:1756
-msgid "Software sources have been changed."
-msgstr "Softwarekilderne er ændret."
-
-#: assets/anduinos-oobe:1767
-msgid "Testing software sources..."
-msgstr "Tester softwarekilder..."
-
-#: assets/anduinos-oobe:1807
-msgid "Productive From Day One"
-msgstr "Produktiv fra dag et"
-
-#: assets/anduinos-oobe:1816
-msgid "Essential productivity and entertainment tools, hand-picked for you."
-msgstr ""
-"Vigtige produktivitets- og underholdningsværktøjer, håndplukket til dig."
-
-#: assets/anduinos-oobe:1816
-msgid "Click any app to open its details in the App Store."
-msgstr "Klik på en app for at åbne dens detaljer i App Store."
-
-#: assets/anduinos-oobe:1828
-msgid "WeChat"
-msgstr "WeChat"
-
-#: assets/anduinos-oobe:1829
-msgid "Most popular messaging app in China"
-msgstr "Mest populære messaging-app i Kina"
-
-#: assets/anduinos-oobe:1830
-msgid "QQ"
-msgstr "QQ"
-
-#: assets/anduinos-oobe:1831
-msgid "Tencent QQ instant messenger"
-msgstr "Tencent QQ-chatprogram"
-
-#: assets/anduinos-oobe:1832
-msgid "WPS Office"
-msgstr "WPS Office"
-
-#: assets/anduinos-oobe:1833
-msgid "Best office suite for Chinese documents"
-msgstr "Bedste kontorpakke til kinesiske dokumenter"
-
-#: assets/anduinos-oobe:1838
-msgid "Google Chrome"
-msgstr "Google Chrome"
-
-#: assets/anduinos-oobe:1839
-msgid "The world's most popular web browser"
-msgstr "Verdens mest populære webbrowser"
-
-#: assets/anduinos-oobe:1840
-msgid "Visual Studio Code"
-msgstr "Visual Studio Code"
-
-#: assets/anduinos-oobe:1841
-msgid "Code editing. Redefined."
-msgstr "Kode-redigering. På ny defineret."
-
-#: assets/anduinos-oobe:1842
-msgid "Steam"
-msgstr "Steam"
-
-#: assets/anduinos-oobe:1843
-msgid "Your portal to the gaming universe"
-msgstr "Din portal til gaming-universet"
-
-#: assets/anduinos-oobe:1844
-msgid "Discord"
-msgstr "Discord"
-
-#: assets/anduinos-oobe:1845
-msgid "Chat, voice, and video for communities"
-msgstr "Chat, stemme og video for fællesskaber"
-
-#: assets/anduinos-oobe:1846
-msgid "Spotify"
-msgstr "Spotify"
-
-#: assets/anduinos-oobe:1847
-msgid "Music for everyone"
-msgstr "Musik til alle"
-
-#: assets/anduinos-oobe:1848
-msgid "OnlyOffice"
-msgstr "OnlyOffice"
-
-#: assets/anduinos-oobe:1849
-msgid "Best Microsoft Office-compatible suite"
-msgstr "Bedste Microsoft Office-kompatible kontorpakke"
-
-#: assets/anduinos-oobe:1850
-msgid "Thunderbird"
-msgstr "Thunderbird"
-
-#: assets/anduinos-oobe:1851
-msgid "Secure, fast, and easy email client"
-msgstr "Sikker, hurtig og let e-mail-klient"
-
-#: assets/anduinos-oobe:1852
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: assets/anduinos-oobe:1853
-msgid "Sync and collaborate on your desktop or laptop"
-msgstr "Synkroniser og samarbejd på din stationære eller bærbare computer"
-
-#: assets/anduinos-oobe:1854
-msgid "Blender"
-msgstr "Blender"
-
-#: assets/anduinos-oobe:1855
-msgid "Professional 3D creation suite"
-msgstr "Professionel 3D-skabelsespakke"
-
-#: assets/anduinos-oobe:1856
-msgid "GNOME Boxes"
-msgstr "GNOME Boxes"
-
-#: assets/anduinos-oobe:1857
-msgid "Virtualization made simple"
-msgstr "Virtualisering gjort simpel"
-
-#: assets/anduinos-oobe:1858
-msgid "VLC"
-msgstr "VLC"
-
-#: assets/anduinos-oobe:1859
-msgid "The versatile media player that plays everything"
-msgstr "Den alsidige medieafspiller, der afspiller alt"
-
-#: assets/anduinos-oobe:1860
-msgid "Krita"
-msgstr "Krita"
-
-#: assets/anduinos-oobe:1861
-msgid "Professional free and open source painting program"
-msgstr "Professionelt gratis og open source maleriprogram"
-
-#: assets/anduinos-oobe:1862
-msgid "OBS Studio"
-msgstr "OBS Studio"
-
-#: assets/anduinos-oobe:1863
-msgid "Free and open source software for video recording and live streaming"
-msgstr "Gratis og open source software til videooptagelse og live-streaming"
-
-#: assets/anduinos-oobe:1926 assets/anduinos-oobe:2075
-msgid "Installed"
-msgstr "Installeret"
-
-#: assets/anduinos-oobe:1928
-msgid "Click to open in App Store"
-msgstr "Klik for at åbne i App Store"
-
-#: assets/anduinos-oobe:1936
-msgid "Opening…"
-msgstr "Abrer…"
-
-#: assets/anduinos-oobe:1955
-msgid ""
-"Pro tip: You can explore these apps in the App Store, and continue with the "
-"system setup while they download."
-msgstr ""
-"Pro-tip: Du kan udforske disse apps i App Store, og fortsæt med "
-"systemopsætningen, mens de downloader."
-
-#: assets/anduinos-oobe:1965
-msgid "  Browse Store  "
-msgstr "  Gennemse butik  "
-
-#: assets/anduinos-oobe:1995
-msgid "Control Your Computer with Natural Language"
-msgstr "Styr din computer med naturligt sprog"
-
-#: assets/anduinos-oobe:2001
-msgid ""
-"Optional AI tools for your projects. Sign-in or an API key may be required; "
-"provider charges may apply."
-msgstr ""
-"Valgfrie AI-værktøjer til dine projekter. Login eller en API-nøgle kan være "
-"påkrævet; der kan forekomme gebyrer fra udbyderen."
-
-#: assets/anduinos-oobe:2027
-msgid ""
-"Independently provided third-party tools. Trademarks belong to their owners; "
-"no affiliation or endorsement."
-msgstr ""
-"Uafhængigt leverede tredjepartsværktøjer. Varemærker tilhører deres "
-"respektive ejere; der er ingen tilknytning eller anbefaling."
-
-#: assets/anduinos-oobe:2073 assets/anduinos-oobe:2104
-msgid "Installation failed. Click the agent to retry."
-msgstr "Installationen mislykkedes. Klik på agenten for at prøve igen."
-
-#: assets/anduinos-oobe:2075
-msgid "Not installed"
-msgstr "Ikke installeret"
-
-#: assets/anduinos-oobe:2102
-msgid "Installed. Click the agent to open it in a new window."
-msgstr "Installeret. Klik på agenten for at åbne den i et nyt vindue."
-
-#: assets/anduinos-oobe:2105
-msgid "Installer exit status: {}"
-msgstr "Installationsprogrammets afslutningsstatus: {}"
-
-#: assets/anduinos-oobe:2107
-msgid "The installer finished, but the executable could not be found."
-msgstr ""
-"Installationsprogrammet blev færdigt, men den eksekverbare fil kunne ikke "
-"findes."
-
-#: assets/anduinos-oobe:2112
-msgid "Installing {}…"
-msgstr "Installerer {}…"
-
-#: assets/anduinos-oobe:2133
-msgid "Opening {}…"
-msgstr "Åbner {}…"
-
-#: assets/anduinos-oobe:2135
-msgid "Could not open {}."
-msgstr "Kunne ikke åbne {}."
-
-#: assets/anduinos-oobe:2140
-msgid ""
-"Installation downloads and runs third-party software with your account "
-"permissions. It may change your user environment. Coding agents can read and "
-"modify files, run commands, and send project data to their provider. Only "
-"use them in projects you trust. Continue?"
-msgstr ""
-"Installationen downloader og kører tredjepartssoftware med dine "
-"kontotilladelser. Det kan ændre dit brugermiljø. Kodeagenter kan læse og "
-"ændre filer, køre kommandoer og sende projektdata til deres udbyder. Brug "
-"dem kun i projekter, du har tillid til. Fortsæt?"
-
-#: assets/anduinos-oobe:2147
-msgid "Install {}?"
-msgstr "Installer {}?"
-
-#: assets/anduinos-oobe:2152
-msgid ""
-"Read the terms of service and privacy policy before use. Fees are determined "
-"by the provider."
-msgstr ""
-"Læs servicevilkårene og privatlivspolitikken før brug. Gebyrer fastsættes af "
-"udbyderen."
-
-#: assets/anduinos-oobe:2161
-msgid "Terms of Service"
-msgstr "Servicevilkår"
-
-#: assets/anduinos-oobe:2162
-msgid "Privacy Policy"
-msgstr "Privatlivspolitik"
-
-#: assets/anduinos-oobe:2165
-msgid "Cancel"
-msgstr "Annuller"
-
-#: assets/anduinos-oobe:2166
-msgid "Install"
-msgstr "Installer"
-
-#: assets/anduinos-oobe:2217
-msgid "Recommended"
-msgstr "Anbefalet"
-
-#: assets/anduinos-oobe:2264
-msgid "Your Data. Your Rules. Period."
-msgstr "Dine data. Dine regler. Point."
-
-#: assets/anduinos-oobe:2273
-msgid ""
-"AnduinOS does not send usage statistics or diagnostic reports to any "
-"organization by default."
-msgstr ""
-"AnduinOS sender som standard ikke brugsstatistik eller "
-"diagnosticeringsrapporter til nogen organisation."
-
-#: assets/anduinos-oobe:2273
-msgid "We do not collect your usage habits."
-msgstr "Vi samler ikke dine brugsadfærdsdata."
-
-#: assets/anduinos-oobe:2274
-msgid "We do not upload your search history."
-msgstr "Vi uploader ikke din søgehistorik."
-
-#: assets/anduinos-oobe:2274
-msgid "There are no pervasive advertisements."
-msgstr "Der er ingen udbredte reklamer."
-
-#: assets/anduinos-oobe:2285
-msgid ""
-"In an era ruled by algorithms and surveillance, this is our firmest "
-"commitment to you."
-msgstr ""
-"I en tid styret af algoritmer og overvågning, dette er vores stærkeste "
-"engagement over for dig."
-
-#: assets/anduinos-oobe:2296
-msgid ""
-"✓ Zero telemetry — the operating system itself never reports your activity"
-msgstr ""
-"✓ Ingen telemetri — selve operativsystemet rapporterer aldrig din aktivitet"
-
-#: assets/anduinos-oobe:2297
-msgid ""
-"✓ No mandatory internet connection — the operating system does not contact "
-"AIURSOFT servers except for updates"
-msgstr ""
-"✓ Ingen obligatorisk internetforbindelse — operativsystemet kontakter kun "
-"AIURSOFTs servere for opdateringer"
-
-#: assets/anduinos-oobe:2298
-msgid "✓ No ads in your operating system"
-msgstr "✓ Ingen reklamer i dit operativsystem"
-
-#: assets/anduinos-oobe:2299
-msgid "✓ Full root access — you truly own your machine"
-msgstr "✓ Fuldt root-adgang — du ejer virkelig din maskine"
-
-#: assets/anduinos-oobe:2300
-msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
-msgstr "✓ Ingen fjernlogin-servere aktiveret som standard — indbygget UFW-firewall klar, når du har brug for den"
-
-#: assets/anduinos-oobe:2301
-msgid "✓ Open source — the code is yours to inspect and modify"
-msgstr "✓ Open source — koden er din til inspektion og modificering"
-
-#: assets/anduinos-oobe:2350
-msgid "Welcome to the AnduinOS Community"
-msgstr "Velkommen til AnduinOS-fællesskabet"
-
-#: assets/anduinos-oobe:2359
-msgid ""
-"Whether you're a Windows refugee seeking shelter, or a hardcore geek "
-"developer — you'll find your tribe here."
-msgstr ""
-"Uanset om du er en Windows-flygtning, der søger ly, ellem en hardcore geek-"
-"udvikler — du finder din stamme her."
-
-#: assets/anduinos-oobe:2360
-msgid "Found a bug? Want a feature? Tell us anytime."
-msgstr "Fundet en fejl? Vil du have en funktion? Fortæl os når som helst."
-
-#: assets/anduinos-oobe:2373
-msgid "Official Documentation"
-msgstr "Officielt dokumentation"
-
-#: assets/anduinos-oobe:2374
-msgid "Comprehensive guides and troubleshooting — covers everything you need"
-msgstr "Komplette vejledninger og fejlsøgning — dækker alt hvad du behøver"
-
-#: assets/anduinos-oobe:2376
-msgid "Community Forums"
-msgstr "Fællesskabsforummer"
-
-#: assets/anduinos-oobe:2377
-msgid "Discuss with other AnduinOS users and developers"
-msgstr "Diskusér med andre AnduinOS-brugere og udviklere"
-
-#: assets/anduinos-oobe:2379
-msgid "Discord Server"
-msgstr "Discord-server"
-
-#: assets/anduinos-oobe:2380
-msgid "Join our official Discord server for real-time chat and support"
-msgstr "Deltag i vores officielle Discord-server for realtidschat og support"
-
-#: assets/anduinos-oobe:2382
-msgid "Report an Issue"
-msgstr "Rapporter et problem"
-
-#: assets/anduinos-oobe:2383
-msgid "Found a bug or have a feature request? Let us know!"
-msgstr "Fundet en fejl eller har du et funktionsønske? Lad os vide!"
-
-#: assets/anduinos-oobe:2388
-msgid "Buy AnduinOS 2 Pro"
-msgstr "Køb AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2389
-msgid ""
-"Unlock full-disk encryption, independent recovery environment, and Pro "
-"features"
-msgstr ""
-"Lås op for fuld diskkryptering, uafhængig gendannelse og Pro-funktioner"
-
-#: assets/anduinos-oobe:2396
-msgid "Source Code"
-msgstr "Kildekode"
-
-#: assets/anduinos-oobe:2397
-msgid "AnduinOS is open-source. Explore the code and contribute!"
-msgstr "AnduinOS er open source. Udforsk koden og bidrag!"
-
-#: assets/anduinos-oobe:2419
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS er kompatibel med hele Ubuntu-økosystemet."
-
-#: assets/anduinos-oobe:2421
-msgid "You can rely on Ubuntu's vast documentation and expertise."
-msgstr "Du kan stole på Ubuntus omfattende dokumentation og ekspertise."
-
-#: assets/anduinos-oobe:2489
-msgid "All Set."
-msgstr "Klar."
-
-#: assets/anduinos-oobe:2503
-msgid "Rate AnduinOS"
-msgstr "Bedøm AnduinOS"
-
-#: assets/anduinos-oobe:2508
-msgid "Record is anonymous"
-msgstr "Registreringen er anonym"
-
-#: assets/anduinos-oobe:2543
-msgid "How we can improve"
-msgstr "Hvordan vi kan forbedre os"
-
-#: assets/anduinos-oobe:2550
-msgid "Submit"
-msgstr "Send"
-
-#: assets/anduinos-oobe:2597
-msgid "Thank you for your feedback!"
-msgstr "Tak for din feedback!"
-
-#: assets/anduinos-oobe:2611
-msgid "Submission limit reached. Please try again later."
-msgstr "Grænsen for indsendelser er nået. Prøv igen senere."
-
-#: assets/anduinos-oobe:2613
-msgid "Failed to submit rating."
-msgstr "Bedømmelsen kunne ikke sendes."
-
-#: assets/anduinos-oobe:2624
-msgid "Network error. Unable to submit rating."
-msgstr "Netværksfejl. Bedømmelsen kunne ikke sendes."
-
-#: assets/anduinos-oobe:2642
-msgid "Submitting..."
-msgstr "Sender..."
-
-#: assets/anduinos-oobe:2686
-msgid "  Start Your AnduinOS Journey  "
-msgstr "  Start din AnduinOS-rejse  "
-
-#: assets/anduinos-oobe:2711
-msgid "Welcome & Network"
-msgstr "Velkommen og netværk"
-
-#: assets/anduinos-oobe:2712
-msgid "Appearance & System"
-msgstr "Udseende og system"
-
-#: assets/anduinos-oobe:2713
-msgid "Drivers & Compatibility"
-msgstr "Drivere og kompatibilitet"
-
-#: assets/anduinos-oobe:2714
-msgid "Productivity & Tools"
-msgstr "Produktivitet og værktøjer"
-
-#: assets/anduinos-oobe:2715
-msgid "Privacy & Community"
-msgstr "Privatliv og fællesskab"
-
-#: assets/anduinos-oobe:2716
-msgid "All Set"
-msgstr "Alt er klar"
-
-#: assets/anduinos-oobe:2717
-msgid "Current step"
-msgstr "Aktuelt trin"
-
-#: assets/anduinos-oobe:2718
-msgid "Completed"
-msgstr "Fuldført"
-
-#: assets/anduinos-oobe:2719
-msgid "Up next"
-msgstr "Næste"
-
-#: assets/anduinos-oobe:2735
-msgid "AnduinOS 2 Pro Setup"
-msgstr "Opsætning af AnduinOS 2 Pro"
-
-#: assets/anduinos-oobe:2735 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:1
-msgid "AnduinOS Setup"
-msgstr "AnduinOS-setup"
-
-#: assets/anduinos-oobe:2739
-msgid "AnduinOS 2 Pro Welcome Center"
-msgstr "AnduinOS 2 Pro Velkomstcenter"
-
-#: assets/anduinos-oobe:2741
-msgid "AnduinOS Welcome Center"
-msgstr "AnduinOS Velkomstcenter"
-
-#: assets/anduinos-oobe:2772
-msgid "Toggle navigation sidebar"
-msgstr "Vis/skjul sidepanel"
-
-#: assets/anduinos-oobe:2825
-msgid "Back"
-msgstr "Tilbage"
-
-#: assets/anduinos-oobe:2832 assets/anduinos-oobe:2988
-msgid "Next"
-msgstr "Næste"
-
-#: assets/anduinos-oobe:2986
-msgid "Finish"
-msgstr "Færdig"
-
-#: assets/anduinos-oobe:3050
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Ven, med denne indstilling kan du springe betaling over og bruge AnduinOS' "
-"betalte funktioner direkte, og det er fuldt ud lovligt. AnduinOS respekterer "
-"selv GPL-licensen. Hvis du har det svært økonomisk eller akut har brug for "
-"disse funktioner, er du velkommen til at gøre det. Det efterlader dog vores "
-"team uden afkast for vores udviklingsarbejde. Så hvis det går dig bedre i "
-"fremtiden, bedes du vende tilbage og købe en Pro-licens (https://"
-"www.anduinos.com/pro). Vi takker dig oprigtigt for at vælge vores system."
-
-#: assets/anduinos-oobe:3093 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:2
-msgid "AnduinOS Welcome"
-msgstr "AnduinOS Velkomst"
-
-#: assets/anduinos-oobe:3095
-msgid "AnduinOS Team"
-msgstr "AnduinOS-teamet"
-
-#: assets/agents.py:117
-msgid ""
-"If a compatible Node.js and npm are missing, this also installs nvm and the "
-"latest Node.js release for your user account."
-msgstr ""
-"Hvis en kompatibel Node.js og npm mangler, installerer dette også nvm og den "
-"seneste Node.js-udgave til din brugerkonto."
-
-#: assets/agents.py:119
-msgid ""
-"This installs the OpenCode client. GLM is a separate model service from Z.AI."
-msgstr ""
-"Dette installerer OpenCode-klienten. GLM er en separat modeltjeneste fra "
-"Z.AI."
-
-#: assets/agents.py:121
-msgid "Your chosen model provider also has its own terms and privacy policy."
-msgstr ""
-"Din valgte modeludbyder har også sine egne servicevilkår og sin egen "
-"privatlivspolitik."
-
-#: assets/agents.py:140
-msgid "A coding agent with a local web interface."
-msgstr "En kodingsagent med et lokalt webgrænseflade."
-
-#: assets/agents.py:153
-msgid "A terminal coding assistant from Qwen."
-msgstr "En terminalbaseret kodningsassistent fra Qwen."
-
-#: assets/agents.py:157
-msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
-msgstr "Brug GLM i OpenCode. Vælg Z.AI, når du konfigurerer din model."
-
-#: assets/agents.py:159
-msgid "A terminal coding assistant from Kimi."
-msgstr "En terminalbaseret kodningsassistent fra Kimi."
-
-#: assets/agents.py:161
-msgid "A terminal coding assistant from MiniMax."
-msgstr "En terminalbaseret kodningsassistent fra MiniMax."
-
-#: assets/agents.py:164
-msgid "A terminal coding assistant from Tencent."
-msgstr "En terminalkodningsassistent fra Tencent."
-
-#: assets/agents.py:169
-msgid "An open source coding agent for your terminal."
-msgstr "En open source-kodningsagent til din terminal."
-
-#: assets/agents.py:171
-msgid "A terminal coding assistant from Anthropic."
-msgstr "En terminalbaseret kodningsassistent fra Anthropic."
-
-#: assets/agents.py:173
-msgid "A terminal coding assistant from OpenAI."
-msgstr "En terminalbaseret kodningsassistent fra OpenAI."
-
-#: assets/agents.py:175
-msgid "Bring GitHub Copilot to your terminal."
-msgstr "Få GitHub Copilot i din terminal."
-
-#: assets/agents.py:177
-msgid "A terminal coding assistant from Google."
-msgstr "En terminalbaseret kodningsassistent fra Google."
-
-#: assets/agents.py:179
-msgid "A terminal coding assistant from xAI."
-msgstr "En terminalkodningsassistent fra xAI."
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:3
-msgid "Complete your AnduinOS setup"
-msgstr "Fuldfør din AnduinOS-opsætning"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:4
-msgid "Explore and configure your AnduinOS system"
-msgstr "Udforsk og konfigurer dit AnduinOS-system"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:5
-msgid "Welcome Center"
-msgstr "Velkomstcenter"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:6
-msgid "welcome;oobe;setup;tutorial;first-run;"
-msgstr "velkommen;oobe;opsætning;vejledning;første-opstart;"
-
-#: assets/anduinos-oobe:1835
-msgid "Retry"
-msgstr "Prøv igen"
-
-#: assets/anduinos-oobe:2045
-msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
-msgstr "Kunne ikke hente applisten. Tjek din forbindelse, eller skift Flathub-spejl i Kontrolpanel."
-
-#: assets/anduinos-oobe:2070
-msgid "Fetching app list…"
-msgstr "Henter appliste…"
-
-#: assets/anduinos-oobe:1145
 msgid "Why is the firewall off by default?"
 msgstr "Hvorfor er firewallen slået fra som standard?"
 
-#: assets/anduinos-oobe:1146
 msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
 msgstr "Ligesom upstream Ubuntu aktiverer AnduinOS ikke fjernlogin- eller offentlige servertjenester (som SSH eller filservere) som standard. Kun lokal netværksopdagelse (såsom mDNS til printere og lokale enheder) kører fra start, så at lade firewallen være slået fra undgår at forstyrre LAN-udskrivning og enhedsopdagelse. Slå den til når som helst, hvis du opretter forbindelse til et utroværdigt offentligt Wi-Fi eller planlægger at køre netværkstjenester."
+
+msgid "Location Services"
+msgstr "Lokationstjenester"
+
+msgid "Allow apps like weather and clock to access your approximate geographic location."
+msgstr "Tillad apps som vejr og ur at få adgang til din omtrentlige geografiske placering."
+
+msgid "Location Access"
+msgstr "Lokationsadgang"
+
+msgid "Power Settings"
+msgstr "Strømindstillinger"
+
+msgid "Manage idle behavior to balance energy saving and convenience."
+msgstr "Administrer inaktiv adfærd for at balancere energibesparelse og bekvemmelighed."
+
+msgid "Auto Sleep When Idle"
+msgstr "Automatisk dvale ved inaktivitet"
+
+msgid "Could not open AnduinOS Driver Center: {}"
+msgstr "AnduinOS Driver Center kunne ikke åbnes: {}"
+
+msgid "Configure Hardware Drivers?"
+msgstr "Konfigurer hardwaredrivere?"
+
+msgid "Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, and other hardware."
+msgstr "Åbn AnduinOS Driver Center nu for at administrere grafikkort, Xbox-controllere og anden hardware."
+
+msgid "Open Driver Center"
+msgstr "Åbn Driver Center"
+
+msgid "Run Windows Apps, with ease"
+msgstr "Kør Windows-apps med lethed"
+
+msgid "Powered by Wine and Bottles technology, running classic Windows applications is now easier than ever."
+msgstr "Drevet af Wine- og Bottles-teknologi, der kører klassiske Windows-applikationer er nu nemmere end nogensinde før."
+
+msgid "✓ Windows compatibility sandbox is already installed."
+msgstr "✓ Windows-compatibility-sandboxen er allerede installeret."
+
+msgid "  Skip  "
+msgstr "  Spring over  "
+
+msgid "  Enable Windows Compatibility Sandbox  "
+msgstr "  Aktiver Windows-kompatibilitetsmiljøet  "
+
+msgid "Configure Bottles"
+msgstr "Konfigurer Bottles"
+
+msgid "Advanced Output"
+msgstr "Avanceret output"
+
+msgid "Deploying compatibility sandbox via Flatpak…"
+msgstr "Implementerer kompatibilitetssandbox via Flatpak…"
+
+msgid "This may take a few minutes."
+msgstr "Dette kan tage et par minutter."
+
+msgid "✓ Sandbox deployed successfully!"
+msgstr "✓ Sandbox implementeret med succes!"
+
+msgid "You can now double-click .exe files to run them."
+msgstr "Du kan nu dobbeltklikke på .exe-filer for at køre dem."
+
+msgid "✗ Deployment failed."
+msgstr "✗ Implementering mislykkedes."
+
+msgid "You can install Bottles later from the App Store."
+msgstr "Du kan installere Bottles senere fra App Store."
+
+msgid "✗ Error: "
+msgstr "✗ Fejl: "
+
+msgid "The Magic at Your Fingertips"
+msgstr "Magien ved din fingertips"
+
+msgid "Skip tedious clicking. Capture inspiration with elegance."
+msgstr "Skip kedelig klikken. Få inspiration med elegance."
+
+msgid "Screenshot"
+msgstr "Skærmbillede"
+
+msgid "Select, annotate, copy — all in one motion"
+msgstr "Vælg, annotér, kopier — alt i én bevægelse"
+
+msgid "Screen Recording"
+msgstr "Optagelse af skærm"
+
+msgid "Seamless start, instant capture"
+msgstr "Hurtig start, øjeblikkelig optagelse"
+
+msgid "Open Chinese Input Method Settings"
+msgstr "Åbn indstillinger for kinesisk inputmetode"
+
+msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
+msgstr "Skift først til kinesisk (Rime) for at vælge Pinyin eller Shuangpin."
+
+msgid "More Essential Shortcuts"
+msgstr "Mere essentielle genveje"
+
+msgid "Open File Manager"
+msgstr "Åbn filhåndtering"
+
+msgid "Open Terminal"
+msgstr "Åbn terminal"
+
+msgid "Task Manager"
+msgstr "Opgavehåndtering"
+
+msgid "View Clipboard History"
+msgstr "Vis udklipsholderhistorik"
+
+msgid "Lock Screen"
+msgstr "Lås skærm"
+
+msgid "Action Center"
+msgstr "Aktionscenter"
+
+msgid "Notification Center"
+msgstr "Notifikationscenter"
+
+msgid "Toggle Network Stats Display"
+msgstr "Slå netværksstatistikvisning til/fra"
+
+msgid "Switch Between Windows"
+msgstr "Skift mellem vinduer"
+
+msgid "Close Current Window"
+msgstr "Luk nuværende vindue"
+
+msgid "Snap Windows"
+msgstr "Snap-vinduer"
+
+msgid "Switch Virtual Desktop"
+msgstr "Skift virtuel skrivebord"
+
+msgid "Show Desktop"
+msgstr "Vis skrivebord"
+
+msgid "System Settings"
+msgstr "Systemindstillinger"
+
+msgid "Emoji and Characters"
+msgstr "Emoji og tegn"
+
+msgid "Minimize Window"
+msgstr "Minimer vindue"
+
+msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
+msgstr "Du kan se og tilpasse alle genveje når som helst under Indstillinger → Tastatur."
+
+msgid "Are you in mainland China?"
+msgstr "Er du på det kinesiske fastland?"
+
+msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
+msgstr "Fortsæt med global AnduinOS drevet af AIURSOFT LIMITED, og hent software fra det globale servicenetværk (ikke i overensstemmelse med kravene på det kinesiske fastland)"
+
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
+msgstr "Brug AnduinOS til det kinesiske fastland drevet af Suzhou Aiursoft Technology Co., Ltd., og hent software fra softwareservere i Kina."
+
+msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
+msgstr "Dette valg ændrer, hvordan software hentes. Versionen til det kinesiske fastland giver muligvis ikke adgang til al software."
+
+msgid "Apply"
+msgstr "Ansøg"
+
+msgid "Some software sources could not be changed. You can retry or continue."
+msgstr "Nogle softwarekilder kunne ikke ændres. Du kan prøve igen eller fortsætte."
+
+msgid "Software sources have been changed."
+msgstr "Softwarekilderne er ændret."
+
+msgid "Testing software sources..."
+msgstr "Tester softwarekilder..."
+
+msgid "Retry"
+msgstr "Prøv igen"
+
+msgid "Productive From Day One"
+msgstr "Produktiv fra dag et"
+
+msgid "Essential productivity and entertainment tools, hand-picked for you."
+msgstr "Vigtige produktivitets- og underholdningsværktøjer, håndplukket til dig."
+
+msgid "Click any app to open its details in the App Store."
+msgstr "Klik på en app for at åbne dens detaljer i App Store."
+
+msgid "WeChat"
+msgstr "WeChat"
+
+msgid "Most popular messaging app in China"
+msgstr "Mest populære messaging-app i Kina"
+
+msgid "QQ"
+msgstr "QQ"
+
+msgid "Tencent QQ instant messenger"
+msgstr "Tencent QQ-chatprogram"
+
+msgid "WPS Office"
+msgstr "WPS Office"
+
+msgid "Best office suite for Chinese documents"
+msgstr "Bedste kontorpakke til kinesiske dokumenter"
+
+msgid "Google Chrome"
+msgstr "Google Chrome"
+
+msgid "The world's most popular web browser"
+msgstr "Verdens mest populære webbrowser"
+
+msgid "Visual Studio Code"
+msgstr "Visual Studio Code"
+
+msgid "Code editing. Redefined."
+msgstr "Kode-redigering. På ny defineret."
+
+msgid "Steam"
+msgstr "Steam"
+
+msgid "Your portal to the gaming universe"
+msgstr "Din portal til gaming-universet"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Chat, voice, and video for communities"
+msgstr "Chat, stemme og video for fællesskaber"
+
+msgid "Spotify"
+msgstr "Spotify"
+
+msgid "Music for everyone"
+msgstr "Musik til alle"
+
+msgid "OnlyOffice"
+msgstr "OnlyOffice"
+
+msgid "Best Microsoft Office-compatible suite"
+msgstr "Bedste Microsoft Office-kompatible kontorpakke"
+
+msgid "Thunderbird"
+msgstr "Thunderbird"
+
+msgid "Secure, fast, and easy email client"
+msgstr "Sikker, hurtig og let e-mail-klient"
+
+msgid "Nextcloud"
+msgstr "Nextcloud"
+
+msgid "Sync and collaborate on your desktop or laptop"
+msgstr "Synkroniser og samarbejd på din stationære eller bærbare computer"
+
+msgid "Blender"
+msgstr "Blender"
+
+msgid "Professional 3D creation suite"
+msgstr "Professionel 3D-skabelsespakke"
+
+msgid "GNOME Boxes"
+msgstr "GNOME Boxes"
+
+msgid "Virtualization made simple"
+msgstr "Virtualisering gjort simpel"
+
+msgid "VLC"
+msgstr "VLC"
+
+msgid "The versatile media player that plays everything"
+msgstr "Den alsidige medieafspiller, der afspiller alt"
+
+msgid "Krita"
+msgstr "Krita"
+
+msgid "Professional free and open source painting program"
+msgstr "Professionelt gratis og open source maleriprogram"
+
+msgid "OBS Studio"
+msgstr "OBS Studio"
+
+msgid "Free and open source software for video recording and live streaming"
+msgstr "Gratis og open source software til videooptagelse og live-streaming"
+
+msgid "Installed"
+msgstr "Installeret"
+
+msgid "Click to open in App Store"
+msgstr "Klik for at åbne i App Store"
+
+msgid "Opening…"
+msgstr "Abrer…"
+
+msgid "Pro tip: You can explore these apps in the App Store, and continue with the system setup while they download."
+msgstr "Pro-tip: Du kan udforske disse apps i App Store, og fortsæt med systemopsætningen, mens de downloader."
+
+msgid "  Browse Store  "
+msgstr "  Gennemse butik  "
+
+msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
+msgstr "Kunne ikke hente applisten. Tjek din forbindelse, eller skift Flathub-spejl i Kontrolpanel."
+
+msgid "Fetching app list…"
+msgstr "Henter appliste…"
+
+msgid "Control Your Computer with Natural Language"
+msgstr "Styr din computer med naturligt sprog"
+
+msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
+msgstr "Valgfrie AI-værktøjer til dine projekter. Login eller en API-nøgle kan være påkrævet; der kan forekomme gebyrer fra udbyderen."
+
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
+msgstr "Uafhængigt leverede tredjepartsværktøjer. Varemærker tilhører deres respektive ejere; der er ingen tilknytning eller anbefaling."
+
+msgid "Installation failed. Click the agent to retry."
+msgstr "Installationen mislykkedes. Klik på agenten for at prøve igen."
+
+msgid "Not installed"
+msgstr "Ikke installeret"
+
+msgid "Installed. Click the agent to open it in a new window."
+msgstr "Installeret. Klik på agenten for at åbne den i et nyt vindue."
+
+msgid "Installer exit status: {}"
+msgstr "Installationsprogrammets afslutningsstatus: {}"
+
+msgid "The installer finished, but the executable could not be found."
+msgstr "Installationsprogrammet blev færdigt, men den eksekverbare fil kunne ikke findes."
+
+msgid "Installing {}…"
+msgstr "Installerer {}…"
+
+msgid "Opening {}…"
+msgstr "Åbner {}…"
+
+msgid "Could not open {}."
+msgstr "Kunne ikke åbne {}."
+
+msgid "Installation downloads and runs third-party software with your account permissions. It may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Only use them in projects you trust. Continue?"
+msgstr "Installationen downloader og kører tredjepartssoftware med dine kontotilladelser. Det kan ændre dit brugermiljø. Kodeagenter kan læse og ændre filer, køre kommandoer og sende projektdata til deres udbyder. Brug dem kun i projekter, du har tillid til. Fortsæt?"
+
+msgid "Install {}?"
+msgstr "Installer {}?"
+
+msgid "Read the terms of service and privacy policy before use. Fees are determined by the provider."
+msgstr "Læs servicevilkårene og privatlivspolitikken før brug. Gebyrer fastsættes af udbyderen."
+
+msgid "Terms of Service"
+msgstr "Servicevilkår"
+
+msgid "Privacy Policy"
+msgstr "Privatlivspolitik"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Recommended"
+msgstr "Anbefalet"
+
+msgid "Your Data. Your Rules. Period."
+msgstr "Dine data. Dine regler. Point."
+
+msgid "AnduinOS does not send usage statistics or diagnostic reports to any organization by default."
+msgstr "AnduinOS sender som standard ikke brugsstatistik eller diagnosticeringsrapporter til nogen organisation."
+
+msgid "We do not collect your usage habits."
+msgstr "Vi samler ikke dine brugsadfærdsdata."
+
+msgid "We do not upload your search history."
+msgstr "Vi uploader ikke din søgehistorik."
+
+msgid "There are no pervasive advertisements."
+msgstr "Der er ingen udbredte reklamer."
+
+msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
+msgstr "I en tid styret af algoritmer og overvågning, dette er vores stærkeste engagement over for dig."
+
+msgid "✓ Zero telemetry — the operating system itself never reports your activity"
+msgstr "✓ Ingen telemetri — selve operativsystemet rapporterer aldrig din aktivitet"
+
+msgid "✓ No mandatory internet connection — works offline by default"
+msgstr "✓ Ingen obligatorisk internetforbindelse — fungerer offline som standard"
+
+msgid "When does AnduinOS contact AIURSOFT?"
+msgstr "Hvornår kontakter AnduinOS AIURSOFT?"
+
+msgid "Only for software updates, optional feedback you choose to submit, or voluntary AnduinOS 2 Pro activation. No background telemetry is sent."
+msgstr "Kun ved softwareopdateringer, valgfri feedback som du selv sender, eller frivillig aktivering af AnduinOS 2 Pro. Der sendes ingen baggrundstelemetri."
+
+msgid "✓ No ads in your operating system"
+msgstr "✓ Ingen reklamer i dit operativsystem"
+
+msgid "✓ Full root access — you truly own your machine"
+msgstr "✓ Fuldt root-adgang — du ejer virkelig din maskine"
+
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Ingen fjernlogin-servere aktiveret som standard — indbygget UFW-firewall klar, når du har brug for den"
+
+msgid "✓ Open source — the code is yours to inspect and modify"
+msgstr "✓ Open source — koden er din til inspektion og modificering"
+
+msgid "Welcome to the AnduinOS Community"
+msgstr "Velkommen til AnduinOS-fællesskabet"
+
+msgid "Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here."
+msgstr "Uanset om du er en Windows-flygtning, der søger ly, ellem en hardcore geek-udvikler — du finder din stamme her."
+
+msgid "Found a bug? Want a feature? Tell us anytime."
+msgstr "Fundet en fejl? Vil du have en funktion? Fortæl os når som helst."
+
+msgid "Official Documentation"
+msgstr "Officielt dokumentation"
+
+msgid "Comprehensive guides and troubleshooting — covers everything you need"
+msgstr "Komplette vejledninger og fejlsøgning — dækker alt hvad du behøver"
+
+msgid "Community Forums"
+msgstr "Fællesskabsforummer"
+
+msgid "Discuss with other AnduinOS users and developers"
+msgstr "Diskusér med andre AnduinOS-brugere og udviklere"
+
+msgid "Discord Server"
+msgstr "Discord-server"
+
+msgid "Join our official Discord server for real-time chat and support"
+msgstr "Deltag i vores officielle Discord-server for realtidschat og support"
+
+msgid "Report an Issue"
+msgstr "Rapporter et problem"
+
+msgid "Found a bug or have a feature request? Let us know!"
+msgstr "Fundet en fejl eller har du et funktionsønske? Lad os vide!"
+
+msgid "Buy AnduinOS 2 Pro"
+msgstr "Køb AnduinOS 2 Pro"
+
+msgid "Unlock full-disk encryption, independent recovery environment, and Pro features"
+msgstr "Lås op for fuld diskkryptering, uafhængig gendannelse og Pro-funktioner"
+
+msgid "Source Code"
+msgstr "Kildekode"
+
+msgid "AnduinOS is open-source. Explore the code and contribute!"
+msgstr "AnduinOS er open source. Udforsk koden og bidrag!"
+
+msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
+msgstr "💡 AnduinOS er kompatibel med hele Ubuntu-økosystemet."
+
+msgid "You can rely on Ubuntu's vast documentation and expertise."
+msgstr "Du kan stole på Ubuntus omfattende dokumentation og ekspertise."
+
+msgid "All Set."
+msgstr "Klar."
+
+msgid "Rate AnduinOS"
+msgstr "Bedøm AnduinOS"
+
+msgid "Optional · Anonymous rating"
+msgstr "Valgfrit · Anonym bedømmelse"
+
+msgid "What gets sent when you submit?"
+msgstr "Hvad sendes, når du indsender?"
+
+msgid "Your star rating, optional comment, and whether you run Pro are sent to www.anduinos.com. No account, device ID, or IP is stored with your rating (standard rate limiting and website access logs apply)."
+msgstr "Din stjernebedømmelse, valgfri kommentar og om du kører Pro sendes til www.anduinos.com. Ingen konto, enheds-ID eller IP gemmes med din bedømmelse (standard hastighedsbegrænsning og webadgangslogs gælder)."
+
+msgid "How we can improve"
+msgstr "Hvordan vi kan forbedre os"
+
+msgid "Submit"
+msgstr "Send"
+
+msgid "Thank you for your feedback!"
+msgstr "Tak for din feedback!"
+
+msgid "Submission limit reached. Please try again later."
+msgstr "Grænsen for indsendelser er nået. Prøv igen senere."
+
+msgid "Failed to submit rating."
+msgstr "Bedømmelsen kunne ikke sendes."
+
+msgid "Network error. Unable to submit rating."
+msgstr "Netværksfejl. Bedømmelsen kunne ikke sendes."
+
+msgid "Submitting..."
+msgstr "Sender..."
+
+msgid "  Start Your AnduinOS Journey  "
+msgstr "  Start din AnduinOS-rejse  "
+
+msgid "Welcome & Network"
+msgstr "Velkommen og netværk"
+
+msgid "Appearance & System"
+msgstr "Udseende og system"
+
+msgid "Drivers & Compatibility"
+msgstr "Drivere og kompatibilitet"
+
+msgid "Productivity & Tools"
+msgstr "Produktivitet og værktøjer"
+
+msgid "Privacy & Community"
+msgstr "Privatliv og fællesskab"
+
+msgid "All Set"
+msgstr "Alt er klar"
+
+msgid "Current step"
+msgstr "Aktuelt trin"
+
+msgid "Completed"
+msgstr "Fuldført"
+
+msgid "Up next"
+msgstr "Næste"
+
+msgid "AnduinOS 2 Pro Setup"
+msgstr "Opsætning af AnduinOS 2 Pro"
+
+msgid "AnduinOS Setup"
+msgstr "AnduinOS-setup"
+
+msgid "AnduinOS 2 Pro Welcome Center"
+msgstr "AnduinOS 2 Pro Velkomstcenter"
+
+msgid "AnduinOS Welcome Center"
+msgstr "AnduinOS Velkomstcenter"
+
+msgid "Toggle navigation sidebar"
+msgstr "Vis/skjul sidepanel"
+
+msgid "Back"
+msgstr "Tilbage"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "Finish"
+msgstr "Færdig"
+
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Ven, med denne indstilling kan du springe betaling over og bruge AnduinOS' betalte funktioner direkte, og det er fuldt ud lovligt. AnduinOS respekterer selv GPL-licensen. Hvis du har det svært økonomisk eller akut har brug for disse funktioner, er du velkommen til at gøre det. Det efterlader dog vores team uden afkast for vores udviklingsarbejde. Så hvis det går dig bedre i fremtiden, bedes du vende tilbage og købe en Pro-licens (https://www.anduinos.com/pro). Vi takker dig oprigtigt for at vælge vores system."
+
+msgid "AnduinOS Welcome"
+msgstr "AnduinOS Velkomst"
+
+msgid "AnduinOS Team"
+msgstr "AnduinOS-teamet"
+
+msgid "If a compatible Node.js and npm are missing, this also installs nvm and the latest Node.js release for your user account."
+msgstr "Hvis en kompatibel Node.js og npm mangler, installerer dette også nvm og den seneste Node.js-udgave til din brugerkonto."
+
+msgid "This installs the OpenCode client. GLM is a separate model service from Z.AI."
+msgstr "Dette installerer OpenCode-klienten. GLM er en separat modeltjeneste fra Z.AI."
+
+msgid "Your chosen model provider also has its own terms and privacy policy."
+msgstr "Din valgte modeludbyder har også sine egne servicevilkår og sin egen privatlivspolitik."
+
+msgid "A coding agent with a local web interface."
+msgstr "En kodingsagent med et lokalt webgrænseflade."
+
+msgid "A terminal coding assistant from Qwen."
+msgstr "En terminalbaseret kodningsassistent fra Qwen."
+
+msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
+msgstr "Brug GLM i OpenCode. Vælg Z.AI, når du konfigurerer din model."
+
+msgid "A terminal coding assistant from Kimi."
+msgstr "En terminalbaseret kodningsassistent fra Kimi."
+
+msgid "A terminal coding assistant from MiniMax."
+msgstr "En terminalbaseret kodningsassistent fra MiniMax."
+
+msgid "A terminal coding assistant from Tencent."
+msgstr "En terminalkodningsassistent fra Tencent."
+
+msgid "An open source coding agent for your terminal."
+msgstr "En open source-kodningsagent til din terminal."
+
+msgid "A terminal coding assistant from Anthropic."
+msgstr "En terminalbaseret kodningsassistent fra Anthropic."
+
+msgid "A terminal coding assistant from OpenAI."
+msgstr "En terminalbaseret kodningsassistent fra OpenAI."
+
+msgid "Bring GitHub Copilot to your terminal."
+msgstr "Få GitHub Copilot i din terminal."
+
+msgid "A terminal coding assistant from Google."
+msgstr "En terminalbaseret kodningsassistent fra Google."
+
+msgid "A terminal coding assistant from xAI."
+msgstr "En terminalkodningsassistent fra xAI."
+
+msgid "Complete your AnduinOS setup"
+msgstr "Fuldfør din AnduinOS-opsætning"
+
+msgid "Explore and configure your AnduinOS system"
+msgstr "Udforsk og konfigurer dit AnduinOS-system"
+
+msgid "Welcome Center"
+msgstr "Velkomstcenter"
+
+msgid "welcome;oobe;setup;tutorial;first-run;"
+msgstr "velkommen;oobe;opsætning;vejledning;første-opstart;"

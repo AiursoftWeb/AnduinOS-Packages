@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-oobe\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ja <LL@li.org>\n"
@@ -16,1170 +16,802 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: assets/anduinos-oobe:224
 msgid "NetworkManager could not scan Wi-Fi."
 msgstr "NetworkManager が Wi-Fi をスキャンできませんでした。"
 
-#: assets/anduinos-oobe:287
 msgid "Could not inspect network adapters."
 msgstr "ネットワークアダプターを検査できませんでした。"
 
-#: assets/anduinos-oobe:297
 msgid "Could not read the Wi-Fi radio state."
 msgstr "Wi-Fi 無線状態を読み取ることができませんでした。"
 
-#: assets/anduinos-oobe:303
 msgid "Unknown Wi-Fi radio state: {}"
 msgstr "不明な Wi-Fi 無線状態: {}"
 
-#: assets/anduinos-oobe:304
 msgid "empty"
 msgstr "空の"
 
-#: assets/anduinos-oobe:313
 msgid "Could not change the Wi-Fi radio state."
 msgstr "Wi-Fi 無線状態を変更できませんでした。"
 
-#: assets/anduinos-oobe:435
 msgid "Welcome to AnduinOS 2 Pro."
 msgstr "AnduinOS 2 Pro へようこそ。"
 
-#: assets/anduinos-oobe:435
 msgid "Welcome Home."
 msgstr "おかえりなさい。"
 
-#: assets/anduinos-oobe:446
-msgid ""
-"Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your "
-"desktop and security settings."
-msgstr ""
-"AnduinOS 2 Pro の準備が整いました。いくつかの手順でデスクトップとセキュリティ"
-"を設定しましょう。"
+msgid "Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings."
+msgstr "AnduinOS 2 Pro の準備が整いました。いくつかの手順でデスクトップとセキュリティを設定しましょう。"
 
-#: assets/anduinos-oobe:448
 msgid "AnduinOS is ready. Just a few steps to shape it"
 msgstr "AnduinOS の準備完了。あとは少しの手順でカスタマイズできます。"
 
-#: assets/anduinos-oobe:448
 msgid "into the perfect system tailored to your habits."
 msgstr "あなたの習慣に合わせた完璧なシステムへ。"
 
-#: assets/anduinos-oobe:459
 msgid "  Start Setup  "
 msgstr "  セットアップを開始  "
 
-#: assets/anduinos-oobe:509
 msgid "Connect to the Internet"
 msgstr "インターネットに接続する"
 
-#: assets/anduinos-oobe:517
-msgid ""
-"Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr ""
-"今すぐ接続して、AnduinOS がアップデート、ドライバー、アプリを安全に確認できる"
-"ようにします。"
+msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
+msgstr "今すぐ接続して、AnduinOS がアップデート、ドライバー、アプリを安全に確認できるようにします。"
 
-#: assets/anduinos-oobe:525
 msgid "Internet Connection"
 msgstr "インターネット接続"
 
-#: assets/anduinos-oobe:532
 msgid "Network Hardware"
 msgstr "ネットワークハードウェア"
 
-#: assets/anduinos-oobe:540
 msgid "Available Wi-Fi Networks"
 msgstr "利用可能なWi-Fiネットワーク"
 
-#: assets/anduinos-oobe:542
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: assets/anduinos-oobe:545
 msgid "Scan Again"
 msgstr "再スキャン"
 
-#: assets/anduinos-oobe:554 assets/anduinos-oobe:626 assets/anduinos-oobe:634
-#: assets/anduinos-oobe:649
 msgid "Open Network Settings"
 msgstr "ネットワーク設定を開く"
 
-#: assets/anduinos-oobe:563
 msgid "Could not open network settings: {}"
 msgstr "ネットワーク設定を開けませんでした: {}"
 
-#: assets/anduinos-oobe:573
 msgid "Continue Offline"
 msgstr "オフラインで続行"
 
-#: assets/anduinos-oobe:577
 msgid "Skip updates, online drivers, apps, and account setup."
-msgstr ""
-"アップデート、オンラインドライバー、アプリ、アカウント設定をスキップします。"
+msgstr "アップデート、オンラインドライバー、アプリ、アカウント設定をスキップします。"
 
-#: assets/anduinos-oobe:593
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "インターネット接続の準備ができました。 [次へ] を選択して続行します。"
 
-#: assets/anduinos-oobe:600
 msgid "Connect to Wi-Fi or a wired network to continue."
 msgstr "続行するには、Wi-Fi または有線ネットワークに接続してください。"
 
-#: assets/anduinos-oobe:623
 msgid "No network adapters detected."
 msgstr "ネットワークアダプターが検出されませんでした。"
 
-#: assets/anduinos-oobe:625
 msgid "Connect a network adapter or continue offline."
 msgstr "ネットワーク アダプターを接続するか、オフラインを続行します。"
 
-#: assets/anduinos-oobe:630
 msgid "Wired Network"
 msgstr "有線ネットワーク"
 
-#: assets/anduinos-oobe:632
 msgid "Cable connected."
 msgstr "ケーブルが接続されています。"
 
-#: assets/anduinos-oobe:633
 msgid "Plug in a network cable to connect."
 msgstr "ネットワークケーブルを差し込んで接続します。"
 
-#: assets/anduinos-oobe:638
 msgid "Wireless Network"
 msgstr "無線ネットワーク"
 
-#: assets/anduinos-oobe:639
 msgid "Wi-Fi adapter detected."
 msgstr "Wi-Fiアダプターが検出されました。"
 
-#: assets/anduinos-oobe:640
 msgid "Open Wi-Fi Settings"
 msgstr "Wi-Fi設定を開く"
 
-#: assets/anduinos-oobe:644
 msgid "Wired and Wireless Networks"
 msgstr "有線および無線ネットワーク"
 
-#: assets/anduinos-oobe:646
 msgid "Cable connected and Wi-Fi available."
 msgstr "ケーブル接続されており、Wi-Fi が利用可能です。"
 
-#: assets/anduinos-oobe:648
 msgid "Wi-Fi is available; the network cable is disconnected."
 msgstr "Wi-Fiが利用可能です。ネットワークケーブルが外れています。"
 
-#: assets/anduinos-oobe:660
 msgid "Wi-Fi is turned off."
 msgstr "Wi-Fiがオフになっています。"
 
-#: assets/anduinos-oobe:664
 msgid "No Wi-Fi networks found."
 msgstr "Wi-Fi ネットワークが見つかりません。"
 
-#: assets/anduinos-oobe:693
 msgid "Wi-Fi unavailable: {}"
 msgstr "Wi-Fi が利用できません: {}"
 
-#: assets/anduinos-oobe:763 assets/anduinos-oobe:770
 msgid "Display Scaling"
 msgstr "ディスプレイの拡大率"
 
-#: assets/anduinos-oobe:764 assets/anduinos-oobe:795 assets/anduinos-oobe:812
 msgid "Recommendation unavailable for this display."
 msgstr "このディスプレイの推奨値はありません。"
 
-#: assets/anduinos-oobe:786
 #, python-format
 msgid "%(scale)s (Recommended)"
 msgstr "%(scale)s (推奨)"
 
-#: assets/anduinos-oobe:793
 #, python-format
 msgid "Primary display: %(display)s · Recommended: %(scale)s"
 msgstr "メインディスプレイ：%(display)s · 推奨：%(scale)s"
 
-#: assets/anduinos-oobe:796 assets/anduinos-oobe:811
 msgid "Could not change display scaling."
 msgstr "ディスプレイの拡大率を変更できませんでした。"
 
-#: assets/anduinos-oobe:891
 msgid "Define Your Visual Order"
 msgstr "視覚的な秩序を定義する"
 
-#: assets/anduinos-oobe:901
 msgid "Light and Shadow"
 msgstr "光と影"
 
-#: assets/anduinos-oobe:902
 msgid "Choose a crisp light theme, or an immersive dark experience."
 msgstr "明るいライトテーマを選ぶか、没入感のあるダークテーマを選びます。"
 
-#: assets/anduinos-oobe:917
 msgid "Light"
 msgstr "ライト"
 
-#: assets/anduinos-oobe:918
 msgid "Dark"
 msgstr "ダーク"
 
-#: assets/anduinos-oobe:946
 msgid "Workflow Layout"
 msgstr "ワークフローのレイアウト"
 
-#: assets/anduinos-oobe:947
 msgid "Prefer modern centered alignment, or classic left-docked?"
-msgstr ""
-"モダンな中央寄せ配置が好きですか？それともクラシックな左寄せドックが好きです"
-"か？"
+msgstr "モダンな中央寄せ配置が好きですか？それともクラシックな左寄せドックが好きですか？"
 
-#: assets/anduinos-oobe:981
 msgid "Taskbar Layout"
 msgstr "タスクバーのレイアウト"
 
-#: assets/anduinos-oobe:982
 msgid "Choose your workflow."
 msgstr "ワークフローを選んでください。"
 
-#: assets/anduinos-oobe:991
 msgid " Modern "
 msgstr " モダン "
 
-#: assets/anduinos-oobe:992
 msgid " Classic "
 msgstr " クラシック "
 
-#: assets/anduinos-oobe:1021
 msgid "Show Virtual Desktop Switch Button"
 msgstr "仮想デスクトップ切り替えボタンを表示する"
 
-#: assets/anduinos-oobe:1022
 msgid "Display the Activities button on the taskbar"
 msgstr "タスクバーにアクティビティボタンを表示する"
 
-#: assets/anduinos-oobe:1075
 msgid "Digital Sovereignty, Under Your Control"
 msgstr "デジタル主権、あなたの管理下で"
 
-#: assets/anduinos-oobe:1083
 msgid "We deeply value privacy. Here, you hold absolute authority."
-msgstr ""
-"私たちはプライバシーを深く重視しています。ここでは、あなたが絶対的な権限を"
-"持っています。"
+msgstr "私たちはプライバシーを深く重視しています。ここでは、あなたが絶対的な権限を持っています。"
 
-#: assets/anduinos-oobe:1093
 msgid "Network Security"
 msgstr "ネットワークセキュリティ"
 
-#: assets/anduinos-oobe:1097
 msgid "Network Firewall (UFW)"
 msgstr "ネットワークファイアウォール (UFW)"
 
-#: assets/anduinos-oobe:1153
-msgid "Location Services"
-msgstr "位置情報サービス"
-
-#: assets/anduinos-oobe:1155
-msgid ""
-"Allow apps like weather and clock to access your approximate geographic "
-"location."
-msgstr ""
-"天気や時計などのアプリが、おおよその地理的位置にアクセスすることを許可しま"
-"す。"
-
-#: assets/anduinos-oobe:1159
-msgid "Location Access"
-msgstr "位置情報のアクセス"
-
-#: assets/anduinos-oobe:1177
-msgid "Power Settings"
-msgstr "電源設定"
-
-#: assets/anduinos-oobe:1178
-msgid "Manage idle behavior to balance energy saving and convenience."
-msgstr "アイドル状態の動作を管理し、省エネと利便性のバランスを取ります。"
-
-#: assets/anduinos-oobe:1182
-msgid "Auto Sleep When Idle"
-msgstr "アイドル時に自動スリープ"
-
-#: assets/anduinos-oobe:1220
-msgid "Could not open AnduinOS Driver Center: {}"
-msgstr "AnduinOS ドライバーセンターを開けませんでした: {}"
-
-#: assets/anduinos-oobe:1248
-msgid "Configure Hardware Drivers?"
-msgstr "ハードウェアドライバーを設定しますか？"
-
-#: assets/anduinos-oobe:1258
-msgid ""
-"Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, "
-"and other hardware."
-msgstr ""
-"グラフィックカード、Xbox コントローラー、その他のハードウェアを管理するには、"
-"AnduinOS ドライバーセンターを今すぐ開いてください。"
-
-#: assets/anduinos-oobe:1281
-msgid "Open Driver Center"
-msgstr "ドライバーセンターを開く"
-
-#: assets/anduinos-oobe:1318
-msgid "Run Windows Apps, with ease"
-msgstr "Windowsアプリを簡単に実行"
-
-#: assets/anduinos-oobe:1327
-msgid ""
-"Powered by Wine and Bottles technology, running classic Windows applications "
-"is now easier than ever."
-msgstr ""
-"WineとBottles技術により、クラシックなWindowsアプリケーションを実行 がこれまで"
-"以上に容易になりました。"
-
-#: assets/anduinos-oobe:1343
-msgid "✓ Windows compatibility sandbox is already installed."
-msgstr "✓ Windows互換サンドボックスは既にインストールされています。"
-
-#: assets/anduinos-oobe:1358
-msgid "  Skip  "
-msgstr "  スキップ  "
-
-#: assets/anduinos-oobe:1363
-msgid "  Enable Windows Compatibility Sandbox  "
-msgstr "  Windows互換性サンドボックスを有効にする  "
-
-#: assets/anduinos-oobe:1375
-msgid "Configure Bottles"
-msgstr "Bottlesの設定"
-
-#: assets/anduinos-oobe:1390 assets/anduinos-oobe:2049
-msgid "Advanced Output"
-msgstr "詳細出力"
-
-#: assets/anduinos-oobe:1419
-msgid "Deploying compatibility sandbox via Flatpak…"
-msgstr "互換性サンドボックスを Flatpak 経由で展開しています…"
-
-#: assets/anduinos-oobe:1419
-msgid "This may take a few minutes."
-msgstr "これには数分かかる場合があります。"
-
-#: assets/anduinos-oobe:1454
-msgid "✓ Sandbox deployed successfully!"
-msgstr "✓ サンドボックスが正常に展開されました！"
-
-#: assets/anduinos-oobe:1454
-msgid "You can now double-click .exe files to run them."
-msgstr ".exe ファイルをダブルクリックして実行できるようになりました。"
-
-#: assets/anduinos-oobe:1463
-msgid "✗ Deployment failed."
-msgstr "✗ 展開に失敗しました。"
-
-#: assets/anduinos-oobe:1463
-msgid "You can install Bottles later from the App Store."
-msgstr "Bottles は後から App Store からインストールできます。"
-
-#: assets/anduinos-oobe:1471
-msgid "✗ Error: "
-msgstr "✗ エラー： "
-
-#: assets/anduinos-oobe:1503
-msgid "The Magic at Your Fingertips"
-msgstr "あなたの指先にある魔法"
-
-#: assets/anduinos-oobe:1511
-msgid "Skip tedious clicking. Capture inspiration with elegance."
-msgstr "退屈なクリックをスキップ。エレガントにインスピレーションをキャプチャ。"
-
-#: assets/anduinos-oobe:1534
-msgid "Screenshot"
-msgstr "スクリーンショット"
-
-#: assets/anduinos-oobe:1535
-msgid "Select, annotate, copy — all in one motion"
-msgstr "選択、注釈付け、コピー — すべてワンアクションで"
-
-#: assets/anduinos-oobe:1553
-msgid "Screen Recording"
-msgstr "画面録画"
-
-#: assets/anduinos-oobe:1554
-msgid "Seamless start, instant capture"
-msgstr "シームレスな開始、瞬時のキャプチャ"
-
-#: assets/anduinos-oobe:1572
-msgid "Open Chinese Input Method Settings"
-msgstr "中国語入力メソッドの設定を開く"
-
-#: assets/anduinos-oobe:1573
-msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
-msgstr ""
-"まず中国語（Rime）に切り替えてから、Pinyin または Shuangpin を選択してくださ"
-"い。"
-
-#: assets/anduinos-oobe:1584
-msgid "More Essential Shortcuts"
-msgstr "より多くの必須ショートカット"
-
-#: assets/anduinos-oobe:1587
-msgid "Open File Manager"
-msgstr "ファイルマネージャーを開く"
-
-#: assets/anduinos-oobe:1588
-msgid "Open Terminal"
-msgstr "ターミナルを開く"
-
-#: assets/anduinos-oobe:1589
-msgid "Task Manager"
-msgstr "タスクマネージャー"
-
-#: assets/anduinos-oobe:1590
-msgid "View Clipboard History"
-msgstr "クリップボード履歴を表示"
-
-#: assets/anduinos-oobe:1591
-msgid "Lock Screen"
-msgstr "ロック画面"
-
-#: assets/anduinos-oobe:1592
-msgid "Action Center"
-msgstr "アクションセンター"
-
-#: assets/anduinos-oobe:1593
-msgid "Notification Center"
-msgstr "通知センター"
-
-#: assets/anduinos-oobe:1594
-msgid "Toggle Network Stats Display"
-msgstr "ネットワーク統計の表示を切り替え"
-
-#: assets/anduinos-oobe:1595
-msgid "Switch Between Windows"
-msgstr "ウィンドウ間で切り替える"
-
-#: assets/anduinos-oobe:1596
-msgid "Close Current Window"
-msgstr "現在のウィンドウを閉じる"
-
-#: assets/anduinos-oobe:1597
-msgid "Snap Windows"
-msgstr "ウィンドウのスナップ"
-
-#: assets/anduinos-oobe:1598
-msgid "Switch Virtual Desktop"
-msgstr "仮想デスクトップを切り替え"
-
-#: assets/anduinos-oobe:1599
-msgid "Show Desktop"
-msgstr "デスクトップを表示"
-
-#: assets/anduinos-oobe:1600
-msgid "System Settings"
-msgstr "システム設定"
-
-#: assets/anduinos-oobe:1601
-msgid "Emoji and Characters"
-msgstr "絵文字と文字"
-
-#: assets/anduinos-oobe:1602
-msgid "Minimize Window"
-msgstr "ウィンドウを最小化"
-
-#: assets/anduinos-oobe:1620
-msgid ""
-"You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr ""
-"すべてのショートカットは、設定 → キーボードでいつでも表示・カスタマイズできま"
-"す。"
-
-#: assets/anduinos-oobe:1670
-msgid "Are you in mainland China?"
-msgstr "中国本土にお住まいですか？"
-
-#: assets/anduinos-oobe:1682
-msgid ""
-"Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining "
-"software from the global service network. (not compliant in mainland China)"
-msgstr ""
-"AIURSOFT LIMITEDが運営するグローバル版AnduinOSを引き続き使用し、グローバル"
-"サービスネットワークからソフトウェアを取得する（中国本土では非準拠）"
-
-#: assets/anduinos-oobe:1683
-msgid ""
-"Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., "
-"Ltd., obtaining software from software servers in China."
-msgstr ""
-"Suzhou Aiursoft Technology Co., Ltd.が運営する中国本土版AnduinOSを使用し、中"
-"国のソフトウェアサーバーからソフトウェアを取得する。"
-
-#: assets/anduinos-oobe:1703
-msgid ""
-"This option changes how software is obtained. The mainland China version may "
-"not provide access to some software."
-msgstr ""
-"このオプションはソフトウェアの取得方法を変更します。中国本土版では一部のソフ"
-"トウェアを取得できない場合があります。"
-
-#: assets/anduinos-oobe:1708
-msgid "Apply"
-msgstr "適用する"
-
-#: assets/anduinos-oobe:1753
-msgid "Some software sources could not be changed. You can retry or continue."
-msgstr ""
-"一部のソフトウェアソースを変更できませんでした。再試行するか、そのまま続行で"
-"きます。"
-
-#: assets/anduinos-oobe:1756
-msgid "Software sources have been changed."
-msgstr "ソフトウェアソースを変更しました。"
-
-#: assets/anduinos-oobe:1767
-msgid "Testing software sources..."
-msgstr "ソフトウェアソースをテスト中..."
-
-#: assets/anduinos-oobe:1807
-msgid "Productive From Day One"
-msgstr "初日から生産性アップ"
-
-#: assets/anduinos-oobe:1816
-msgid "Essential productivity and entertainment tools, hand-picked for you."
-msgstr "厳選された、基本的な生産性とエンターテインメントのツール。"
-
-#: assets/anduinos-oobe:1816
-msgid "Click any app to open its details in the App Store."
-msgstr "アプリをクリックすると、App Store で詳細を表示できます。"
-
-#: assets/anduinos-oobe:1828
-msgid "WeChat"
-msgstr "WeChat"
-
-#: assets/anduinos-oobe:1829
-msgid "Most popular messaging app in China"
-msgstr "中国で最も人気のあるメッセージングアプリ"
-
-#: assets/anduinos-oobe:1830
-msgid "QQ"
-msgstr "QQ"
-
-#: assets/anduinos-oobe:1831
-msgid "Tencent QQ instant messenger"
-msgstr "Tencent QQ インスタントメッセンジャー"
-
-#: assets/anduinos-oobe:1832
-msgid "WPS Office"
-msgstr "WPS Office"
-
-#: assets/anduinos-oobe:1833
-msgid "Best office suite for Chinese documents"
-msgstr "中国の文書に最適なオフィススイート"
-
-#: assets/anduinos-oobe:1838
-msgid "Google Chrome"
-msgstr "Google Chrome"
-
-#: assets/anduinos-oobe:1839
-msgid "The world's most popular web browser"
-msgstr "世界で最も人気のあるウェブブラウザ"
-
-#: assets/anduinos-oobe:1840
-msgid "Visual Studio Code"
-msgstr "Visual Studio Code"
-
-#: assets/anduinos-oobe:1841
-msgid "Code editing. Redefined."
-msgstr "コード編集。再定義される。"
-
-#: assets/anduinos-oobe:1842
-msgid "Steam"
-msgstr "Steam"
-
-#: assets/anduinos-oobe:1843
-msgid "Your portal to the gaming universe"
-msgstr "ゲームの世界へのポータル"
-
-#: assets/anduinos-oobe:1844
-msgid "Discord"
-msgstr "Discord"
-
-#: assets/anduinos-oobe:1845
-msgid "Chat, voice, and video for communities"
-msgstr "コミュニティ向けのチャット、音声、ビデオ"
-
-#: assets/anduinos-oobe:1846
-msgid "Spotify"
-msgstr "Spotify"
-
-#: assets/anduinos-oobe:1847
-msgid "Music for everyone"
-msgstr "すべての人のための音楽"
-
-#: assets/anduinos-oobe:1848
-msgid "OnlyOffice"
-msgstr "OnlyOffice"
-
-#: assets/anduinos-oobe:1849
-msgid "Best Microsoft Office-compatible suite"
-msgstr "Microsoft Officeに互換性のある最高のスイート"
-
-#: assets/anduinos-oobe:1850
-msgid "Thunderbird"
-msgstr "Thunderbird"
-
-#: assets/anduinos-oobe:1851
-msgid "Secure, fast, and easy email client"
-msgstr "安全で高速、使いやすいメールクライアント"
-
-#: assets/anduinos-oobe:1852
-msgid "Nextcloud"
-msgstr "Nextcloud"
-
-#: assets/anduinos-oobe:1853
-msgid "Sync and collaborate on your desktop or laptop"
-msgstr "デスクトップまたはノートパソコンで同期して共同作業"
-
-#: assets/anduinos-oobe:1854
-msgid "Blender"
-msgstr "Blender"
-
-#: assets/anduinos-oobe:1855
-msgid "Professional 3D creation suite"
-msgstr "プロフェッショナルな3D作成スイート"
-
-#: assets/anduinos-oobe:1856
-msgid "GNOME Boxes"
-msgstr "GNOME Boxes"
-
-#: assets/anduinos-oobe:1857
-msgid "Virtualization made simple"
-msgstr "シンプルになった仮想化"
-
-#: assets/anduinos-oobe:1858
-msgid "VLC"
-msgstr "VLC"
-
-#: assets/anduinos-oobe:1859
-msgid "The versatile media player that plays everything"
-msgstr "どんなメディアでも再生できる多機能プレイヤー"
-
-#: assets/anduinos-oobe:1860
-msgid "Krita"
-msgstr "Krita"
-
-#: assets/anduinos-oobe:1861
-msgid "Professional free and open source painting program"
-msgstr "無料かつオープンソースの専門的なペイントプログラム"
-
-#: assets/anduinos-oobe:1862
-msgid "OBS Studio"
-msgstr "OBS Studio"
-
-#: assets/anduinos-oobe:1863
-msgid "Free and open source software for video recording and live streaming"
-msgstr "動画録画とライブ配信のための無料かつオープンソースのソフトウェア"
-
-#: assets/anduinos-oobe:1926 assets/anduinos-oobe:2075
-msgid "Installed"
-msgstr "インストール済み"
-
-#: assets/anduinos-oobe:1928
-msgid "Click to open in App Store"
-msgstr "クリックしてApp Storeで開く"
-
-#: assets/anduinos-oobe:1936
-msgid "Opening…"
-msgstr "開いています…"
-
-#: assets/anduinos-oobe:1955
-msgid ""
-"Pro tip: You can explore these apps in the App Store, and continue with the "
-"system setup while they download."
-msgstr ""
-"ヒント：これらのアプリは App Store で探索できます。 ダウンロードしながらシス"
-"テムセットアップを続行してください。"
-
-#: assets/anduinos-oobe:1965
-msgid "  Browse Store  "
-msgstr "  ストアを閲覧する  "
-
-#: assets/anduinos-oobe:1995
-msgid "Control Your Computer with Natural Language"
-msgstr "自然言語でコンピュータをコントロール"
-
-#: assets/anduinos-oobe:2001
-msgid ""
-"Optional AI tools for your projects. Sign-in or an API key may be required; "
-"provider charges may apply."
-msgstr ""
-"プロジェクトで使えるオプションの AI ツールです。サインインまたは API キーが必"
-"要な場合があります。また、プロバイダーの利用料金が発生する場合があります。"
-
-#: assets/anduinos-oobe:2027
-msgid ""
-"Independently provided third-party tools. Trademarks belong to their owners; "
-"no affiliation or endorsement."
-msgstr ""
-"第三者ツールとして独立して提供されています。商標はそれぞれの権利者に帰属し、"
-"提携や推奨の関係はありません。"
-
-#: assets/anduinos-oobe:2073 assets/anduinos-oobe:2104
-msgid "Installation failed. Click the agent to retry."
-msgstr ""
-"インストールに失敗しました。エージェントをクリックして再試行してください。"
-
-#: assets/anduinos-oobe:2075
-msgid "Not installed"
-msgstr "未インストール"
-
-#: assets/anduinos-oobe:2102
-msgid "Installed. Click the agent to open it in a new window."
-msgstr ""
-"インストールしました。エージェントをクリックすると新しいウィンドウで開きま"
-"す。"
-
-#: assets/anduinos-oobe:2105
-msgid "Installer exit status: {}"
-msgstr "インストーラーの終了ステータス: {}"
-
-#: assets/anduinos-oobe:2107
-msgid "The installer finished, but the executable could not be found."
-msgstr "インストーラーは完了しましたが、実行ファイルが見つかりませんでした。"
-
-#: assets/anduinos-oobe:2112
-msgid "Installing {}…"
-msgstr "{} をインストールしています…"
-
-#: assets/anduinos-oobe:2133
-msgid "Opening {}…"
-msgstr "{} を開いています…"
-
-#: assets/anduinos-oobe:2135
-msgid "Could not open {}."
-msgstr "{} を開けませんでした。"
-
-#: assets/anduinos-oobe:2140
-msgid ""
-"Installation downloads and runs third-party software with your account "
-"permissions. It may change your user environment. Coding agents can read and "
-"modify files, run commands, and send project data to their provider. Only "
-"use them in projects you trust. Continue?"
-msgstr ""
-"インストールでは、お使いのアカウントの権限を使ってサードパーティ製ソフトウェ"
-"アをダウンロードし、実行します。ユーザー環境が変更される場合があります。コー"
-"ディングエージェントは、ファイルの読み取りや変更、コマンドの実行、プロジェク"
-"トデータの提供元への送信を行うことができます。信頼できるプロジェクトでのみ使"
-"用してください。続行しますか？"
-
-#: assets/anduinos-oobe:2147
-msgid "Install {}?"
-msgstr "{} をインストールしますか？"
-
-#: assets/anduinos-oobe:2152
-msgid ""
-"Read the terms of service and privacy policy before use. Fees are determined "
-"by the provider."
-msgstr ""
-"ご利用前に利用規約およびプライバシーポリシーをお読みください。費用はプロバイ"
-"ダーの定めにより決定されます。"
-
-#: assets/anduinos-oobe:2161
-msgid "Terms of Service"
-msgstr "利用規約"
-
-#: assets/anduinos-oobe:2162
-msgid "Privacy Policy"
-msgstr "プライバシーポリシー"
-
-#: assets/anduinos-oobe:2165
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: assets/anduinos-oobe:2166
-msgid "Install"
-msgstr "インストール"
-
-#: assets/anduinos-oobe:2217
-msgid "Recommended"
-msgstr "おすすめ"
-
-#: assets/anduinos-oobe:2264
-msgid "Your Data. Your Rules. Period."
-msgstr "あなたのデータ。あなたのルール。それだけ。"
-
-#: assets/anduinos-oobe:2273
-msgid ""
-"AnduinOS does not send usage statistics or diagnostic reports to any "
-"organization by default."
-msgstr ""
-"AnduinOS は既定で、いかなる組織にも使用統計や診断レポートを送信しません。"
-
-#: assets/anduinos-oobe:2273
-msgid "We do not collect your usage habits."
-msgstr "利用習慣を収集することはありません。"
-
-#: assets/anduinos-oobe:2274
-msgid "We do not upload your search history."
-msgstr "検索履歴をアップロードすることはありません。"
-
-#: assets/anduinos-oobe:2274
-msgid "There are no pervasive advertisements."
-msgstr "広範囲にわたる広告はありません。"
-
-#: assets/anduinos-oobe:2285
-msgid ""
-"In an era ruled by algorithms and surveillance, this is our firmest "
-"commitment to you."
-msgstr ""
-"アルゴリズムと監視が支配する時代において、 これが私たちからの最も確固たる約束"
-"です。"
-
-#: assets/anduinos-oobe:2296
-msgid ""
-"✓ Zero telemetry — the operating system itself never reports your activity"
-msgstr ""
-"✓ テレメトリなし — オペレーティングシステム自体があなたの操作を報告することは"
-"決してありません"
-
-#: assets/anduinos-oobe:2297
-msgid ""
-"✓ No mandatory internet connection — the operating system does not contact "
-"AIURSOFT servers except for updates"
-msgstr ""
-"✓ インターネット接続の強制なし — オペレーティングシステムは更新以外で "
-"AIURSOFT のサーバーにアクセスしません"
-
-#: assets/anduinos-oobe:2298
-msgid "✓ No ads in your operating system"
-msgstr "✓ OSに広告なし"
-
-#: assets/anduinos-oobe:2299
-msgid "✓ Full root access — you truly own your machine"
-msgstr "✓ 完全なrootアクセス — あなたは自分のマシンを本当に所有しています"
-
-#: assets/anduinos-oobe:2300
-msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
-msgstr "✓ リモートログイン用サーバーはデフォルトで無効 — 必要なときにすぐ使える UFW ファイアウォールを内蔵"
-
-#: assets/anduinos-oobe:2301
-msgid "✓ Open source — the code is yours to inspect and modify"
-msgstr "✓ オープンソース — コードはあなたが検査し、修正できるもの"
-
-#: assets/anduinos-oobe:2350
-msgid "Welcome to the AnduinOS Community"
-msgstr "AnduinOSコミュニティへようこそ"
-
-#: assets/anduinos-oobe:2359
-msgid ""
-"Whether you're a Windows refugee seeking shelter, or a hardcore geek "
-"developer — you'll find your tribe here."
-msgstr ""
-"Windowsから避難してきた方でも、 あるいはハードコアなゲーマー開発者であって"
-"も、ここであなたの仲間を見つけることができます。"
-
-#: assets/anduinos-oobe:2360
-msgid "Found a bug? Want a feature? Tell us anytime."
-msgstr "バグを見つけましたか？新機能をご希望ですか？いつでもお知らせください。"
-
-#: assets/anduinos-oobe:2373
-msgid "Official Documentation"
-msgstr "公式ドキュメント"
-
-#: assets/anduinos-oobe:2374
-msgid "Comprehensive guides and troubleshooting — covers everything you need"
-msgstr "包括的なガイドとトラブルシューティング — 必要なものをすべてカバー"
-
-#: assets/anduinos-oobe:2376
-msgid "Community Forums"
-msgstr "コミュニティフォーラム"
-
-#: assets/anduinos-oobe:2377
-msgid "Discuss with other AnduinOS users and developers"
-msgstr "他のAnduinOSユーザーや開発者と議論する"
-
-#: assets/anduinos-oobe:2379
-msgid "Discord Server"
-msgstr "Discordサーバー"
-
-#: assets/anduinos-oobe:2380
-msgid "Join our official Discord server for real-time chat and support"
-msgstr ""
-"リアルタイムのチャットとサポートのために公式Discordサーバーに参加しましょう"
-
-#: assets/anduinos-oobe:2382
-msgid "Report an Issue"
-msgstr "問題を報告する"
-
-#: assets/anduinos-oobe:2383
-msgid "Found a bug or have a feature request? Let us know!"
-msgstr ""
-"バグを見つけましたか？新機能のリクエストがありますか？お知らせください！"
-
-#: assets/anduinos-oobe:2388
-msgid "Buy AnduinOS 2 Pro"
-msgstr "AnduinOS 2 Pro を購入"
-
-#: assets/anduinos-oobe:2389
-msgid ""
-"Unlock full-disk encryption, independent recovery environment, and Pro "
-"features"
-msgstr "フルディスク暗号化、独立リカバリ環境、Pro 専属機能を解放"
-
-#: assets/anduinos-oobe:2396
-msgid "Source Code"
-msgstr "ソースコード"
-
-#: assets/anduinos-oobe:2397
-msgid "AnduinOS is open-source. Explore the code and contribute!"
-msgstr "AnduinOSはオープンソースです。コードを探索し、貢献しましょう！"
-
-#: assets/anduinos-oobe:2419
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOSはUbuntuのすべてのエコシステムと互換性があります。"
-
-#: assets/anduinos-oobe:2421
-msgid "You can rely on Ubuntu's vast documentation and expertise."
-msgstr "Ubuntuの豊富なドキュメントと専門知識に頼ることができます。"
-
-#: assets/anduinos-oobe:2489
-msgid "All Set."
-msgstr "すべて準備完了。"
-
-#: assets/anduinos-oobe:2503
-msgid "Rate AnduinOS"
-msgstr "AnduinOS を評価"
-
-#: assets/anduinos-oobe:2508
-msgid "Record is anonymous"
-msgstr "記録は匿名です"
-
-#: assets/anduinos-oobe:2543
-msgid "How we can improve"
-msgstr "改善点をお聞かせください"
-
-#: assets/anduinos-oobe:2550
-msgid "Submit"
-msgstr "送信"
-
-#: assets/anduinos-oobe:2597
-msgid "Thank you for your feedback!"
-msgstr "フィードバックありがとうございます！"
-
-#: assets/anduinos-oobe:2611
-msgid "Submission limit reached. Please try again later."
-msgstr "送信制限に達しました。後でもう一度お試しください。"
-
-#: assets/anduinos-oobe:2613
-msgid "Failed to submit rating."
-msgstr "評価の送信に失敗しました。"
-
-#: assets/anduinos-oobe:2624
-msgid "Network error. Unable to submit rating."
-msgstr "ネットワークエラー。評価を送信できませんでした。"
-
-#: assets/anduinos-oobe:2642
-msgid "Submitting..."
-msgstr "送信中..."
-
-#: assets/anduinos-oobe:2686
-msgid "  Start Your AnduinOS Journey  "
-msgstr "  AnduinOSの旅を開始する  "
-
-#: assets/anduinos-oobe:2711
-msgid "Welcome & Network"
-msgstr "ようこそとネットワーク"
-
-#: assets/anduinos-oobe:2712
-msgid "Appearance & System"
-msgstr "外観とシステム"
-
-#: assets/anduinos-oobe:2713
-msgid "Drivers & Compatibility"
-msgstr "ドライバーと互換性"
-
-#: assets/anduinos-oobe:2714
-msgid "Productivity & Tools"
-msgstr "生産性とツール"
-
-#: assets/anduinos-oobe:2715
-msgid "Privacy & Community"
-msgstr "プライバシーとコミュニティ"
-
-#: assets/anduinos-oobe:2716
-msgid "All Set"
-msgstr "準備完了"
-
-#: assets/anduinos-oobe:2717
-msgid "Current step"
-msgstr "現在のステップ"
-
-#: assets/anduinos-oobe:2718
-msgid "Completed"
-msgstr "完了"
-
-#: assets/anduinos-oobe:2719
-msgid "Up next"
-msgstr "次のステップ"
-
-#: assets/anduinos-oobe:2735
-msgid "AnduinOS 2 Pro Setup"
-msgstr "AnduinOS 2 Pro セットアップ"
-
-#: assets/anduinos-oobe:2735 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:1
-msgid "AnduinOS Setup"
-msgstr "AnduinOSセットアップ"
-
-#: assets/anduinos-oobe:2739
-msgid "AnduinOS 2 Pro Welcome Center"
-msgstr "AnduinOS 2 Pro ウェルカムセンター"
-
-#: assets/anduinos-oobe:2741
-msgid "AnduinOS Welcome Center"
-msgstr "AnduinOSウェルカムセンター"
-
-#: assets/anduinos-oobe:2772
-msgid "Toggle navigation sidebar"
-msgstr "ナビゲーションサイドバーを切り替え"
-
-#: assets/anduinos-oobe:2825
-msgid "Back"
-msgstr "戻る"
-
-#: assets/anduinos-oobe:2832 assets/anduinos-oobe:2988
-msgid "Next"
-msgstr "次へ"
-
-#: assets/anduinos-oobe:2986
-msgid "Finish"
-msgstr "完了"
-
-#: assets/anduinos-oobe:3050
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"このオプションを使うと、支払いをスキップして AnduinOS の有料機能をそのまま利"
-"用でき、これは完全に合法です。AnduinOS 自身も GPL ライセンスを尊重していま"
-"す。生活が厳しい場合や、この機能が緊急に必要な場合は、このままご利用いただけ"
-"ます。ただし、これにより開発チームは開発への対価を得られなくなります。そのた"
-"め、将来状況が良くなりましたら、ぜひ戻って Pro ライセンス（https://"
-"www.anduinos.com/pro）をご購入ください。本システムをお選びいただき心より感謝"
-"いたします。"
-
-#: assets/anduinos-oobe:3093 /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:2
-msgid "AnduinOS Welcome"
-msgstr "AnduinOS ウェルカム"
-
-#: assets/anduinos-oobe:3095
-msgid "AnduinOS Team"
-msgstr "AnduinOS チーム"
-
-#: assets/agents.py:117
-msgid ""
-"If a compatible Node.js and npm are missing, this also installs nvm and the "
-"latest Node.js release for your user account."
-msgstr ""
-"互換性のある Node.js と npm が見つからない場合は、nvm と最新の Node.js をユー"
-"ザーアカウントにインストールします。"
-
-#: assets/agents.py:119
-msgid ""
-"This installs the OpenCode client. GLM is a separate model service from Z.AI."
-msgstr ""
-"これによりOpenCodeクライアントをインストールします。GLMはZ.AIの独立したモデル"
-"サービスです。"
-
-#: assets/agents.py:121
-msgid "Your chosen model provider also has its own terms and privacy policy."
-msgstr ""
-"選択したモデルプロバイダーにも、独自の利用規約およびプライバシーポリシーがあ"
-"ります。"
-
-#: assets/agents.py:140
-msgid "A coding agent with a local web interface."
-msgstr "ローカル Web インターフェースを備えたコーディングエージェント。"
-
-#: assets/agents.py:153
-msgid "A terminal coding assistant from Qwen."
-msgstr "Qwen のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:157
-msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
-msgstr ""
-"OpenCode で GLM を使用できます。モデルの設定時に Z.AI を選択してください。"
-
-#: assets/agents.py:159
-msgid "A terminal coding assistant from Kimi."
-msgstr "Kimi のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:161
-msgid "A terminal coding assistant from MiniMax."
-msgstr "MiniMax のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:164
-msgid "A terminal coding assistant from Tencent."
-msgstr "Tencent製のターミナルコーディングアシスタント。"
-
-#: assets/agents.py:169
-msgid "An open source coding agent for your terminal."
-msgstr "ターミナル向けのオープンソースコーディングエージェントです。"
-
-#: assets/agents.py:171
-msgid "A terminal coding assistant from Anthropic."
-msgstr "Anthropic のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:173
-msgid "A terminal coding assistant from OpenAI."
-msgstr "OpenAI のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:175
-msgid "Bring GitHub Copilot to your terminal."
-msgstr "GitHub Copilot をターミナルで使いましょう。"
-
-#: assets/agents.py:177
-msgid "A terminal coding assistant from Google."
-msgstr "Google のターミナル向けコーディングアシスタントです。"
-
-#: assets/agents.py:179
-msgid "A terminal coding assistant from xAI."
-msgstr "xAI製のターミナルコーディングアシスタント。"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:3
-msgid "Complete your AnduinOS setup"
-msgstr "AnduinOSのセットアップを完了してください"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:4
-msgid "Explore and configure your AnduinOS system"
-msgstr "AnduinOS システムを探索して設定する"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:5
-msgid "Welcome Center"
-msgstr "ウェルカムセンター"
-
-#: /home/anduin/.cache/tmp/tmpr9kwv_6q/metadata.py:6
-msgid "welcome;oobe;setup;tutorial;first-run;"
-msgstr "ようこそ;OOBE;セットアップ;チュートリアル;初回起動;"
-
-#: assets/anduinos-oobe:1835
-msgid "Retry"
-msgstr "再試行"
-
-#: assets/anduinos-oobe:2045
-msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
-msgstr "アプリ一覧の取得に失敗しました。ネットワーク接続を確認するか、コントロールパネルで Flathub ミラーを切り替えてください。"
-
-#: assets/anduinos-oobe:2070
-msgid "Fetching app list…"
-msgstr "アプリ一覧を取得しています…"
-
-#: assets/anduinos-oobe:1145
 msgid "Why is the firewall off by default?"
 msgstr "なぜファイアウォールはデフォルトでオフなのですか？"
 
-#: assets/anduinos-oobe:1146
 msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
 msgstr "Ubuntu と同様に、AnduinOS では SSH やファイルサーバーなどのリモートログイン・公開サーバー機能はデフォルトで有効になっていません。標準で動作するのはプリンターやローカル機器を検出するためのローカルネットワーク探索（mDNS など）のみであるため、ファイアウォールをオフにしておくことで LAN 印刷や機器検出への干渉を避けています。信頼できない公衆 Wi-Fi に接続する場合やネットワークサービスを公開する場合は、いつでも有効にできます。"
+
+msgid "Location Services"
+msgstr "位置情報サービス"
+
+msgid "Allow apps like weather and clock to access your approximate geographic location."
+msgstr "天気や時計などのアプリが、おおよその地理的位置にアクセスすることを許可します。"
+
+msgid "Location Access"
+msgstr "位置情報のアクセス"
+
+msgid "Power Settings"
+msgstr "電源設定"
+
+msgid "Manage idle behavior to balance energy saving and convenience."
+msgstr "アイドル状態の動作を管理し、省エネと利便性のバランスを取ります。"
+
+msgid "Auto Sleep When Idle"
+msgstr "アイドル時に自動スリープ"
+
+msgid "Could not open AnduinOS Driver Center: {}"
+msgstr "AnduinOS ドライバーセンターを開けませんでした: {}"
+
+msgid "Configure Hardware Drivers?"
+msgstr "ハードウェアドライバーを設定しますか？"
+
+msgid "Open AnduinOS Driver Center now to manage graphics cards, Xbox controllers, and other hardware."
+msgstr "グラフィックカード、Xbox コントローラー、その他のハードウェアを管理するには、AnduinOS ドライバーセンターを今すぐ開いてください。"
+
+msgid "Open Driver Center"
+msgstr "ドライバーセンターを開く"
+
+msgid "Run Windows Apps, with ease"
+msgstr "Windowsアプリを簡単に実行"
+
+msgid "Powered by Wine and Bottles technology, running classic Windows applications is now easier than ever."
+msgstr "WineとBottles技術により、クラシックなWindowsアプリケーションを実行 がこれまで以上に容易になりました。"
+
+msgid "✓ Windows compatibility sandbox is already installed."
+msgstr "✓ Windows互換サンドボックスは既にインストールされています。"
+
+msgid "  Skip  "
+msgstr "  スキップ  "
+
+msgid "  Enable Windows Compatibility Sandbox  "
+msgstr "  Windows互換性サンドボックスを有効にする  "
+
+msgid "Configure Bottles"
+msgstr "Bottlesの設定"
+
+msgid "Advanced Output"
+msgstr "詳細出力"
+
+msgid "Deploying compatibility sandbox via Flatpak…"
+msgstr "互換性サンドボックスを Flatpak 経由で展開しています…"
+
+msgid "This may take a few minutes."
+msgstr "これには数分かかる場合があります。"
+
+msgid "✓ Sandbox deployed successfully!"
+msgstr "✓ サンドボックスが正常に展開されました！"
+
+msgid "You can now double-click .exe files to run them."
+msgstr ".exe ファイルをダブルクリックして実行できるようになりました。"
+
+msgid "✗ Deployment failed."
+msgstr "✗ 展開に失敗しました。"
+
+msgid "You can install Bottles later from the App Store."
+msgstr "Bottles は後から App Store からインストールできます。"
+
+msgid "✗ Error: "
+msgstr "✗ エラー： "
+
+msgid "The Magic at Your Fingertips"
+msgstr "あなたの指先にある魔法"
+
+msgid "Skip tedious clicking. Capture inspiration with elegance."
+msgstr "退屈なクリックをスキップ。エレガントにインスピレーションをキャプチャ。"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Select, annotate, copy — all in one motion"
+msgstr "選択、注釈付け、コピー — すべてワンアクションで"
+
+msgid "Screen Recording"
+msgstr "画面録画"
+
+msgid "Seamless start, instant capture"
+msgstr "シームレスな開始、瞬時のキャプチャ"
+
+msgid "Open Chinese Input Method Settings"
+msgstr "中国語入力メソッドの設定を開く"
+
+msgid "Switch to Chinese (Rime) first to choose Pinyin or Shuangpin."
+msgstr "まず中国語（Rime）に切り替えてから、Pinyin または Shuangpin を選択してください。"
+
+msgid "More Essential Shortcuts"
+msgstr "より多くの必須ショートカット"
+
+msgid "Open File Manager"
+msgstr "ファイルマネージャーを開く"
+
+msgid "Open Terminal"
+msgstr "ターミナルを開く"
+
+msgid "Task Manager"
+msgstr "タスクマネージャー"
+
+msgid "View Clipboard History"
+msgstr "クリップボード履歴を表示"
+
+msgid "Lock Screen"
+msgstr "ロック画面"
+
+msgid "Action Center"
+msgstr "アクションセンター"
+
+msgid "Notification Center"
+msgstr "通知センター"
+
+msgid "Toggle Network Stats Display"
+msgstr "ネットワーク統計の表示を切り替え"
+
+msgid "Switch Between Windows"
+msgstr "ウィンドウ間で切り替える"
+
+msgid "Close Current Window"
+msgstr "現在のウィンドウを閉じる"
+
+msgid "Snap Windows"
+msgstr "ウィンドウのスナップ"
+
+msgid "Switch Virtual Desktop"
+msgstr "仮想デスクトップを切り替え"
+
+msgid "Show Desktop"
+msgstr "デスクトップを表示"
+
+msgid "System Settings"
+msgstr "システム設定"
+
+msgid "Emoji and Characters"
+msgstr "絵文字と文字"
+
+msgid "Minimize Window"
+msgstr "ウィンドウを最小化"
+
+msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
+msgstr "すべてのショートカットは、設定 → キーボードでいつでも表示・カスタマイズできます。"
+
+msgid "Are you in mainland China?"
+msgstr "中国本土にお住まいですか？"
+
+msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
+msgstr "AIURSOFT LIMITEDが運営するグローバル版AnduinOSを引き続き使用し、グローバルサービスネットワークからソフトウェアを取得する（中国本土では非準拠）"
+
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
+msgstr "Suzhou Aiursoft Technology Co., Ltd.が運営する中国本土版AnduinOSを使用し、中国のソフトウェアサーバーからソフトウェアを取得する。"
+
+msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
+msgstr "このオプションはソフトウェアの取得方法を変更します。中国本土版では一部のソフトウェアを取得できない場合があります。"
+
+msgid "Apply"
+msgstr "適用する"
+
+msgid "Some software sources could not be changed. You can retry or continue."
+msgstr "一部のソフトウェアソースを変更できませんでした。再試行するか、そのまま続行できます。"
+
+msgid "Software sources have been changed."
+msgstr "ソフトウェアソースを変更しました。"
+
+msgid "Testing software sources..."
+msgstr "ソフトウェアソースをテスト中..."
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Productive From Day One"
+msgstr "初日から生産性アップ"
+
+msgid "Essential productivity and entertainment tools, hand-picked for you."
+msgstr "厳選された、基本的な生産性とエンターテインメントのツール。"
+
+msgid "Click any app to open its details in the App Store."
+msgstr "アプリをクリックすると、App Store で詳細を表示できます。"
+
+msgid "WeChat"
+msgstr "WeChat"
+
+msgid "Most popular messaging app in China"
+msgstr "中国で最も人気のあるメッセージングアプリ"
+
+msgid "QQ"
+msgstr "QQ"
+
+msgid "Tencent QQ instant messenger"
+msgstr "Tencent QQ インスタントメッセンジャー"
+
+msgid "WPS Office"
+msgstr "WPS Office"
+
+msgid "Best office suite for Chinese documents"
+msgstr "中国の文書に最適なオフィススイート"
+
+msgid "Google Chrome"
+msgstr "Google Chrome"
+
+msgid "The world's most popular web browser"
+msgstr "世界で最も人気のあるウェブブラウザ"
+
+msgid "Visual Studio Code"
+msgstr "Visual Studio Code"
+
+msgid "Code editing. Redefined."
+msgstr "コード編集。再定義される。"
+
+msgid "Steam"
+msgstr "Steam"
+
+msgid "Your portal to the gaming universe"
+msgstr "ゲームの世界へのポータル"
+
+msgid "Discord"
+msgstr "Discord"
+
+msgid "Chat, voice, and video for communities"
+msgstr "コミュニティ向けのチャット、音声、ビデオ"
+
+msgid "Spotify"
+msgstr "Spotify"
+
+msgid "Music for everyone"
+msgstr "すべての人のための音楽"
+
+msgid "OnlyOffice"
+msgstr "OnlyOffice"
+
+msgid "Best Microsoft Office-compatible suite"
+msgstr "Microsoft Officeに互換性のある最高のスイート"
+
+msgid "Thunderbird"
+msgstr "Thunderbird"
+
+msgid "Secure, fast, and easy email client"
+msgstr "安全で高速、使いやすいメールクライアント"
+
+msgid "Nextcloud"
+msgstr "Nextcloud"
+
+msgid "Sync and collaborate on your desktop or laptop"
+msgstr "デスクトップまたはノートパソコンで同期して共同作業"
+
+msgid "Blender"
+msgstr "Blender"
+
+msgid "Professional 3D creation suite"
+msgstr "プロフェッショナルな3D作成スイート"
+
+msgid "GNOME Boxes"
+msgstr "GNOME Boxes"
+
+msgid "Virtualization made simple"
+msgstr "シンプルになった仮想化"
+
+msgid "VLC"
+msgstr "VLC"
+
+msgid "The versatile media player that plays everything"
+msgstr "どんなメディアでも再生できる多機能プレイヤー"
+
+msgid "Krita"
+msgstr "Krita"
+
+msgid "Professional free and open source painting program"
+msgstr "無料かつオープンソースの専門的なペイントプログラム"
+
+msgid "OBS Studio"
+msgstr "OBS Studio"
+
+msgid "Free and open source software for video recording and live streaming"
+msgstr "動画録画とライブ配信のための無料かつオープンソースのソフトウェア"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Click to open in App Store"
+msgstr "クリックしてApp Storeで開く"
+
+msgid "Opening…"
+msgstr "開いています…"
+
+msgid "Pro tip: You can explore these apps in the App Store, and continue with the system setup while they download."
+msgstr "ヒント：これらのアプリは App Store で探索できます。 ダウンロードしながらシステムセットアップを続行してください。"
+
+msgid "  Browse Store  "
+msgstr "  ストアを閲覧する  "
+
+msgid "Failed to fetch app list. Check your connection or switch Flathub mirror in Control Panel."
+msgstr "アプリ一覧の取得に失敗しました。ネットワーク接続を確認するか、コントロールパネルで Flathub ミラーを切り替えてください。"
+
+msgid "Fetching app list…"
+msgstr "アプリ一覧を取得しています…"
+
+msgid "Control Your Computer with Natural Language"
+msgstr "自然言語でコンピュータをコントロール"
+
+msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
+msgstr "プロジェクトで使えるオプションの AI ツールです。サインインまたは API キーが必要な場合があります。また、プロバイダーの利用料金が発生する場合があります。"
+
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
+msgstr "第三者ツールとして独立して提供されています。商標はそれぞれの権利者に帰属し、提携や推奨の関係はありません。"
+
+msgid "Installation failed. Click the agent to retry."
+msgstr "インストールに失敗しました。エージェントをクリックして再試行してください。"
+
+msgid "Not installed"
+msgstr "未インストール"
+
+msgid "Installed. Click the agent to open it in a new window."
+msgstr "インストールしました。エージェントをクリックすると新しいウィンドウで開きます。"
+
+msgid "Installer exit status: {}"
+msgstr "インストーラーの終了ステータス: {}"
+
+msgid "The installer finished, but the executable could not be found."
+msgstr "インストーラーは完了しましたが、実行ファイルが見つかりませんでした。"
+
+msgid "Installing {}…"
+msgstr "{} をインストールしています…"
+
+msgid "Opening {}…"
+msgstr "{} を開いています…"
+
+msgid "Could not open {}."
+msgstr "{} を開けませんでした。"
+
+msgid "Installation downloads and runs third-party software with your account permissions. It may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Only use them in projects you trust. Continue?"
+msgstr "インストールでは、お使いのアカウントの権限を使ってサードパーティ製ソフトウェアをダウンロードし、実行します。ユーザー環境が変更される場合があります。コーディングエージェントは、ファイルの読み取りや変更、コマンドの実行、プロジェクトデータの提供元への送信を行うことができます。信頼できるプロジェクトでのみ使用してください。続行しますか？"
+
+msgid "Install {}?"
+msgstr "{} をインストールしますか？"
+
+msgid "Read the terms of service and privacy policy before use. Fees are determined by the provider."
+msgstr "ご利用前に利用規約およびプライバシーポリシーをお読みください。費用はプロバイダーの定めにより決定されます。"
+
+msgid "Terms of Service"
+msgstr "利用規約"
+
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Recommended"
+msgstr "おすすめ"
+
+msgid "Your Data. Your Rules. Period."
+msgstr "あなたのデータ。あなたのルール。それだけ。"
+
+msgid "AnduinOS does not send usage statistics or diagnostic reports to any organization by default."
+msgstr "AnduinOS は既定で、いかなる組織にも使用統計や診断レポートを送信しません。"
+
+msgid "We do not collect your usage habits."
+msgstr "利用習慣を収集することはありません。"
+
+msgid "We do not upload your search history."
+msgstr "検索履歴をアップロードすることはありません。"
+
+msgid "There are no pervasive advertisements."
+msgstr "広範囲にわたる広告はありません。"
+
+msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
+msgstr "アルゴリズムと監視が支配する時代において、 これが私たちからの最も確固たる約束です。"
+
+msgid "✓ Zero telemetry — the operating system itself never reports your activity"
+msgstr "✓ テレメトリなし — オペレーティングシステム自体があなたの操作を報告することは決してありません"
+
+msgid "✓ No mandatory internet connection — works offline by default"
+msgstr "✓ インターネット接続は必須ではありません — 標準でオフライン動作"
+
+msgid "When does AnduinOS contact AIURSOFT?"
+msgstr "AnduinOS が AIURSOFT サーバーに接続するのはいつですか？"
+
+msgid "Only for software updates, optional feedback you choose to submit, or voluntary AnduinOS 2 Pro activation. No background telemetry is sent."
+msgstr "ソフトウェア更新、ユーザーが任意で送信するフィードバック、または任意の AnduinOS 2 Pro ライセンス認証時のみ接続します。バックグラウンドテレメトリは一切送信されません。"
+
+msgid "✓ No ads in your operating system"
+msgstr "✓ OSに広告なし"
+
+msgid "✓ Full root access — you truly own your machine"
+msgstr "✓ 完全なrootアクセス — あなたは自分のマシンを本当に所有しています"
+
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ リモートログイン用サーバーはデフォルトで無効 — 必要なときにすぐ使える UFW ファイアウォールを内蔵"
+
+msgid "✓ Open source — the code is yours to inspect and modify"
+msgstr "✓ オープンソース — コードはあなたが検査し、修正できるもの"
+
+msgid "Welcome to the AnduinOS Community"
+msgstr "AnduinOSコミュニティへようこそ"
+
+msgid "Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here."
+msgstr "Windowsから避難してきた方でも、 あるいはハードコアなゲーマー開発者であっても、ここであなたの仲間を見つけることができます。"
+
+msgid "Found a bug? Want a feature? Tell us anytime."
+msgstr "バグを見つけましたか？新機能をご希望ですか？いつでもお知らせください。"
+
+msgid "Official Documentation"
+msgstr "公式ドキュメント"
+
+msgid "Comprehensive guides and troubleshooting — covers everything you need"
+msgstr "包括的なガイドとトラブルシューティング — 必要なものをすべてカバー"
+
+msgid "Community Forums"
+msgstr "コミュニティフォーラム"
+
+msgid "Discuss with other AnduinOS users and developers"
+msgstr "他のAnduinOSユーザーや開発者と議論する"
+
+msgid "Discord Server"
+msgstr "Discordサーバー"
+
+msgid "Join our official Discord server for real-time chat and support"
+msgstr "リアルタイムのチャットとサポートのために公式Discordサーバーに参加しましょう"
+
+msgid "Report an Issue"
+msgstr "問題を報告する"
+
+msgid "Found a bug or have a feature request? Let us know!"
+msgstr "バグを見つけましたか？新機能のリクエストがありますか？お知らせください！"
+
+msgid "Buy AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro を購入"
+
+msgid "Unlock full-disk encryption, independent recovery environment, and Pro features"
+msgstr "フルディスク暗号化、独立リカバリ環境、Pro 専属機能を解放"
+
+msgid "Source Code"
+msgstr "ソースコード"
+
+msgid "AnduinOS is open-source. Explore the code and contribute!"
+msgstr "AnduinOSはオープンソースです。コードを探索し、貢献しましょう！"
+
+msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
+msgstr "💡 AnduinOSはUbuntuのすべてのエコシステムと互換性があります。"
+
+msgid "You can rely on Ubuntu's vast documentation and expertise."
+msgstr "Ubuntuの豊富なドキュメントと専門知識に頼ることができます。"
+
+msgid "All Set."
+msgstr "すべて準備完了。"
+
+msgid "Rate AnduinOS"
+msgstr "AnduinOS を評価"
+
+msgid "Optional · Anonymous rating"
+msgstr "任意 · 匿名評価"
+
+msgid "What gets sent when you submit?"
+msgstr "送信される内容"
+
+msgid "Your star rating, optional comment, and whether you run Pro are sent to www.anduinos.com. No account, device ID, or IP is stored with your rating (standard rate limiting and website access logs apply)."
+msgstr "星評価、任意のコメント、Pro 版かどうかの情報のみが www.anduinos.com に送信されます。評価記録にアカウント・端末 ID・IP アドレスは保存されません（標準のレート制限と Web アクセスログが適用されます）。"
+
+msgid "How we can improve"
+msgstr "改善点をお聞かせください"
+
+msgid "Submit"
+msgstr "送信"
+
+msgid "Thank you for your feedback!"
+msgstr "フィードバックありがとうございます！"
+
+msgid "Submission limit reached. Please try again later."
+msgstr "送信制限に達しました。後でもう一度お試しください。"
+
+msgid "Failed to submit rating."
+msgstr "評価の送信に失敗しました。"
+
+msgid "Network error. Unable to submit rating."
+msgstr "ネットワークエラー。評価を送信できませんでした。"
+
+msgid "Submitting..."
+msgstr "送信中..."
+
+msgid "  Start Your AnduinOS Journey  "
+msgstr "  AnduinOSの旅を開始する  "
+
+msgid "Welcome & Network"
+msgstr "ようこそとネットワーク"
+
+msgid "Appearance & System"
+msgstr "外観とシステム"
+
+msgid "Drivers & Compatibility"
+msgstr "ドライバーと互換性"
+
+msgid "Productivity & Tools"
+msgstr "生産性とツール"
+
+msgid "Privacy & Community"
+msgstr "プライバシーとコミュニティ"
+
+msgid "All Set"
+msgstr "準備完了"
+
+msgid "Current step"
+msgstr "現在のステップ"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "Up next"
+msgstr "次のステップ"
+
+msgid "AnduinOS 2 Pro Setup"
+msgstr "AnduinOS 2 Pro セットアップ"
+
+msgid "AnduinOS Setup"
+msgstr "AnduinOSセットアップ"
+
+msgid "AnduinOS 2 Pro Welcome Center"
+msgstr "AnduinOS 2 Pro ウェルカムセンター"
+
+msgid "AnduinOS Welcome Center"
+msgstr "AnduinOSウェルカムセンター"
+
+msgid "Toggle navigation sidebar"
+msgstr "ナビゲーションサイドバーを切り替え"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Finish"
+msgstr "完了"
+
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "このオプションを使うと、支払いをスキップして AnduinOS の有料機能をそのまま利用でき、これは完全に合法です。AnduinOS 自身も GPL ライセンスを尊重しています。生活が厳しい場合や、この機能が緊急に必要な場合は、このままご利用いただけます。ただし、これにより開発チームは開発への対価を得られなくなります。そのため、将来状況が良くなりましたら、ぜひ戻って Pro ライセンス（https://www.anduinos.com/pro）をご購入ください。本システムをお選びいただき心より感謝いたします。"
+
+msgid "AnduinOS Welcome"
+msgstr "AnduinOS ウェルカム"
+
+msgid "AnduinOS Team"
+msgstr "AnduinOS チーム"
+
+msgid "If a compatible Node.js and npm are missing, this also installs nvm and the latest Node.js release for your user account."
+msgstr "互換性のある Node.js と npm が見つからない場合は、nvm と最新の Node.js をユーザーアカウントにインストールします。"
+
+msgid "This installs the OpenCode client. GLM is a separate model service from Z.AI."
+msgstr "これによりOpenCodeクライアントをインストールします。GLMはZ.AIの独立したモデルサービスです。"
+
+msgid "Your chosen model provider also has its own terms and privacy policy."
+msgstr "選択したモデルプロバイダーにも、独自の利用規約およびプライバシーポリシーがあります。"
+
+msgid "A coding agent with a local web interface."
+msgstr "ローカル Web インターフェースを備えたコーディングエージェント。"
+
+msgid "A terminal coding assistant from Qwen."
+msgstr "Qwen のターミナル向けコーディングアシスタントです。"
+
+msgid "Use GLM in OpenCode. Select Z.AI when configuring your model."
+msgstr "OpenCode で GLM を使用できます。モデルの設定時に Z.AI を選択してください。"
+
+msgid "A terminal coding assistant from Kimi."
+msgstr "Kimi のターミナル向けコーディングアシスタントです。"
+
+msgid "A terminal coding assistant from MiniMax."
+msgstr "MiniMax のターミナル向けコーディングアシスタントです。"
+
+msgid "A terminal coding assistant from Tencent."
+msgstr "Tencent製のターミナルコーディングアシスタント。"
+
+msgid "An open source coding agent for your terminal."
+msgstr "ターミナル向けのオープンソースコーディングエージェントです。"
+
+msgid "A terminal coding assistant from Anthropic."
+msgstr "Anthropic のターミナル向けコーディングアシスタントです。"
+
+msgid "A terminal coding assistant from OpenAI."
+msgstr "OpenAI のターミナル向けコーディングアシスタントです。"
+
+msgid "Bring GitHub Copilot to your terminal."
+msgstr "GitHub Copilot をターミナルで使いましょう。"
+
+msgid "A terminal coding assistant from Google."
+msgstr "Google のターミナル向けコーディングアシスタントです。"
+
+msgid "A terminal coding assistant from xAI."
+msgstr "xAI製のターミナルコーディングアシスタント。"
+
+msgid "Complete your AnduinOS setup"
+msgstr "AnduinOSのセットアップを完了してください"
+
+msgid "Explore and configure your AnduinOS system"
+msgstr "AnduinOS システムを探索して設定する"
+
+msgid "Welcome Center"
+msgstr "ウェルカムセンター"
+
+msgid "welcome;oobe;setup;tutorial;first-run;"
+msgstr "ようこそ;OOBE;セットアップ;チュートリアル;初回起動;"
