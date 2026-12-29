@@ -141,6 +141,32 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(_result_metas(results), [])
             self.assertIsNone(_activation_arguments(identifier))
 
+    def test_kiosk_mode_search_tracks_pro_activation_and_package_installation(self):
+        identifier = "system.kiosk"
+        with patch("anduinos_control_panel.search_provider.is_system_licensed", return_value=False) as licensed, \
+                patch("anduinos_control_panel.search_provider.package_installed", return_value=True) as installed:
+            self.assertEqual(_result_ids(["kiosk"]), [])
+            self.assertEqual(_result_metas([identifier]), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
+            licensed.return_value = True
+            results = _result_ids(["kiosk"])
+            self.assertEqual(results, [identifier])
+            meta = _result_metas(results)[0]
+            self.assertEqual(meta["name"].unpack(), "Kiosk Mode")
+            self.assertEqual(meta["gicon"].unpack(), "com.anduinos.Kiosk")
+            self.assertEqual(_activation_arguments(identifier), ["anduinos-kiosk", "gui"])
+
+            installed.return_value = False
+            self.assertEqual(_result_ids(["kiosk"], results), [])
+            self.assertEqual(_result_metas(results), [])
+            self.assertIsNone(_activation_arguments(identifier))
+            installed.return_value = True
+            licensed.return_value = False
+            self.assertEqual(_result_ids(["kiosk"], results), [])
+            self.assertEqual(_result_metas(results), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
     def test_pro_disk_encryption_and_recovery_environment_track_pro_activation(self):
         cases = (
             (

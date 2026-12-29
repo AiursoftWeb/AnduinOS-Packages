@@ -187,6 +187,48 @@ class LaunchTests(unittest.TestCase):
                         self.window._show_error.assert_called_once_with("Setting not found", "Offline Update")
                     self.window._offer_recommended_install.assert_not_called()
 
+    def test_kiosk_mode_entry_requires_pro_activation_and_package_with_vendored_icon(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        self.assertIsNone(package.find(".//Dependency[@Include='anduinos-kiosk']"))
+        self.assertIsNone(package.find(".//Recommend[@Include='anduinos-kiosk']"))
+        self.assertTrue((ROOT / "resources/icons/com.anduinos.Kiosk.svg").is_file())
+        topic = app.get_topic("system.kiosk")
+        self.assertIsNotNone(topic)
+        self.assertEqual(topic.icon, "com.anduinos.Kiosk")
+
+        self.window._activate_topic.side_effect = lambda identifier: (
+            app.ControlPanelWindow._activate_topic(self.window, identifier)
+        )
+        for licensed in (False, True):
+            for installed in (False, True):
+                with self.subTest(licensed=licensed, installed=installed), \
+                        patch.object(app, "is_system_licensed", return_value=licensed), \
+                        patch.object(app, "package_installed", side_effect=lambda name: installed if name == "anduinos-kiosk" else False), \
+                        patch.object(app, "flatpak_installed", return_value=False), \
+                        patch.object(app, "command_available", return_value=False):
+                    self.window.reset_mock()
+                    app.ControlPanelWindow._rebuild_categories(self.window)
+                    actions = next(
+                        call.args[2]
+                        for call in self.window._append_category.call_args_list
+                        if call.args[0] == "System and Security"
+                    )
+                    entries = [action for action in actions if action[0] == "Kiosk Mode"]
+                    if licensed and installed:
+                        self.assertEqual(len(entries), 1)
+                        self.assertEqual(
+                            self.window._action_badges.get("Kiosk Mode"),
+                            ("PRO", "cp-pill-pro"),
+                        )
+                        entries[0][2]()
+                        self.window._launch.assert_called_once_with(["anduinos-kiosk", "gui"])
+                    else:
+                        self.assertEqual(entries, [])
+                        app.ControlPanelWindow._activate_topic(self.window, "system.kiosk")
+                        self.window._launch.assert_not_called()
+                        self.window._show_error.assert_called_once_with("Setting not found", "Kiosk Mode")
+                    self.window._offer_recommended_install.assert_not_called()
+
     def test_pro_disk_encryption_and_recovery_environment_require_pro_activation(self):
         self.window._activate_topic.side_effect = lambda identifier: (
             app.ControlPanelWindow._activate_topic(self.window, identifier)

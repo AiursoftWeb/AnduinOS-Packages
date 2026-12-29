@@ -1,0 +1,36 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="kiosk-glass">
+      <rect x="12" y="13" width="46" height="34" rx="7"/>
+    </clipPath>
+    <filter id="kiosk-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
+  </defs>
+  <!-- Subtle monitor stand -->
+  <rect x="26" y="46" width="12" height="7" rx="1.5" fill="#7c8794"/>
+  <rect x="17" y="52" width="30" height="4.5" rx="2.25" fill="#9aa5b1"/>
+  <!-- Saturated Fluent Azure back plate -->
+  <rect x="6" y="7" width="44" height="35" rx="7" fill="#198ee6"/>
+  <!-- Frosted acrylic widescreen foreground breaking out right & bottom -->
+  <rect x="12" y="13" width="46" height="34" rx="7" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped acrylic color bleed from back plate -->
+  <g clip-path="url(#kiosk-glass)">
+    <rect x="6" y="7" width="44" height="35" rx="7" fill="#198ee6" fill-opacity="0.58" filter="url(#kiosk-blur)"/>
+    <circle cx="51" cy="45" r="11" fill="#ff8f2b" fill-opacity="0.32" filter="url(#kiosk-blur)"/>
+  </g>
+  <!-- 1px crisp white inner bevel rim -->
+  <rect x="12.75" y="13.75" width="44.5" height="32.5" rx="6.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Fullscreen corner brackets + centered play emblem -->
+  <g fill="none" stroke="#198ee6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82">
+    <path d="M19 23.5V19.5H23"/>
+    <path d="M47 19.5H51V23.5"/>
+    <path d="M19 36.5V40.5H23"/>
+  </g>
+  <path d="M30.5 23.2c0-1.15 1.24-1.86 2.24-1.28l9.2 5.32a1.48 1.48 0 0 1 0 2.56l-9.2 5.32c-1 .58-2.24-.13-2.24-1.28Z" fill="#198ee6"/>
+  <!-- Breakout warm amber lock badge (bottom-right) -->
+  <circle cx="50.5" cy="45.5" r="10.5" fill="#000000" fill-opacity="0.14" filter="url(#kiosk-blur)"/>
+  <circle cx="50" cy="44.5" r="10" fill="#ff8f2b"/>
+  <path d="M46.8 43.4v-1.7a3.2 3.2 0 1 1 6.4 0v1.7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="44.8" y="43.2" width="10.4" height="7.4" rx="2.2" fill="#ffffff"/>
+</svg>

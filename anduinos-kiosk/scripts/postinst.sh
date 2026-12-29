@@ -23,4 +23,11 @@ if [ "${1:-}" = configure ]; then
     if command -v update-grub >/dev/null 2>&1 && [ -f /boot/grub/grub.cfg ]; then
         update-grub 2>/dev/null || true
     fi
+
+    if command -v gtk-update-icon-cache >/dev/null 2>&1 && [ -d /usr/share/icons/hicolor ]; then
+        gtk-update-icon-cache -q -f -t /usr/share/icons/hicolor 2>/dev/null || true
+    fi
+    if command -v update-desktop-database >/dev/null 2>&1 && [ -d /usr/share/applications ]; then
+        update-desktop-database -q /usr/share/applications 2>/dev/null || true
+    fi
 fi
