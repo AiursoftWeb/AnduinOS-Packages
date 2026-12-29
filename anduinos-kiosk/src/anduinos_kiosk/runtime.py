@@ -519,6 +519,7 @@ class IdleCursorParker:
         self.last_activity = time.monotonic() if now is None else now
         self.parked = False
         self._session_marker: float | None = None
+        self._input_dir_mtime_ns: int | None = None
 
     def note_activity(self, *, now: float | None = None) -> None:
         self.last_activity = time.monotonic() if now is None else now
@@ -531,6 +532,19 @@ class IdleCursorParker:
         self._session_marker = marker
         self.last_activity = time.monotonic() if now is None else now
         self.parked = False
+
+    def note_input_topology_change(self, mtime_ns: int | None, *, now: float | None = None) -> bool:
+        """Detect /dev/input hot-plug changes and re-arm cursor parking for newly moved mice."""
+        if mtime_ns is None:
+            return False
+        if self._input_dir_mtime_ns is None:
+            self._input_dir_mtime_ns = mtime_ns
+            return False
+        if mtime_ns == self._input_dir_mtime_ns:
+            return False
+        self._input_dir_mtime_ns = mtime_ns
+        self.note_activity(now=now)
+        return True
 
     def maybe_park(self, *, now: float | None = None) -> bool:
         if not self.enabled or self.parked:
@@ -568,6 +582,13 @@ def _latest_session_env_mtime() -> float | None:
         except OSError:
             continue
     return best
+
+
+def _dev_input_mtime_ns(input_dir: Path = Path("/dev/input")) -> int | None:
+    try:
+        return input_dir.stat().st_mtime_ns
+    except OSError:
+        return None
 
 
 def _create_cursor_park_uinput():
@@ -629,7 +650,8 @@ def run_hotkeyd() -> int:
     sel = selectors.DefaultSelector()
     devices: dict[str, tuple[evdev.InputDevice, bool, bool]] = {}
 
-    def refresh_devices() -> None:
+    def refresh_devices(*, initial: bool = False) -> bool:
+        added_pointer = False
         for path in sorted(glob.glob("/dev/input/event*")):
             if path in devices:
                 continue
@@ -643,12 +665,16 @@ def run_hotkeyd() -> int:
                     sel.register(dev, selectors.EVENT_READ, data=(is_kbd, is_ptr))
                     roles = "+".join(r for r, flag in (("keyboard", is_kbd), ("pointer", is_ptr)) if flag)
                     print(f"Watching {roles}: {path} ({dev.name})", flush=True)
+                    if is_ptr and not initial:
+                        added_pointer = True
                 else:
                     dev.close()
             except Exception:
                 continue
+        return added_pointer
 
-    refresh_devices()
+    refresh_devices(initial=True)
+    parker.note_input_topology_change(_dev_input_mtime_ns(), now=time.monotonic())
     pressed: set[int] = set()
     last_trigger = 0.0
     last_refresh = time.monotonic()
@@ -656,12 +682,14 @@ def run_hotkeyd() -> int:
 
     try:
         while True:
-            events = sel.select(timeout=0.5)
+            events = sel.select(timeout=0.2)
             now = time.monotonic()
+            input_changed = parker.note_input_topology_change(_dev_input_mtime_ns(), now=now)
             if parker.enabled:
                 parker.note_session_marker(_latest_session_env_mtime(), now=now)
-            if now - last_refresh >= 2.0:
-                refresh_devices()
+            if input_changed or (now - last_refresh >= 2.0):
+                if refresh_devices(initial=False) and parker.enabled:
+                    parker.note_activity(now=now)
                 last_refresh = now
             for key, _ in events:
                 dev = key.fileobj
@@ -685,8 +713,15 @@ def run_hotkeyd() -> int:
                                 print("Ctrl+Shift+F9 triggered — spawning exit dialog", flush=True)
                                 _spawn_exit_dialog()
                 except OSError:
-                    sel.unregister(dev)
+                    try:
+                        sel.unregister(dev)
+                    except Exception:
+                        pass
                     devices.pop(dev.path, None)
+                    try:
+                        dev.close()
+                    except Exception:
+                        pass
             if parker.maybe_park(now=time.monotonic()):
                 print("Pointer idle 3s — parked cursor off-screen", flush=True)
     finally:
