@@ -145,6 +145,31 @@ class ShowcaseViewGuiTests(unittest.TestCase):
         meta = build_appstream_meta_line(short_app)
         self.assertEqual(meta, "Kdenlive Project · GPL-3.0-or-later")
 
+        # Markdown emphasis and Flathub packaging disclaimers must never leak into blurbs
+        vscode_app = _make_app(
+            "com.visualstudio.code",
+            "Visual Studio Code",
+            summary="Code editing. Redefined",
+            description=(
+                "**NOTE: This is the proprietary Microsoft build of Visual Studio Code, "
+                "packaged into a Flatpak. This repackaging is not supported by Microsoft.**\n\n"
+                "Visual Studio Code is a lightweight yet powerful **source code editor** for Linux."
+            ),
+        )
+        vs_blurb = extract_appstream_blurb(vscode_app, prefer_rich=True)
+        self.assertNotIn("**", vs_blurb)
+        self.assertNotIn("NOTE:", vs_blurb)
+        self.assertIn("source code editor", vs_blurb)
+
+        # Already descriptive summaries (>=26 chars) stay concise and skip disclaimers
+        sober_app = _make_app(
+            "org.vinegarhq.Sober",
+            "Sober",
+            summary="Play, chat & explore on Roblox",
+            description="Not affiliated with Roblox. Research project, use at your own risk.",
+        )
+        self.assertEqual(extract_appstream_blurb(sober_app, prefer_rich=True), "Play, chat & explore on Roblox")
+
     def test_collection_showcase_hero_carousel_and_full_visual_gallery(self) -> None:
         engine = _StubShowcaseEngine(self.tmp_path / "col")
         win = StoreWindow(self.app, engine=engine, auto_load=False)
@@ -263,6 +288,31 @@ class ShowcaseViewGuiTests(unittest.TestCase):
             self.assertLessEqual(min_w, 730, f"Top Charts podium min width too wide: {min_w}px")
         finally:
             win.close()
+            _pump()
+            engine.close()
+
+    def test_rtl_showcase_carousel_uses_gtk_native_directional_icons(self) -> None:
+        engine = _StubShowcaseEngine(self.tmp_path / "rtl")
+        prev_dir = Gtk.Widget.get_default_direction()
+        Gtk.Widget.set_default_direction(Gtk.TextDirection.RTL)
+        win = StoreWindow(self.app, engine=engine, auto_load=False)
+        try:
+            _pump()
+            win.select_nav("col:creator-studio")
+            _pump()
+            nav_btns = [
+                w
+                for w in _walk(win.content_box)
+                if isinstance(w, Gtk.Button) and w.has_css_class("showcase-nav-btn")
+            ]
+            self.assertEqual(len(nav_btns), 2)
+            # GTK4/Adwaita natively resolves go-previous-symbolic-rtl / go-next-symbolic-rtl outward
+            by_tip = {b.get_tooltip_text(): b.get_icon_name() for b in nav_btns}
+            self.assertEqual(by_tip.get("Previous spotlight"), "go-previous-symbolic")
+            self.assertEqual(by_tip.get("Next spotlight"), "go-next-symbolic")
+        finally:
+            win.close()
+            Gtk.Widget.set_default_direction(prev_dir)
             _pump()
             engine.close()
 
