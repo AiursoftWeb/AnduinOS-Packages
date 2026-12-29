@@ -837,8 +837,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ وصول جذري كامل — أنت تملك جهازك حقاً"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ UFW firewall — your digital perimeter, defended"
-msgstr "✓ جدار الحماية UFW — حدودك الرقمية، محمية"
+msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
+msgstr "✓ لا توجد منافذ مفتوحة افتراضيًا — جدار حماية UFW مدمج وجاهز متى احتجت إليه"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1147,3 +1147,11 @@ msgstr "تعذّر جلب قائمة التطبيقات. تحقق من اتصا�
 #: assets/anduinos-oobe:2070
 msgid "Fetching app list…"
 msgstr "جارٍ جلب قائمة التطبيقات…"
+
+#: assets/anduinos-oobe:1145
+msgid "Why is the firewall off by default?"
+msgstr "لماذا يكون جدار الحماية متوقفًا افتراضيًا؟"
+
+#: assets/anduinos-oobe:1146
+msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
+msgstr "مثل أوبونتو الأصلية، لا يشغّل AnduinOS افتراضيًا أي خدمات شبكية تستمع على منافذ مفتوحة، لذا فإن ترك جدار الحماية متوقفًا لا يعرّض حاسوبك للخطر ويُبقي طابعات الشبكة المحلية ومشاركة الملفات واكتشاف الأجهزة تعمل بسلاسة. يمكنك تفعيله في أي وقت عند الاتصال بشبكة Wi-Fi عامة غير موثوقة أو عند استضافة خدمات شبكية محلية."

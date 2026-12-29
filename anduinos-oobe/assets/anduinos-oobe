@@ -1132,13 +1132,55 @@ def create_security_page():
     fw_card.set_title(_('Network Security'))
     fw_card.set_margin_bottom(24)
 
-    fw_row = Adw.SwitchRow()
+    fw_row = Adw.ActionRow()
     fw_row.set_title(_('Network Firewall (UFW)'))
 
     # Shield icon that glows green
     shield_icon = _create_image('preferences-security-firewall.svg')
     shield_icon.set_pixel_size(32)
     fw_row.add_prefix(shield_icon)
+
+    # Info button explaining why UFW is off by default (hover tooltip + click popover)
+    fw_info_title = _('Why is the firewall off by default?')
+    fw_info_body = _(
+        'Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, '
+        'so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, '
+        'and local device discovery working smoothly. Turn it on anytime if you connect to untrusted '
+        'public Wi-Fi or plan to host local network services.'
+    )
+    fw_popover = Gtk.Popover()
+    fw_popover.set_autohide(True)
+    fw_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    fw_pop_box.set_margin_top(10)
+    fw_pop_box.set_margin_bottom(10)
+    fw_pop_box.set_margin_start(12)
+    fw_pop_box.set_margin_end(12)
+    fw_pop_title_lbl = Gtk.Label(
+        label=fw_info_title, xalign=0, wrap=True, max_width_chars=38
+    )
+    fw_pop_title_lbl.add_css_class('heading')
+    fw_pop_body_lbl = Gtk.Label(
+        label=fw_info_body, xalign=0, wrap=True, max_width_chars=40
+    )
+    fw_pop_body_lbl.add_css_class('caption')
+    fw_pop_body_lbl.add_css_class('dim-label')
+    fw_pop_box.append(fw_pop_title_lbl)
+    fw_pop_box.append(fw_pop_body_lbl)
+    fw_popover.set_child(fw_pop_box)
+
+    fw_info_btn = Gtk.MenuButton()
+    fw_info_btn.set_icon_name('info-outline-symbolic')
+    fw_info_btn.set_valign(Gtk.Align.CENTER)
+    fw_info_btn.set_popover(fw_popover)
+    fw_info_btn.set_tooltip_text(f'{fw_info_title}\n\n{fw_info_body}')
+    fw_info_btn.update_property([Gtk.AccessibleProperty.LABEL], [fw_info_title])
+    fw_info_btn.add_css_class('flat')
+    fw_info_btn.add_css_class('circular')
+    fw_info_btn.add_css_class('oobe-info-btn')
+    fw_row.add_suffix(fw_info_btn)
+
+    fw_switch = Gtk.Switch()
+    fw_switch.set_valign(Gtk.Align.CENTER)
 
     # Read UFW status from world-readable config file — no root needed
     try:
@@ -1152,15 +1194,27 @@ def create_security_page():
                 fw_active = False
     except Exception:
         fw_active = False
-    fw_row.set_active(fw_active)
+    fw_switch.set_active(fw_active)
+    fw_row.add_suffix(fw_switch)
+    fw_row.set_activatable_widget(fw_switch)
+
+    fw_reverting = [False]
 
     def _on_fw_toggle(switch, pspec):
+        if fw_reverting[0]:
+            return
         enable = switch.get_active()
         arg = 'enable' if enable else 'disable'
 
         def _done(returncode, stdout, stderr, sw, expected):
             if returncode != 0:
-                GLib.idle_add(lambda: sw.set_active(not expected))
+                def _revert():
+                    fw_reverting[0] = True
+                    try:
+                        sw.set_active(not expected)
+                    finally:
+                        fw_reverting[0] = False
+                GLib.idle_add(_revert)
             else:
                 icon_name = 'preferences-security-firewall.svg' if enable else 'preferences-security.svg'
                 path = _icon(icon_name)
@@ -1182,7 +1236,7 @@ def create_security_page():
 
         threading.Thread(target=_run_fw, daemon=True).start()
 
-    fw_row.connect('notify::active', _on_fw_toggle)
+    fw_switch.connect('notify::active', _on_fw_toggle)
     fw_card.add(fw_row)
 
     center.append(fw_card)
@@ -2487,7 +2541,7 @@ def create_privacy_page():
         _('✓ No mandatory internet connection — the operating system does not contact AIURSOFT servers except for updates'),
         _('✓ No ads in your operating system'),
         _('✓ Full root access — you truly own your machine'),
-        _('✓ UFW firewall — your digital perimeter, defended'),
+        _('✓ Zero open ports by default — built-in UFW firewall ready when needed'),
         _('✓ Open source — the code is yours to inspect and modify'),
     ]
 

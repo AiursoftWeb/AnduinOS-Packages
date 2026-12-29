@@ -872,8 +872,8 @@ msgstr ""
 "✓ Πλήρης πρόσβαση root — έχετε πραγματικά την ιδιοκτησία της μηχανής σας"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ UFW firewall — your digital perimeter, defended"
-msgstr "✓ UFW firewall — το ψηφιακό σας περιθώριο, προστατευμένο"
+msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
+msgstr "✓ Μηδέν ανοιχτές θύρες από προεπιλογή — ενσωματωμένο τείχος προστασίας UFW έτοιμο όποτε το χρειαστείτε"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1198,3 +1198,11 @@ msgstr "Αποτυχία ανάκτησης της λίστας εφαρμογώ
 #: assets/anduinos-oobe:2070
 msgid "Fetching app list…"
 msgstr "Ανάκτηση λίστας εφαρμογών…"
+
+#: assets/anduinos-oobe:1145
+msgid "Why is the firewall off by default?"
+msgstr "Γιατί το τείχος προστασίας είναι απενεργοποιημένο από προεπιλογή;"
+
+#: assets/anduinos-oobe:1146
+msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
+msgstr "Όπως και το Ubuntu, το AnduinOS δεν εκτελεί από προεπιλογή υπηρεσίες δικτύου που ακούν σε ανοιχτές θύρες, οπότε η απενεργοποίησή του δεν εκθέτει τον υπολογιστή σας και διατηρεί ομαλή τη λειτουργία εκτυπωτών LAN, κοινής χρήσης αρχείων και τοπικής ανακάλυψης συσκευών. Ενεργοποιήστε το ανά πάσα στιγμή σε μη αξιόπιστα δημόσια Wi-Fi ή αν φιλοξενείτε τοπικές υπηρεσίες δικτύου."

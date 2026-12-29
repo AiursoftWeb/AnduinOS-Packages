@@ -610,6 +610,20 @@ button.oobe-nav-secondary:hover {
 .oobe-privacy-check {
   color: var(--oobe-done-fg);
 }
+menubutton.oobe-info-btn > button {
+  color: #62a0ea;
+  background-color: rgba(98, 160, 234, 0.14);
+}
+menubutton.oobe-info-btn > button:hover {
+  background-color: rgba(98, 160, 234, 0.24);
+}
+.oobe-light menubutton.oobe-info-btn > button {
+  color: #1c71d8;
+  background-color: rgba(28, 113, 216, 0.12);
+}
+.oobe-light menubutton.oobe-info-btn > button:hover {
+  background-color: rgba(28, 113, 216, 0.22);
+}
 
 .oobe-complete-badge {
   min-width: 30px;
