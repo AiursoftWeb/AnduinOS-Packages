@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
 import tempfile
 import unittest
 
@@ -104,7 +105,16 @@ class DbusRouteGuiTests(unittest.TestCase):
 
     def test_details_flatpak_and_system_app_notice_dismisses_open_drawer(self) -> None:
         with tempfile.TemporaryDirectory() as td:
-            reload_translations(locale_tag="zh_CN", locale_dir=str(PKG_ROOT / "locale"))
+            loc_dir = PKG_ROOT / "locale"
+            if not (loc_dir / "zh_CN" / "LC_MESSAGES" / "anduinos-store.mo").is_file():
+                loc_dir = pathlib.Path(td) / "locale"
+                mo_dir = loc_dir / "zh_CN" / "LC_MESSAGES"
+                mo_dir.mkdir(parents=True, exist_ok=True)
+                subprocess.run(
+                    ["msgfmt", str(PKG_ROOT / "po" / "zh_CN.po"), "-o", str(mo_dir / "anduinos-store.mo")],
+                    check=True,
+                )
+            reload_translations(locale_tag="zh_CN", locale_dir=str(loc_dir))
             engine = _RoutingStubEngine(pathlib.Path(td), locale_tag="zh_CN")
             app = StoreApplication(engine=engine)
             win = StoreWindow(
@@ -113,6 +123,8 @@ class DbusRouteGuiTests(unittest.TestCase):
                 auto_load=False,
                 initial_target="org.videolan.VLC",
             )
+            app.window = win
+            self.assertTrue(app._has_live_window())
             win.present()
             _pump()
 
@@ -134,6 +146,7 @@ class DbusRouteGuiTests(unittest.TestCase):
 
             win.destroy()
             _pump()
+            self.assertFalse(app._has_live_window())
 
     def test_search_gui_and_parser_flags(self) -> None:
         page, target, scheme = _parse_gui_command_line(["--details-flatpak", "org.videolan.VLC", "--color-scheme", "dark"])

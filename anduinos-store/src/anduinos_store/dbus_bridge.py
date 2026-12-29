@@ -329,7 +329,7 @@ def dispatch_details_target(
     if target.kind == "deb":
         deb_mgr = which("anduinos-deb-installer")
         if deb_mgr:
-            cmd = [deb_mgr, target.app_id]
+            cmd = [deb_mgr, "--", target.app_id]
             spawn(cmd)
             return DispatchResult(route="deb_installer", command=tuple(cmd), target=target)
         label = target.display_name or target.app_id

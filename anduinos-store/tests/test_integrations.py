@@ -66,8 +66,16 @@ class IntegrationsAndEngineTests(unittest.TestCase):
         )
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].app_id, "org.gimp.GIMP")
-        self.assertIn("--search-json", seen_cmds[0])
+        self.assertIn("--search-json=photoshop", seen_cmds[0])
         self.assertIn("--alternatives-only", seen_cmds[0])
+
+        # Leading-dash queries (e.g. `--help`) MUST be passed with `--search-json=` to avoid argparse flag confusion
+        query_exe_runner(
+            "--help",
+            which=lambda _c: "/usr/bin/anduinos-exe-runner",
+            runner=ok_run,
+        )
+        self.assertIn("--search-json=--help", seen_cmds[-1])
 
         # Timeout or invalid JSON -> silent []
         def boom(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:

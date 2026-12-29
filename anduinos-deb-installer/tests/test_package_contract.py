@@ -50,7 +50,7 @@ class DebInstallerPackageContractTests(unittest.TestCase):
         desktop = PKG_ROOT / "data" / "com.anduinos.DebInstaller.desktop"
         text = desktop.read_text(encoding="utf-8")
         self.assertIn("NoDisplay=true", text)
-        self.assertIn("Exec=/usr/bin/anduinos-deb-installer %f", text)
+        self.assertIn("Exec=/usr/bin/anduinos-deb-installer -- %f", text)
         self.assertIn("application/vnd.debian.binary-package", text)
         self.assertIn("application/x-deb", text)
         self.assertIn("Name[zh_CN]=软件包安装器", text)

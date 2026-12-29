@@ -66,10 +66,14 @@ class PrivilegedHelperUnitTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 stage_verified_deb(sample, "0" * 64)
 
-            # FIFO / non-regular file MUST be rejected
+            # FIFO / non-regular file MUST be rejected immediately without blocking (O_NONBLOCK)
             fifo = root / "fifo.deb"
             os.mkfifo(fifo)
-            # Opening O_RDONLY without writer on a FIFO would block; test directory rejection instead
+            t_fifo = time.monotonic()
+            with self.assertRaises(ValueError):
+                stage_verified_deb(fifo, digest)
+            self.assertLess(time.monotonic() - t_fifo, 1.0, "stage_verified_deb hung on FIFO!")
+
             sub = root / "dir.deb"
             sub.mkdir()
             with self.assertRaises(ValueError):
@@ -157,7 +161,18 @@ class PrivilegedHelperUnitTests(unittest.TestCase):
                 holder.wait(timeout=5)
 
     def test_protected_core_removal_guard_blocks_essential_packages(self) -> None:
-        for core in ("bash", "dpkg", "apt", "anduinos-desktop"):
+        for core in (
+            "bash",
+            "dpkg",
+            "apt",
+            "anduinos-desktop",
+            "anduinos-control-panel",
+            "anduinos-btrfs-snapshots-manager",
+            "anduinos-deb-installer",
+            "anduinos-store",
+            "anduinos-appstore",
+            "anduinos-oobe",
+        ):
             self.assertIn(core, PROTECTED_CORE_PACKAGES)
             with self.assertRaises(ValueError):
                 _guard_safe_removal(core)
@@ -174,8 +189,20 @@ class PrivilegedHelperUnitTests(unittest.TestCase):
         cmd_down = build_install_command(rep_down, helper_path="/usr/libexec/helper", use_pkexec=False)
         self.assertEqual(
             cmd_down,
-            ["/usr/libexec/helper", "install", "/tmp/demo.deb", "--expected-sha256", "a" * 64, "--allow-downgrade"],
+            ["/usr/libexec/helper", "install", "--expected-sha256", "a" * 64, "--allow-downgrade", "--", "/tmp/demo.deb"],
         )
+
+        # Leading-dash path MUST be safely placed after `--` so argparse never misparses it as an option
+        rep_dash = DebReport(
+            file_path="-evil.deb",
+            file_name="-evil.deb",
+            file_size_bytes=100,
+            status="install",
+            package_name="demo",
+            sha256="c" * 64,
+        )
+        cmd_dash = build_install_command(rep_dash, helper_path="/usr/libexec/helper", use_pkexec=False)
+        self.assertEqual(cmd_dash[-2:], ["--", "-evil.deb"])
 
         rep_reinst = DebReport(
             file_path="/tmp/demo.deb",

@@ -67,7 +67,6 @@ def build_install_command(
         [
             helper_path,
             "install",
-            report.file_path,
             "--expected-sha256",
             report.sha256,
         ]
@@ -76,6 +75,7 @@ def build_install_command(
         cmd.append("--allow-downgrade")
     if report.status == "reinstall":
         cmd.append("--reinstall")
+    cmd.extend(["--", report.file_path])
     return cmd
 
 
