@@ -818,8 +818,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ 完整的 root 存取權 — 您真正擁有您的機器"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ UFW firewall — your digital perimeter, defended"
-msgstr "✓ UFW 防火牆 — 你的數位邊界，由我們守護"
+msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
+msgstr "✓ 預設零開放連接埠 — 內建 UFW 防火牆，隨時可一鍵開啟"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1126,3 +1126,11 @@ msgstr "無法取得應用程式清單。請檢查網絡連線，或在控制台
 #: assets/anduinos-oobe:2070
 msgid "Fetching app list…"
 msgstr "正在取得應用程式清單…"
+
+#: assets/anduinos-oobe:1145
+msgid "Why is the firewall off by default?"
+msgstr "點解預設唔開啟防火牆？"
+
+#: assets/anduinos-oobe:1146
+msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
+msgstr "與上游 Ubuntu 一致，AnduinOS 預設唔會執行任何對外開放連接埠嘅網絡服務，因此預設關閉唔會暴露系統，同時確保區域網絡打印機、檔案共享同裝置探索順暢運作。如果您連接不可信嘅公共 Wi-Fi 或計劃喺本機運行網絡服務，隨時可以喺度開啟。"

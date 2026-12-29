@@ -30,6 +30,32 @@ class SecurityPageTests(unittest.TestCase):
         self.assertFalse((ROOT / "scripts" / "network-service-helper").exists())
         self.assertFalse((ROOT / "data" / "com.anduinos.oobe.policy").exists())
 
+    def test_firewall_info_button_and_truthful_privacy_pledge_in_source_and_locales(self):
+        source = SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("Why is the firewall off by default?", source)
+        self.assertIn("info-outline-symbolic", source)
+        self.assertIn("oobe-info-btn", source)
+        self.assertNotIn("your digital perimeter, defended", source)
+        self.assertIn(
+            "Zero open ports by default — built-in UFW firewall ready when needed",
+            source,
+        )
+
+        po_files = sorted((ROOT / "po").glob("*.po"))
+        self.assertEqual(len(po_files), 29)
+        for po_file in po_files:
+            text = po_file.read_text(encoding="utf-8")
+            self.assertNotIn("your digital perimeter, defended", text, po_file.name)
+            self.assertIn(
+                'msgid "Why is the firewall off by default?"', text, po_file.name
+            )
+            self.assertIn(
+                'msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"',
+                text,
+                po_file.name,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
