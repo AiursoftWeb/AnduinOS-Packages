@@ -153,7 +153,41 @@ class GamingUiTests(unittest.TestCase):
         self.assertFalse(win.protonup_button.get_sensitive())
         self.assertFalse(win.bottles_button.get_sensitive())
         self.assertEqual(win.bottles_pill.get_label(), "x86_64 only")
+        self.assertFalse(win.split_lock_switch.get_visible())
         self.assertFalse(win.split_lock_switch.get_sensitive())
+
+        # ARM64 copy must not mention i386 / 32-bit / 64-bit or assume Flatpak Steam.
+        tools_desc = win.tools_group.get_description()
+        self.assertNotIn("32-bit", tools_desc)
+        self.assertNotIn("i386", tools_desc)
+        self.assertIn("x86_64", tools_desc)
+
+        gm_sub = win.gamemode_row.get_subtitle()
+        self.assertNotIn("i386", gm_sub)
+        self.assertNotIn("64-bit", gm_sub)
+        self.assertIn("GameMode", gm_sub)
+
+        tip_sub = win.gm_tip_row.get_subtitle()
+        self.assertNotIn("Steam", tip_sub)
+        self.assertIn("gamemoderun", tip_sub)
+
+        tuning_desc = win.tuning_group.get_description()
+        self.assertNotIn("reversible configuration files", tuning_desc)
+
+    def test_x86_64_keeps_split_lock_and_i386_free_copy(self):
+        win = self._open(
+            self._make_state(
+                arch="amd64",
+                split_lock_supported=False,
+                split_lock_live_mitigate=None,
+            )
+        )
+        self.assertTrue(win.split_lock_switch.get_visible())
+        self.assertFalse(win.split_lock_switch.get_sensitive())
+        self.assertIn("32-bit", win.tools_group.get_description())
+        self.assertIn("i386", win.gamemode_row.get_subtitle())
+        self.assertIn("Steam", win.gm_tip_row.get_subtitle())
+        self.assertIn("reversible configuration files", win.tuning_group.get_description())
 
     def test_split_lock_toggle_applies_and_reverts_on_polkit_cancel(self):
         win = self._open(self._make_state())

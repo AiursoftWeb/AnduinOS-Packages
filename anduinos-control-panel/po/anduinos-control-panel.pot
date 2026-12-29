@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# This file is distributed under the same license as the anduinos-control-panel package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"POT-Creation-Date: 2026-12-29 11:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,14 +79,14 @@ msgid "Try a different search."
 msgstr ""
 
 #: src/anduinos_control_panel/app.py:766
-#: src/anduinos_control_panel/gaming.py:1211
+#: src/anduinos_control_panel/gaming.py:1264
 msgid "Installed"
 msgstr ""
 
 #: src/anduinos_control_panel/app.py:768
-#: src/anduinos_control_panel/gaming.py:1097
-#: src/anduinos_control_panel/gaming.py:1195
-#: src/anduinos_control_panel/gaming.py:1217
+#: src/anduinos_control_panel/gaming.py:1115
+#: src/anduinos_control_panel/gaming.py:1248
+#: src/anduinos_control_panel/gaming.py:1270
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
@@ -233,7 +233,7 @@ msgstr ""
 
 #: src/anduinos_control_panel/app.py:1468
 #: src/anduinos_control_panel/app.py:2921
-#: src/anduinos_control_panel/gaming.py:1218
+#: src/anduinos_control_panel/gaming.py:1271
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -271,7 +271,7 @@ msgid "Installation failed"
 msgstr ""
 
 #: src/anduinos_control_panel/app.py:1529
-#: src/anduinos_control_panel/gaming.py:1290
+#: src/anduinos_control_panel/gaming.py:1343
 #, python-format
 msgid "%s installed"
 msgstr ""
@@ -469,7 +469,7 @@ msgid "Available"
 msgstr ""
 
 #: src/anduinos_control_panel/app.py:1878
-#: src/anduinos_control_panel/gaming.py:1215
+#: src/anduinos_control_panel/gaming.py:1268
 msgid "Unavailable"
 msgstr ""
 
@@ -549,7 +549,7 @@ msgstr ""
 #: src/anduinos_control_panel/app.py:2108
 #: src/anduinos_control_panel/app.py:2225
 #: src/anduinos_control_panel/app.py:3305
-#: src/anduinos_control_panel/gaming.py:1388
+#: src/anduinos_control_panel/gaming.py:1441
 #: src/anduinos_control_panel/software_sources.py:1092
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
@@ -605,7 +605,7 @@ msgstr ""
 
 #: src/anduinos_control_panel/app.py:2413
 #: src/anduinos_control_panel/gaming.py:595
-#: src/anduinos_control_panel/gaming.py:1313
+#: src/anduinos_control_panel/gaming.py:1366
 msgid "Bottles"
 msgstr ""
 
@@ -914,12 +914,13 @@ msgid "Platforms & Tools"
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:569
+#: src/anduinos_control_panel/gaming.py:1071
 msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:575
-#: src/anduinos_control_panel/gaming.py:1301
-#: src/anduinos_control_panel/gaming.py:1307
+#: src/anduinos_control_panel/gaming.py:1354
+#: src/anduinos_control_panel/gaming.py:1360
 msgid "Steam"
 msgstr ""
 
@@ -932,7 +933,7 @@ msgid "Run standalone Windows games and launchers in isolated compatibility envi
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:615
-#: src/anduinos_control_panel/gaming.py:1319
+#: src/anduinos_control_panel/gaming.py:1372
 msgid "ProtonUp-Qt"
 msgstr ""
 
@@ -962,6 +963,7 @@ msgid "How games activate GameMode"
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:698
+#: src/anduinos_control_panel/gaming.py:1177
 msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
 msgstr ""
 
@@ -970,6 +972,7 @@ msgid "Performance Tuning"
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:714
+#: src/anduinos_control_panel/gaming.py:1197
 msgid "Optional system-level optimizations managed via reversible configuration files."
 msgstr ""
 
@@ -978,7 +981,7 @@ msgid "Disable Intel split-lock throttling (Not recommended)"
 msgstr ""
 
 #: src/anduinos_control_panel/gaming.py:723
-#: src/anduinos_control_panel/gaming.py:1160
+#: src/anduinos_control_panel/gaming.py:1213
 msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
 msgstr ""
 
@@ -1082,122 +1085,138 @@ msgstr ""
 msgid "Partial"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1092
+#: src/anduinos_control_panel/gaming.py:1079
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr ""
+
+#: src/anduinos_control_panel/gaming.py:1107
 msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1099
+#: src/anduinos_control_panel/gaming.py:1111
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr ""
+
+#: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1106
+#: src/anduinos_control_panel/gaming.py:1124
 msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1115
+#: src/anduinos_control_panel/gaming.py:1133
 msgid "Grant Permissions"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1122
+#: src/anduinos_control_panel/gaming.py:1140
 msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1128
+#: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1132
+#: src/anduinos_control_panel/gaming.py:1150
 msgid "Sign Out…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1139
+#: src/anduinos_control_panel/gaming.py:1157
 msgid "Currently boosting an active game session."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1142
+#: src/anduinos_control_panel/gaming.py:1160
 #: src/anduinos_control_panel/wireless_region.py:631
 msgid "Active"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1146
+#: src/anduinos_control_panel/gaming.py:1164
 msgid "Ready on demand — zero idle background usage."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1171
+#: src/anduinos_control_panel/gaming.py:1185
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr ""
+
+#: src/anduinos_control_panel/gaming.py:1205
+msgid "System-level resource prioritization for active games and desktop sessions."
+msgstr ""
+
+#: src/anduinos_control_panel/gaming.py:1224
 msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1181
+#: src/anduinos_control_panel/gaming.py:1234
 msgid "Prioritizes your active desktop and games over background services."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1192
+#: src/anduinos_control_panel/gaming.py:1245
 msgid "anduinos-uresourced is not installed."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1212
+#: src/anduinos_control_panel/gaming.py:1265
 msgid "Open"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1214
+#: src/anduinos_control_panel/gaming.py:1267
 msgid "x86_64 only"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1288
+#: src/anduinos_control_panel/gaming.py:1341
 #, python-format
 msgid "Downloading and installing %s from Flathub…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1289
+#: src/anduinos_control_panel/gaming.py:1342
 #, python-format
 msgid "%s is ready."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1324
+#: src/anduinos_control_panel/gaming.py:1377
 msgid "Installing controller permission rules (steam-devices)…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1325
+#: src/anduinos_control_panel/gaming.py:1378
 msgid "Controller permission rules installed."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1326
+#: src/anduinos_control_panel/gaming.py:1379
 msgid "Controller permissions restored"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1333
+#: src/anduinos_control_panel/gaming.py:1386
 msgid "Installing Feral GameMode…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1335
+#: src/anduinos_control_panel/gaming.py:1388
 msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1337
+#: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1342
+#: src/anduinos_control_panel/gaming.py:1395
 msgid "Updating GameMode group membership…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1344
+#: src/anduinos_control_panel/gaming.py:1397
 msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1357
+#: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1359
+#: src/anduinos_control_panel/gaming.py:1412
 msgid "Split-lock throttling disabled for gaming."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1361
+#: src/anduinos_control_panel/gaming.py:1414
 msgid "Default kernel split-lock mitigation restored."
 msgstr ""
 
-#: src/anduinos_control_panel/gaming.py:1391
+#: src/anduinos_control_panel/gaming.py:1444
 msgid "Could not apply gaming setting."
 msgstr ""
 
