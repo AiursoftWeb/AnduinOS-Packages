@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 11:10+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ru Team <anduin@aiursoft.com>\n"
@@ -101,7 +101,7 @@ msgstr "Закрыть (Esc)"
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/showcase_page.py:403
-#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/updates_page.py:926 src/anduinos_store/widgets.py:624
 #: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
 #: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
@@ -117,7 +117,7 @@ msgstr "Подтверждённый официальный издатель"
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/showcase_page.py:404
-#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/updates_page.py:927 src/anduinos_store/widgets.py:625
 #: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
 #: src/anduinos_store/widgets.py:923
 #, python-format
@@ -130,20 +130,20 @@ msgstr "Собрано сообществом на Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
 #: src/anduinos_store/installed_page.py:246
-#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
+#: src/anduinos_store/updates_page.py:939 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "В очереди"
 
 #: src/anduinos_store/detail_drawer.py:376
 #: src/anduinos_store/queue_dialog.py:197
-#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
-#: src/anduinos_store/window.py:1658
+#: src/anduinos_store/updates_page.py:672 src/anduinos_store/window.py:1583
+#: src/anduinos_store/window.py:1830
 msgid "Cancel"
 msgstr "Отмена"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
-#: src/anduinos_store/updates_page.py:857
+#: src/anduinos_store/updates_page.py:944
 msgid "Update"
 msgstr "Обновить"
 
@@ -152,12 +152,12 @@ msgstr "Обновить"
 msgid "Open"
 msgstr "Открыть"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1584
 msgid "Uninstall"
 msgstr "Удалить"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1659
+#: src/anduinos_store/window.py:1831
 msgid "Install"
 msgstr "Установить"
 
@@ -343,8 +343,8 @@ msgstr "Избранное"
 msgid "Fresh Arrivals"
 msgstr "Новинки"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
-#: src/anduinos_store/window.py:871
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:353
+#: src/anduinos_store/window.py:1037
 msgid "Top Charts"
 msgstr "Топ чарты"
 
@@ -469,114 +469,131 @@ msgstr "Категории"
 msgid "Ranked by live Flathub popularity"
 msgstr "По текущей популярности на Flathub"
 
-#: src/anduinos_store/engine.py:190
+#: src/anduinos_store/engine.py:196
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Установленный Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:340
+#: src/anduinos_store/engine.py:346
 msgid "Flatpak sandbox"
 msgstr "Песочница Flatpak"
 
-#: src/anduinos_store/engine.py:341
+#: src/anduinos_store/engine.py:347
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Изолировано через Flathub; не изменяет системные библиотеки"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
 msgstr "Проверенный издатель"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Community packaged"
 msgstr "Сборка сообщества"
 
-#: src/anduinos_store/engine.py:347
+#: src/anduinos_store/engine.py:353
 #, python-format
 msgid "Published by %s"
 msgstr "Издатель: %s"
 
-#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+#: src/anduinos_store/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "Удалённые репозитории Flatpak не настроены."
+
+#: src/anduinos_store/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "Превышено время ожидания при загрузке каталога Flatpak."
+
+#: src/anduinos_store/flatpak_env.py:196
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Сбой синхронизации каталога Flatpak (код выхода %d)."
+
+#: src/anduinos_store/flatpak_env.py:200
+msgid "Could not download the Flathub catalog."
+msgstr "Не удалось загрузить каталог Flathub."
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
 msgid "Full system files"
 msgstr "Полный доступ к файлам"
 
-#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
 msgid "Can read or write files across your computer"
 msgstr "Может читать и изменять файлы на всём компьютере"
 
-#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
 msgid "Home folder access"
 msgstr "Доступ к домашней папке"
 
-#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
 msgid "Can access files inside your personal home directory"
 msgstr "Может обращаться к файлам в вашей личной домашней папке"
 
-#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
 msgid "Scoped folder access"
 msgstr "Ограниченный доступ к папкам"
 
-#: src/anduinos_store/flatpak_env.py:296
+#: src/anduinos_store/flatpak_env.py:333
 msgid "Limited to specific user folders only"
 msgstr "Доступ ограничен только отдельными пользовательскими папками"
 
-#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
 msgid "Sandboxed storage"
 msgstr "Изолированное хранилище"
 
-#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
 msgid "Only sees files you explicitly open via file picker"
 msgstr "Видит только файлы, которые вы открываете через диалог выбора"
 
-#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
 msgid "Network access"
 msgstr "Доступ к сети"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
 msgid "Can connect to the internet"
 msgstr "Может подключаться к интернету"
 
-#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
 msgid "Offline sandbox"
 msgstr "Автономная песочница"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
 msgid "No internet access requested"
 msgstr "Доступ к интернету не запрашивается"
 
-#: src/anduinos_store/flatpak_env.py:376
+#: src/anduinos_store/flatpak_env.py:413
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "Ограничено отдельными папками (%s)"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:450
 msgid "Hardware & USB devices"
 msgstr "Оборудование и USB-устройства"
 
-#: src/anduinos_store/flatpak_env.py:414
+#: src/anduinos_store/flatpak_env.py:451
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "Может использовать веб-камеры, геймпады, карты захвата и USB"
 
-#: src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:459
 msgid "GPU acceleration"
 msgstr "Ускорение GPU"
 
-#: src/anduinos_store/flatpak_env.py:423
+#: src/anduinos_store/flatpak_env.py:460
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "Использует видеокарту для плавной отрисовки"
 
-#: src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:469
 msgid "Wayland display"
 msgstr "Дисплей Wayland"
 
-#: src/anduinos_store/flatpak_env.py:433
+#: src/anduinos_store/flatpak_env.py:470
 msgid "Native isolated display protocol"
 msgstr "Нативный изолированный протокол отображения"
 
-#: src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:478
 msgid "Legacy X11 windowing"
 msgstr "Устаревшая оконная система X11"
 
-#: src/anduinos_store/flatpak_env.py:442
+#: src/anduinos_store/flatpak_env.py:479
 msgid "Uses XWayland compatibility layer"
 msgstr "Использует слой совместимости XWayland"
 
@@ -608,25 +625,25 @@ msgid "Flatpak App Updates"
 msgstr "Обновления приложений Flatpak"
 
 #: src/anduinos_store/installed_page.py:147
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 msgid "1 update"
 msgstr "1 обновление"
 
 #: src/anduinos_store/installed_page.py:149
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 #, python-format
 msgid "%d updates"
 msgstr "Обновлений: %d"
 
 #: src/anduinos_store/installed_page.py:158
-#: src/anduinos_store/updates_page.py:763
+#: src/anduinos_store/updates_page.py:850
 msgid "Updating installed Flatpak apps..."
 msgstr "Обновление установленных приложений Flatpak..."
 
 #: src/anduinos_store/installed_page.py:160
-#: src/anduinos_store/updates_page.py:765
+#: src/anduinos_store/updates_page.py:852
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Проверка обновлений Flatpak на Flathub..."
 
@@ -652,14 +669,14 @@ msgid "Check Updates"
 msgstr "Найти обновления"
 
 #: src/anduinos_store/installed_page.py:189
-#: src/anduinos_store/updates_page.py:384
-#: src/anduinos_store/updates_page.py:783
+#: src/anduinos_store/updates_page.py:460
+#: src/anduinos_store/updates_page.py:870
 msgid "Updating..."
 msgstr "Обновление..."
 
 #: src/anduinos_store/installed_page.py:191
-#: src/anduinos_store/updates_page.py:398
-#: src/anduinos_store/updates_page.py:785
+#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:872
 msgid "Up to Date"
 msgstr "Актуально"
 
@@ -678,7 +695,7 @@ msgid "Updates Available (%d)"
 msgstr "Доступны обновления (%d)"
 
 #: src/anduinos_store/installed_page.py:235
-#: src/anduinos_store/updates_page.py:842
+#: src/anduinos_store/updates_page.py:929
 msgid "Update ready"
 msgstr "Готово к обновлению"
 
@@ -829,7 +846,7 @@ msgid "Uninstalled"
 msgstr "Удалено"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
-#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
+#: src/anduinos_store/window.py:357 src/anduinos_store/window.py:1049
 msgid "Installed"
 msgstr "Установлено"
 
@@ -838,7 +855,7 @@ msgstr "Установлено"
 msgid "Cancelled"
 msgstr "Отменено"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1728
 msgid "Operation failed"
 msgstr "Сбой операции"
 
@@ -975,8 +992,8 @@ msgstr "Системные настольные приложения не най
 msgid "Installed APT desktop applications will appear here."
 msgstr "Здесь будут отображаться установленные настольные приложения APT."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
-#: src/anduinos_store/window.py:915
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:372
+#: src/anduinos_store/window.py:1087
 msgid "System Apps"
 msgstr "Системные"
 
@@ -1100,68 +1117,75 @@ msgstr "flatpak завершился с кодом %d"
 msgid "flatpak command not found"
 msgstr "Команда flatpak не найдена"
 
-#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
-#: src/anduinos_store/window.py:904
-msgid "Updates"
-msgstr "Обновления"
+#: src/anduinos_store/updates_page.py:223
+#: src/anduinos_store/updates_page.py:304
+#: src/anduinos_store/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "Ожидание аутентификации администратора..."
 
-#: src/anduinos_store/updates_page.py:236
-#: src/anduinos_store/updates_page.py:566
+#: src/anduinos_store/updates_page.py:225
+#: src/anduinos_store/updates_page.py:306
+#: src/anduinos_store/updates_page.py:644
 msgid "Installing system updates..."
 msgstr "Установка обновлений системы..."
 
-#: src/anduinos_store/updates_page.py:238
+#: src/anduinos_store/updates_page.py:293 src/anduinos_store/window.py:367
+#: src/anduinos_store/window.py:1076
+msgid "Updates"
+msgstr "Обновления"
+
+#: src/anduinos_store/updates_page.py:309
 msgid "Checking for system and app updates..."
 msgstr "Проверка обновлений системы и приложений..."
 
-#: src/anduinos_store/updates_page.py:241
+#: src/anduinos_store/updates_page.py:312
 #, python-format
 msgid "%(sys)d system and %(apps)d app updates are ready to install."
 msgstr ""
 "Готово к установке: обновлений системы — %(sys)d, приложений — %(apps)d."
 
-#: src/anduinos_store/updates_page.py:247
+#: src/anduinos_store/updates_page.py:318
 msgid "1 system update is ready to install."
 msgstr "Готово к установке 1 обновление системы."
 
-#: src/anduinos_store/updates_page.py:249
+#: src/anduinos_store/updates_page.py:320
 #, python-format
 msgid "%d system updates are ready to install."
 msgstr "Готово к установке обновлений системы: %d."
 
-#: src/anduinos_store/updates_page.py:253
+#: src/anduinos_store/updates_page.py:324
 msgid "1 app update is ready to install."
 msgstr "Готово к установке 1 обновление приложения."
 
-#: src/anduinos_store/updates_page.py:255
+#: src/anduinos_store/updates_page.py:326
 #, python-format
 msgid "%d app updates are ready to install."
 msgstr "Готово к установке обновлений приложений: %d."
 
-#: src/anduinos_store/updates_page.py:258
+#: src/anduinos_store/updates_page.py:329
 msgid "Your system and apps are up to date."
 msgstr "Ваша система и приложения актуальны."
 
-#: src/anduinos_store/updates_page.py:261
+#: src/anduinos_store/updates_page.py:332
 #, python-format
 msgid "%(msg)s · Last checked %(time)s"
 msgstr "%(msg)s · Последняя проверка: %(time)s"
 
-#: src/anduinos_store/updates_page.py:263
+#: src/anduinos_store/updates_page.py:334
 msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
 msgstr ""
 "Поддерживайте систему AnduinOS и приложения Flatpak в безопасности и "
 "актуальном состоянии."
 
-#: src/anduinos_store/updates_page.py:274
+#: src/anduinos_store/updates_page.py:347
 msgid "Check for Updates"
 msgstr "Проверить обновления"
 
-#: src/anduinos_store/updates_page.py:302
+#: src/anduinos_store/updates_page.py:375
 msgid "Restart Required to Complete Updates"
 msgstr "Для завершения обновлений требуется перезагрузка"
 
-#: src/anduinos_store/updates_page.py:307
+#: src/anduinos_store/updates_page.py:380
 #, python-format
 msgid ""
 "Core system components were updated (%s). Restart your computer to apply "
@@ -1170,201 +1194,199 @@ msgstr ""
 "Обновлены основные компоненты системы (%s). Перезагрузите компьютер, чтобы "
 "применить изменения."
 
-#: src/anduinos_store/updates_page.py:309
+#: src/anduinos_store/updates_page.py:382
 msgid "System updates were installed. Restart your computer to apply them."
 msgstr ""
-"Обновления системы установлены. Перезагрузите компьютер, чтобы применить "
-"их."
+"Обновления системы установлены. Перезагрузите компьютер, чтобы применить их."
 
-#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+#: src/anduinos_store/updates_page.py:386 src/anduinos_store/window.py:1456
 msgid "Restart Now"
 msgstr "Перезагрузить сейчас"
 
-#: src/anduinos_store/updates_page.py:351
+#: src/anduinos_store/updates_page.py:425
 msgid "System Updates"
 msgstr "Обновления системы"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 msgid "1 package"
 msgstr "1 пакет"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 #, python-format
 msgid "%d packages"
 msgstr "Пакетов: %d"
 
-#: src/anduinos_store/updates_page.py:361
+#: src/anduinos_store/updates_page.py:435
 #, python-format
 msgid "%d security"
 msgstr "Безопасность: %d"
 
-#: src/anduinos_store/updates_page.py:371
+#: src/anduinos_store/updates_page.py:445
 msgid "Checking installed APT packages..."
 msgstr "Проверка установленных пакетов APT..."
 
-#: src/anduinos_store/updates_page.py:373
+#: src/anduinos_store/updates_page.py:447
 msgid "Could not query system update status."
 msgstr "Не удалось получить статус обновлений системы."
 
-#: src/anduinos_store/updates_page.py:376
+#: src/anduinos_store/updates_page.py:450
 #, python-format
 msgid "Download size: %s · Administrator password required"
 msgstr "Размер загрузки: %s · Требуется пароль администратора"
 
-#: src/anduinos_store/updates_page.py:378
+#: src/anduinos_store/updates_page.py:452
 msgid "Operating system packages and security patches (APT)"
 msgstr "Пакеты операционной системы и исправления безопасности (APT)"
 
-#: src/anduinos_store/updates_page.py:388
+#: src/anduinos_store/updates_page.py:464
 msgid "APT Busy"
 msgstr "APT занят"
 
-#: src/anduinos_store/updates_page.py:391
+#: src/anduinos_store/updates_page.py:467
 msgid "Another package operation is currently in progress."
 msgstr "Сейчас выполняется другая операция с пакетами."
 
-#: src/anduinos_store/updates_page.py:393
+#: src/anduinos_store/updates_page.py:469
 msgid "Update System"
 msgstr "Обновить систему"
 
-#: src/anduinos_store/updates_page.py:420
+#: src/anduinos_store/updates_page.py:496
 msgid "Reading system package status..."
 msgstr "Чтение состояния системных пакетов..."
 
-#: src/anduinos_store/updates_page.py:425
+#: src/anduinos_store/updates_page.py:501
 msgid "Unable to read system updates. Click Check for Updates to retry."
 msgstr ""
 "Не удалось прочитать список обновлений системы. Нажмите «Проверить "
 "обновления», чтобы повторить."
 
-#: src/anduinos_store/updates_page.py:433
+#: src/anduinos_store/updates_page.py:509
 msgid "Metered network detected"
 msgstr "Обнаружено лимитное подключение"
 
-#: src/anduinos_store/updates_page.py:435
+#: src/anduinos_store/updates_page.py:511
 msgid "Low battery — consider plugging in power before upgrading"
 msgstr "Низкий заряд батареи — подключите питание перед обновлением"
 
-#: src/anduinos_store/updates_page.py:451
+#: src/anduinos_store/updates_page.py:527
 msgid "Show fewer packages"
 msgstr "Свернуть список пакетов"
 
-#: src/anduinos_store/updates_page.py:453
+#: src/anduinos_store/updates_page.py:529
 #, python-format
 msgid "Show all %d packages"
 msgstr "Показать все пакеты (%d)"
 
-#: src/anduinos_store/updates_page.py:463
+#: src/anduinos_store/updates_page.py:539
 msgid "1 package held back to preserve installed software."
 msgstr "1 пакет отложен для сохранения установленного ПО."
 
-#: src/anduinos_store/updates_page.py:465
+#: src/anduinos_store/updates_page.py:541
 #, python-format
 msgid "%d packages held back to preserve installed software."
 msgstr "Отложено пакетов для сохранения установленного ПО: %d."
 
-#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:550
 msgid "System packages are up to date."
 msgstr "Системные пакеты актуальны."
 
-#: src/anduinos_store/updates_page.py:518
+#: src/anduinos_store/updates_page.py:594
 msgid "Security"
 msgstr "Безопасность"
 
-#: src/anduinos_store/updates_page.py:549
+#: src/anduinos_store/updates_page.py:627
 #, python-format
 msgid "Waiting for %(holder)s (%(sec)ds)..."
 msgstr "Ожидание %(holder)s (%(sec)d с)..."
 
-#: src/anduinos_store/updates_page.py:553
+#: src/anduinos_store/updates_page.py:631
 msgid "Waiting for another package operation..."
 msgstr "Ожидание завершения другой операции с пакетами..."
 
-#: src/anduinos_store/updates_page.py:555
+#: src/anduinos_store/updates_page.py:633
 msgid "Refreshing package lists..."
 msgstr "Обновление списков пакетов..."
 
-#: src/anduinos_store/updates_page.py:557
+#: src/anduinos_store/updates_page.py:635
 msgid "Downloading system updates..."
 msgstr "Загрузка обновлений системы..."
 
-#: src/anduinos_store/updates_page.py:559
+#: src/anduinos_store/updates_page.py:637
 msgid "Saving automatic Btrfs system snapshot..."
 msgstr "Сохранение автоматического снимка системы Btrfs..."
 
-#: src/anduinos_store/updates_page.py:562
+#: src/anduinos_store/updates_page.py:640
 #, python-format
 msgid "Configuring %s..."
 msgstr "Настройка %s..."
 
-#: src/anduinos_store/updates_page.py:563
+#: src/anduinos_store/updates_page.py:641
 msgid "Finishing system configuration..."
 msgstr "Завершение настройки системы..."
 
-#: src/anduinos_store/updates_page.py:565
+#: src/anduinos_store/updates_page.py:643
 #, python-format
 msgid "Updating %s..."
 msgstr "Обновление %s..."
 
-#: src/anduinos_store/updates_page.py:611
+#: src/anduinos_store/updates_page.py:697
 msgid "System snapshot saved"
 msgstr "Снимок системы сохранён"
 
-#: src/anduinos_store/updates_page.py:618
+#: src/anduinos_store/updates_page.py:704
 msgid "Show Details"
 msgstr "Подробнее"
 
-#: src/anduinos_store/updates_page.py:673
+#: src/anduinos_store/updates_page.py:759
 msgid "Automatic Btrfs Snapshots Active"
 msgstr "Автоматические снимки Btrfs активны"
 
-#: src/anduinos_store/updates_page.py:676
+#: src/anduinos_store/updates_page.py:762
 msgid "A system snapshot is saved automatically before every system upgrade."
 msgstr ""
 "Перед каждым обновлением системы автоматически сохраняется снимок системы."
 
-#: src/anduinos_store/updates_page.py:693
+#: src/anduinos_store/updates_page.py:779
 msgid "Automatic Security Updates"
 msgstr "Автоматические обновления безопасности"
 
-#: src/anduinos_store/updates_page.py:696
+#: src/anduinos_store/updates_page.py:782
 msgid "Install important security patches automatically in the background."
 msgstr ""
-"Устанавливать важные исправления безопасности автоматически в фоновом "
-"режиме."
+"Устанавливать важные исправления безопасности автоматически в фоновом режиме."
 
-#: src/anduinos_store/updates_page.py:753
+#: src/anduinos_store/updates_page.py:840
 msgid "App Updates"
 msgstr "Обновления приложений"
 
-#: src/anduinos_store/updates_page.py:768
+#: src/anduinos_store/updates_page.py:855
 msgid "1 installed Flatpak app has a newer version available."
 msgstr "Для 1 установленного приложения Flatpak доступна новая версия."
 
-#: src/anduinos_store/updates_page.py:770
+#: src/anduinos_store/updates_page.py:857
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available."
 msgstr "Доступны новые версии для приложений Flatpak: %d."
 
-#: src/anduinos_store/updates_page.py:773
+#: src/anduinos_store/updates_page.py:860
 msgid "No Flatpak apps installed yet."
 msgstr "Приложения Flatpak ещё не установлены."
 
-#: src/anduinos_store/updates_page.py:775
-#: src/anduinos_store/updates_page.py:815
+#: src/anduinos_store/updates_page.py:862
+#: src/anduinos_store/updates_page.py:902
 msgid "All installed Flatpak apps are up to date."
 msgstr "Все установленные приложения Flatpak актуальны."
 
-#: src/anduinos_store/updates_page.py:777
+#: src/anduinos_store/updates_page.py:864
 msgid "Flatpak applications installed from Flathub."
 msgstr "Приложения Flatpak, установленные из Flathub."
 
-#: src/anduinos_store/updates_page.py:787
+#: src/anduinos_store/updates_page.py:874
 #, python-format
 msgid "Update Apps (%d)"
 msgstr "Обновить приложения (%d)"
 
-#: src/anduinos_store/updates_page.py:789
+#: src/anduinos_store/updates_page.py:876
 msgid "Update Apps"
 msgstr "Обновить приложения"
 
@@ -1432,74 +1454,121 @@ msgstr "Открыть %s"
 msgid "Get"
 msgstr "Скачать"
 
-#: src/anduinos_store/window.py:266
+#: src/anduinos_store/window.py:269
 msgid "Please wait until the system upgrade finishes."
 msgstr "Пожалуйста, дождитесь завершения обновления системы."
 
-#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:439
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:352 src/anduinos_store/window.py:531
+#: src/anduinos_store/window.py:1031
 msgid "Discover"
 msgstr "Обзор"
 
-#: src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:379
 msgid "CATEGORIES"
 msgstr "КАТЕГОРИИ"
 
-#: src/anduinos_store/window.py:399
+#: src/anduinos_store/window.py:403
 msgid "Click to open Download Queue"
 msgstr "Нажмите, чтобы открыть очередь загрузок"
 
-#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
+#: src/anduinos_store/window.py:413 src/anduinos_store/window.py:585
 msgid "Working..."
 msgstr "Выполняется..."
 
-#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
+#: src/anduinos_store/window.py:420 src/anduinos_store/window.py:601
 msgid "Open Download Queue"
 msgstr "Открыть очередь загрузок"
 
-#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:425 src/anduinos_store/window.py:607
 msgid "Cancel active task"
 msgstr "Отменить текущую задачу"
 
-#: src/anduinos_store/window.py:517
+#: src/anduinos_store/window.py:521
 msgid "Toggle Sidebar"
 msgstr "Показать или скрыть боковую панель"
 
-#: src/anduinos_store/window.py:534
+#: src/anduinos_store/window.py:538
 msgid "Search Flathub apps or Windows software..."
 msgstr "Поиск приложений Flathub или программ Windows..."
 
-#: src/anduinos_store/window.py:536
+#: src/anduinos_store/window.py:540
 msgid "Search Flathub apps..."
 msgstr "Поиск приложений Flathub..."
 
-#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
+#: src/anduinos_store/window.py:645 src/anduinos_store/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "Синхронизация каталога Flathub..."
+
+#: src/anduinos_store/window.py:648 src/anduinos_store/window.py:828
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s загрузок · %(verified)s проверено"
 
-#: src/anduinos_store/window.py:639
+#: src/anduinos_store/window.py:655 src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:718
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s прил."
 
-#: src/anduinos_store/window.py:686
+#: src/anduinos_store/window.py:717
+msgid "No applications were returned by the configured remotes."
+msgstr "Настроенные удалённые репозитории не вернули ни одного приложения."
+
+#: src/anduinos_store/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "Настройка каталога Flathub..."
+
+#: src/anduinos_store/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr ""
+"Первичная загрузка каталога приложений. Это происходит только один раз."
+
+#: src/anduinos_store/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "Каталог приложений ещё не загружен"
+
+#: src/anduinos_store/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr ""
+"Подключитесь к интернету и синхронизируйте каталог, чтобы просматривать и "
+"устанавливать приложения Flathub."
+
+#: src/anduinos_store/window.py:791
+msgid "Sync App Catalog"
+msgstr "Синхронизировать каталог"
+
+#: src/anduinos_store/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "Удалённые репозитории Flatpak не настроены"
+
+#: src/anduinos_store/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr ""
+"Добавьте удалённый репозиторий Flatpak, например Flathub, чтобы "
+"просматривать и устанавливать приложения."
+
+#: src/anduinos_store/window.py:848
 msgid "System Apps Manager is not installed."
 msgstr "Менеджер системных приложений не установлен."
 
-#: src/anduinos_store/window.py:761
+#: src/anduinos_store/window.py:923
 msgid "Search"
 msgstr "Поиск"
 
-#: src/anduinos_store/window.py:776
+#: src/anduinos_store/window.py:938
 msgid "No matching Flathub apps"
 msgstr "Подходящих приложений Flathub не найдено"
 
-#: src/anduinos_store/window.py:778
+#: src/anduinos_store/window.py:940
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1507,112 +1576,112 @@ msgstr ""
 "Попробуйте другое название или введите программу Windows, например "
 "Photoshop, Notepad++, CPU-Z, IDM или 7-Zip."
 
-#: src/anduinos_store/window.py:784
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 результат по запросу «%(query)s»"
 
-#: src/anduinos_store/window.py:786
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "Результатов по запросу «%(query)s»: %(count)d"
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:978
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Ищете аналог Windows-программы «%s»?"
 
-#: src/anduinos_store/window.py:826
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Нативное Linux-приложение на Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:834
+#: src/anduinos_store/window.py:996
 msgid "Inspect"
 msgstr "Смотреть"
 
-#: src/anduinos_store/window.py:1008
+#: src/anduinos_store/window.py:1180
 msgid "Could not refresh system apps."
 msgstr "Не удалось обновить системные приложения."
 
-#: src/anduinos_store/window.py:1014
+#: src/anduinos_store/window.py:1186
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Не удалось открыть «Системные приложения»: %s"
 
-#: src/anduinos_store/window.py:1019
+#: src/anduinos_store/window.py:1191
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Открытие %s в «Системных приложениях»..."
 
-#: src/anduinos_store/window.py:1021
+#: src/anduinos_store/window.py:1193
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Не удалось открыть %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1122
+#: src/anduinos_store/window.py:1294
 msgid "1 system update available"
 msgstr "Доступно 1 обновление системы"
 
-#: src/anduinos_store/window.py:1124
+#: src/anduinos_store/window.py:1296
 #, python-format
 msgid "%d system updates available"
 msgstr "Доступно обновлений системы: %d"
 
-#: src/anduinos_store/window.py:1128
+#: src/anduinos_store/window.py:1300
 msgid "Update check complete"
 msgstr "Проверка обновлений завершена"
 
-#: src/anduinos_store/window.py:1130
+#: src/anduinos_store/window.py:1302
 msgid "Could not refresh APT package lists"
 msgstr "Не удалось обновить списки пакетов APT"
 
-#: src/anduinos_store/window.py:1164
+#: src/anduinos_store/window.py:1336
 msgid "Cancelling system upgrade..."
 msgstr "Отмена обновления системы..."
 
-#: src/anduinos_store/window.py:1220
+#: src/anduinos_store/window.py:1392
 msgid "System updates installed. Restart required to finish."
 msgstr "Обновления системы установлены. Для завершения требуется перезагрузка."
 
-#: src/anduinos_store/window.py:1222
+#: src/anduinos_store/window.py:1394
 msgid "System updates installed"
 msgstr "Обновления системы установлены"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1396
 msgid "System upgrade cancelled"
 msgstr "Обновление системы отменено"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1398
 msgid "Administrator authentication failed."
 msgstr "Ошибка аутентификации администратора."
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1400
 msgid "System upgrade failed"
 msgstr "Сбой обновления системы"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1401
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "Сбой обновления системы: %s"
 
-#: src/anduinos_store/window.py:1269
+#: src/anduinos_store/window.py:1441
 msgid "Automatic security updates enabled"
 msgstr "Автоматические обновления безопасности включены"
 
-#: src/anduinos_store/window.py:1271
+#: src/anduinos_store/window.py:1443
 msgid "Automatic security updates disabled"
 msgstr "Автоматические обновления безопасности отключены"
 
-#: src/anduinos_store/window.py:1274
+#: src/anduinos_store/window.py:1446
 msgid "Could not update automatic security update setting."
 msgstr "Не удалось изменить параметр автоматических обновлений безопасности."
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1452
 msgid "Restart Computer Now?"
 msgstr "Перезагрузить компьютер сейчас?"
 
-#: src/anduinos_store/window.py:1281
+#: src/anduinos_store/window.py:1453
 msgid ""
 "Save any open work before restarting. Your computer will restart to finish "
 "applying system updates."
@@ -1620,51 +1689,51 @@ msgstr ""
 "Сохраните все открытые документы перед перезагрузкой. Компьютер "
 "перезагрузится для завершения установки обновлений системы."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1455
 msgid "Later"
 msgstr "Позже"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 #, python-format
 msgid "Could not restart computer: %s"
 msgstr "Не удалось перезагрузить компьютер: %s"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 msgid "Permission denied"
 msgstr "В доступе отказано"
 
-#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
-#: src/anduinos_store/window.py:1526
+#: src/anduinos_store/window.py:1520 src/anduinos_store/window.py:1567
+#: src/anduinos_store/window.py:1698
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Отмена: %s..."
 
-#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
+#: src/anduinos_store/window.py:1532 src/anduinos_store/window.py:1540
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s уже в очереди"
 
-#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
+#: src/anduinos_store/window.py:1534 src/anduinos_store/window.py:1542
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "В очереди: %s — нажмите внизу слева для управления очередью"
 
-#: src/anduinos_store/window.py:1400
+#: src/anduinos_store/window.py:1572
 #, python-format
 msgid "Launching %s..."
 msgstr "Запуск %s..."
 
-#: src/anduinos_store/window.py:1402
+#: src/anduinos_store/window.py:1574
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Не удалось запустить %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1407
+#: src/anduinos_store/window.py:1579
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Удалить %s?"
 
-#: src/anduinos_store/window.py:1408
+#: src/anduinos_store/window.py:1580
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
@@ -1673,78 +1742,78 @@ msgstr ""
 "Приложение %(app)s будет удалено из системы. Ваши личные файлы и настройки "
 "останутся в сохранности."
 
-#: src/anduinos_store/window.py:1450
+#: src/anduinos_store/window.py:1622
 msgid "Could not check for updates — check your network"
 msgstr "Не удалось проверить обновления — проверьте сеть"
 
-#: src/anduinos_store/window.py:1460
+#: src/anduinos_store/window.py:1632
 msgid "All Flatpak apps are up to date"
 msgstr "Все приложения Flatpak актуальны"
 
-#: src/anduinos_store/window.py:1462
+#: src/anduinos_store/window.py:1634
 msgid "1 Flatpak update available"
 msgstr "Доступно 1 обновление Flatpak"
 
-#: src/anduinos_store/window.py:1464
+#: src/anduinos_store/window.py:1636
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Доступно обновлений Flatpak: %d"
 
-#: src/anduinos_store/window.py:1471
+#: src/anduinos_store/window.py:1643
 msgid "Flatpak update is already in progress"
 msgstr "Обновление Flatpak уже выполняется"
 
-#: src/anduinos_store/window.py:1489
+#: src/anduinos_store/window.py:1661
 #, python-format
 msgid "%d queued"
 msgstr "в очереди: %d"
 
-#: src/anduinos_store/window.py:1554
+#: src/anduinos_store/window.py:1726
 #, python-format
 msgid "Cancelled %s"
 msgstr "Отменено: %s"
 
-#: src/anduinos_store/window.py:1558
+#: src/anduinos_store/window.py:1730
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "Сбой (%(action)s): %(err)s"
 
-#: src/anduinos_store/window.py:1596
+#: src/anduinos_store/window.py:1768
 #, python-format
 msgid "Installed %s"
 msgstr "Установлено: %s"
 
-#: src/anduinos_store/window.py:1598
+#: src/anduinos_store/window.py:1770
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Удалено: %s"
 
-#: src/anduinos_store/window.py:1600
+#: src/anduinos_store/window.py:1772
 #, python-format
 msgid "Updated %s"
 msgstr "Обновлено: %s"
 
-#: src/anduinos_store/window.py:1603
+#: src/anduinos_store/window.py:1775
 msgid "All Flatpak apps updated"
 msgstr "Все приложения Flatpak обновлены"
 
-#: src/anduinos_store/window.py:1647
+#: src/anduinos_store/window.py:1819
 msgid "This application"
 msgstr "Это приложение"
 
-#: src/anduinos_store/window.py:1649
+#: src/anduinos_store/window.py:1821
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr ""
 "%s — системное приложение. Установите менеджер системных приложений для "
 "управления им."
 
-#: src/anduinos_store/window.py:1655
+#: src/anduinos_store/window.py:1827
 #, python-format
 msgid "Install %s?"
 msgstr "Установить %s?"
 
-#: src/anduinos_store/window.py:1656
+#: src/anduinos_store/window.py:1828
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"

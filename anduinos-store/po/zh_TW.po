@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 11:10+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS zh_TW Team <anduin@aiursoft.com>\n"
@@ -99,7 +99,7 @@ msgstr "關閉 (Esc)"
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/showcase_page.py:403
-#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/updates_page.py:926 src/anduinos_store/widgets.py:624
 #: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
 #: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
@@ -115,7 +115,7 @@ msgstr "已驗證的官方發行者"
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/showcase_page.py:404
-#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/updates_page.py:927 src/anduinos_store/widgets.py:625
 #: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
 #: src/anduinos_store/widgets.py:923
 #, python-format
@@ -128,20 +128,20 @@ msgstr "由 Flathub 社群封裝"
 
 #: src/anduinos_store/detail_drawer.py:373
 #: src/anduinos_store/installed_page.py:246
-#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
+#: src/anduinos_store/updates_page.py:939 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "排隊中"
 
 #: src/anduinos_store/detail_drawer.py:376
 #: src/anduinos_store/queue_dialog.py:197
-#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
-#: src/anduinos_store/window.py:1658
+#: src/anduinos_store/updates_page.py:672 src/anduinos_store/window.py:1583
+#: src/anduinos_store/window.py:1830
 msgid "Cancel"
 msgstr "取消"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
-#: src/anduinos_store/updates_page.py:857
+#: src/anduinos_store/updates_page.py:944
 msgid "Update"
 msgstr "更新"
 
@@ -150,12 +150,12 @@ msgstr "更新"
 msgid "Open"
 msgstr "開啟"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1584
 msgid "Uninstall"
 msgstr "解除安裝"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1659
+#: src/anduinos_store/window.py:1831
 msgid "Install"
 msgstr "安裝"
 
@@ -341,8 +341,8 @@ msgstr "社群最愛"
 msgid "Fresh Arrivals"
 msgstr "全新上架"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
-#: src/anduinos_store/window.py:871
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:353
+#: src/anduinos_store/window.py:1037
 msgid "Top Charts"
 msgstr "排行榜"
 
@@ -467,114 +467,131 @@ msgstr "依分類探索"
 msgid "Ranked by live Flathub popularity"
 msgstr "依 Flathub 即時熱門度排序"
 
-#: src/anduinos_store/engine.py:190
+#: src/anduinos_store/engine.py:196
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "已安裝的 Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:340
+#: src/anduinos_store/engine.py:346
 msgid "Flatpak sandbox"
 msgstr "Flatpak 沙盒"
 
-#: src/anduinos_store/engine.py:341
+#: src/anduinos_store/engine.py:347
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "透過 Flathub 隔離執行，絕不修改系統函式庫"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
 msgstr "已驗證發行者"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Community packaged"
 msgstr "社群封裝"
 
-#: src/anduinos_store/engine.py:347
+#: src/anduinos_store/engine.py:353
 #, python-format
 msgid "Published by %s"
 msgstr "由 %s 發布"
 
-#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+#: src/anduinos_store/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "未設定 Flatpak 遠端儲存庫。"
+
+#: src/anduinos_store/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "下載 Flatpak 目錄逾時。"
+
+#: src/anduinos_store/flatpak_env.py:196
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Flatpak 目錄同步失敗 (結束代碼 %d)。"
+
+#: src/anduinos_store/flatpak_env.py:200
+msgid "Could not download the Flathub catalog."
+msgstr "無法下載 Flathub 目錄。"
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
 msgid "Full system files"
 msgstr "完整系統檔案"
 
-#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
 msgid "Can read or write files across your computer"
 msgstr "可讀寫電腦上的所有檔案"
 
-#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
 msgid "Home folder access"
 msgstr "家目錄存取權限"
 
-#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
 msgid "Can access files inside your personal home directory"
 msgstr "可存取個人家目錄中的檔案"
 
-#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
 msgid "Scoped folder access"
 msgstr "指定資料夾存取"
 
-#: src/anduinos_store/flatpak_env.py:296
+#: src/anduinos_store/flatpak_env.py:333
 msgid "Limited to specific user folders only"
 msgstr "僅限存取特定的使用者資料夾"
 
-#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
 msgid "Sandboxed storage"
 msgstr "沙盒儲存空間"
 
-#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
 msgid "Only sees files you explicitly open via file picker"
 msgstr "僅能讀取您透過檔案選擇器明確開啟的檔案"
 
-#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
 msgid "Network access"
 msgstr "網路存取"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
 msgid "Can connect to the internet"
 msgstr "可連線至網際網路"
 
-#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
 msgid "Offline sandbox"
 msgstr "離線沙盒"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
 msgid "No internet access requested"
 msgstr "未要求網際網路存取權限"
 
-#: src/anduinos_store/flatpak_env.py:376
+#: src/anduinos_store/flatpak_env.py:413
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "僅限特定資料夾 (%s)"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:450
 msgid "Hardware & USB devices"
 msgstr "硬體與 USB 裝置"
 
-#: src/anduinos_store/flatpak_env.py:414
+#: src/anduinos_store/flatpak_env.py:451
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "可存取網路攝影機、遊戲手把、擷取卡或 USB 裝置"
 
-#: src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:459
 msgid "GPU acceleration"
 msgstr "顯示卡加速"
 
-#: src/anduinos_store/flatpak_env.py:423
+#: src/anduinos_store/flatpak_env.py:460
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "使用圖形硬體實現流暢算繪"
 
-#: src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:469
 msgid "Wayland display"
 msgstr "Wayland 顯示"
 
-#: src/anduinos_store/flatpak_env.py:433
+#: src/anduinos_store/flatpak_env.py:470
 msgid "Native isolated display protocol"
 msgstr "原生隔離顯示通訊協定"
 
-#: src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:478
 msgid "Legacy X11 windowing"
 msgstr "傳統 X11 視窗系統"
 
-#: src/anduinos_store/flatpak_env.py:442
+#: src/anduinos_store/flatpak_env.py:479
 msgid "Uses XWayland compatibility layer"
 msgstr "使用 XWayland 相容層"
 
@@ -604,25 +621,25 @@ msgid "Flatpak App Updates"
 msgstr "Flatpak 應用程式更新"
 
 #: src/anduinos_store/installed_page.py:147
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 msgid "1 update"
 msgstr "1 個更新"
 
 #: src/anduinos_store/installed_page.py:149
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 #, python-format
 msgid "%d updates"
 msgstr "%d 個更新"
 
 #: src/anduinos_store/installed_page.py:158
-#: src/anduinos_store/updates_page.py:763
+#: src/anduinos_store/updates_page.py:850
 msgid "Updating installed Flatpak apps..."
 msgstr "正在更新已安裝的 Flatpak 應用程式…"
 
 #: src/anduinos_store/installed_page.py:160
-#: src/anduinos_store/updates_page.py:765
+#: src/anduinos_store/updates_page.py:852
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "正在檢查 Flathub 上可用的 Flatpak 更新…"
 
@@ -648,14 +665,14 @@ msgid "Check Updates"
 msgstr "檢查更新"
 
 #: src/anduinos_store/installed_page.py:189
-#: src/anduinos_store/updates_page.py:384
-#: src/anduinos_store/updates_page.py:783
+#: src/anduinos_store/updates_page.py:460
+#: src/anduinos_store/updates_page.py:870
 msgid "Updating..."
 msgstr "更新中…"
 
 #: src/anduinos_store/installed_page.py:191
-#: src/anduinos_store/updates_page.py:398
-#: src/anduinos_store/updates_page.py:785
+#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:872
 msgid "Up to Date"
 msgstr "已是最新"
 
@@ -674,7 +691,7 @@ msgid "Updates Available (%d)"
 msgstr "可用更新 (%d)"
 
 #: src/anduinos_store/installed_page.py:235
-#: src/anduinos_store/updates_page.py:842
+#: src/anduinos_store/updates_page.py:929
 msgid "Update ready"
 msgstr "可更新"
 
@@ -822,7 +839,7 @@ msgid "Uninstalled"
 msgstr "已解除安裝"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
-#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
+#: src/anduinos_store/window.py:357 src/anduinos_store/window.py:1049
 msgid "Installed"
 msgstr "已安裝"
 
@@ -831,7 +848,7 @@ msgstr "已安裝"
 msgid "Cancelled"
 msgstr "已取消"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1728
 msgid "Operation failed"
 msgstr "操作失敗"
 
@@ -964,8 +981,8 @@ msgstr "找不到系統桌面應用程式"
 msgid "Installed APT desktop applications will appear here."
 msgstr "已安裝的 APT 桌面應用程式將會顯示於此。"
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
-#: src/anduinos_store/window.py:915
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:372
+#: src/anduinos_store/window.py:1087
 msgid "System Apps"
 msgstr "系統應用程式"
 
@@ -1089,259 +1106,266 @@ msgstr "flatpak 已結束，狀態碼 %d"
 msgid "flatpak command not found"
 msgstr "找不到 flatpak 指令"
 
-#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
-#: src/anduinos_store/window.py:904
-msgid "Updates"
-msgstr "更新"
+#: src/anduinos_store/updates_page.py:223
+#: src/anduinos_store/updates_page.py:304
+#: src/anduinos_store/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "正在等待管理員身分驗證…"
 
-#: src/anduinos_store/updates_page.py:236
-#: src/anduinos_store/updates_page.py:566
+#: src/anduinos_store/updates_page.py:225
+#: src/anduinos_store/updates_page.py:306
+#: src/anduinos_store/updates_page.py:644
 msgid "Installing system updates..."
 msgstr "正在安裝系統更新…"
 
-#: src/anduinos_store/updates_page.py:238
+#: src/anduinos_store/updates_page.py:293 src/anduinos_store/window.py:367
+#: src/anduinos_store/window.py:1076
+msgid "Updates"
+msgstr "更新"
+
+#: src/anduinos_store/updates_page.py:309
 msgid "Checking for system and app updates..."
 msgstr "正在檢查系統與應用程式更新…"
 
-#: src/anduinos_store/updates_page.py:241
+#: src/anduinos_store/updates_page.py:312
 #, python-format
 msgid "%(sys)d system and %(apps)d app updates are ready to install."
 msgstr "有 %(sys)d 個系統更新與 %(apps)d 個應用程式更新可供安裝。"
 
-#: src/anduinos_store/updates_page.py:247
+#: src/anduinos_store/updates_page.py:318
 msgid "1 system update is ready to install."
 msgstr "有 1 個系統更新可供安裝。"
 
-#: src/anduinos_store/updates_page.py:249
+#: src/anduinos_store/updates_page.py:320
 #, python-format
 msgid "%d system updates are ready to install."
 msgstr "有 %d 個系統更新可供安裝。"
 
-#: src/anduinos_store/updates_page.py:253
+#: src/anduinos_store/updates_page.py:324
 msgid "1 app update is ready to install."
 msgstr "有 1 個應用程式更新可供安裝。"
 
-#: src/anduinos_store/updates_page.py:255
+#: src/anduinos_store/updates_page.py:326
 #, python-format
 msgid "%d app updates are ready to install."
 msgstr "有 %d 個應用程式更新可供安裝。"
 
-#: src/anduinos_store/updates_page.py:258
+#: src/anduinos_store/updates_page.py:329
 msgid "Your system and apps are up to date."
 msgstr "您的系統與應用程式皆為最新版本。"
 
-#: src/anduinos_store/updates_page.py:261
+#: src/anduinos_store/updates_page.py:332
 #, python-format
 msgid "%(msg)s · Last checked %(time)s"
 msgstr "%(msg)s · 上次檢查時間：%(time)s"
 
-#: src/anduinos_store/updates_page.py:263
+#: src/anduinos_store/updates_page.py:334
 msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
 msgstr "讓您的 AnduinOS 系統與 Flatpak 應用程式保持安全並維持在最新狀態。"
 
-#: src/anduinos_store/updates_page.py:274
+#: src/anduinos_store/updates_page.py:347
 msgid "Check for Updates"
 msgstr "檢查更新"
 
-#: src/anduinos_store/updates_page.py:302
+#: src/anduinos_store/updates_page.py:375
 msgid "Restart Required to Complete Updates"
 msgstr "需要重新啟動以完成更新"
 
-#: src/anduinos_store/updates_page.py:307
+#: src/anduinos_store/updates_page.py:380
 #, python-format
 msgid ""
 "Core system components were updated (%s). Restart your computer to apply "
 "them."
 msgstr "核心系統元件已更新 (%s)。請重新啟動電腦以套用變更。"
 
-#: src/anduinos_store/updates_page.py:309
+#: src/anduinos_store/updates_page.py:382
 msgid "System updates were installed. Restart your computer to apply them."
 msgstr "系統更新已安裝。請重新啟動電腦以套用變更。"
 
-#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+#: src/anduinos_store/updates_page.py:386 src/anduinos_store/window.py:1456
 msgid "Restart Now"
 msgstr "立即重新啟動"
 
-#: src/anduinos_store/updates_page.py:351
+#: src/anduinos_store/updates_page.py:425
 msgid "System Updates"
 msgstr "系統更新"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 msgid "1 package"
 msgstr "1 個套件"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 #, python-format
 msgid "%d packages"
 msgstr "%d 個套件"
 
-#: src/anduinos_store/updates_page.py:361
+#: src/anduinos_store/updates_page.py:435
 #, python-format
 msgid "%d security"
 msgstr "%d 個安全性更新"
 
-#: src/anduinos_store/updates_page.py:371
+#: src/anduinos_store/updates_page.py:445
 msgid "Checking installed APT packages..."
 msgstr "正在檢查已安裝的 APT 套件…"
 
-#: src/anduinos_store/updates_page.py:373
+#: src/anduinos_store/updates_page.py:447
 msgid "Could not query system update status."
 msgstr "無法查詢系統更新狀態。"
 
-#: src/anduinos_store/updates_page.py:376
+#: src/anduinos_store/updates_page.py:450
 #, python-format
 msgid "Download size: %s · Administrator password required"
 msgstr "下載大小：%s · 需要管理員密碼"
 
-#: src/anduinos_store/updates_page.py:378
+#: src/anduinos_store/updates_page.py:452
 msgid "Operating system packages and security patches (APT)"
 msgstr "作業系統套件與安全修補程式 (APT)"
 
-#: src/anduinos_store/updates_page.py:388
+#: src/anduinos_store/updates_page.py:464
 msgid "APT Busy"
 msgstr "APT 忙碌中"
 
-#: src/anduinos_store/updates_page.py:391
+#: src/anduinos_store/updates_page.py:467
 msgid "Another package operation is currently in progress."
 msgstr "目前正在進行另一項套件操作。"
 
-#: src/anduinos_store/updates_page.py:393
+#: src/anduinos_store/updates_page.py:469
 msgid "Update System"
 msgstr "更新系統"
 
-#: src/anduinos_store/updates_page.py:420
+#: src/anduinos_store/updates_page.py:496
 msgid "Reading system package status..."
 msgstr "正在讀取系統套件狀態…"
 
-#: src/anduinos_store/updates_page.py:425
+#: src/anduinos_store/updates_page.py:501
 msgid "Unable to read system updates. Click Check for Updates to retry."
 msgstr "無法讀取系統更新。請點選「檢查更新」重試。"
 
-#: src/anduinos_store/updates_page.py:433
+#: src/anduinos_store/updates_page.py:509
 msgid "Metered network detected"
 msgstr "偵測到計量付費網路"
 
-#: src/anduinos_store/updates_page.py:435
+#: src/anduinos_store/updates_page.py:511
 msgid "Low battery — consider plugging in power before upgrading"
 msgstr "電量偏低 — 建議在升級前先接上電源"
 
-#: src/anduinos_store/updates_page.py:451
+#: src/anduinos_store/updates_page.py:527
 msgid "Show fewer packages"
 msgstr "顯示較少套件"
 
-#: src/anduinos_store/updates_page.py:453
+#: src/anduinos_store/updates_page.py:529
 #, python-format
 msgid "Show all %d packages"
 msgstr "顯示全部 %d 個套件"
 
-#: src/anduinos_store/updates_page.py:463
+#: src/anduinos_store/updates_page.py:539
 msgid "1 package held back to preserve installed software."
 msgstr "有 1 個套件為保留已安裝的軟體而暫緩更新。"
 
-#: src/anduinos_store/updates_page.py:465
+#: src/anduinos_store/updates_page.py:541
 #, python-format
 msgid "%d packages held back to preserve installed software."
 msgstr "有 %d 個套件為保留已安裝的軟體而暫緩更新。"
 
-#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:550
 msgid "System packages are up to date."
 msgstr "系統套件皆為最新版本。"
 
-#: src/anduinos_store/updates_page.py:518
+#: src/anduinos_store/updates_page.py:594
 msgid "Security"
 msgstr "安全性"
 
-#: src/anduinos_store/updates_page.py:549
+#: src/anduinos_store/updates_page.py:627
 #, python-format
 msgid "Waiting for %(holder)s (%(sec)ds)..."
 msgstr "正在等待 %(holder)s (%(sec)d 秒)…"
 
-#: src/anduinos_store/updates_page.py:553
+#: src/anduinos_store/updates_page.py:631
 msgid "Waiting for another package operation..."
 msgstr "正在等待另一項套件操作…"
 
-#: src/anduinos_store/updates_page.py:555
+#: src/anduinos_store/updates_page.py:633
 msgid "Refreshing package lists..."
 msgstr "正在重新整理套件清單…"
 
-#: src/anduinos_store/updates_page.py:557
+#: src/anduinos_store/updates_page.py:635
 msgid "Downloading system updates..."
 msgstr "正在下載系統更新…"
 
-#: src/anduinos_store/updates_page.py:559
+#: src/anduinos_store/updates_page.py:637
 msgid "Saving automatic Btrfs system snapshot..."
 msgstr "正在儲存自動 Btrfs 系統快照…"
 
-#: src/anduinos_store/updates_page.py:562
+#: src/anduinos_store/updates_page.py:640
 #, python-format
 msgid "Configuring %s..."
 msgstr "正在設定 %s…"
 
-#: src/anduinos_store/updates_page.py:563
+#: src/anduinos_store/updates_page.py:641
 msgid "Finishing system configuration..."
 msgstr "正在完成系統設定…"
 
-#: src/anduinos_store/updates_page.py:565
+#: src/anduinos_store/updates_page.py:643
 #, python-format
 msgid "Updating %s..."
 msgstr "正在更新 %s…"
 
-#: src/anduinos_store/updates_page.py:611
+#: src/anduinos_store/updates_page.py:697
 msgid "System snapshot saved"
 msgstr "已儲存系統快照"
 
-#: src/anduinos_store/updates_page.py:618
+#: src/anduinos_store/updates_page.py:704
 msgid "Show Details"
 msgstr "顯示詳細資訊"
 
-#: src/anduinos_store/updates_page.py:673
+#: src/anduinos_store/updates_page.py:759
 msgid "Automatic Btrfs Snapshots Active"
 msgstr "已啟用自動 Btrfs 系統快照"
 
-#: src/anduinos_store/updates_page.py:676
+#: src/anduinos_store/updates_page.py:762
 msgid "A system snapshot is saved automatically before every system upgrade."
 msgstr "每次系統升級前皆會自動儲存系統快照。"
 
-#: src/anduinos_store/updates_page.py:693
+#: src/anduinos_store/updates_page.py:779
 msgid "Automatic Security Updates"
 msgstr "自動安全性更新"
 
-#: src/anduinos_store/updates_page.py:696
+#: src/anduinos_store/updates_page.py:782
 msgid "Install important security patches automatically in the background."
 msgstr "在背景自動安裝重要的安全修補程式。"
 
-#: src/anduinos_store/updates_page.py:753
+#: src/anduinos_store/updates_page.py:840
 msgid "App Updates"
 msgstr "應用程式更新"
 
-#: src/anduinos_store/updates_page.py:768
+#: src/anduinos_store/updates_page.py:855
 msgid "1 installed Flatpak app has a newer version available."
 msgstr "有 1 個已安裝的 Flatpak 應用程式可更新至新版本。"
 
-#: src/anduinos_store/updates_page.py:770
+#: src/anduinos_store/updates_page.py:857
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available."
 msgstr "有 %d 個已安裝的 Flatpak 應用程式可更新至新版本。"
 
-#: src/anduinos_store/updates_page.py:773
+#: src/anduinos_store/updates_page.py:860
 msgid "No Flatpak apps installed yet."
 msgstr "尚未安裝任何 Flatpak 應用程式。"
 
-#: src/anduinos_store/updates_page.py:775
-#: src/anduinos_store/updates_page.py:815
+#: src/anduinos_store/updates_page.py:862
+#: src/anduinos_store/updates_page.py:902
 msgid "All installed Flatpak apps are up to date."
 msgstr "所有已安裝的 Flatpak 應用程式皆為最新版本。"
 
-#: src/anduinos_store/updates_page.py:777
+#: src/anduinos_store/updates_page.py:864
 msgid "Flatpak applications installed from Flathub."
 msgstr "從 Flathub 安裝的 Flatpak 應用程式。"
 
-#: src/anduinos_store/updates_page.py:787
+#: src/anduinos_store/updates_page.py:874
 #, python-format
 msgid "Update Apps (%d)"
 msgstr "更新應用程式 (%d)"
 
-#: src/anduinos_store/updates_page.py:789
+#: src/anduinos_store/updates_page.py:876
 msgid "Update Apps"
 msgstr "更新應用程式"
 
@@ -1407,74 +1431,116 @@ msgstr "開啟 %s"
 msgid "Get"
 msgstr "取得"
 
-#: src/anduinos_store/window.py:266
+#: src/anduinos_store/window.py:269
 msgid "Please wait until the system upgrade finishes."
 msgstr "請稍候，直到系統升級完成。"
 
-#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:439
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:352 src/anduinos_store/window.py:531
+#: src/anduinos_store/window.py:1031
 msgid "Discover"
 msgstr "探索"
 
-#: src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:379
 msgid "CATEGORIES"
 msgstr "分類"
 
-#: src/anduinos_store/window.py:399
+#: src/anduinos_store/window.py:403
 msgid "Click to open Download Queue"
 msgstr "點擊開啟下載佇列"
 
-#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
+#: src/anduinos_store/window.py:413 src/anduinos_store/window.py:585
 msgid "Working..."
 msgstr "處理中…"
 
-#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
+#: src/anduinos_store/window.py:420 src/anduinos_store/window.py:601
 msgid "Open Download Queue"
 msgstr "開啟下載佇列"
 
-#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:425 src/anduinos_store/window.py:607
 msgid "Cancel active task"
 msgstr "取消目前工作"
 
-#: src/anduinos_store/window.py:517
+#: src/anduinos_store/window.py:521
 msgid "Toggle Sidebar"
 msgstr "切換側邊欄"
 
-#: src/anduinos_store/window.py:534
+#: src/anduinos_store/window.py:538
 msgid "Search Flathub apps or Windows software..."
 msgstr "搜尋 Flathub 應用程式或 Windows 軟體…"
 
-#: src/anduinos_store/window.py:536
+#: src/anduinos_store/window.py:540
 msgid "Search Flathub apps..."
 msgstr "搜尋 Flathub 應用程式…"
 
-#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
+#: src/anduinos_store/window.py:645 src/anduinos_store/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "正在同步 Flathub 目錄…"
+
+#: src/anduinos_store/window.py:648 src/anduinos_store/window.py:828
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s 次下載 · %(verified)s 個已驗證"
 
-#: src/anduinos_store/window.py:639
+#: src/anduinos_store/window.py:655 src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:718
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s 款應用程式"
 
-#: src/anduinos_store/window.py:686
+#: src/anduinos_store/window.py:717
+msgid "No applications were returned by the configured remotes."
+msgstr "已設定的遠端儲存庫未傳回任何應用程式。"
+
+#: src/anduinos_store/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "正在設定 Flathub 目錄…"
+
+#: src/anduinos_store/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr "正在首次下載應用程式目錄。此操作只會執行一次。"
+
+#: src/anduinos_store/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "尚未下載應用程式目錄"
+
+#: src/anduinos_store/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr "請連線至網際網路並同步目錄，以瀏覽並安裝 Flathub 應用程式。"
+
+#: src/anduinos_store/window.py:791
+msgid "Sync App Catalog"
+msgstr "同步應用程式目錄"
+
+#: src/anduinos_store/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "未設定 Flatpak 遠端儲存庫"
+
+#: src/anduinos_store/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr "請新增如 Flathub 等 Flatpak 遠端儲存庫，以瀏覽並安裝應用程式。"
+
+#: src/anduinos_store/window.py:848
 msgid "System Apps Manager is not installed."
 msgstr "系統應用程式管理器尚未安裝。"
 
-#: src/anduinos_store/window.py:761
+#: src/anduinos_store/window.py:923
 msgid "Search"
 msgstr "搜尋"
 
-#: src/anduinos_store/window.py:776
+#: src/anduinos_store/window.py:938
 msgid "No matching Flathub apps"
 msgstr "找不到相符的 Flathub 應用程式"
 
-#: src/anduinos_store/window.py:778
+#: src/anduinos_store/window.py:940
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1482,238 +1548,239 @@ msgstr ""
 "請嘗試其他名稱，或搜尋 Photoshop、Notepad++、CPU-Z、IDM、7-Zip 等 Windows 軟"
 "體。"
 
-#: src/anduinos_store/window.py:784
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "「%(query)s」有 1 筆結果"
 
-#: src/anduinos_store/window.py:786
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "「%(query)s」有 %(count)d 筆結果"
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:978
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "正在尋找與「%s」對應的 Windows 軟體？"
 
-#: src/anduinos_store/window.py:826
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Flathub 原生 Linux 替代應用程式：%(app)s"
 
-#: src/anduinos_store/window.py:834
+#: src/anduinos_store/window.py:996
 msgid "Inspect"
 msgstr "查看"
 
-#: src/anduinos_store/window.py:1008
+#: src/anduinos_store/window.py:1180
 msgid "Could not refresh system apps."
 msgstr "無法重新整理系統應用程式。"
 
-#: src/anduinos_store/window.py:1014
+#: src/anduinos_store/window.py:1186
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "無法開啟系統應用程式：%s"
 
-#: src/anduinos_store/window.py:1019
+#: src/anduinos_store/window.py:1191
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "正在「系統應用程式」中開啟 %s…"
 
-#: src/anduinos_store/window.py:1021
+#: src/anduinos_store/window.py:1193
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "無法開啟 %(app)s：%(err)s"
 
-#: src/anduinos_store/window.py:1122
+#: src/anduinos_store/window.py:1294
 msgid "1 system update available"
 msgstr "有 1 個系統更新可用"
 
-#: src/anduinos_store/window.py:1124
+#: src/anduinos_store/window.py:1296
 #, python-format
 msgid "%d system updates available"
 msgstr "有 %d 個系統更新可用"
 
-#: src/anduinos_store/window.py:1128
+#: src/anduinos_store/window.py:1300
 msgid "Update check complete"
 msgstr "更新檢查完成"
 
-#: src/anduinos_store/window.py:1130
+#: src/anduinos_store/window.py:1302
 msgid "Could not refresh APT package lists"
 msgstr "無法重新整理 APT 套件清單"
 
-#: src/anduinos_store/window.py:1164
+#: src/anduinos_store/window.py:1336
 msgid "Cancelling system upgrade..."
 msgstr "正在取消系統升級…"
 
-#: src/anduinos_store/window.py:1220
+#: src/anduinos_store/window.py:1392
 msgid "System updates installed. Restart required to finish."
 msgstr "系統更新已安裝，需要重新啟動以完成。"
 
-#: src/anduinos_store/window.py:1222
+#: src/anduinos_store/window.py:1394
 msgid "System updates installed"
 msgstr "系統更新已安裝"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1396
 msgid "System upgrade cancelled"
 msgstr "系統升級已取消"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1398
 msgid "Administrator authentication failed."
 msgstr "管理員身分驗證失敗。"
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1400
 msgid "System upgrade failed"
 msgstr "系統升級失敗"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1401
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "系統升級失敗：%s"
 
-#: src/anduinos_store/window.py:1269
+#: src/anduinos_store/window.py:1441
 msgid "Automatic security updates enabled"
 msgstr "已啟用自動安全性更新"
 
-#: src/anduinos_store/window.py:1271
+#: src/anduinos_store/window.py:1443
 msgid "Automatic security updates disabled"
 msgstr "已停用自動安全性更新"
 
-#: src/anduinos_store/window.py:1274
+#: src/anduinos_store/window.py:1446
 msgid "Could not update automatic security update setting."
 msgstr "無法更新自動安全性更新設定。"
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1452
 msgid "Restart Computer Now?"
 msgstr "立即重新啟動電腦？"
 
-#: src/anduinos_store/window.py:1281
+#: src/anduinos_store/window.py:1453
 msgid ""
 "Save any open work before restarting. Your computer will restart to finish "
 "applying system updates."
-msgstr "重新啟動前請先儲存所有開啟的工作。您的電腦將會重新啟動以完成套用系統更新。"
+msgstr ""
+"重新啟動前請先儲存所有開啟的工作。您的電腦將會重新啟動以完成套用系統更新。"
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1455
 msgid "Later"
 msgstr "稍後再說"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 #, python-format
 msgid "Could not restart computer: %s"
 msgstr "無法重新啟動電腦：%s"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 msgid "Permission denied"
 msgstr "權限遭拒"
 
-#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
-#: src/anduinos_store/window.py:1526
+#: src/anduinos_store/window.py:1520 src/anduinos_store/window.py:1567
+#: src/anduinos_store/window.py:1698
 #, python-format
 msgid "Cancelling %s..."
 msgstr "正在取消 %s…"
 
-#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
+#: src/anduinos_store/window.py:1532 src/anduinos_store/window.py:1540
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s 已在佇列中"
 
-#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
+#: src/anduinos_store/window.py:1534 src/anduinos_store/window.py:1542
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "已將 %s 加入佇列 — 點擊左下角管理佇列"
 
-#: src/anduinos_store/window.py:1400
+#: src/anduinos_store/window.py:1572
 #, python-format
 msgid "Launching %s..."
 msgstr "正在啟動 %s…"
 
-#: src/anduinos_store/window.py:1402
+#: src/anduinos_store/window.py:1574
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "無法啟動 %(app)s：%(err)s"
 
-#: src/anduinos_store/window.py:1407
+#: src/anduinos_store/window.py:1579
 #, python-format
 msgid "Uninstall %s?"
 msgstr "確定要解除安裝 %s 嗎？"
 
-#: src/anduinos_store/window.py:1408
+#: src/anduinos_store/window.py:1580
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
 "configuration are kept safe."
 msgstr "此操作將從系統中移除 %(app)s。您的個人檔案與設定將會安全保留。"
 
-#: src/anduinos_store/window.py:1450
+#: src/anduinos_store/window.py:1622
 msgid "Could not check for updates — check your network"
 msgstr "無法檢查更新 — 請檢查您的網路"
 
-#: src/anduinos_store/window.py:1460
+#: src/anduinos_store/window.py:1632
 msgid "All Flatpak apps are up to date"
 msgstr "所有 Flatpak 應用程式皆為最新版本"
 
-#: src/anduinos_store/window.py:1462
+#: src/anduinos_store/window.py:1634
 msgid "1 Flatpak update available"
 msgstr "有 1 個 Flatpak 更新可用"
 
-#: src/anduinos_store/window.py:1464
+#: src/anduinos_store/window.py:1636
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "有 %d 個 Flatpak 更新可用"
 
-#: src/anduinos_store/window.py:1471
+#: src/anduinos_store/window.py:1643
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak 更新已在進行中"
 
-#: src/anduinos_store/window.py:1489
+#: src/anduinos_store/window.py:1661
 #, python-format
 msgid "%d queued"
 msgstr "%d 項排隊中"
 
-#: src/anduinos_store/window.py:1554
+#: src/anduinos_store/window.py:1726
 #, python-format
 msgid "Cancelled %s"
 msgstr "已取消 %s"
 
-#: src/anduinos_store/window.py:1558
+#: src/anduinos_store/window.py:1730
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s失敗：%(err)s"
 
-#: src/anduinos_store/window.py:1596
+#: src/anduinos_store/window.py:1768
 #, python-format
 msgid "Installed %s"
 msgstr "已安裝 %s"
 
-#: src/anduinos_store/window.py:1598
+#: src/anduinos_store/window.py:1770
 #, python-format
 msgid "Uninstalled %s"
 msgstr "已解除安裝 %s"
 
-#: src/anduinos_store/window.py:1600
+#: src/anduinos_store/window.py:1772
 #, python-format
 msgid "Updated %s"
 msgstr "已更新 %s"
 
-#: src/anduinos_store/window.py:1603
+#: src/anduinos_store/window.py:1775
 msgid "All Flatpak apps updated"
 msgstr "所有 Flatpak 應用程式已更新"
 
-#: src/anduinos_store/window.py:1647
+#: src/anduinos_store/window.py:1819
 msgid "This application"
 msgstr "此應用程式"
 
-#: src/anduinos_store/window.py:1649
+#: src/anduinos_store/window.py:1821
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr "%s 是系統應用程式，請安裝「系統應用程式管理器」進行管理。"
 
-#: src/anduinos_store/window.py:1655
+#: src/anduinos_store/window.py:1827
 #, python-format
 msgid "Install %s?"
 msgstr "確定要安裝 %s 嗎？"
 
-#: src/anduinos_store/window.py:1656
+#: src/anduinos_store/window.py:1828
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"

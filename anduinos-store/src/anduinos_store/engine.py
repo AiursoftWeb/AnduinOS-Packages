@@ -141,6 +141,12 @@ class StoreEngine:
         self.refresh_installed()
         return count
 
+    def sync_appstream_and_reload(self, *, timeout: float = 120.0) -> tuple[int, bool, str]:
+        """Run `flatpak update --appstream` for configured remotes and rebuild the local catalog."""
+        ok, err = self.flatpak.sync_appstream(timeout=timeout)
+        count = self.ensure_catalog()
+        return count, ok, err
+
     def refresh_installed(self) -> dict[str, InstalledFlatpak]:
         """Refresh installed Flatpak applications across system + user scopes."""
         found = self.flatpak.list_installed_apps()

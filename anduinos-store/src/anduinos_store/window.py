@@ -101,6 +101,9 @@ class StoreWindow(Adw.ApplicationWindow):
         self._search_timer: int = 0
         self._destroyed: bool = False
         self._catalog_loaded: bool = False
+        self._syncing_appstream: bool = False
+        self._appstream_sync_attempted: bool = False
+        self._appstream_sync_error: str = ""
         self._checking_updates: bool = False
         self._updates_checked: bool = False
         self._system_updates: SystemUpdateSnapshot | None = None
@@ -275,6 +278,7 @@ class StoreWindow(Adw.ApplicationWindow):
         if app is not None and getattr(app, "window", None) is self:
             app.window = None
         self.detail_drawer.mark_destroyed()
+        self.updates_builder.stop_timers()
         if self._search_timer:
             GLib.source_remove(self._search_timer)
             self._search_timer = 0
@@ -627,7 +631,19 @@ class StoreWindow(Adw.ApplicationWindow):
         count = len(self.engine.apps)
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
         self._sync_updates_badge()
-        if self.engine.feeds.total_downloads > 0:
+        if (
+            count == 0
+            and fetch_live
+            and self.engine.remotes
+            and not self._syncing_appstream
+            and not self._appstream_sync_attempted
+        ):
+            self._appstream_sync_attempted = True
+            self.sync_appstream_async(rerender_now=False)
+
+        if self._syncing_appstream:
+            self.footer_lbl.set_text(_("Syncing Flathub catalog..."))
+        elif self.engine.feeds.total_downloads > 0 and count > 0:
             self.footer_lbl.set_text(
                 _("%(downloads)s downloads · %(verified)s verified")
                 % {
@@ -638,6 +654,21 @@ class StoreWindow(Adw.ApplicationWindow):
         else:
             self.footer_lbl.set_text(_("Flathub · %s apps") % f"{count:,}")
         self._render_current()
+        if self._pending_notice:
+            notice = self._pending_notice
+            self._pending_notice = None
+            self.show_system_app_notice(notice)
+        if not self._syncing_appstream:
+            self._flush_pending_requests()
+        if fetch_live:
+            if count > 0:
+                self.engine.fetch_live_discover_async(
+                    lambda feeds: GLib.idle_add(self._on_live_feeds_ready, feeds)
+                )
+            if self.companions.system_updater and self._system_updates is None:
+                self.load_system_updates_async(force=True, rerender_now=(self.current_nav == "updates"))
+
+    def _flush_pending_requests(self) -> None:
         if self._pending_target:
             pending = self._pending_target
             self._pending_target = None
@@ -647,16 +678,147 @@ class StoreWindow(Adw.ApplicationWindow):
             self._pending_search = None
             self.search_entry.set_text(q)
             self.run_search_now()
-        if self._pending_notice:
-            notice = self._pending_notice
-            self._pending_notice = None
-            self.show_system_app_notice(notice)
-        if fetch_live:
+
+    def sync_appstream_async(self, *, rerender_now: bool = True) -> None:
+        """Download Flatpak AppStream metadata in the background when the local catalog is empty."""
+        if self._syncing_appstream:
+            return
+        self._syncing_appstream = True
+        self._appstream_sync_error = ""
+        self.footer_lbl.set_text(_("Syncing Flathub catalog..."))
+        if rerender_now and not self.search_entry.get_text().strip():
+            self._render_current()
+
+        def _worker() -> None:
+            count, ok, err = self.engine.sync_appstream_and_reload()
+            GLib.idle_add(self._on_appstream_synced, count, ok, err)
+
+        threading.Thread(target=_worker, daemon=True, name="store-appstream-sync").start()
+
+    def _on_appstream_synced(self, count: int, ok: bool, err: str) -> bool:
+        if self._destroyed:
+            return False
+        self._syncing_appstream = False
+        if count > 0:
+            self._appstream_sync_error = ""
+            self.installed_badge.set_text(str(len(self.engine.installed_map)))
+            self._sync_updates_badge()
+            self.footer_lbl.set_text(_("Flathub · %s apps") % f"{count:,}")
+            if self.search_entry.get_text().strip():
+                self.run_search_now()
+            elif not (self.current_nav == "updates" and self._system_upgrade_progress.active):
+                self._rerender_preserving_scroll()
+            self._flush_pending_requests()
             self.engine.fetch_live_discover_async(
                 lambda feeds: GLib.idle_add(self._on_live_feeds_ready, feeds)
             )
-            if self.companions.system_updater and self._system_updates is None:
-                self.load_system_updates_async(force=True, rerender_now=(self.current_nav == "updates"))
+            return False
+
+        self._appstream_sync_error = err or (_("No applications were returned by the configured remotes.") if ok else "")
+        self.footer_lbl.set_text(_("Flathub · %s apps") % "0")
+        self._flush_pending_requests()
+        if not self.search_entry.get_text().strip() and (
+            self.current_nav in ("discover", "charts") or self.current_nav.startswith("cat:")
+        ):
+            self._render_current()
+        return False
+
+    def _build_empty_catalog_state(self) -> Gtk.Widget:
+        """Render a calm Glass Card syncing / offline-retry / no-remote state when catalog is empty."""
+        clamp = Adw.Clamp(maximum_size=540)
+        clamp.set_margin_top(52)
+        clamp.set_margin_bottom(24)
+
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        card.add_css_class("glass-card")
+
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER)
+        inner.set_margin_top(34)
+        inner.set_margin_bottom(34)
+        inner.set_margin_start(32)
+        inner.set_margin_end(32)
+
+        if self._syncing_appstream:
+            sp = Gtk.Spinner(spinning=True)
+            sp.set_size_request(36, 36)
+            sp.set_halign(Gtk.Align.CENTER)
+            inner.append(sp)
+
+            title = Gtk.Label(label=_("Setting up Flathub catalog..."))
+            title.add_css_class("store-section-title")
+            title.set_wrap(True)
+            title.set_justify(Gtk.Justification.CENTER)
+            inner.append(title)
+
+            desc = Gtk.Label(
+                label=_("Downloading the application catalog for the first time. This only happens once.")
+            )
+            desc.add_css_class("store-card-summary")
+            desc.set_wrap(True)
+            desc.set_justify(Gtk.Justification.CENTER)
+            desc.set_max_width_chars(46)
+            inner.append(desc)
+        elif self.engine.remotes:
+            ic = Gtk.Image.new_from_icon_name("network-offline-symbolic")
+            ic.set_pixel_size(44)
+            ic.add_css_class("store-subtle")
+            ic.set_halign(Gtk.Align.CENTER)
+            inner.append(ic)
+
+            title = Gtk.Label(label=_("App Catalog Not Downloaded Yet"))
+            title.add_css_class("store-section-title")
+            title.set_wrap(True)
+            title.set_justify(Gtk.Justification.CENTER)
+            inner.append(title)
+
+            desc = Gtk.Label(
+                label=_("Connect to the internet and sync the catalog to browse and install Flathub apps.")
+            )
+            desc.add_css_class("store-card-summary")
+            desc.set_wrap(True)
+            desc.set_justify(Gtk.Justification.CENTER)
+            desc.set_max_width_chars(46)
+            inner.append(desc)
+
+            if self._appstream_sync_error:
+                err_lbl = Gtk.Label(label=self._appstream_sync_error)
+                err_lbl.add_css_class("store-subtle")
+                err_lbl.set_wrap(True)
+                err_lbl.set_justify(Gtk.Justification.CENTER)
+                err_lbl.set_max_width_chars(50)
+                inner.append(err_lbl)
+
+            sync_btn = Gtk.Button(label=_("Sync App Catalog"))
+            sync_btn.add_css_class("btn-primary-pill")
+            sync_btn.set_halign(Gtk.Align.CENTER)
+            sync_btn.set_margin_top(6)
+            sync_btn.connect("clicked", lambda _b: self.sync_appstream_async())
+            inner.append(sync_btn)
+        else:
+            ic = Gtk.Image.new_from_icon_name("folder-download-symbolic")
+            ic.set_pixel_size(44)
+            ic.add_css_class("store-subtle")
+            ic.set_halign(Gtk.Align.CENTER)
+            inner.append(ic)
+
+            title = Gtk.Label(label=_("No Flatpak Remotes Configured"))
+            title.add_css_class("store-section-title")
+            title.set_wrap(True)
+            title.set_justify(Gtk.Justification.CENTER)
+            inner.append(title)
+
+            desc = Gtk.Label(
+                label=_("Add a Flatpak remote such as Flathub to browse and install applications.")
+            )
+            desc.add_css_class("store-card-summary")
+            desc.set_wrap(True)
+            desc.set_justify(Gtk.Justification.CENTER)
+            desc.set_max_width_chars(46)
+            inner.append(desc)
+
+        card.append(inner)
+        clamp.set_child(card)
+        return clamp
 
     def _on_live_feeds_ready(self, feeds: LiveDiscoverFeeds) -> bool:
         if self._destroyed:
@@ -842,6 +1004,7 @@ class StoreWindow(Adw.ApplicationWindow):
 
     # ── Page Rendering ──────────────────────────────────────────────────────
     def _clear_content(self) -> None:
+        self.updates_builder.stop_timers()
         self._progress_pills.clear()
         while c := self.content_box.get_first_child():
             self.content_box.remove(c)
@@ -866,16 +1029,22 @@ class StoreWindow(Adw.ApplicationWindow):
         self._clear_content()
         if self.current_nav == "discover":
             self.page_title_lbl.set_text(_("Discover"))
-            self.discover_builder.populate_discover(self.content_box)
+            if not self.engine.apps:
+                self.content_box.append(self._build_empty_catalog_state())
+            else:
+                self.discover_builder.populate_discover(self.content_box)
         elif self.current_nav == "charts":
             self.page_title_lbl.set_text(_("Top Charts"))
-            if (
-                self.engine.chart_loaded_pages.get(self._active_chart_key, 0) == 0
-                and self._active_chart_key not in self._loading_charts
-                and self._active_chart_key not in self._errored_charts
-            ):
-                self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
-            self.charts_builder.populate(self.content_box, self._active_chart_key)
+            if not self.engine.apps:
+                self.content_box.append(self._build_empty_catalog_state())
+            else:
+                if (
+                    self.engine.chart_loaded_pages.get(self._active_chart_key, 0) == 0
+                    and self._active_chart_key not in self._loading_charts
+                    and self._active_chart_key not in self._errored_charts
+                ):
+                    self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
+                self.charts_builder.populate(self.content_box, self._active_chart_key)
         elif self.current_nav == "installed":
             self.page_title_lbl.set_text(_("Installed"))
             count = self.installed_builder.populate(self.content_box)
@@ -893,13 +1062,16 @@ class StoreWindow(Adw.ApplicationWindow):
             label_map = {k: _(lbl) for k, lbl, _ic, _sub in CATEGORIES}
             label = label_map.get(ck, ck.title())
             self.page_title_lbl.set_text(label)
-            apps = self.engine.get_category_apps(ck, limit=36)
-            self.showcase_builder.populate_category(
-                self.content_box,
-                ck,
-                apps,
-                is_live_ranked=(ck in self.engine.category_live_order),
-            )
+            if not self.engine.apps:
+                self.content_box.append(self._build_empty_catalog_state())
+            else:
+                apps = self.engine.get_category_apps(ck, limit=36)
+                self.showcase_builder.populate_category(
+                    self.content_box,
+                    ck,
+                    apps,
+                    is_live_ranked=(ck in self.engine.category_live_order),
+                )
         elif self.current_nav == "updates" and self.companions.system_updater:
             self.page_title_lbl.set_text(_("Updates"))
             if (
@@ -1137,8 +1309,8 @@ class StoreWindow(Adw.ApplicationWindow):
             return
         self._system_upgrade_progress = SystemUpgradeProgress(
             active=True,
-            phase="downloading",
-            percent=4.0,
+            phase="authenticating",
+            percent=0.0,
             cancellable=True,
             log_lines=[],
         )

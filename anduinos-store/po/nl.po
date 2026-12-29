@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 11:10+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS nl Team <anduin@aiursoft.com>\n"
@@ -101,7 +101,7 @@ msgstr "Sluiten (Esc)"
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/showcase_page.py:403
-#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/updates_page.py:926 src/anduinos_store/widgets.py:624
 #: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
 #: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
@@ -117,7 +117,7 @@ msgstr "Geverifieerde officiële uitgever"
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/showcase_page.py:404
-#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/updates_page.py:927 src/anduinos_store/widgets.py:625
 #: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
 #: src/anduinos_store/widgets.py:923
 #, python-format
@@ -130,20 +130,20 @@ msgstr "Door de gemeenschap verpakt op Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
 #: src/anduinos_store/installed_page.py:246
-#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
+#: src/anduinos_store/updates_page.py:939 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "In wachtrij"
 
 #: src/anduinos_store/detail_drawer.py:376
 #: src/anduinos_store/queue_dialog.py:197
-#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
-#: src/anduinos_store/window.py:1658
+#: src/anduinos_store/updates_page.py:672 src/anduinos_store/window.py:1583
+#: src/anduinos_store/window.py:1830
 msgid "Cancel"
 msgstr "Annuleren"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
-#: src/anduinos_store/updates_page.py:857
+#: src/anduinos_store/updates_page.py:944
 msgid "Update"
 msgstr "Bijwerken"
 
@@ -152,12 +152,12 @@ msgstr "Bijwerken"
 msgid "Open"
 msgstr "Openen"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1584
 msgid "Uninstall"
 msgstr "Verwijderen"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1659
+#: src/anduinos_store/window.py:1831
 msgid "Install"
 msgstr "Installeren"
 
@@ -343,8 +343,8 @@ msgstr "Favorieten"
 msgid "Fresh Arrivals"
 msgstr "Pas verschenen"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
-#: src/anduinos_store/window.py:871
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:353
+#: src/anduinos_store/window.py:1037
 msgid "Top Charts"
 msgstr "Toplijsten"
 
@@ -469,114 +469,131 @@ msgstr "Verkennen per categorie"
 msgid "Ranked by live Flathub popularity"
 msgstr "Gerangschikt op live Flathub-populariteit"
 
-#: src/anduinos_store/engine.py:190
+#: src/anduinos_store/engine.py:196
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Geïnstalleerde Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:340
+#: src/anduinos_store/engine.py:346
 msgid "Flatpak sandbox"
 msgstr "Flatpak-sandbox"
 
-#: src/anduinos_store/engine.py:341
+#: src/anduinos_store/engine.py:347
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Geïsoleerd via Flathub; wijzigt nooit systeembibliotheken"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
 msgstr "Geverifieerde uitgever"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Community packaged"
 msgstr "Door de gemeenschap verpakt"
 
-#: src/anduinos_store/engine.py:347
+#: src/anduinos_store/engine.py:353
 #, python-format
 msgid "Published by %s"
 msgstr "Uitgegeven door %s"
 
-#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+#: src/anduinos_store/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "Geen Flatpak-bronnen geconfigureerd."
+
+#: src/anduinos_store/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "Time-out opgetreden tijdens het downloaden van de Flatpak-catalogus."
+
+#: src/anduinos_store/flatpak_env.py:196
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Synchronisatie van Flatpak-catalogus mislukt (afsluitcode %d)."
+
+#: src/anduinos_store/flatpak_env.py:200
+msgid "Could not download the Flathub catalog."
+msgstr "Kan de Flathub-catalogus niet downloaden."
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
 msgid "Full system files"
 msgstr "Alle systeembestanden"
 
-#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
 msgid "Can read or write files across your computer"
 msgstr "Kan bestanden op je hele computer lezen of schrijven"
 
-#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
 msgid "Home folder access"
 msgstr "Toegang tot persoonlijke map"
 
-#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
 msgid "Can access files inside your personal home directory"
 msgstr "Heeft toegang tot bestanden in je persoonlijke thuismap"
 
-#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
 msgid "Scoped folder access"
 msgstr "Beperkte maptoegang"
 
-#: src/anduinos_store/flatpak_env.py:296
+#: src/anduinos_store/flatpak_env.py:333
 msgid "Limited to specific user folders only"
 msgstr "Alleen beperkt tot specifieke gebruikersmappen"
 
-#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
 msgid "Sandboxed storage"
 msgstr "Afgeschermde opslag"
 
-#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
 msgid "Only sees files you explicitly open via file picker"
 msgstr "Ziet alleen bestanden die je expliciet opent via de bestandskiezer"
 
-#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
 msgid "Network access"
 msgstr "Netwerktoegang"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
 msgid "Can connect to the internet"
 msgstr "Kan verbinding maken met internet"
 
-#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
 msgid "Offline sandbox"
 msgstr "Offline-sandbox"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
 msgid "No internet access requested"
 msgstr "Geen internettoegang aangevraagd"
 
-#: src/anduinos_store/flatpak_env.py:376
+#: src/anduinos_store/flatpak_env.py:413
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "Beperkt tot specifieke mappen (%s)"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:450
 msgid "Hardware & USB devices"
 msgstr "Hardware en USB-apparaten"
 
-#: src/anduinos_store/flatpak_env.py:414
+#: src/anduinos_store/flatpak_env.py:451
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "Heeft toegang tot webcams, controllers, capturekaarten of USB"
 
-#: src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:459
 msgid "GPU acceleration"
 msgstr "GPU-versnelling"
 
-#: src/anduinos_store/flatpak_env.py:423
+#: src/anduinos_store/flatpak_env.py:460
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "Gebruikt grafische hardware voor vloeiende weergave"
 
-#: src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:469
 msgid "Wayland display"
 msgstr "Wayland-weergave"
 
-#: src/anduinos_store/flatpak_env.py:433
+#: src/anduinos_store/flatpak_env.py:470
 msgid "Native isolated display protocol"
 msgstr "Eigen geïsoleerd weergaveprotocol"
 
-#: src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:478
 msgid "Legacy X11 windowing"
 msgstr "Verouderd X11-venstersysteem"
 
-#: src/anduinos_store/flatpak_env.py:442
+#: src/anduinos_store/flatpak_env.py:479
 msgid "Uses XWayland compatibility layer"
 msgstr "Gebruikt de XWayland-compatibiliteitslaag"
 
@@ -608,25 +625,25 @@ msgid "Flatpak App Updates"
 msgstr "Flatpak-app-updates"
 
 #: src/anduinos_store/installed_page.py:147
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 msgid "1 update"
 msgstr "1 update"
 
 #: src/anduinos_store/installed_page.py:149
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 #, python-format
 msgid "%d updates"
 msgstr "%d updates"
 
 #: src/anduinos_store/installed_page.py:158
-#: src/anduinos_store/updates_page.py:763
+#: src/anduinos_store/updates_page.py:850
 msgid "Updating installed Flatpak apps..."
 msgstr "Geïnstalleerde Flatpak-apps bijwerken..."
 
 #: src/anduinos_store/installed_page.py:160
-#: src/anduinos_store/updates_page.py:765
+#: src/anduinos_store/updates_page.py:852
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Flathub controleren op beschikbare Flatpak-updates..."
 
@@ -656,14 +673,14 @@ msgid "Check Updates"
 msgstr "Zoek updates"
 
 #: src/anduinos_store/installed_page.py:189
-#: src/anduinos_store/updates_page.py:384
-#: src/anduinos_store/updates_page.py:783
+#: src/anduinos_store/updates_page.py:460
+#: src/anduinos_store/updates_page.py:870
 msgid "Updating..."
 msgstr "Bijwerken..."
 
 #: src/anduinos_store/installed_page.py:191
-#: src/anduinos_store/updates_page.py:398
-#: src/anduinos_store/updates_page.py:785
+#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:872
 msgid "Up to Date"
 msgstr "Bijgewerkt"
 
@@ -682,7 +699,7 @@ msgid "Updates Available (%d)"
 msgstr "Beschikbare updates (%d)"
 
 #: src/anduinos_store/installed_page.py:235
-#: src/anduinos_store/updates_page.py:842
+#: src/anduinos_store/updates_page.py:929
 msgid "Update ready"
 msgstr "Update gereed"
 
@@ -832,7 +849,7 @@ msgid "Uninstalled"
 msgstr "Verwijderd"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
-#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
+#: src/anduinos_store/window.py:357 src/anduinos_store/window.py:1049
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
@@ -841,7 +858,7 @@ msgstr "Geïnstalleerd"
 msgid "Cancelled"
 msgstr "Geannuleerd"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1728
 msgid "Operation failed"
 msgstr "Bewerking mislukt"
 
@@ -978,8 +995,8 @@ msgstr "Geen systeemapps voor het bureaublad gevonden"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Geïnstalleerde APT-bureaubladtoepassingen verschijnen hier."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
-#: src/anduinos_store/window.py:915
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:372
+#: src/anduinos_store/window.py:1087
 msgid "System Apps"
 msgstr "Systeemapps"
 
@@ -1103,259 +1120,278 @@ msgstr "flatpak afgesloten met status %d"
 msgid "flatpak command not found"
 msgstr "Opdracht flatpak niet gevonden"
 
-#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
-#: src/anduinos_store/window.py:904
-msgid "Updates"
-msgstr "Bijwerken"
+#: src/anduinos_store/updates_page.py:223
+#: src/anduinos_store/updates_page.py:304
+#: src/anduinos_store/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "Wachten op beheerdersauthenticatie..."
 
-#: src/anduinos_store/updates_page.py:236
-#: src/anduinos_store/updates_page.py:566
+#: src/anduinos_store/updates_page.py:225
+#: src/anduinos_store/updates_page.py:306
+#: src/anduinos_store/updates_page.py:644
 msgid "Installing system updates..."
 msgstr "Systeemupdates installeren..."
 
-#: src/anduinos_store/updates_page.py:238
+#: src/anduinos_store/updates_page.py:293 src/anduinos_store/window.py:367
+#: src/anduinos_store/window.py:1076
+msgid "Updates"
+msgstr "Bijwerken"
+
+#: src/anduinos_store/updates_page.py:309
 msgid "Checking for system and app updates..."
 msgstr "Controleren op systeem- en app-updates..."
 
-#: src/anduinos_store/updates_page.py:241
+#: src/anduinos_store/updates_page.py:312
 #, python-format
 msgid "%(sys)d system and %(apps)d app updates are ready to install."
-msgstr "Er staan %(sys)d systeem- en %(apps)d app-updates klaar om te installeren."
+msgstr ""
+"Er staan %(sys)d systeem- en %(apps)d app-updates klaar om te installeren."
 
-#: src/anduinos_store/updates_page.py:247
+#: src/anduinos_store/updates_page.py:318
 msgid "1 system update is ready to install."
 msgstr "Er staat 1 systeemupdate klaar om te installeren."
 
-#: src/anduinos_store/updates_page.py:249
+#: src/anduinos_store/updates_page.py:320
 #, python-format
 msgid "%d system updates are ready to install."
 msgstr "Er staan %d systeemupdates klaar om te installeren."
 
-#: src/anduinos_store/updates_page.py:253
+#: src/anduinos_store/updates_page.py:324
 msgid "1 app update is ready to install."
 msgstr "Er staat 1 app-update klaar om te installeren."
 
-#: src/anduinos_store/updates_page.py:255
+#: src/anduinos_store/updates_page.py:326
 #, python-format
 msgid "%d app updates are ready to install."
 msgstr "Er staan %d app-updates klaar om te installeren."
 
-#: src/anduinos_store/updates_page.py:258
+#: src/anduinos_store/updates_page.py:329
 msgid "Your system and apps are up to date."
 msgstr "Je systeem en apps zijn bijgewerkt."
 
-#: src/anduinos_store/updates_page.py:261
+#: src/anduinos_store/updates_page.py:332
 #, python-format
 msgid "%(msg)s · Last checked %(time)s"
 msgstr "%(msg)s · Laatst gecontroleerd %(time)s"
 
-#: src/anduinos_store/updates_page.py:263
+#: src/anduinos_store/updates_page.py:334
 msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
 msgstr "Houd je AnduinOS-systeem en Flatpak-apps veilig en bijgewerkt."
 
-#: src/anduinos_store/updates_page.py:274
+#: src/anduinos_store/updates_page.py:347
 msgid "Check for Updates"
 msgstr "Controleren op updates"
 
-#: src/anduinos_store/updates_page.py:302
+#: src/anduinos_store/updates_page.py:375
 msgid "Restart Required to Complete Updates"
 msgstr "Opnieuw opstarten vereist om updates te voltooien"
 
-#: src/anduinos_store/updates_page.py:307
+#: src/anduinos_store/updates_page.py:380
 #, python-format
 msgid ""
 "Core system components were updated (%s). Restart your computer to apply "
 "them."
-msgstr "Kernsysteemonderdelen zijn bijgewerkt (%s). Start je computer opnieuw op om ze toe te passen."
+msgstr ""
+"Kernsysteemonderdelen zijn bijgewerkt (%s). Start je computer opnieuw op om "
+"ze toe te passen."
 
-#: src/anduinos_store/updates_page.py:309
+#: src/anduinos_store/updates_page.py:382
 msgid "System updates were installed. Restart your computer to apply them."
-msgstr "Systeemupdates zijn geïnstalleerd. Start je computer opnieuw op om ze toe te passen."
+msgstr ""
+"Systeemupdates zijn geïnstalleerd. Start je computer opnieuw op om ze toe te "
+"passen."
 
-#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+#: src/anduinos_store/updates_page.py:386 src/anduinos_store/window.py:1456
 msgid "Restart Now"
 msgstr "Nu opnieuw opstarten"
 
-#: src/anduinos_store/updates_page.py:351
+#: src/anduinos_store/updates_page.py:425
 msgid "System Updates"
 msgstr "Systeemupdates"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 msgid "1 package"
 msgstr "1 pakket"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 #, python-format
 msgid "%d packages"
 msgstr "%d pakketten"
 
-#: src/anduinos_store/updates_page.py:361
+#: src/anduinos_store/updates_page.py:435
 #, python-format
 msgid "%d security"
 msgstr "%d beveiliging"
 
-#: src/anduinos_store/updates_page.py:371
+#: src/anduinos_store/updates_page.py:445
 msgid "Checking installed APT packages..."
 msgstr "Geïnstalleerde APT-pakketten controleren..."
 
-#: src/anduinos_store/updates_page.py:373
+#: src/anduinos_store/updates_page.py:447
 msgid "Could not query system update status."
 msgstr "Kan status van systeemupdates niet opvragen."
 
-#: src/anduinos_store/updates_page.py:376
+#: src/anduinos_store/updates_page.py:450
 #, python-format
 msgid "Download size: %s · Administrator password required"
 msgstr "Downloadgrootte: %s · Beheerderswachtwoord vereist"
 
-#: src/anduinos_store/updates_page.py:378
+#: src/anduinos_store/updates_page.py:452
 msgid "Operating system packages and security patches (APT)"
 msgstr "Besturingssysteempakketten en beveiligingspatches (APT)"
 
-#: src/anduinos_store/updates_page.py:388
+#: src/anduinos_store/updates_page.py:464
 msgid "APT Busy"
 msgstr "APT bezet"
 
-#: src/anduinos_store/updates_page.py:391
+#: src/anduinos_store/updates_page.py:467
 msgid "Another package operation is currently in progress."
 msgstr "Er is momenteel een andere pakketbewerking bezig."
 
-#: src/anduinos_store/updates_page.py:393
+#: src/anduinos_store/updates_page.py:469
 msgid "Update System"
 msgstr "Systeem bijwerken"
 
-#: src/anduinos_store/updates_page.py:420
+#: src/anduinos_store/updates_page.py:496
 msgid "Reading system package status..."
 msgstr "Status van systeempakketten lezen..."
 
-#: src/anduinos_store/updates_page.py:425
+#: src/anduinos_store/updates_page.py:501
 msgid "Unable to read system updates. Click Check for Updates to retry."
-msgstr "Kan systeemupdates niet lezen. Klik op Controleren op updates om opnieuw te proberen."
+msgstr ""
+"Kan systeemupdates niet lezen. Klik op Controleren op updates om opnieuw te "
+"proberen."
 
-#: src/anduinos_store/updates_page.py:433
+#: src/anduinos_store/updates_page.py:509
 msgid "Metered network detected"
 msgstr "Netwerk met datalimiet gedetecteerd"
 
-#: src/anduinos_store/updates_page.py:435
+#: src/anduinos_store/updates_page.py:511
 msgid "Low battery — consider plugging in power before upgrading"
-msgstr "Batterij bijna leeg — overweeg de oplader aan te sluiten vóór het bijwerken"
+msgstr ""
+"Batterij bijna leeg — overweeg de oplader aan te sluiten vóór het bijwerken"
 
-#: src/anduinos_store/updates_page.py:451
+#: src/anduinos_store/updates_page.py:527
 msgid "Show fewer packages"
 msgstr "Minder pakketten tonen"
 
-#: src/anduinos_store/updates_page.py:453
+#: src/anduinos_store/updates_page.py:529
 #, python-format
 msgid "Show all %d packages"
 msgstr "Alle %d pakketten tonen"
 
-#: src/anduinos_store/updates_page.py:463
+#: src/anduinos_store/updates_page.py:539
 msgid "1 package held back to preserve installed software."
 msgstr "1 pakket tegengehouden om geïnstalleerde software te behouden."
 
-#: src/anduinos_store/updates_page.py:465
+#: src/anduinos_store/updates_page.py:541
 #, python-format
 msgid "%d packages held back to preserve installed software."
 msgstr "%d pakketten tegengehouden om geïnstalleerde software te behouden."
 
-#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:550
 msgid "System packages are up to date."
 msgstr "Systeempakketten zijn bijgewerkt."
 
-#: src/anduinos_store/updates_page.py:518
+#: src/anduinos_store/updates_page.py:594
 msgid "Security"
 msgstr "Beveiliging"
 
-#: src/anduinos_store/updates_page.py:549
+#: src/anduinos_store/updates_page.py:627
 #, python-format
 msgid "Waiting for %(holder)s (%(sec)ds)..."
 msgstr "Wachten op %(holder)s (%(sec)d s)..."
 
-#: src/anduinos_store/updates_page.py:553
+#: src/anduinos_store/updates_page.py:631
 msgid "Waiting for another package operation..."
 msgstr "Wachten op een andere pakketbewerking..."
 
-#: src/anduinos_store/updates_page.py:555
+#: src/anduinos_store/updates_page.py:633
 msgid "Refreshing package lists..."
 msgstr "Pakketlijsten vernieuwen..."
 
-#: src/anduinos_store/updates_page.py:557
+#: src/anduinos_store/updates_page.py:635
 msgid "Downloading system updates..."
 msgstr "Systeemupdates downloaden..."
 
-#: src/anduinos_store/updates_page.py:559
+#: src/anduinos_store/updates_page.py:637
 msgid "Saving automatic Btrfs system snapshot..."
 msgstr "Automatisch Btrfs-systeemsnapshot opslaan..."
 
-#: src/anduinos_store/updates_page.py:562
+#: src/anduinos_store/updates_page.py:640
 #, python-format
 msgid "Configuring %s..."
 msgstr "%s configureren..."
 
-#: src/anduinos_store/updates_page.py:563
+#: src/anduinos_store/updates_page.py:641
 msgid "Finishing system configuration..."
 msgstr "Systeemconfiguratie voltooien..."
 
-#: src/anduinos_store/updates_page.py:565
+#: src/anduinos_store/updates_page.py:643
 #, python-format
 msgid "Updating %s..."
 msgstr "%s bijwerken..."
 
-#: src/anduinos_store/updates_page.py:611
+#: src/anduinos_store/updates_page.py:697
 msgid "System snapshot saved"
 msgstr "Systeemsnapshot opgeslagen"
 
-#: src/anduinos_store/updates_page.py:618
+#: src/anduinos_store/updates_page.py:704
 msgid "Show Details"
 msgstr "Details tonen"
 
-#: src/anduinos_store/updates_page.py:673
+#: src/anduinos_store/updates_page.py:759
 msgid "Automatic Btrfs Snapshots Active"
 msgstr "Automatische Btrfs-snapshots actief"
 
-#: src/anduinos_store/updates_page.py:676
+#: src/anduinos_store/updates_page.py:762
 msgid "A system snapshot is saved automatically before every system upgrade."
-msgstr "Er wordt automatisch een systeemsnapshot opgeslagen vóór elke systeemupgrade."
+msgstr ""
+"Er wordt automatisch een systeemsnapshot opgeslagen vóór elke systeemupgrade."
 
-#: src/anduinos_store/updates_page.py:693
+#: src/anduinos_store/updates_page.py:779
 msgid "Automatic Security Updates"
 msgstr "Automatische beveiligingsupdates"
 
-#: src/anduinos_store/updates_page.py:696
+#: src/anduinos_store/updates_page.py:782
 msgid "Install important security patches automatically in the background."
-msgstr "Belangrijke beveiligingspatches automatisch op de achtergrond installeren."
+msgstr ""
+"Belangrijke beveiligingspatches automatisch op de achtergrond installeren."
 
-#: src/anduinos_store/updates_page.py:753
+#: src/anduinos_store/updates_page.py:840
 msgid "App Updates"
 msgstr "App-updates"
 
-#: src/anduinos_store/updates_page.py:768
+#: src/anduinos_store/updates_page.py:855
 msgid "1 installed Flatpak app has a newer version available."
-msgstr "Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app."
+msgstr ""
+"Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app."
 
-#: src/anduinos_store/updates_page.py:770
+#: src/anduinos_store/updates_page.py:857
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available."
-msgstr "Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps."
+msgstr ""
+"Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps."
 
-#: src/anduinos_store/updates_page.py:773
+#: src/anduinos_store/updates_page.py:860
 msgid "No Flatpak apps installed yet."
 msgstr "Nog geen Flatpak-apps geïnstalleerd."
 
-#: src/anduinos_store/updates_page.py:775
-#: src/anduinos_store/updates_page.py:815
+#: src/anduinos_store/updates_page.py:862
+#: src/anduinos_store/updates_page.py:902
 msgid "All installed Flatpak apps are up to date."
 msgstr "Alle geïnstalleerde Flatpak-apps zijn bijgewerkt."
 
-#: src/anduinos_store/updates_page.py:777
+#: src/anduinos_store/updates_page.py:864
 msgid "Flatpak applications installed from Flathub."
 msgstr "Flatpak-toepassingen geïnstalleerd vanaf Flathub."
 
-#: src/anduinos_store/updates_page.py:787
+#: src/anduinos_store/updates_page.py:874
 #, python-format
 msgid "Update Apps (%d)"
 msgstr "Apps bijwerken (%d)"
 
-#: src/anduinos_store/updates_page.py:789
+#: src/anduinos_store/updates_page.py:876
 msgid "Update Apps"
 msgstr "Apps bijwerken"
 
@@ -1423,74 +1459,123 @@ msgstr "%s openen"
 msgid "Get"
 msgstr "Ophalen"
 
-#: src/anduinos_store/window.py:266
+#: src/anduinos_store/window.py:269
 msgid "Please wait until the system upgrade finishes."
 msgstr "Wacht totdat de systeemupgrade is voltooid."
 
-#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:439
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:352 src/anduinos_store/window.py:531
+#: src/anduinos_store/window.py:1031
 msgid "Discover"
 msgstr "Ontdekken"
 
-#: src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:379
 msgid "CATEGORIES"
 msgstr "CATEGORIEËN"
 
-#: src/anduinos_store/window.py:399
+#: src/anduinos_store/window.py:403
 msgid "Click to open Download Queue"
 msgstr "Klik om de downloadwachtrij te openen"
 
-#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
+#: src/anduinos_store/window.py:413 src/anduinos_store/window.py:585
 msgid "Working..."
 msgstr "Bezig..."
 
-#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
+#: src/anduinos_store/window.py:420 src/anduinos_store/window.py:601
 msgid "Open Download Queue"
 msgstr "Downloadwachtrij openen"
 
-#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:425 src/anduinos_store/window.py:607
 msgid "Cancel active task"
 msgstr "Actieve taak annuleren"
 
-#: src/anduinos_store/window.py:517
+#: src/anduinos_store/window.py:521
 msgid "Toggle Sidebar"
 msgstr "Zijbalk in-/uitschakelen"
 
-#: src/anduinos_store/window.py:534
+#: src/anduinos_store/window.py:538
 msgid "Search Flathub apps or Windows software..."
 msgstr "Zoek Flathub-apps of Windows-software..."
 
-#: src/anduinos_store/window.py:536
+#: src/anduinos_store/window.py:540
 msgid "Search Flathub apps..."
 msgstr "Zoek Flathub-apps..."
 
-#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
+#: src/anduinos_store/window.py:645 src/anduinos_store/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "Flathub-catalogus synchroniseren..."
+
+#: src/anduinos_store/window.py:648 src/anduinos_store/window.py:828
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s downloads · %(verified)s geverifieerd"
 
-#: src/anduinos_store/window.py:639
+#: src/anduinos_store/window.py:655 src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:718
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s apps"
 
-#: src/anduinos_store/window.py:686
+#: src/anduinos_store/window.py:717
+msgid "No applications were returned by the configured remotes."
+msgstr ""
+"Er zijn geen toepassingen geretourneerd door de geconfigureerde bronnen."
+
+#: src/anduinos_store/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "Flathub-catalogus instellen..."
+
+#: src/anduinos_store/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr ""
+"De toepassingscatalogus wordt voor het eerst gedownload. Dit gebeurt slechts "
+"één keer."
+
+#: src/anduinos_store/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "Appcatalogus nog niet gedownload"
+
+#: src/anduinos_store/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr ""
+"Maak verbinding met internet en synchroniseer de catalogus om door Flathub-"
+"apps te bladeren en ze te installeren."
+
+#: src/anduinos_store/window.py:791
+msgid "Sync App Catalog"
+msgstr "Appcatalogus synchroniseren"
+
+#: src/anduinos_store/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "Geen Flatpak-bronnen geconfigureerd"
+
+#: src/anduinos_store/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr ""
+"Voeg een Flatpak-bron zoals Flathub toe om toepassingen te bekijken en te "
+"installeren."
+
+#: src/anduinos_store/window.py:848
 msgid "System Apps Manager is not installed."
 msgstr "Systeem-appsbeheer is niet geïnstalleerd."
 
-#: src/anduinos_store/window.py:761
+#: src/anduinos_store/window.py:923
 msgid "Search"
 msgstr "Zoeken"
 
-#: src/anduinos_store/window.py:776
+#: src/anduinos_store/window.py:938
 msgid "No matching Flathub apps"
 msgstr "Geen overeenkomende Flathub-apps"
 
-#: src/anduinos_store/window.py:778
+#: src/anduinos_store/window.py:940
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1498,162 +1583,165 @@ msgstr ""
 "Probeer een andere naam of zoek een Windows-app zoals Photoshop, Notepad++, "
 "CPU-Z, IDM of 7-Zip."
 
-#: src/anduinos_store/window.py:784
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 resultaat voor \"%(query)s\""
 
-#: src/anduinos_store/window.py:786
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d resultaten voor \"%(query)s\""
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:978
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Zoek je een Windows-app die overeenkomt met \"%s\"?"
 
-#: src/anduinos_store/window.py:826
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Native Linux-app op Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:834
+#: src/anduinos_store/window.py:996
 msgid "Inspect"
 msgstr "Bekijken"
 
-#: src/anduinos_store/window.py:1008
+#: src/anduinos_store/window.py:1180
 msgid "Could not refresh system apps."
 msgstr "Kan systeemapps niet vernieuwen."
 
-#: src/anduinos_store/window.py:1014
+#: src/anduinos_store/window.py:1186
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Kan Systeemapps niet openen: %s"
 
-#: src/anduinos_store/window.py:1019
+#: src/anduinos_store/window.py:1191
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "%s openen in Systeemapps..."
 
-#: src/anduinos_store/window.py:1021
+#: src/anduinos_store/window.py:1193
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Kan %(app)s niet openen: %(err)s"
 
-#: src/anduinos_store/window.py:1122
+#: src/anduinos_store/window.py:1294
 msgid "1 system update available"
 msgstr "1 systeemupdate beschikbaar"
 
-#: src/anduinos_store/window.py:1124
+#: src/anduinos_store/window.py:1296
 #, python-format
 msgid "%d system updates available"
 msgstr "%d systeemupdates beschikbaar"
 
-#: src/anduinos_store/window.py:1128
+#: src/anduinos_store/window.py:1300
 msgid "Update check complete"
 msgstr "Controle op updates voltooid"
 
-#: src/anduinos_store/window.py:1130
+#: src/anduinos_store/window.py:1302
 msgid "Could not refresh APT package lists"
 msgstr "Kan APT-pakketlijsten niet vernieuwen"
 
-#: src/anduinos_store/window.py:1164
+#: src/anduinos_store/window.py:1336
 msgid "Cancelling system upgrade..."
 msgstr "Systeemupgrade annuleren..."
 
-#: src/anduinos_store/window.py:1220
+#: src/anduinos_store/window.py:1392
 msgid "System updates installed. Restart required to finish."
-msgstr "Systeemupdates geïnstalleerd. Opnieuw opstarten vereist om te voltooien."
+msgstr ""
+"Systeemupdates geïnstalleerd. Opnieuw opstarten vereist om te voltooien."
 
-#: src/anduinos_store/window.py:1222
+#: src/anduinos_store/window.py:1394
 msgid "System updates installed"
 msgstr "Systeemupdates geïnstalleerd"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1396
 msgid "System upgrade cancelled"
 msgstr "Systeemupgrade geannuleerd"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1398
 msgid "Administrator authentication failed."
 msgstr "Beheerdersauthenticatie mislukt."
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1400
 msgid "System upgrade failed"
 msgstr "Systeemupgrade mislukt"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1401
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "Systeemupgrade mislukt: %s"
 
-#: src/anduinos_store/window.py:1269
+#: src/anduinos_store/window.py:1441
 msgid "Automatic security updates enabled"
 msgstr "Automatische beveiligingsupdates ingeschakeld"
 
-#: src/anduinos_store/window.py:1271
+#: src/anduinos_store/window.py:1443
 msgid "Automatic security updates disabled"
 msgstr "Automatische beveiligingsupdates uitgeschakeld"
 
-#: src/anduinos_store/window.py:1274
+#: src/anduinos_store/window.py:1446
 msgid "Could not update automatic security update setting."
 msgstr "Kan instelling voor automatische beveiligingsupdates niet bijwerken."
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1452
 msgid "Restart Computer Now?"
 msgstr "Computer nu opnieuw opstarten?"
 
-#: src/anduinos_store/window.py:1281
+#: src/anduinos_store/window.py:1453
 msgid ""
 "Save any open work before restarting. Your computer will restart to finish "
 "applying system updates."
-msgstr "Sla openstaand werk op voordat je opnieuw opstart. Je computer wordt opnieuw opgestart om het toepassen van systeemupdates te voltooien."
+msgstr ""
+"Sla openstaand werk op voordat je opnieuw opstart. Je computer wordt opnieuw "
+"opgestart om het toepassen van systeemupdates te voltooien."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1455
 msgid "Later"
 msgstr "Later"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 #, python-format
 msgid "Could not restart computer: %s"
 msgstr "Kan computer niet opnieuw opstarten: %s"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 msgid "Permission denied"
 msgstr "Toegang geweigerd"
 
-#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
-#: src/anduinos_store/window.py:1526
+#: src/anduinos_store/window.py:1520 src/anduinos_store/window.py:1567
+#: src/anduinos_store/window.py:1698
 #, python-format
 msgid "Cancelling %s..."
 msgstr "%s annuleren..."
 
-#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
+#: src/anduinos_store/window.py:1532 src/anduinos_store/window.py:1540
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s staat al in de wachtrij"
 
-#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
+#: src/anduinos_store/window.py:1534 src/anduinos_store/window.py:1542
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s in wachtrij geplaatst — klik linksonder om de wachtrij te beheren"
 
-#: src/anduinos_store/window.py:1400
+#: src/anduinos_store/window.py:1572
 #, python-format
 msgid "Launching %s..."
 msgstr "%s starten..."
 
-#: src/anduinos_store/window.py:1402
+#: src/anduinos_store/window.py:1574
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Kan %(app)s niet starten: %(err)s"
 
-#: src/anduinos_store/window.py:1407
+#: src/anduinos_store/window.py:1579
 #, python-format
 msgid "Uninstall %s?"
 msgstr "%s verwijderen?"
 
-#: src/anduinos_store/window.py:1408
+#: src/anduinos_store/window.py:1580
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
@@ -1662,77 +1750,77 @@ msgstr ""
 "Hiermee wordt %(app)s van je systeem verwijderd. Je persoonlijke bestanden "
 "en instellingen blijven veilig bewaard."
 
-#: src/anduinos_store/window.py:1450
+#: src/anduinos_store/window.py:1622
 msgid "Could not check for updates — check your network"
 msgstr "Kan niet op updates controleren — controleer je netwerk"
 
-#: src/anduinos_store/window.py:1460
+#: src/anduinos_store/window.py:1632
 msgid "All Flatpak apps are up to date"
 msgstr "Alle Flatpak-apps zijn bijgewerkt"
 
-#: src/anduinos_store/window.py:1462
+#: src/anduinos_store/window.py:1634
 msgid "1 Flatpak update available"
 msgstr "1 Flatpak-update beschikbaar"
 
-#: src/anduinos_store/window.py:1464
+#: src/anduinos_store/window.py:1636
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d Flatpak-updates beschikbaar"
 
-#: src/anduinos_store/window.py:1471
+#: src/anduinos_store/window.py:1643
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak-update is al bezig"
 
-#: src/anduinos_store/window.py:1489
+#: src/anduinos_store/window.py:1661
 #, python-format
 msgid "%d queued"
 msgstr "%d in wachtrij"
 
-#: src/anduinos_store/window.py:1554
+#: src/anduinos_store/window.py:1726
 #, python-format
 msgid "Cancelled %s"
 msgstr "%s geannuleerd"
 
-#: src/anduinos_store/window.py:1558
+#: src/anduinos_store/window.py:1730
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s mislukt: %(err)s"
 
-#: src/anduinos_store/window.py:1596
+#: src/anduinos_store/window.py:1768
 #, python-format
 msgid "Installed %s"
 msgstr "%s geïnstalleerd"
 
-#: src/anduinos_store/window.py:1598
+#: src/anduinos_store/window.py:1770
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s verwijderd"
 
-#: src/anduinos_store/window.py:1600
+#: src/anduinos_store/window.py:1772
 #, python-format
 msgid "Updated %s"
 msgstr "%s bijgewerkt"
 
-#: src/anduinos_store/window.py:1603
+#: src/anduinos_store/window.py:1775
 msgid "All Flatpak apps updated"
 msgstr "Alle Flatpak-apps bijgewerkt"
 
-#: src/anduinos_store/window.py:1647
+#: src/anduinos_store/window.py:1819
 msgid "This application"
 msgstr "Deze toepassing"
 
-#: src/anduinos_store/window.py:1649
+#: src/anduinos_store/window.py:1821
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr ""
 "%s is een systeem-app. Installeer Systeem-appsbeheer om deze te beheren."
 
-#: src/anduinos_store/window.py:1655
+#: src/anduinos_store/window.py:1827
 #, python-format
 msgid "Install %s?"
 msgstr "%s installeren?"
 
-#: src/anduinos_store/window.py:1656
+#: src/anduinos_store/window.py:1828
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
