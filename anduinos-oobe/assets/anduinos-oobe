@@ -2482,6 +2482,36 @@ def create_agents_page(update_navigation=lambda: None):
 # PAGE 8: PRIVACY — 绝不妥协的承诺
 # ═══════════════════════════════════════════════════════════════════
 
+def _create_info_popover_button(title, body):
+    """Build a circular blue info button (.oobe-info-btn) with hover tooltip and click popover."""
+    popover = Gtk.Popover()
+    popover.set_autohide(True)
+    pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    pop_box.set_margin_top(10)
+    pop_box.set_margin_bottom(10)
+    pop_box.set_margin_start(12)
+    pop_box.set_margin_end(12)
+    pop_title = Gtk.Label(label=title, xalign=0, wrap=True, max_width_chars=38)
+    pop_title.add_css_class('heading')
+    pop_body = Gtk.Label(label=body, xalign=0, wrap=True, max_width_chars=40)
+    pop_body.add_css_class('caption')
+    pop_body.add_css_class('dim-label')
+    pop_box.append(pop_title)
+    pop_box.append(pop_body)
+    popover.set_child(pop_box)
+
+    btn = Gtk.MenuButton()
+    btn.set_icon_name('info-outline-symbolic')
+    btn.set_valign(Gtk.Align.CENTER)
+    btn.set_popover(popover)
+    btn.set_tooltip_text(f'{title}\n\n{body}')
+    btn.update_property([Gtk.AccessibleProperty.LABEL], [title])
+    btn.add_css_class('flat')
+    btn.add_css_class('circular')
+    btn.add_css_class('oobe-info-btn')
+    return btn
+
+
 def create_privacy_page():
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     page._oobe_page_name = 'privacy'
@@ -2537,27 +2567,38 @@ def create_privacy_page():
     center.append(sig)
 
     # Pledge items inside a clean translucent surface with crisp symbolic checks
+    # (kept concise; optional blue info button discloses exact details on demand)
     pledges = [
-        _('✓ Zero telemetry — the operating system itself never reports your activity'),
-        _('✓ No mandatory internet connection — the operating system does not contact AIURSOFT servers except for updates'),
-        _('✓ No ads in your operating system'),
-        _('✓ Full root access — you truly own your machine'),
-        _('✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed'),
-        _('✓ Open source — the code is yours to inspect and modify'),
+        (_('✓ Zero telemetry — the operating system itself never reports your activity'), None, None),
+        (
+            _('✓ No mandatory internet connection — works offline by default'),
+            _('When does AnduinOS contact AIURSOFT?'),
+            _(
+                'Only for software updates, optional feedback you choose to submit, '
+                'or voluntary AnduinOS 2 Pro activation. No background telemetry is sent.'
+            ),
+        ),
+        (_('✓ No ads in your operating system'), None, None),
+        (_('✓ Full root access — you truly own your machine'), None, None),
+        (_('✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed'), None, None),
+        (_('✓ Open source — the code is yours to inspect and modify'), None, None),
     ]
 
     pledge_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     pledge_card.add_css_class('oobe-privacy-card')
-    for pledge in pledges:
+    for pledge, info_title, info_body in pledges:
         clean_text = pledge.lstrip('✓').strip()
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
         check = Gtk.Image.new_from_icon_name('object-select-symbolic')
         check.set_pixel_size(16)
         check.add_css_class('oobe-privacy-check')
         check.set_valign(Gtk.Align.CENTER)
-        lbl = Gtk.Label(label=clean_text, xalign=0, wrap=True, hexpand=True)
+        lbl = Gtk.Label(label=clean_text, xalign=0, wrap=True, hexpand=not bool(info_title and info_body))
         row.append(check)
         row.append(lbl)
+        if info_title and info_body:
+            info_btn = _create_info_popover_button(info_title, info_body)
+            row.append(info_btn)
         pledge_card.append(row)
     center.append(pledge_card)
 
@@ -2739,12 +2780,26 @@ def create_finish_page(on_finish, is_pro=False):
     rate_title.set_halign(Gtk.Align.CENTER)
     rating_box.append(rate_title)
 
-    rate_subtitle = Gtk.Label(label=_('Record is anonymous'))
+    rate_subtitle_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    rate_subtitle_row.set_halign(Gtk.Align.CENTER)
+    rate_subtitle_row.set_valign(Gtk.Align.CENTER)
+    rate_subtitle_row.set_margin_bottom(4)
+
+    rate_subtitle = Gtk.Label(label=_('Optional · Anonymous rating'))
     rate_subtitle.add_css_class('caption')
     rate_subtitle.add_css_class('dim-label')
-    rate_subtitle.set_halign(Gtk.Align.CENTER)
-    rate_subtitle.set_margin_bottom(4)
-    rating_box.append(rate_subtitle)
+    rate_subtitle_row.append(rate_subtitle)
+
+    rate_info_btn = _create_info_popover_button(
+        _('What gets sent when you submit?'),
+        _(
+            'Your star rating, optional comment, and whether you run Pro are sent to www.anduinos.com. '
+            'No account, device ID, or IP is stored with your rating '
+            '(standard rate limiting and website access logs apply).'
+        ),
+    )
+    rate_subtitle_row.append(rate_info_btn)
+    rating_box.append(rate_subtitle_row)
 
     stars_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
     stars_box.set_halign(Gtk.Align.CENTER)
@@ -2908,6 +2963,7 @@ def create_finish_page(on_finish, is_pro=False):
 
     # Expose widgets on page for testing / verification
     page._rating_box = rating_box
+    page._rating_info_btn = rate_info_btn
     page._star_buttons = star_buttons
     page._star_images = star_images
     page._feedback_box = feedback_box

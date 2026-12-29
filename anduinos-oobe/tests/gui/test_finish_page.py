@@ -44,6 +44,14 @@ class FinishPageTests(unittest.TestCase):
         self.assertFalse(page._submit_btn.get_visible())
         self.assertFalse(page._status_label.get_visible())
 
+        self.assertTrue(page._rating_info_btn.has_css_class('oobe-info-btn'))
+        self.assertEqual(page._rating_info_btn.get_icon_name(), 'info-outline-symbolic')
+        popover = page._rating_info_btn.get_popover()
+        self.assertIsNotNone(popover)
+        tooltip = page._rating_info_btn.get_tooltip_text() or ''
+        self.assertIn('www.anduinos.com', tooltip)
+        self.assertIn('What gets sent when you submit?', tooltip)
+
     def test_five_star_selection(self):
         page = oobe.create_finish_page(lambda: None)
         page._star_buttons[4].emit('clicked')
