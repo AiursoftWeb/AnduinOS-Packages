@@ -6,6 +6,7 @@ from collections import OrderedDict
 from collections.abc import Callable
 import math
 import pathlib
+import re
 
 import cairo
 import gi
@@ -780,19 +781,48 @@ def make_leaderboard_row(
     return row
 
 
+_DISCLAIMER_PREFIXES: tuple[str, ...] = (
+    "note:",
+    "warning:",
+    "disclaimer:",
+    "please note",
+    "important:",
+    "not affiliated with",
+    "this wrapper",
+    "this repackaging",
+    "unofficial ",
+    "unverified ",
+)
+
+
+def _clean_blurb_line(raw: str) -> str:
+    """Strip bullet markers and stray Markdown emphasis from a single AppStream paragraph."""
+    s = raw.strip().lstrip("•-* ").strip()
+    s = re.sub(r"\*\*|__|``", "", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = s.strip("*_ ").strip()
+    return " ".join(s.split())
+
+
 def extract_appstream_blurb(app: AppEntry, *, prefer_rich: bool = True) -> str:
-    """Build a crisp AppStream summary/description blurb without leaving short summaries sparse."""
-    summary = " ".join((app.summary or "").split())
-    if not prefer_rich or len(summary) >= 34:
+    """Build a crisp AppStream summary/description blurb without raw Markdown or packaging disclaimers."""
+    summary = _clean_blurb_line(app.summary or "")
+    if not prefer_rich or len(summary) >= 26:
         return summary or app.app_id
     desc = (app.description or "").strip()
     if desc:
         first_para = ""
         for raw_line in desc.splitlines():
-            cleaned = " ".join(raw_line.lstrip("•-* ").split())
-            if len(cleaned) >= 18:
-                first_para = cleaned
-                break
+            cleaned = _clean_blurb_line(raw_line)
+            if len(cleaned) < 18:
+                continue
+            low = cleaned.lower()
+            if any(low.startswith(p) for p in _DISCLAIMER_PREFIXES):
+                continue
+            if "not supported by" in low or "not endorsed by" in low or "not affiliated with" in low:
+                continue
+            first_para = cleaned
+            break
         if first_para and summary and first_para.lower() != summary.lower():
             if first_para.lower().startswith(summary.lower()):
                 return first_para
