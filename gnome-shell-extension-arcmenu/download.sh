@@ -25,12 +25,15 @@ declare -A PIN=(
     ["da"]="Fastgør til startmenuen"
     ["de"]="An Startmenü anheften"
     ["el"]="Καρφίτσωμα στο μενού Έναρξη"
+    ["en_GB"]="Pin to Start menu"
     ["es"]="Fijar en el menú Inicio"
     ["et"]="Kinnita algusmenüüsse"
     ["fi"]="Kiinnitä Käynnistä-valikkoon"
     ["fr"]="Épingler au menu Démarrer"
     ["he"]="הצמד לתפריט התחל"
+    ["hi"]="स्टार्ट मेनू में पिन करें"
     ["hi_IN"]="स्टार्ट मेनू में पिन करें"
+    ["hr"]="Prikvači na izbornik Start"
     ["hu"]="Rögzítés a Start menübe"
     ["id"]="Sematkan ke menu Start"
     ["it"]="Aggiungi al menu Start"
@@ -40,7 +43,9 @@ declare -A PIN=(
     ["nl"]="Vastzetten aan Startmenu"
     ["oc"]="Afichar al menú Inici"
     ["pl"]="Przypnij do menu Start"
+    ["pt"]="Afixar no menu Iniciar"
     ["pt_BR"]="Fixar no menu Iniciar"
+    ["ro"]="Fixează în meniul Start"
     ["ru"]="Закрепить в меню Пуск"
     ["si"]="ආරම්භ මෙනුවට අමුණන්න"
     ["sk"]="Pripnúť do ponuky Štart"
@@ -48,9 +53,12 @@ declare -A PIN=(
     ["sr@latin"]="Zakači u meni Start"
     ["sv"]="Fäst i startmenyn"
     ["szl"]="Przipnij do menu Start"
+    ["th"]="ปักหมุดไปยังเมนูเริ่ม"
     ["tr"]="Başlat menüsüne sabitle"
     ["uk"]="Закріпити в меню Пуск"
+    ["vi"]="Ghim vào menu Bắt đầu"
     ["zh_CN"]="固定到开始菜单"
+    ["zh_HK"]="釘選到開始功能表"
     ["zh_TW"]="固定到開始功能表"
 )
 
@@ -63,12 +71,15 @@ declare -A UNPIN=(
     ["da"]="Frigør fra startmenuen"
     ["de"]="Vom Startmenü lösen"
     ["el"]="Ξεκαρφίτσωμα από το μενού Έναρξη"
+    ["en_GB"]="Unpin from Start menu"
     ["es"]="Desfijar del menú Inicio"
     ["et"]="Eemalda algusmenüüst"
     ["fi"]="Irrota Käynnistä-valikosta"
     ["fr"]="Désépingler du menu Démarrer"
     ["he"]="הסר הצמדה מתפריט התחל"
+    ["hi"]="स्टार्ट मेनू से अनपिन करें"
     ["hi_IN"]="स्टार्ट मेनू से अनपिन करें"
+    ["hr"]="Otkvači s izbornika Start"
     ["hu"]="Eltávolítás a Start menüből"
     ["id"]="Lepas dari menu Start"
     ["it"]="Rimuovi dal menu Start"
@@ -78,7 +89,9 @@ declare -A UNPIN=(
     ["nl"]="Losmaken van Startmenu"
     ["oc"]="Retirar del menú Inici"
     ["pl"]="Odepnij od menu Start"
+    ["pt"]="Desafixar do menu Iniciar"
     ["pt_BR"]="Desafixar do menu Iniciar"
+    ["ro"]="Anulează fixarea din meniul Start"
     ["ru"]="Открепить от меню Пуск"
     ["si"]="ආරම්භ මෙනුවෙන් ගලවන්න"
     ["sk"]="Odopnúť z ponuky Štart"
@@ -86,9 +99,12 @@ declare -A UNPIN=(
     ["sr@latin"]="Otkači iz menija Start"
     ["sv"]="Lossa från startmenyn"
     ["szl"]="Odpnij od menu Start"
+    ["th"]="เลิกปักหมุดจากเมนูเริ่ม"
     ["tr"]="Başlat menüsünden çıkar"
     ["uk"]="Відкріпити з меню Пуск"
+    ["vi"]="Bỏ ghim khỏi menu Bắt đầu"
     ["zh_CN"]="从开始菜单取消固定"
+    ["zh_HK"]="從開始功能表取消釘選"
     ["zh_TW"]="從開始功能表取消固定"
 )
 
@@ -130,34 +146,44 @@ for SUITE in "${!GNOME_TARGETS[@]}"; do
     sed -i 's/Unpin from ArcMenu/Unpin from Start menu/g' "$DEPLOY_DIR/appMenu.js"
     sed -i 's/Pin to ArcMenu/Pin to Start menu/g' "$DEPLOY_DIR/appMenu.js"
 
-    # 3. Patch localization
+    # 3. Patch localization (also creates minimal catalogs for official locales missing upstream)
     locale_dir="$DEPLOY_DIR/locale"
+    mkdir -p "$locale_dir"
     found=0
+    tmp_po=$(mktemp /tmp/arcmenu.XXXXXX.po)
 
-    if [[ -d "$locale_dir" ]]; then
-        for lang_dir in "$locale_dir"/*/; do
-            lang=$(basename "$lang_dir")
-            mo_file="$lang_dir/LC_MESSAGES/arcmenu.mo"
+    for lang in "${!PIN[@]}"; do
+        mo_dir="$locale_dir/$lang/LC_MESSAGES"
+        mo_file="$mo_dir/arcmenu.mo"
+        mkdir -p "$mo_dir"
 
-            if [[ -f "$mo_file" ]] && [[ -n "${PIN[$lang]+isset}" ]]; then
-                echo "[$SUITE] Patching arcmenu locale: $lang"
-                msgunfmt "$mo_file" -o /tmp/arcmenu.po
-
-                cat << EOF >> /tmp/arcmenu.po
-msgid "Pin to Start menu"
-msgstr "${PIN[$lang]}"
-
-msgid "Unpin from Start menu"
-msgstr "${UNPIN[$lang]}"
-
+        if [[ -f "$mo_file" ]]; then
+            msgunfmt "$mo_file" -o "$tmp_po"
+        else
+            cat << EOF > "$tmp_po"
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: $lang\n"
 EOF
-                msgfmt /tmp/arcmenu.po -o "$mo_file"
-                rm -f /tmp/arcmenu.po
-                found=$((found + 1))
+        fi
+
+        for pair in "Pin to Start menu:${PIN[$lang]}" "Unpin from Start menu:${UNPIN[$lang]}"; do
+            mid="${pair%%:*}"
+            mstr="${pair#*:}"
+            if grep -q "^msgid \"$mid\"$" "$tmp_po"; then
+                sed -i "/^msgid \"$mid\"$/{n;s/^msgstr \".*\"/msgstr \"$mstr\"/}" "$tmp_po"
+            else
+                printf '\nmsgid "%s"\nmsgstr "%s"\n' "$mid" "$mstr" >> "$tmp_po"
             fi
         done
-        echo "[$SUITE] Patched arcmenu.mo for $found languages"
-    fi
+
+        msgfmt "$tmp_po" -o "$mo_file"
+        found=$((found + 1))
+    done
+
+    rm -f "$tmp_po"
+    echo "[$SUITE] Patched arcmenu.mo for $found languages"
 done
 
 echo "Done."

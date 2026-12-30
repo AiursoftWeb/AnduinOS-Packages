@@ -95,7 +95,7 @@ msgstr "外觀主題"
 
 #: src/anduinos-appearance:252
 msgid "Choose between a crisp light desktop or a calm dark workspace."
-msgstr "在清爽明亮的淺色桌面與沉靜護眼的深色工作區之間切換。"
+msgstr "在清爽明亮的淺色桌面與沉靜舒適的深色工作區之間切換。"
 
 #: src/anduinos-appearance:260
 msgid "Light"
@@ -317,11 +317,11 @@ msgstr "顯示或隱藏工作列按鈕與即時狀態指示器。"
 
 #: src/anduinos-appearance:803
 msgid "Show Activities Button"
-msgstr "顯示 Activities 按鈕"
+msgstr "顯示「活動」按鈕"
 
 #: src/anduinos-appearance:804
 msgid "Display the Activities button on the taskbar"
-msgstr "在工作列上顯示 Activities 按鈕"
+msgstr "在工作列上顯示「活動」按鈕"
 
 #: src/anduinos-appearance:822
 msgid "Update approximate weather location"
@@ -337,15 +337,15 @@ msgstr "✗ 更新工作列大小失敗"
 
 #: src/anduinos-appearance:925
 msgid "✓ Activities button shown"
-msgstr "✓ Activities 按鈕已顯示"
+msgstr "✓ 「活動」按鈕已顯示"
 
 #: src/anduinos-appearance:927
 msgid "✓ Activities button hidden"
-msgstr "✓ Activities 按鈕已隱藏"
+msgstr "✓ 「活動」按鈕已隱藏"
 
 #: src/anduinos-appearance:930
 msgid "✗ Failed to toggle activities button"
-msgstr "✗ 切換 Activities 按鈕失敗"
+msgstr "✗ 切換「活動」按鈕失敗"
 
 #: src/anduinos-appearance:955 src/anduinos-appearance:1309
 #, python-brace-format
@@ -658,7 +658,7 @@ msgid ""
 msgstr ""
 "合併匯入時，匯入檔案中未包含的設定會保留目前值。\n"
 "\n"
-"完整還原會先重設 /org/gnome/ 下的所有設定；匯入檔案中未包含的設定會恢復為預設"
+"清空並還原會先重設 /org/gnome/ 下的所有設定；匯入檔案中未包含的設定會恢復為預設"
 "值。執行任一操作前，都會儲存一份安全備份。"
 
 #: src/anduinos-appearance:1516 src/anduinos-appearance:1576
@@ -671,7 +671,7 @@ msgstr "合併匯入"
 
 #: src/anduinos-appearance:1518
 msgid "Strict Restore"
-msgstr "完整還原"
+msgstr "清空並還原"
 
 #: src/anduinos-appearance:1538
 msgid "✗ The selected file is not a valid dconf INI file"
@@ -706,12 +706,8 @@ msgid "Reset desktop settings?"
 msgstr "重設桌面設定？"
 
 #: src/anduinos-appearance:1572
-msgid ""
-"This will restore extensions, panel layout, search preferences, app folders, "
-"wallpaper, interface, and privacy preferences to factory defaults."
-msgstr ""
-"這將把擴充套件、面板配置、搜尋偏好、應用程式資料夾、桌布、介面和隱私偏好還原"
-"為出廠預設值。"
+msgid "This will reset all extensions, pinned apps, panel layout, GNOME Shell shortcuts, search preferences, app folders, desktop wallpaper, interface, and privacy preferences to factory defaults. Login screen wallpaper is not changed."
+msgstr "此操作會將所有擴充功能、已釘選的應用程式、工作列佈局、GNOME Shell 快捷鍵、搜尋偏好、應用程式資料夾、桌面桌布、介面與隱私設定恢復為出廠預設值。登入畫面桌布不會變更。"
 
 #: src/anduinos-appearance:1602 src/anduinos-appearance:1698
 #: src/anduinos-appearance:1792

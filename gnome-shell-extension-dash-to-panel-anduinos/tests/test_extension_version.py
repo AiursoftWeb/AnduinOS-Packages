@@ -52,6 +52,45 @@ class ExtensionVersionTests(unittest.TestCase):
             )
         self.assertTrue(observed)
 
+    def test_cjk_terminal_translations_and_official_locale_coverage(self):
+        import gettext
+
+        expected_terminal = {
+            "ja": "端末",
+            "ko": "터미널",
+            "zh_CN": "终端",
+            "zh_TW": "終端機",
+            "zh_HK": "終端機",
+            "ar": "الطرفية",
+            "da": "Terminal",
+            "el": "Τερματικό",
+            "fi": "Pääte",
+            "hi": "टर्मिनल",
+            "hr": "Terminal",
+            "id": "Terminal",
+            "pt": "Terminal",
+            "ro": "Terminal",
+            "th": "เทอร์มินัล",
+            "vi": "Thiết bị đầu cuối",
+        }
+        for suite in packaged_suites():
+            locale_dir = ROOT / "deploy" / suite / UUID / "locale"
+            for lang, want in expected_terminal.items():
+                mo_path = locale_dir / lang / "LC_MESSAGES" / "dash-to-panel.mo"
+                self.assertTrue(mo_path.is_file(), f"{suite}: missing {mo_path}")
+                with mo_path.open("rb") as fh:
+                    trans = gettext.GNUTranslations(fh)
+                self.assertEqual(
+                    trans.gettext("Terminal"),
+                    want,
+                    f"{suite}/{lang}: Terminal translation mismatch",
+                )
+                self.assertNotEqual(
+                    trans.gettext("Taskbar Settings"),
+                    "Taskbar Settings" if lang not in ("en_GB",) else "",
+                    f"{suite}/{lang}: missing Taskbar Settings translation",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

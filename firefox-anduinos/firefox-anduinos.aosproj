@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>firefox-anduinos</PackageName>
-    <PackageVersion>1:2.1.0+$(UpstreamVersion)-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>1:2.1.0+$(UpstreamVersion)-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>Firefox browser from Mozilla (repackaged for AnduinOS, without snapd)</PackageDescription>
+    <PackageDescription>Mozilla's official Firefox Debian package for AnduinOS (without Snap)</PackageDescription>
     <Section>web</Section>
     <PackageHomepage>https://www.mozilla.org/firefox</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
