@@ -23,6 +23,7 @@ from .catalog import (
 )
 from .i18n import _, ngettext
 from .models import PackageChange, RemovalImpact, SystemAppEntry
+from .privileged import is_btrfs_snapshots_active
 from .runner import AptRemovalRunner, RemovalEvent, RemovalResult, is_helper_available
 from .theme import GLASS_FOCUS_CSS
 
@@ -858,7 +859,7 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self.uninstall_btn = uninst_btn
         self._action_bar.append(uninst_btn)
 
-        self._footer_note.set_visible(app.can_remove)
+        self._footer_note.set_visible(app.can_remove and is_btrfs_snapshots_active())
         self._bottom_dock.set_visible(True)
         self._action_bar.set_visible(True)
         self._dock_wrap.add_css_class("apt-bottom-dock")
@@ -879,15 +880,24 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         app = self.current_app
         if app is None or not app.can_remove:
             return
+        snapshots_active = is_btrfs_snapshots_active()
         if app.also_removes:
-            body = _(
-                "Uninstalling %(app)s will also remove %(count)d dependent package(s). "
-                "A system snapshot will be saved automatically beforehand."
-            ) % {"app": app.name, "count": len(app.also_removes)}
+            if snapshots_active:
+                body = _(
+                    "Uninstalling %(app)s will also remove %(count)d dependent package(s). "
+                    "A system snapshot will be saved automatically beforehand."
+                ) % {"app": app.name, "count": len(app.also_removes)}
+            else:
+                body = _(
+                    "Uninstalling %(app)s will also remove %(count)d dependent package(s)."
+                ) % {"app": app.name, "count": len(app.also_removes)}
         else:
-            body = _(
-                "%s will be removed from this computer. A system snapshot will be saved automatically beforehand."
-            ) % app.name
+            if snapshots_active:
+                body = _(
+                    "%s will be removed from this computer. A system snapshot will be saved automatically beforehand."
+                ) % app.name
+            else:
+                body = _("%s will be removed from this computer.") % app.name
 
         dialog = Adw.AlertDialog(
             heading=_("Uninstall %s?") % app.name,

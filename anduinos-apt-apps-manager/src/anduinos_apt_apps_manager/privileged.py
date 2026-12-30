@@ -24,6 +24,7 @@ import signal
 import subprocess
 import sys
 import time
+import tomllib
 from typing import Any
 
 _PKG_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
@@ -39,6 +40,60 @@ _LOCK_PATHS: tuple[str, ...] = (
 )
 
 _SNAPSHOT_HISTORY_DIR = pathlib.Path("/.snapshots/anduinos-btrfs-snapshots-manager/transactions/package-history")
+BTRFS_APT_HOOK_PATH = pathlib.Path("/usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook")
+BTRFS_APT_CONF_PATH = pathlib.Path("/etc/apt/apt.conf.d/90-anduinos-btrfs-snapshots-manager")
+BTRFS_APT_POLICY_PATH = pathlib.Path("/etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml")
+PROC_MOUNTS_PATH = pathlib.Path("/proc/mounts")
+
+
+def is_btrfs_snapshots_active(
+    *,
+    hook_path: pathlib.Path = BTRFS_APT_HOOK_PATH,
+    apt_conf_path: pathlib.Path = BTRFS_APT_CONF_PATH,
+    policy_path: pathlib.Path = BTRFS_APT_POLICY_PATH,
+    proc_mounts_path: pathlib.Path = PROC_MOUNTS_PATH,
+) -> bool:
+    """Return True when Btrfs pre-APT snapshots are installed, configured, enabled, and `/` is Btrfs."""
+    if not (hook_path.is_file() and os.access(hook_path, os.X_OK)):
+        return False
+
+    if not apt_conf_path.is_file():
+        return False
+    try:
+        conf_lines = apt_conf_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        return False
+    has_active_pre_invoke = any(
+        "Pre-Invoke" in line and "anduinos-btrfs-snapshots-manager-apt-hook" in line
+        for raw in conf_lines
+        for line in (raw.strip(),)
+        if line and not line.startswith(("//", "#"))
+    )
+    if not has_active_pre_invoke:
+        return False
+
+    if policy_path.is_file():
+        try:
+            data = tomllib.loads(policy_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return False
+        apt_table = data.get("apt")
+        if not isinstance(apt_table, dict):
+            return False
+        snapshot_before = apt_table.get("snapshot_before", True)
+        if not isinstance(snapshot_before, bool) or not snapshot_before:
+            return False
+
+    try:
+        mounts = proc_mounts_path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return False
+    last_root_fs: str | None = None
+    for line in mounts.splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[1] == "/":
+            last_root_fs = parts[2].lower()
+    return last_root_fs == "btrfs"
 
 PROTECTED_CORE_PACKAGES: frozenset[str] = frozenset(
     {
