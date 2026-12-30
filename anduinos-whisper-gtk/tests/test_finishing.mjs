@@ -92,6 +92,8 @@ controller._closeUi();
 drain();
 assert.deepEqual(pasted, ['one ', 'two ']);
 assert.deepEqual(acknowledged, [41, 42]);
+assert.notEqual(clipboard, 'must not paste ');
+assert.notEqual(clipboard, 'must not paste');
 // A password field gaining focus during the 35 ms paste delay is protected too.
 controller._uiState = 'ready';
 controller._finishPending = true;
@@ -103,6 +105,8 @@ context.Main.inputMethod.content_purpose = 1;
 drain();
 assert.deepEqual(pasted, ['one ', 'two ']);
 assert.deepEqual(acknowledged, [41, 42]);
+assert.notEqual(clipboard, 'must not paste ');
+assert.notEqual(clipboard, 'must not paste');
 console.log('Finish retains final text; final bursts stay ordered; close cancels pending/late text.');
 
 // Target-window filtering, fallback reactivation, and trailing-idle error retention.

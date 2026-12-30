@@ -120,7 +120,7 @@ class SettingsWindow(Adw.PreferencesWindow):
         status_group = Adw.PreferencesGroup(
             title=_("Voice Typing"),
             description=_(
-                "Use the keyboard shortcut to dictate into the focused application. "
+                "Use the keyboard shortcut to dictate into the focused application via the clipboard. "
                 "Speech is processed locally and is never uploaded."
             ),
         )

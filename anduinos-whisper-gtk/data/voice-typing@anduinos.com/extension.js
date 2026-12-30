@@ -697,7 +697,6 @@ export default class VoiceTypingExtension extends Extension {
         if (needActivate)
             Main.activateWindow?.(focused);
         const prepared = this._prepareSpacing(text);
-        this._clipboard.set_text(St.ClipboardType.CLIPBOARD, prepared);
         if (this._pasteTimer)
             GLib.Source.remove(this._pasteTimer);
         let activateRetries = needActivate ? 4 : 0;
@@ -724,6 +723,7 @@ export default class VoiceTypingExtension extends Extension {
                 const windowClass = (focused.get_wm_class() ?? '').toLowerCase();
                 const terminal = ['terminal', 'kgx', 'console', 'ptyxis', 'alacritty', 'kitty', 'konsole']
                     .some(name => windowClass.includes(name));
+                this._clipboard.set_text(St.ClipboardType.CLIPBOARD, prepared);
                 this._pressPaste(terminal);
                 // This acknowledges dispatch of the compositor paste shortcut, not
                 // proof that a target application accepted or rendered the text.
