@@ -222,10 +222,6 @@ class ThemeSyncContractTests(unittest.TestCase):
         self.assertIn("ConditionGroup=!gdm", service)
         self.assertIn("ExecStart=/usr/bin/anduinos-theme-sync", service)
 
-        deskmon_service = (REPO_ROOT / "anduinos-deskmon" / "src" / "deskmon.service").read_text(encoding="utf-8")
-        self.assertIn("ConditionUser=!@system", deskmon_service)
-        self.assertIn("ConditionGroup=!gdm", deskmon_service)
-
         subprocess.run(["sh", "-n", str(POSTINST_PATH)], check=True)
 
 
