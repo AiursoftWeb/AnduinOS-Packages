@@ -3483,7 +3483,11 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             return
         bootloader, _bootloader_reason = bootloader_status(state, secure_boot)
         bootloader_label = _("Switch to AnduinOS Bootloader in Secure Boot")
-        prepare_label = _("Shrink swap partition and create recovery partition")
+        prepare_label = (
+            _("Prepare a recovery partition manually")
+            if state.preparation.get("reason") == "encrypted-root"
+            else _("Shrink swap partition and create recovery partition")
+        )
         install_label = _("Install or update recovery package")
         boot_label = _("Repair recovery boot menu")
         repair = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)

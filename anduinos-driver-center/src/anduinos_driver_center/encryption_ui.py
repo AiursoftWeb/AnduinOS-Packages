@@ -19,9 +19,11 @@ HELPER = "/usr/libexec/anduinos-driver-center/encryption-helper"
 
 def _encryption_coverage(state: EncryptionState) -> str:
     if state.root.encrypted is True:
+        if state.home.encrypted is False or state.disk_swap == "plaintext":
+            return "partial"
         if state.home.encrypted is True and state.disk_swap in {"encrypted", "none"}:
             return "full"
-        return "partial"
+        return "unknown"
     if state.root.encrypted is False:
         if state.home.encrypted is True or state.disk_swap == "encrypted":
             return "partial"

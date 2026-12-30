@@ -172,6 +172,15 @@ class EncryptionTests(unittest.TestCase):
         self.assertEqual(encryption_summary(EncryptionState()), "Unknown")
         self.assertEqual(encryption_pill_class(EncryptionState()), "installed-pill")
 
+        unknown_swap = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "btrfs", True),
+            home=VolumeState("/dev/mapper/root", "btrfs", True),
+            swaps=(VolumeState("/dev/loop0", "swap", None),),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(unknown_swap), "Unknown")
+        self.assertEqual(encryption_pill_class(unknown_swap), "installed-pill")
+
 
 if __name__ == "__main__":
     unittest.main()
