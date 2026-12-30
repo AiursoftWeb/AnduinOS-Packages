@@ -318,7 +318,7 @@ pub(crate) fn show_system_target(
                 app_error_dialog(
                     &app_owned,
                     &tr("Could Not Inspect System File History"),
-                    &error.to_string(),
+                    &crate::ui::history::friendly_system_auth_error(&error),
                     hold,
                 );
             }
@@ -1048,7 +1048,7 @@ fn build_timeline_window(
     } else {
         "bsm-status-ok"
     });
-    let hint_label = gtk::Label::new(Some(&if is_system {
+    let hint_text = if is_system {
         tr("Authorized once for this window · Lease releases automatically on close.")
     } else {
         match target.kind {
@@ -1059,11 +1059,17 @@ fn build_timeline_window(
                 "Choose an earlier version to browse or recover. Your current files will not be changed automatically.",
             ),
         }
-    }));
+    };
+    let hint_label = gtk::Label::new(Some(&hint_text));
     hint_label.add_css_class("caption");
     hint_label.add_css_class("dim-label");
     hint_label.set_halign(gtk::Align::Start);
+    hint_label.set_xalign(0.0);
+    hint_label.set_wrap(true);
+    hint_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+    hint_label.set_lines(2);
     hint_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    hint_label.set_tooltip_text(Some(&hint_text));
     hint_box.append(&shield_icon);
     hint_box.append(&hint_label);
     footer_stack.add_named(&hint_box, Some("hint"));
@@ -2159,6 +2165,7 @@ fn build_timeline_row(
                 .with_timezone(&chrono::Local)
                 .format("%Y-%m-%d %H:%M")
                 .to_string();
+            let mut secondary_note: Option<String> = None;
             let sub_text = if let Some(entry) = &version.entry {
                 if is_system {
                     let mut parts = vec![format_human_size(entry.size), created];
@@ -2168,25 +2175,26 @@ fn build_timeline_row(
                         let kernel_ltr = format!("\u{2066}{}\u{2069}", kernel.trim());
                         parts.push(trf("Kernel {0}", &[&kernel_ltr]));
                     }
+                    let mut extra = Vec::new();
                     if version.snapshot.pinned && version.snapshot.kind != "factory" {
-                        parts.push(tr("Protected"));
+                        extra.push(tr("Protected"));
                     }
                     if *captured_in_snapshots > 1 {
-                        parts.push(trf(
+                        extra.push(trf(
                             "Captured in {0} snapshots",
                             &[&captured_in_snapshots.to_string()],
                         ));
                     }
+                    if !extra.is_empty() {
+                        secondary_note = Some(extra.join(" · "));
+                    }
                     parts.join(" · ")
                 } else if *captured_in_snapshots > 1 {
-                    trf(
-                        "{0} · {1} · Captured in {2} snapshots",
-                        &[
-                            &format_human_size(entry.size),
-                            &created,
-                            &captured_in_snapshots.to_string(),
-                        ],
-                    )
+                    secondary_note = Some(trf(
+                        "Captured in {0} snapshots",
+                        &[&captured_in_snapshots.to_string()],
+                    ));
+                    trf("{0} · {1}", &[&format_human_size(entry.size), &created])
                 } else {
                     trf("{0} · {1}", &[&format_human_size(entry.size), &created])
                 }
@@ -2199,6 +2207,14 @@ fn build_timeline_row(
             subtitle.set_halign(gtk::Align::Start);
             subtitle.set_ellipsize(gtk::pango::EllipsizeMode::End);
             vbox.append(&subtitle);
+            if let Some(note_text) = secondary_note {
+                let note = gtk::Label::new(Some(&note_text));
+                note.add_css_class("dim-label");
+                note.add_css_class("caption");
+                note.set_halign(gtk::Align::Start);
+                note.set_ellipsize(gtk::pango::EllipsizeMode::End);
+                vbox.append(&note);
+            }
         }
     }
 

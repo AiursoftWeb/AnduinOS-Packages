@@ -10,7 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use adw::prelude::*;
-use gtk::{gio, glib};
+use gtk::{gdk, gio, glib};
 use libadwaita as adw;
 
 use crate::dbus_client::{PersonalDirectoryEntry, SnapshotsManagerHelperClient};
@@ -46,10 +46,11 @@ pub fn show_system_snapshot_browser(parent: &adw::ApplicationWindow, id: &str, t
                 None,
             ),
             Err(error) => {
+                let message = friendly_system_auth_error(&error);
                 let dialog = adw::MessageDialog::new(
                     Some(&parent),
                     Some(&tr("Could Not Browse System Snapshot")),
-                    Some(&error.to_string()),
+                    Some(&message),
                 );
                 dialog.add_response("close", &tr("Close"));
                 dialog.present();
@@ -114,6 +115,11 @@ impl BrowserScope {
     ) -> anyhow::Result<Self> {
         match self {
             Self::Home => Ok(Self::Home),
+            Self::System(lease)
+                if lease.multi_snapshot && !lease.released.load(Ordering::Acquire) =>
+            {
+                Ok(Self::System(Arc::clone(lease)))
+            }
             Self::System(_) => client
                 .begin_system_snapshot_browse(snapshot_id.to_string())
                 .map(|token| Self::System(Arc::new(SystemBrowserLease::new_single(token)))),
@@ -231,21 +237,75 @@ pub(crate) fn error_dialog(window: &adw::Window, title: &str, message: &str) {
     dialog.present();
 }
 
+pub(crate) fn friendly_system_auth_error(error: &anyhow::Error) -> String {
+    let raw = error.to_string();
+    let lower = raw.to_ascii_lowercase();
+    if lower.contains("not authorized")
+        || lower.contains("dismissed")
+        || lower.contains("authorization failed")
+        || lower.contains("restore-snapshot")
+    {
+        tr("Administrator authorization was canceled or denied. System snapshots remain locked.")
+    } else {
+        raw
+    }
+}
+
 pub(crate) fn app_error_dialog(
     app: &adw::Application,
     title: &str,
     message: &str,
     hold: gio::ApplicationHoldGuard,
 ) {
-    let dialog = adw::MessageDialog::new(None::<&gtk::Window>, Some(title), Some(message));
-    dialog.set_application(Some(app));
-    dialog.add_response("close", &tr("Close"));
-    dialog.set_default_response(Some("close"));
-    dialog.set_close_response("close");
-    let hold_cell = std::cell::RefCell::new(Some(hold));
-    dialog.connect_response(None, move |dlg, _| {
-        dlg.close();
-        hold_cell.borrow_mut().take();
+    let window = adw::Window::builder()
+        .application(app)
+        .title(title)
+        .default_width(440)
+        .resizable(false)
+        .build();
+    window.add_css_class("bsm-window");
+
+    let toolbar = adw::ToolbarView::new();
+    let header = adw::HeaderBar::new();
+    header.set_show_title(false);
+    toolbar.add_top_bar(&header);
+
+    let close_btn = gtk::Button::with_label(&tr("Close"));
+    close_btn.add_css_class("pill");
+    close_btn.add_css_class("suggested-action");
+    close_btn.set_halign(gtk::Align::Center);
+    close_btn.set_width_request(140);
+    let win_close = window.clone();
+    close_btn.connect_clicked(move |_| win_close.close());
+
+    let page = adw::StatusPage::builder()
+        .icon_name("dialog-warning-symbolic")
+        .title(title)
+        .description(message)
+        .child(&close_btn)
+        .build();
+    page.add_css_class("compact");
+    page.set_margin_bottom(12);
+    toolbar.set_content(Some(&page));
+    window.set_content(Some(&toolbar));
+    window.set_default_widget(Some(&close_btn));
+
+    let key_controller = gtk::EventControllerKey::new();
+    let win_esc = window.clone();
+    key_controller.connect_key_pressed(move |_, key, _, _| {
+        if key == gdk::Key::Escape {
+            win_esc.close();
+            glib::Propagation::Stop
+        } else {
+            glib::Propagation::Proceed
+        }
     });
-    dialog.present();
+    window.add_controller(key_controller);
+
+    let hold_cell = std::cell::RefCell::new(Some(hold));
+    window.connect_close_request(move |_| {
+        hold_cell.borrow_mut().take();
+        glib::Propagation::Proceed
+    });
+    window.present();
 }

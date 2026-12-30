@@ -454,7 +454,7 @@ pub(crate) fn show_system_folder_for_app(app: &adw::Application, initial_path: S
                 app_error_dialog(
                     &app_owned,
                     &tr("Could Not Browse System Snapshot"),
-                    &error.to_string(),
+                    &crate::ui::history::friendly_system_auth_error(&error),
                     hold,
                 );
             }
