@@ -133,6 +133,7 @@ void apply_proxy_to_pack(
     bool enable_network_discovery
 ) {
     const std::string host = trim_ascii(std::string(proxy.host));
+    const bool proxy_requested = proxy.proxy_type == 1 || proxy.proxy_type == 2;
     const bool valid_endpoint = !host.empty() && proxy.port > 0 && proxy.port <= 65535;
     const bool has_auth = !proxy.username.empty();
 
@@ -141,24 +142,35 @@ void apply_proxy_to_pack(
         lt_proxy_type = has_auth ? lt::settings_pack::socks5_pw : lt::settings_pack::socks5;
     } else if (valid_endpoint && proxy.proxy_type == 2) {
         lt_proxy_type = has_auth ? lt::settings_pack::http_pw : lt::settings_pack::http;
+    } else if (proxy_requested) {
+        // Fail-closed: proxy is selected but host/port is empty or invalid.
+        // Route through an unreachable blackhole endpoint so direct IP never leaks.
+        lt_proxy_type = (proxy.proxy_type == 2) ? lt::settings_pack::http : lt::settings_pack::socks5;
     }
 
     const bool proxy_active = lt_proxy_type != lt::settings_pack::none;
+    const bool is_http_proxy = proxy.proxy_type == 2;
+    const std::string eff_host = valid_endpoint ? host : (proxy_requested ? std::string("127.0.0.1") : std::string());
+    const int eff_port = valid_endpoint ? proxy.port : (proxy_requested ? 1 : 0);
+
     pack.set_int(lt::settings_pack::proxy_type, lt_proxy_type);
-    pack.set_str(lt::settings_pack::proxy_hostname, proxy_active ? host : std::string());
-    pack.set_int(lt::settings_pack::proxy_port, proxy_active ? proxy.port : 0);
-    pack.set_str(lt::settings_pack::proxy_username, proxy_active ? std::string(proxy.username) : std::string());
-    pack.set_str(lt::settings_pack::proxy_password, proxy_active ? std::string(proxy.password) : std::string());
-    pack.set_bool(lt::settings_pack::proxy_peer_connections, proxy_active && proxy.proxy_peer_connections);
-    pack.set_bool(lt::settings_pack::proxy_hostnames, proxy_active && proxy.proxy_hostnames);
+    pack.set_str(lt::settings_pack::proxy_hostname, proxy_active ? eff_host : std::string());
+    pack.set_int(lt::settings_pack::proxy_port, proxy_active ? eff_port : 0);
+    pack.set_str(lt::settings_pack::proxy_username, (proxy_active && valid_endpoint) ? std::string(proxy.username) : std::string());
+    pack.set_str(lt::settings_pack::proxy_password, (proxy_active && valid_endpoint) ? std::string(proxy.password) : std::string());
+    pack.set_bool(lt::settings_pack::proxy_peer_connections, proxy_active && (!valid_endpoint || proxy.proxy_peer_connections));
+    pack.set_bool(lt::settings_pack::proxy_hostnames, proxy_active && (!valid_endpoint || proxy.proxy_hostnames));
     pack.set_bool(lt::settings_pack::proxy_tracker_connections, proxy_active);
 
-    // Prevent LAN multicast and router port-mapping leaks while routing through a proxy.
+    // Prevent LAN multicast, router port-mapping, and UDP DHT leaks while routing through a proxy.
     const bool allow_local_discovery = enable_network_discovery && !proxy_active;
     pack.set_bool(lt::settings_pack::enable_lsd, allow_local_discovery);
     pack.set_bool(lt::settings_pack::enable_upnp, allow_local_discovery);
     pack.set_bool(lt::settings_pack::enable_natpmp, allow_local_discovery);
-    pack.set_bool(lt::settings_pack::anonymous_mode, proxy_active && proxy.proxy_peer_connections);
+    // HTTP proxies cannot relay UDP; fail-closed invalid proxy also disables DHT.
+    const bool allow_dht = enable_network_discovery && (!proxy_active || (!is_http_proxy && valid_endpoint));
+    pack.set_bool(lt::settings_pack::enable_dht, allow_dht);
+    pack.set_bool(lt::settings_pack::anonymous_mode, proxy_active && (!valid_endpoint || proxy.proxy_peer_connections));
 }
 
 int64_t real_content_size(const lt::torrent_info& ti) {

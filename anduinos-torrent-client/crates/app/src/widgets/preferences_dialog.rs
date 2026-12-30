@@ -9,7 +9,10 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::TorrentEngine;
 use gtk::{gio, glib};
 
-use crate::config::{effective_download_dir, kib_to_bps, read_proxy_settings};
+use crate::config::{
+    effective_download_dir, kib_to_bps, read_proxy_password, read_proxy_settings,
+    store_proxy_password,
+};
 use crate::i18n::i18n;
 
 mod imp {
@@ -30,6 +33,8 @@ mod imp {
         pub global_dl_limit_row: TemplateChild<adw::SpinRow>,
         #[template_child]
         pub global_ul_limit_row: TemplateChild<adw::SpinRow>,
+        #[template_child]
+        pub proxy_server_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub proxy_type_row: TemplateChild<adw::ComboRow>,
         #[template_child]
@@ -133,22 +138,41 @@ impl PreferencesDialog {
         imp.proxy_username_row
             .set_text(settings.string("proxy-username").as_str());
         imp.proxy_password_row
-            .set_text(settings.string("proxy-password").as_str());
+            .set_text(&read_proxy_password(&settings));
         imp.proxy_peers_row
             .set_active(settings.boolean("proxy-peer-connections"));
         imp.proxy_hostnames_row
             .set_active(settings.boolean("proxy-hostnames"));
 
-        self.update_proxy_sensitivity(proxy_idx != 0);
+        self.update_proxy_sensitivity(proxy_idx);
         imp.loading.set(false);
     }
 
-    fn update_proxy_sensitivity(&self, enabled: bool) {
+    fn update_proxy_sensitivity(&self, proxy_idx: u32) {
         let imp = self.imp();
+        let enabled = proxy_idx != 0;
         imp.proxy_host_row.set_sensitive(enabled);
         imp.proxy_port_row.set_sensitive(enabled);
         imp.proxy_auth_group.set_sensitive(enabled);
         imp.proxy_privacy_group.set_sensitive(enabled);
+
+        let host_empty = imp.proxy_host_row.text().trim().is_empty();
+        if enabled && host_empty {
+            imp.proxy_host_row.add_css_class("error");
+            imp.proxy_server_group
+                .set_description(Some(&i18n("Enter a proxy host.")));
+        } else {
+            imp.proxy_host_row.remove_css_class("error");
+            if proxy_idx == 2 {
+                imp.proxy_server_group.set_description(Some(&i18n(
+                    "Route BitTorrent traffic through an HTTP proxy. DHT is disabled.",
+                )));
+            } else {
+                imp.proxy_server_group.set_description(Some(&i18n(
+                    "Route BitTorrent traffic through a SOCKS5 or HTTP proxy.",
+                )));
+            }
+        }
     }
 
     fn sync_proxy_to_engine(&self) {
@@ -163,7 +187,8 @@ impl PreferencesDialog {
             return;
         };
 
-        let ptype = match imp.proxy_type_row.selected() {
+        let proxy_idx = imp.proxy_type_row.selected();
+        let ptype = match proxy_idx {
             1 => "socks5",
             2 => "http",
             _ => "none",
@@ -172,11 +197,11 @@ impl PreferencesDialog {
         let _ = settings.set_string("proxy-host", imp.proxy_host_row.text().trim());
         let _ = settings.set_int("proxy-port", imp.proxy_port_row.value() as i32);
         let _ = settings.set_string("proxy-username", imp.proxy_username_row.text().as_str());
-        let _ = settings.set_string("proxy-password", imp.proxy_password_row.text().as_str());
+        store_proxy_password(&settings, imp.proxy_password_row.text().as_str());
         let _ = settings.set_boolean("proxy-peer-connections", imp.proxy_peers_row.is_active());
         let _ = settings.set_boolean("proxy-hostnames", imp.proxy_hostnames_row.is_active());
 
-        self.update_proxy_sensitivity(ptype != "none");
+        self.update_proxy_sensitivity(proxy_idx);
 
         if let Some(engine) = imp.engine.borrow().as_ref() {
             engine.apply_proxy(read_proxy_settings(&settings));

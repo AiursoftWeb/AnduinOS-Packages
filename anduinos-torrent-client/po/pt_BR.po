@@ -515,8 +515,8 @@ msgid "Preferences"
 msgstr "Preferências"
 
 #: crates/app/src/ui/preferences-dialog.blp:144
-msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
-msgstr "Evitar vazamentos de DNS resolvendo nomes de rastreadores através do proxy"
+msgid "Resolve tracker hostnames through the proxy"
+msgstr "Resolver nomes de host do rastreador através do proxy"
 
 #: crates/app/src/ui/window.blp:35
 msgid "Progress"
@@ -1069,3 +1069,9 @@ msgid "Removed {count} transfer"
 msgid_plural "Removed {count} transfers"
 msgstr[0] "{count} transferência removida"
 msgstr[1] "{count} transferências removidas"
+
+msgid "Enter a proxy host."
+msgstr "Enter a proxy host."
+
+msgid "Route BitTorrent traffic through an HTTP proxy. DHT is disabled."
+msgstr "Route BitTorrent traffic through an HTTP proxy. DHT is disabled."

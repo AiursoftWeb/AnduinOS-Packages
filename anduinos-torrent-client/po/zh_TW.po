@@ -514,8 +514,8 @@ msgid "Preferences"
 msgstr "偏好設定"
 
 #: crates/app/src/ui/preferences-dialog.blp:144
-msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
-msgstr "透過代理解析 Tracker 主機名稱以防止 DNS 洩漏"
+msgid "Resolve tracker hostnames through the proxy"
+msgstr "透過代理解析 Tracker 主機名稱"
 
 #: crates/app/src/ui/window.blp:35
 msgid "Progress"
@@ -1056,3 +1056,9 @@ msgstr[0] "已移除 {count} 項傳輸並刪除檔案"
 msgid "Removed {count} transfer"
 msgid_plural "Removed {count} transfers"
 msgstr[0] "已移除 {count} 項傳輸"
+
+msgid "Enter a proxy host."
+msgstr "請輸入代理主機位址。"
+
+msgid "Route BitTorrent traffic through an HTTP proxy. DHT is disabled."
+msgstr "透過 HTTP 代理轉發 BitTorrent 流量，DHT 已停用。"
