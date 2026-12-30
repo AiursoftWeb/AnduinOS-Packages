@@ -420,8 +420,8 @@ Practical one-time checklist for this package:
 ```bash
 # 1) Find latest stable version from NuGet
 curl -sSL https://api.nuget.org/v3-flatcontainer/aiursoft.apkg.client/index.json \
-  | sed -n 's/.*\"versions\":\[\(.*\)\].*/\\1/p' \
-  | tr -d '[]\" ' \
+  | sed -n 's/.*"versions":\[\(.*\)\].*/\1/p' \
+  | tr -d '[]" ' \
   | tr ',' '\n' \
   | tail -n 1
 
@@ -431,7 +431,7 @@ curl -L -o /tmp/aiursoft.apkg.client.${VERSION}.nupkg \
   https://www.nuget.org/api/v2/package/Aiursoft.Apkg.Client/${VERSION}
 sha256sum /tmp/aiursoft.apkg.client.${VERSION}.nupkg
 SOURCE_COMMIT=$(unzip -p /tmp/aiursoft.apkg.client.${VERSION}.nupkg '*.nuspec' \
-  | grep -m1 "commit=" | sed -n 's/.*commit="\\([^\"]*\\)".*/\\1/p')
+  | grep -m1 'commit=' | sed -n 's/.*commit="\([^"]*\)".*/\1/p')
 curl -L https://raw.githubusercontent.com/aiursoftweb/apkg/${SOURCE_COMMIT}/LICENSE -o /tmp/apkg.license
 sha256sum /tmp/apkg.license
 
