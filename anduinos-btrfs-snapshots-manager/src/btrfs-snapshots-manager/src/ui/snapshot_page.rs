@@ -1015,9 +1015,22 @@ impl SnapshotPage {
                 title_row.append(&kernel_pill);
             }
         }
+        if item.kind == "factory" {
+            title_row.append(&icon_pill(
+                "changes-prevent-symbolic",
+                &tr("Protected"),
+                "bsm-badge-amber",
+            ));
+        } else if item.keep_forever {
+            title_row.append(&icon_pill(
+                "changes-prevent-symbolic",
+                &tr("Keep Forever"),
+                "bsm-badge-amber",
+            ));
+        }
         info.append(&title_row);
 
-        // Line 2: Capsule pills (Kind, Protection, Non-ready State, System Kernel)
+        // Line 2: Kind, state, kernel & calm metadata inline
         let pills_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let kind_pill = gtk::Label::new(Some(&localized_kind_badge(item)));
         kind_pill.add_css_class("bsm-pill");
@@ -1026,20 +1039,6 @@ impl SnapshotPage {
         }
         kind_pill.set_valign(gtk::Align::Center);
         pills_row.append(&kind_pill);
-
-        if item.kind == "factory" {
-            pills_row.append(&icon_pill(
-                "changes-prevent-symbolic",
-                &tr("Protected"),
-                "bsm-badge-amber",
-            ));
-        } else if item.keep_forever {
-            pills_row.append(&icon_pill(
-                "changes-prevent-symbolic",
-                &tr("Keep Forever"),
-                "bsm-badge-amber",
-            ));
-        }
 
         if item.state != "ready" {
             let state_pill = gtk::Label::new(Some(&snapshot_state(item)));
