@@ -20,6 +20,30 @@ class UiContainerStructureTests(unittest.TestCase):
                     violations.append(f"{source.relative_to(ROOT)}:{line} ({match.group(1)})")
         self.assertEqual([], violations)
 
+    def test_live_traffic_dns_privacy_and_lazy_auditor_startup(self):
+        audit_view = (ROOT / "src" / "views" / "network_audit_view.rs").read_text(encoding="utf-8")
+        # Resolve Domains switch must default to off (no unsolicited reverse DNS queries)
+        switch_match = re.search(
+            r"let\s+resolve_dns_switch\s*=\s*gtk::Switch::builder\(\).*?\.build\(\);",
+            audit_view,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(switch_match, "resolve_dns_switch definition missing")
+        self.assertIn(".active(false)", switch_match.group(0))
+        self.assertNotIn(".active(true)", switch_match.group(0))
+
+        # setup_ui must not eagerly spawn ufwall-auditor on window startup
+        setup_ui_start = audit_view.index("fn setup_ui(")
+        setup_ui_body = audit_view[setup_ui_start:]
+        self.assertNotIn("TrafficMonitor::start_monitoring", setup_ui_body)
+        self.assertIn("pub fn ensure_monitoring_started", audit_view)
+        self.assertIn("pub fn stop_monitoring", audit_view)
+
+        # Window must lazily start on entering Live Traffic and stop on close/dispose
+        window_rs = (ROOT / "src" / "window.rs").read_text(encoding="utf-8")
+        self.assertIn("ensure_monitoring_started", window_rs)
+        self.assertIn("stop_monitoring", window_rs)
+
 
 if __name__ == "__main__":
     unittest.main()

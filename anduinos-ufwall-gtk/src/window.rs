@@ -67,6 +67,12 @@ mod imp {
             obj.setup_ui();
             obj.setup_monitoring();
         }
+
+        fn dispose(&self) {
+            if let Some(view) = self.network_audit_view.borrow().as_ref() {
+                view.stop_monitoring();
+            }
+        }
     }
 
     impl WidgetImpl for UfwallWindow {}
@@ -517,6 +523,13 @@ impl UfwallWindow {
         *imp.sidebar_dot.borrow_mut() = Some(sidebar_dot);
         *imp.sidebar_status_label.borrow_mut() = Some(sidebar_status_label);
 
+        self.connect_close_request(|win| {
+            if let Some(view) = win.imp().network_audit_view.borrow().as_ref() {
+                view.stop_monitoring();
+            }
+            glib::Propagation::Proceed
+        });
+
         // Defer initial refresh until main loop is running (needed for polkit auth dialog)
         let weak = self.downgrade();
         glib::idle_add_local_once(move || {
@@ -530,6 +543,11 @@ impl UfwallWindow {
         let imp = self.imp();
         if let Some(stack) = imp.stack.borrow().as_ref() {
             stack.set_visible_child_name(name);
+        }
+        if name == "audit" {
+            if let Some(view) = imp.network_audit_view.borrow().as_ref() {
+                view.ensure_monitoring_started();
+            }
         }
         if let Some(title) = imp.content_title.borrow().as_ref() {
             let label = match name {

@@ -1,4 +1,7 @@
 use std::collections::HashMap;
+use std::io::{BufRead, Write};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use pcap::{Device, Capture};
 use etherparse::{PacketHeaders, TransportHeader, NetHeaders};
@@ -7,7 +10,6 @@ use std::net::IpAddr;
 use std::str::FromStr;
 use dns_lookup::lookup_addr;
 use lazy_static::lazy_static;
-use std::sync::Mutex;
 use serde::{Deserialize, Serialize};
 
 lazy_static! {
@@ -16,7 +18,106 @@ lazy_static! {
 
 include!("../ufw/connection_stat.rs");
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum ControlCommand {
+    SetResolveDns(bool),
+    Shutdown,
+}
+
+fn parse_initial_resolve_dns<I, S>(args: I) -> bool
+where
+    I: IntoIterator<Item = S>,
+    S: AsRef<str>,
+{
+    let mut enabled = false;
+    for arg in args.into_iter().skip(1) {
+        match arg.as_ref().trim() {
+            "--resolve-dns" | "--resolve-dns=1" | "--resolve-dns=true" => enabled = true,
+            "--no-resolve-dns" | "--resolve-dns=0" | "--resolve-dns=false" => enabled = false,
+            _ => {}
+        }
+    }
+    enabled
+}
+
+fn parse_control_command(line: &str) -> Option<ControlCommand> {
+    let trimmed = line.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    if trimmed.eq_ignore_ascii_case("QUIT") || trimmed.eq_ignore_ascii_case("STOP") {
+        return Some(ControlCommand::Shutdown);
+    }
+    if let Some((key, val)) = trimmed.split_once('=') {
+        if key.trim().eq_ignore_ascii_case("RESOLVE_DNS") {
+            let v = val.trim();
+            if v == "1" || v.eq_ignore_ascii_case("true") || v.eq_ignore_ascii_case("on") {
+                return Some(ControlCommand::SetResolveDns(true));
+            }
+            if v == "0" || v.eq_ignore_ascii_case("false") || v.eq_ignore_ascii_case("off") {
+                return Some(ControlCommand::SetResolveDns(false));
+            }
+        }
+    }
+    None
+}
+
+fn apply_dns_enrichment<F>(
+    traffic_map: &mut HashMap<(u16, u16, String, String), ConnectionStat>,
+    resolve_dns: &AtomicBool,
+    cache_mutex: &Mutex<HashMap<String, Option<String>>>,
+    mut schedule_lookup: F,
+) where
+    F: FnMut(String),
+{
+    if !resolve_dns.load(Ordering::Relaxed) {
+        for stat in traffic_map.values_mut() {
+            stat.domain_name = None;
+        }
+        return;
+    }
+
+    for stat in traffic_map.values_mut() {
+        let ip = stat.remote_ip.clone();
+        let mut cache = cache_mutex.lock().unwrap();
+        if !cache.contains_key(&ip) {
+            cache.insert(ip.clone(), None);
+            schedule_lookup(ip.clone());
+        }
+        stat.domain_name = cache.get(&ip).and_then(|opt| opt.clone());
+    }
+}
+
 fn main() {
+    let initial_resolve_dns = parse_initial_resolve_dns(std::env::args());
+    let resolve_dns = Arc::new(AtomicBool::new(initial_resolve_dns));
+    let running = Arc::new(AtomicBool::new(true));
+
+    // Read line-based IPC commands on stdin (RESOLVE_DNS=0/1, QUIT) and exit cleanly on EOF.
+    {
+        let resolve_flag = Arc::clone(&resolve_dns);
+        let running_flag = Arc::clone(&running);
+        std::thread::spawn(move || {
+            let stdin = std::io::stdin();
+            for line in stdin.lock().lines() {
+                match line {
+                    Ok(text) => match parse_control_command(&text) {
+                        Some(ControlCommand::SetResolveDns(enabled)) => {
+                            resolve_flag.store(enabled, Ordering::SeqCst);
+                        }
+                        Some(ControlCommand::Shutdown) => {
+                            running_flag.store(false, Ordering::SeqCst);
+                            break;
+                        }
+                        None => {}
+                    },
+                    Err(_) => break,
+                }
+            }
+            running_flag.store(false, Ordering::SeqCst);
+        });
+    }
+
     let dns_pool = threadpool::ThreadPool::new(8);
     let device = match Device::lookup() {
         Ok(Some(d)) => d,
@@ -59,7 +160,7 @@ fn main() {
     let mut traffic_map: HashMap<(u16, u16, String, String), ConnectionStat> = HashMap::new();
     let mut last_tick = Instant::now();
 
-    loop {
+    while running.load(Ordering::Relaxed) {
         match cap.next_packet() {
             Ok(packet) => {
                 let len = packet.header.len as u64;
@@ -132,29 +233,32 @@ fn main() {
         if last_tick.elapsed() >= Duration::from_secs(1) {
             enrich_with_process_info(&mut traffic_map);
 
-            for stat in traffic_map.values_mut() {
-                let ip = stat.remote_ip.clone();
-                let mut cache = DNS_CACHE.lock().unwrap();
-                if !cache.contains_key(&ip) {
-                    cache.insert(ip.clone(), None);
-                    let ip_clone = ip.clone();
-                    dns_pool.execute(move || {
-                        if let Ok(addr) = IpAddr::from_str(&ip_clone) {
-                            if let Ok(domain) = lookup_addr(&addr) {
-                                let mut c = DNS_CACHE.lock().unwrap();
-                                c.insert(ip_clone, Some(domain));
-                            }
+            apply_dns_enrichment(&mut traffic_map, &resolve_dns, &DNS_CACHE, |ip_clone| {
+                let resolve_flag = Arc::clone(&resolve_dns);
+                dns_pool.execute(move || {
+                    if !resolve_flag.load(Ordering::Relaxed) {
+                        let mut c = DNS_CACHE.lock().unwrap();
+                        if matches!(c.get(&ip_clone), Some(None)) {
+                            c.remove(&ip_clone);
                         }
-                    });
-                }
-                if let Some(Some(domain)) = cache.get(&ip) {
-                    stat.domain_name = Some(domain.clone());
-                }
-            }
-            
+                        return;
+                    }
+                    if let Ok(addr) = IpAddr::from_str(&ip_clone) {
+                        if let Ok(domain) = lookup_addr(&addr) {
+                            let mut c = DNS_CACHE.lock().unwrap();
+                            c.insert(ip_clone, Some(domain));
+                        }
+                    }
+                });
+            });
+
             let snapshot: Vec<ConnectionStat> = traffic_map.values().cloned().collect();
-            println!("{}", serde_json::to_string(&snapshot).unwrap());
-            let _ = std::io::Write::flush(&mut std::io::stdout());
+            let mut stdout = std::io::stdout().lock();
+            if writeln!(stdout, "{}", serde_json::to_string(&snapshot).unwrap()).is_err()
+                || stdout.flush().is_err()
+            {
+                break;
+            }
             
             traffic_map.retain(|_, stat| {
                 if stat.upload_speed == 0 && stat.download_speed == 0 {
@@ -337,8 +441,112 @@ fn extract_process_name(
 
 #[cfg(test)]
 mod tests {
-    use super::extract_process_name;
+    use super::{
+        apply_dns_enrichment, extract_process_name, parse_control_command,
+        parse_initial_resolve_dns, ConnectionStat, ControlCommand,
+    };
+    use std::collections::HashMap;
     use std::path::Path;
+    use std::sync::atomic::AtomicBool;
+    use std::sync::Mutex;
+
+    fn sample_stat(ip: &str) -> ConnectionStat {
+        ConnectionStat {
+            pid: Some(1234),
+            process_name: "firefox".to_string(),
+            remote_ip: ip.to_string(),
+            domain_name: Some("cached.example".to_string()),
+            local_port: 54321,
+            remote_port: 443,
+            protocol: "TCP".to_string(),
+            direction: "Outbound".to_string(),
+            upload_speed: 100,
+            download_speed: 200,
+            total_bytes: 300,
+            total_uploaded: 100,
+            total_downloaded: 200,
+            inactivity_ticks: 0,
+        }
+    }
+
+    #[test]
+    fn initial_resolve_dns_defaults_to_disabled_and_parses_flags() {
+        assert!(!parse_initial_resolve_dns(["ufwall-auditor"]));
+        assert!(!parse_initial_resolve_dns(["ufwall-auditor", "--no-resolve-dns"]));
+        assert!(parse_initial_resolve_dns(["ufwall-auditor", "--resolve-dns"]));
+        assert!(parse_initial_resolve_dns(["ufwall-auditor", "--resolve-dns=true"]));
+        assert!(!parse_initial_resolve_dns([
+            "ufwall-auditor",
+            "--resolve-dns",
+            "--no-resolve-dns",
+        ]));
+    }
+
+    #[test]
+    fn parses_stdin_control_commands() {
+        assert_eq!(
+            parse_control_command("RESOLVE_DNS=1\n"),
+            Some(ControlCommand::SetResolveDns(true))
+        );
+        assert_eq!(
+            parse_control_command("resolve_dns = off"),
+            Some(ControlCommand::SetResolveDns(false))
+        );
+        assert_eq!(
+            parse_control_command("QUIT"),
+            Some(ControlCommand::Shutdown)
+        );
+        assert_eq!(parse_control_command("   "), None);
+        assert_eq!(parse_control_command("UNKNOWN=1"), None);
+    }
+
+    #[test]
+    fn dns_enrichment_never_schedules_lookups_when_disabled() {
+        let mut map = HashMap::new();
+        map.insert(
+            (54321, 443, "93.184.216.34".to_string(), "TCP".to_string()),
+            sample_stat("93.184.216.34"),
+        );
+        let flag = AtomicBool::new(false);
+        let cache = Mutex::new(HashMap::new());
+        let mut scheduled = Vec::new();
+
+        apply_dns_enrichment(&mut map, &flag, &cache, |ip| scheduled.push(ip));
+
+        assert!(scheduled.is_empty(), "No PTR lookup may be scheduled when disabled");
+        assert!(cache.lock().unwrap().is_empty());
+        assert_eq!(
+            map.values().next().unwrap().domain_name,
+            None,
+            "Cached domain_name must be cleared when disabled"
+        );
+    }
+
+    #[test]
+    fn dns_enrichment_schedules_once_and_populates_when_enabled() {
+        let mut map = HashMap::new();
+        let key = (54321, 443, "93.184.216.34".to_string(), "TCP".to_string());
+        map.insert(key.clone(), sample_stat("93.184.216.34"));
+        let flag = AtomicBool::new(true);
+        let cache = Mutex::new(HashMap::new());
+        let mut scheduled = Vec::new();
+
+        apply_dns_enrichment(&mut map, &flag, &cache, |ip| scheduled.push(ip));
+        assert_eq!(scheduled, vec!["93.184.216.34".to_string()]);
+        assert_eq!(map.get(&key).unwrap().domain_name, None);
+
+        // Simulate background PTR resolution completing
+        cache
+            .lock()
+            .unwrap()
+            .insert("93.184.216.34".to_string(), Some("example.com".to_string()));
+        apply_dns_enrichment(&mut map, &flag, &cache, |ip| scheduled.push(ip));
+        assert_eq!(scheduled.len(), 1, "Cached IP must not trigger duplicate lookup");
+        assert_eq!(
+            map.get(&key).unwrap().domain_name.as_deref(),
+            Some("example.com")
+        );
+    }
 
     #[test]
     fn prefers_exe_basename_over_chromium_flattened_cmdline() {
