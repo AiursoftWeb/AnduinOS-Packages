@@ -227,5 +227,22 @@ class PackageTests(unittest.TestCase):
         window.settings.set_string.assert_not_called()
         window._refresh_all_models.assert_called_once_with()
 
+    def test_audit_088_version_agpl_murmure_and_copy(self):
+        pkg_root = Path(__file__).resolve().parents[1]
+        app_src = (pkg_root / "src" / "anduinos_whisper_gtk" / "app.py").read_text(encoding="utf-8")
+        self.assertIn("Kieirra/murmure-model", app_src)
+        self.assertIn("AGPL-3.0", app_src)
+        self.assertIn("usually takes a few seconds", app_src)
+        self.assertNotIn("at most 10 seconds", app_src)
+        self.assertIn("Microphone Test", app_src)
+        self.assertNotIn("Microphone Training", app_src)
+        self.assertIn("Reset performance", app_src)
+        self.assertIn("Download size:", app_src)
+        self.assertIn("dpkg-query", app_src)
+        self.assertNotIn('set_version("2.1.0")', app_src)
+
+        with mock.patch("subprocess.run", return_value=mock.Mock(returncode=0, stdout="2.1.2-2+stonking\n")):
+            self.assertEqual(settings_app._installed_package_version(), "2.1.2-2+stonking")
+
 if __name__ == "__main__":
     unittest.main()

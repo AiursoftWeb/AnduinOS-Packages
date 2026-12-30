@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gettext
+import subprocess
 import sys
 
 import gi
@@ -235,7 +236,7 @@ class SettingsWindow(Adw.PreferencesWindow):
             )
             + " "
             + _(
-                "First use takes at most 10 seconds and results are cached. Wait "
+                "First use usually takes a few seconds and results are cached. Wait "
                 "for Listening before speaking; press the microphone button again "
                 "to cancel preparation."
             ),
@@ -268,7 +269,7 @@ class SettingsWindow(Adw.PreferencesWindow):
             (
                 _("Restore automatic backend and thread selection"),
                 "",
-                _("Restore defaults"),
+                _("Reset performance"),
                 self._reset_performance,
             ),
         ):
@@ -381,7 +382,7 @@ class SettingsWindow(Adw.PreferencesWindow):
 
     def _build_training_page(self) -> None:
         page = Adw.PreferencesPage(
-            title=_("Microphone Training"), icon_name=APP_ID
+            title=_("Microphone Test"), icon_name=APP_ID
         )
         self.add(page)
         group = Adw.PreferencesGroup(
@@ -502,6 +503,7 @@ class SettingsWindow(Adw.PreferencesWindow):
 
     def _sync_languages(self, *_args) -> None:
         model = self.settings.get_string("model")
+        self.language_row.set_visible(model != "parakeet")
         choices = [item for item in LANGUAGES if model_language_supported(model, item[0])]
         current = self.settings.get_string("language")
         current = "zh-Hans" if current == "zh" else current
@@ -663,13 +665,18 @@ class SettingsWindow(Adw.PreferencesWindow):
         if key == "parakeet":
             dialog = Adw.AlertDialog(
                 heading=_("Download %s from GitHub?") % MODELS[key].title,
-                body=_("This optional model is downloaded from GitHub. GitHub receives your public IP address.")
-                     + "\n\n" + _("25 European languages · CPU · about 1.5 GiB RAM")
-                     + "\n" + _("%(download)s download · %(installed)s installed") % {
-                         "download": _format_size(MODELS[key].size),
-                         "installed": _format_size(MODELS[key].installed_size)}
-                     + "\n\nCC-BY-4.0 · https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
-                     + "\nhttps://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+                body=_(
+                    "This optional model is downloaded from the third-party GitHub "
+                    "repository Kieirra/murmure-model. GitHub receives your public IP address."
+                )
+                + "\n\n" + _("25 European languages · CPU · about 1.5 GiB RAM")
+                + "\n" + _("%(download)s download · %(installed)s installed") % {
+                    "download": _format_size(MODELS[key].size),
+                    "installed": _format_size(MODELS[key].installed_size)}
+                + "\n\nSource: https://github.com/Kieirra/murmure-model"
+                + "\nModel: CC-BY-4.0 · https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+                + "\nWorker: AGPL-3.0"
+                + "\nhttps://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
             )
             dialog.add_response("cancel", _("Cancel"))
             dialog.add_response("download", _("Continue Download"))
@@ -688,7 +695,9 @@ class SettingsWindow(Adw.PreferencesWindow):
                 "huggingface.co. Hugging Face will receive your public IP address "
                 "and that address may reveal your approximate location.\n\n"
                 "Privacy policy: https://huggingface.co/privacy"
-            ),
+            )
+            + "\n\n"
+            + _("Download size: %s") % _format_size(MODELS[key].size),
         )
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("download", _("Continue Download"))
@@ -848,12 +857,32 @@ class VoiceTypingApplication(Adw.Application):
         dialog.set_application_name(_("AnduinOS Voice Typing"))
         dialog.set_application_icon(APP_ID)
         dialog.set_developer_name(_("AnduinOS Team"))
-        dialog.set_version("2.1.0")
+        dialog.set_version(_installed_package_version())
         dialog.set_comments(_("Private, offline speech-to-text for the whole desktop."))
         dialog.set_website("https://www.anduinos.com")
         dialog.set_issue_url("https://github.com/AiursoftWeb/AnduinOS/issues")
-        dialog.set_license_type(Gtk.License.GPL_3_0)
+        dialog.set_license_type(Gtk.License.CUSTOM)
+        dialog.set_license(
+            _("GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker).")
+        )
         dialog.present(self.get_active_window())
+
+
+def _installed_package_version() -> str:
+    """Resolve installed anduinos-whisper-gtk package version via dpkg-query."""
+    try:
+        proc = subprocess.run(
+            ["dpkg-query", "-W", "-f=${Version}", "anduinos-whisper-gtk"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return "2.1.2"
 
 
 def _format_size(size: int) -> str:

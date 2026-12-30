@@ -204,12 +204,12 @@ Helper startup performs local, bounded snapshots only. `docker`, `ps`,
 `systemctl` and `git` probes use fixed `/usr/bin` paths and run only after a
 matching successful user workflow.
 There is no network client, service, timer, watcher or periodic job. A normal
-installation imports the Bash-selected history file but keeps new learning in
-memory. Extra mode-0600 state is created only when
-`ANDUINOS_GUESS_PERSIST=1`; concurrent shells serialize writes, logs compact at
-1 MiB, and graceful helper shutdown gives accepted writes a bounded drain
-window. Oversized or malformed protocol input is drained and rejected without
-losing the next frame.
+installation imports the Bash-selected history file and persists bounded
+mode-0600 learning state by default. Setting `ANDUINOS_GUESS_PERSIST=0`
+disables disk persistence and keeps new learning in memory only; when enabled,
+concurrent shells serialize writes, logs compact at 1 MiB, and graceful helper
+shutdown gives accepted writes a bounded drain window. Oversized or malformed
+protocol input is drained and rejected without losing the next frame.
 
 Version `1.0.0-32` adds a deliberately small APT package provider. Startup uses
 the distribution's existing `/usr/bin/apt-cache` and `/usr/bin/dpkg-query` in a

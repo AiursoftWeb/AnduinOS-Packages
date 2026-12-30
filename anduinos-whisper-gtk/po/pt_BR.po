@@ -245,14 +245,8 @@ msgstr ""
 "alterar seu modelo."
 
 #: src/anduinos_whisper_gtk/app.py:217
-msgid ""
-"First use takes at most 10 seconds and results are cached. Wait for "
-"Listening before speaking; press the microphone button again to cancel "
-"preparation."
-msgstr ""
-"O primeiro uso leva no máximo 10 segundos e os resultados são armazenados em "
-"cache. Aguarde \"Escutando\" antes de falar; pressione o botão do microfone "
-"novamente para cancelar a preparação."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgstr "O primeiro uso geralmente leva alguns segundos e os resultados ficam em cache. Aguarde «Ouvindo» antes de falar; pressione o botão do microfone novamente para cancelar a preparação."
 
 #: src/anduinos_whisper_gtk/app.py:223
 msgid "Recognition backend"
@@ -296,8 +290,8 @@ msgid "Restore automatic backend and thread selection"
 msgstr "Restaurar seleção automática de backend e threads"
 
 #: src/anduinos_whisper_gtk/app.py:250
-msgid "Restore defaults"
-msgstr "Restaurar padrões"
+msgid "Reset performance"
+msgstr "Redefinir desempenho"
 
 #: src/anduinos_whisper_gtk/app.py:273
 msgid "Performance will be measured next time listening starts"
@@ -354,8 +348,8 @@ msgid "Remove %s"
 msgstr "Remover %s"
 
 #: src/anduinos_whisper_gtk/app.py:354
-msgid "Microphone Training"
-msgstr "Treinamento do microfone"
+msgid "Microphone Test"
+msgstr "Teste de Microfone"
 
 #: src/anduinos_whisper_gtk/app.py:358
 msgid "Check your speaking setup"
@@ -698,9 +692,16 @@ msgstr "25 idiomas europeus · CPU · cerca de 1,5 GiB de RAM"
 msgid "%(download)s download · %(installed)s installed"
 msgstr "%(download)s para baixar · %(installed)s após a instalação"
 
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
-msgstr "Este modelo opcional é baixado do GitHub. O GitHub recebe seu endereço IP público."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
+msgstr "Este modelo opcional é baixado do repositório GitHub de terceiros Kieirra/murmure-model. O GitHub recebe seu endereço IP público."
 
 #, python-format
 msgid "Download %s from GitHub?"
 msgstr "Baixar %s do GitHub?"
+
+#, python-format
+msgid "Download size: %s"
+msgstr "Tamanho do download: %s"
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
+msgstr "GNU GPL-3.0 (interface e framework de Digitação por Voz); GNU AGPL-3.0 (worker de fala Parakeet)."

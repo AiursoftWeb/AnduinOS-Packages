@@ -46,6 +46,7 @@ class ModelWidgetsTests(unittest.TestCase):
         self.assertEqual(self.window.settings.get_string('language'), 'auto')
         self.assertEqual(self.window.backend_row.get_selected(), 1)
         self.assertFalse(self.window.backend_row.get_sensitive())
+        self.assertFalse(self.window.language_row.get_visible())
         codes = [item[0] for item in self.window.language_choices]
         self.assertEqual(len(codes), 26)
         self.assertNotIn('zh-Hans', codes)
@@ -54,6 +55,7 @@ class ModelWidgetsTests(unittest.TestCase):
         self.assertEqual(self.window.settings.get_string('language'), 'fr')
         self.window._select_model('small')
         self.assertTrue(self.window.backend_row.get_sensitive())
+        self.assertTrue(self.window.language_row.get_visible())
         self.assertEqual(self.window.language_choices, app.LANGUAGES)
         self.assertEqual(self.window.settings.get_string('language'), 'fr')
         self.assertEqual(self.window.language_choices[self.window.language_row.get_selected()][0], 'fr')

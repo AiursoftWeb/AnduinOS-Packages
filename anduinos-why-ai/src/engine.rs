@@ -180,6 +180,7 @@ pub fn chat(
 
     // --- generation loop ----------------------------------------------------
     let mut n_cur = batch.n_tokens();
+    let mut generated: i32 = 0;
 
     let seed = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -203,7 +204,7 @@ pub fn chat(
     let mut stdout = io::stdout();
     let mut buf: Vec<u8> = Vec::with_capacity(128); // look-back for tag detection
 
-    while n_cur <= max_tokens {
+    while should_continue_generation(generated, max_tokens, n_cur, n_ctx) {
         let token = sampler.sample(&ctx, batch.n_tokens() - 1);
         sampler.accept(token);
 
@@ -223,10 +224,14 @@ pub fn chat(
             buf.drain(..safe_len);
         }
 
+        generated += 1;
         batch.clear();
         batch.add(token, n_cur, &[0], true)?;
 
         n_cur += 1;
+        if !should_continue_generation(generated, max_tokens, n_cur, n_ctx) {
+            break;
+        }
         ctx.decode(&mut batch)
             .with_context(|| "Decode step failed")?;
     }
@@ -239,6 +244,16 @@ pub fn chat(
     }
     println!(); // trailing newline
     Ok(())
+}
+
+/// Returns true while we still have generation budget (`generated < max_tokens`)
+/// and room inside the context window (`n_cur < n_ctx`).
+///
+/// Using an explicit `generated` counter instead of comparing `n_cur <= max_tokens`
+/// ensures prompts longer than `max_tokens` (e.g., near 8K truncation) still
+/// generate up to `max_tokens` output tokens instead of returning empty output.
+fn should_continue_generation(generated: i32, max_tokens: i32, n_cur: i32, n_ctx: i32) -> bool {
+    generated < max_tokens && n_cur < n_ctx
 }
 
 /// Known suppressible control tokens.  Must be kept in sync with
@@ -458,4 +473,20 @@ fn try_load(
     LlamaModel::load_from_file(backend, path, &params)
         .with_context(|| format!("GPU load failed for {}", path.display()))
         .map_err(|e| e.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::should_continue_generation;
+
+    #[test]
+    fn long_prompt_near_8k_still_generates_up_to_max_tokens() {
+        // Prompt occupies 6000 tokens in an 8192-token context with max_tokens = 2048.
+        // Previously `n_cur <= max_tokens` evaluated 6000 <= 2048 (false) and returned empty output.
+        assert!(should_continue_generation(0, 2048, 6000, 8192));
+        assert!(should_continue_generation(2047, 2048, 8047, 8192));
+        assert!(!should_continue_generation(2048, 2048, 8048, 8192));
+        // Context ceiling always stops generation safely even if generated < max_tokens.
+        assert!(!should_continue_generation(100, 2048, 8192, 8192));
+    }
 }

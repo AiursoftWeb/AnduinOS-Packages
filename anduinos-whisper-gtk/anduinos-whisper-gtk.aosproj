@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-whisper-gtk</PackageName>
-    <PackageVersion>2.1.2-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>AnduinOS Voice Typing settings, microphone training, GNOME shortcut, and non-focusing floating microphone bar.</PackageDescription>
+    <PackageDescription>AnduinOS Voice Typing settings, microphone test, GNOME shortcut, and non-focusing floating microphone bar.</PackageDescription>
     <Section>gnome</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Dependency Include="anduinos-whisper-framework (&gt;= 2.0.2-15)" />
+    <Dependency Include="anduinos-whisper-framework (&gt;= 2.1.1-0)" />
     <Dependency Include="python3" />
     <Dependency Include="python3-gi" />
     <Dependency Include="gir1.2-gtk-4.0" />

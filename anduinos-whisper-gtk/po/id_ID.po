@@ -245,14 +245,8 @@ msgstr ""
 "Anda."
 
 #: src/anduinos_whisper_gtk/app.py:217
-msgid ""
-"First use takes at most 10 seconds and results are cached. Wait for "
-"Listening before speaking; press the microphone button again to cancel "
-"preparation."
-msgstr ""
-"Penggunaan pertama memakan waktu maksimal 10 detik dan hasilnya di-cache. "
-"Tunggu hingga Mendengarkan sebelum berbicara; tekan tombol mikrofon lagi "
-"untuk membatalkan persiapan."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgstr "Penggunaan pertama biasanya memerlukan beberapa detik dan hasilnya di-cache. Tunggu hingga muncul «Mendengarkan» sebelum berbicara; tekan tombol mikrofon lagi untuk membatalkan persiapan."
 
 #: src/anduinos_whisper_gtk/app.py:223
 msgid "Recognition backend"
@@ -297,8 +291,8 @@ msgid "Restore automatic backend and thread selection"
 msgstr "Pulihkan pemilihan backend dan benang otomatis"
 
 #: src/anduinos_whisper_gtk/app.py:250
-msgid "Restore defaults"
-msgstr "Pulihkan bawaan"
+msgid "Reset performance"
+msgstr "Atur ulang performa"
 
 #: src/anduinos_whisper_gtk/app.py:273
 msgid "Performance will be measured next time listening starts"
@@ -355,8 +349,8 @@ msgid "Remove %s"
 msgstr "Hapus %s"
 
 #: src/anduinos_whisper_gtk/app.py:354
-msgid "Microphone Training"
-msgstr "Kalibrasi mikrofon"
+msgid "Microphone Test"
+msgstr "Uji Mikrofon"
 
 #: src/anduinos_whisper_gtk/app.py:358
 msgid "Check your speaking setup"
@@ -707,9 +701,16 @@ msgstr "25 bahasa Eropa · CPU · sekitar 1,5 GiB RAM"
 msgid "%(download)s download · %(installed)s installed"
 msgstr "Unduhan %(download)s · terpasang %(installed)s"
 
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
-msgstr "Model opsional ini diunduh dari GitHub. GitHub menerima alamat IP publik Anda."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
+msgstr "Model opsional ini diunduh dari repositori GitHub pihak ketiga Kieirra/murmure-model. GitHub menerima alamat IP publik Anda."
 
 #, python-format
 msgid "Download %s from GitHub?"
 msgstr "Unduh %s dari GitHub?"
+
+#, python-format
+msgid "Download size: %s"
+msgstr "Ukuran unduhan: %s"
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
+msgstr "GNU GPL-3.0 (UI dan kerangka kerja Pengetikan Suara); GNU AGPL-3.0 (pekerja suara Parakeet)."

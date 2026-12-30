@@ -246,14 +246,8 @@ msgstr ""
 "μικρόφωνό σας ή να αλλάζει το μοντέλο σας."
 
 #: src/anduinos_whisper_gtk/app.py:217
-msgid ""
-"First use takes at most 10 seconds and results are cached. Wait for "
-"Listening before speaking; press the microphone button again to cancel "
-"preparation."
-msgstr ""
-"Η πρώτη χρήση διαρκεί έως και 10 δευτερόλεπτα και τα αποτελέσματα "
-"αποθηκεύονται σε προσωρινή μνήμη. Περιμένετε την κατάσταση «Ακρόαση» πριν "
-"μιλήσετε· πατήστε ξανά το κουμπί μικροφώνου για ακύρωση της προετοιμασίας."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgstr "Η πρώτη χρήση διαρκεί συνήθως λίγα δευτερόλεπτα και τα αποτελέσματα αποθηκεύονται προσωρινά. Περιμένετε να εμφανιστεί «Ακρόαση» πριν μιλήσετε· πατήστε ξανά το κουμπί μικροφώνου για ακύρωση."
 
 #: src/anduinos_whisper_gtk/app.py:223
 msgid "Recognition backend"
@@ -298,8 +292,8 @@ msgid "Restore automatic backend and thread selection"
 msgstr "Επαναφορά αυτόματης επιλογής backend και νημάτων"
 
 #: src/anduinos_whisper_gtk/app.py:250
-msgid "Restore defaults"
-msgstr "Επαναφορά προεπιλογών"
+msgid "Reset performance"
+msgstr "Επαναφορά απόδοσης"
 
 #: src/anduinos_whisper_gtk/app.py:273
 msgid "Performance will be measured next time listening starts"
@@ -358,8 +352,8 @@ msgid "Remove %s"
 msgstr "Αφαίρεση του %s"
 
 #: src/anduinos_whisper_gtk/app.py:354
-msgid "Microphone Training"
-msgstr "Βαθμονόμηση μικροφώνου"
+msgid "Microphone Test"
+msgstr "Δοκιμή μικροφώνου"
 
 #: src/anduinos_whisper_gtk/app.py:358
 msgid "Check your speaking setup"
@@ -714,9 +708,16 @@ msgstr "25 ευρωπαϊκές γλώσσες · CPU · περίπου 1,5 GiB 
 msgid "%(download)s download · %(installed)s installed"
 msgstr "Λήψη %(download)s · %(installed)s μετά την εγκατάσταση"
 
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
-msgstr "Αυτό το προαιρετικό μοντέλο λαμβάνεται από το GitHub. Το GitHub λαμβάνει τη δημόσια διεύθυνση IP σας."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
+msgstr "Αυτό το προαιρετικό μοντέλο λαμβάνεται από το αποθετήριο GitHub τρίτου μέρους Kieirra/murmure-model. Το GitHub λαμβάνει τη δημόσια διεύθυνση IP σας."
 
 #, python-format
 msgid "Download %s from GitHub?"
 msgstr "Λήψη του %s από το GitHub;"
+
+#, python-format
+msgid "Download size: %s"
+msgstr "Μέγεθος λήψης: %s"
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
+msgstr "GNU GPL-3.0 (διεπαφή και πλαίσιο Φωνητικής πληκτρολόγησης)· GNU AGPL-3.0 (εργάτης ομιλίας Parakeet)."
