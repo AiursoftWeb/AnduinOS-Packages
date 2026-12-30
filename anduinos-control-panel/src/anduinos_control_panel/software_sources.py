@@ -1235,12 +1235,40 @@ class SoftwareSourceWindow(Adw.Window):
         dialog.present()
         return GLib.SOURCE_REMOVE
 
+    def _simulate_upgrade_count(self) -> int:
+        environment = os.environ.copy()
+        environment["LC_ALL"] = "C"
+        # Match software-source-helper's dist-upgrade action so new-dependency
+        # updates (such as kernel releases) are not missed as kept-back.
+        result = subprocess.run(
+            ["/usr/bin/apt-get", "--simulate", "dist-upgrade"],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            env=environment,
+            check=False,
+        )
+        if result.returncode:
+            raise RuntimeError(result.stderr or result.stdout)
+        return simulated_upgrade_count(result.stdout)
+
     def _switch_worker(self, mirror: str) -> None:
         code, output = self._run_helper("switch-mirror", mirror)
         if code == 0:
-            self._updates_available = False
-            GLib.idle_add(self.update_button.set_label, _("  Check for Updates  ").strip())
-            message = _("✓ Mirror switched and system updated.")
+            try:
+                count = self._simulate_upgrade_count()
+            except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError):
+                count = 0
+            self._updates_available = count > 0
+            GLib.idle_add(
+                self.update_button.set_label,
+                (
+                    _("  Install Updates  ")
+                    if self._updates_available
+                    else _("  Check for Updates  ")
+                ).strip(),
+            )
+            message = _("✓ Mirror switched and package lists refreshed.")
             outcome = "success"
         else:
             message = _("✗ Switch failed: ") + self._failure_message(code, output)
@@ -1267,21 +1295,7 @@ class SoftwareSourceWindow(Adw.Window):
             )
             return
         try:
-            environment = os.environ.copy()
-            environment["LC_ALL"] = "C"
-            # Match software-source-helper's dist-upgrade action so new-dependency
-            # updates (such as kernel releases) are not missed as kept-back.
-            result = subprocess.run(
-                ["/usr/bin/apt-get", "--simulate", "dist-upgrade"],
-                capture_output=True,
-                text=True,
-                timeout=120,
-                env=environment,
-                check=False,
-            )
-            if result.returncode:
-                raise RuntimeError(result.stderr or result.stdout)
-            count = simulated_upgrade_count(result.stdout)
+            count = self._simulate_upgrade_count()
         except (OSError, subprocess.TimeoutExpired, ValueError, RuntimeError) as error:
             GLib.idle_add(self._append_output, f"{error}\n")
             GLib.idle_add(
