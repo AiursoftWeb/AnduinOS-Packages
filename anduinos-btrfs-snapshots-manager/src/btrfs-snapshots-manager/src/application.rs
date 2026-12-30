@@ -222,6 +222,7 @@ impl SnapshotsManagerApplication {
                 if surface == "time-machine-browser"
                     || surface == "time-machine-deleted"
                     || surface == "file-history"
+                    || surface == "system-file-history"
                 {
                     let dialog = if surface == "time-machine-browser" {
                         crate::ui::history::build_smoke_browser_window(
@@ -231,6 +232,8 @@ impl SnapshotsManagerApplication {
                         crate::ui::history::build_smoke_deleted_browser_window(
                             app.ensure_main_window().upcast_ref(),
                         )
+                    } else if surface == "system-file-history" {
+                        crate::ui::history::build_smoke_system_timeline_window(app.upcast_ref())
                     } else {
                         crate::ui::history::build_smoke_timeline_window(app.upcast_ref())
                     };
@@ -256,7 +259,7 @@ impl SnapshotsManagerApplication {
                         crate::ui::SnapshotScope::System
                     };
                     let dialog = crate::ui::rollback_confirmation(
-                        app.ensure_main_window().upcast_ref(),
+                        &app.ensure_main_window(),
                         "New OS",
                         scope,
                     );

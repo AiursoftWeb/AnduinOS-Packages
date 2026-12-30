@@ -11,8 +11,10 @@ use adw::prelude::*;
 use gtk::{gdk, gio, glib};
 use libadwaita as adw;
 
-use crate::dbus_client::{PersonalDirectoryEntry, PersonalSnapshot, SnapshotsManagerHelperClient};
-use crate::file_history_request::{HistoryTarget, HistoryTargetKind};
+use crate::dbus_client::{
+    PersonalDirectoryEntry, PersonalSnapshot, RecoveryDeployment, SnapshotsManagerHelperClient,
+};
+use crate::file_history_request::{HistoryScope, HistoryTarget, HistoryTargetKind};
 use crate::i18n::{tr, trf};
 use crate::ui::glass;
 use crate::ui::history::compare::{
@@ -34,7 +36,10 @@ use crate::ui::history::restore::{
     reveal_in_file_manager,
 };
 use crate::ui::history::timeline;
-use crate::ui::history::{BrowserScope, clear_list, error_dialog, export_file, list_files};
+use crate::ui::history::{
+    BrowserScope, SystemBrowserLease, app_error_dialog, clear_list, error_dialog, export_file,
+    list_files,
+};
 
 const BROWSER_DEFAULT_WIDTH: i32 = 1180;
 const BROWSER_DEFAULT_HEIGHT: i32 = 750;
@@ -134,13 +139,60 @@ struct FooterWidgets {
     stop_btn: gtk::Button,
 }
 
+#[derive(Clone, Debug)]
+pub(crate) struct BrowserSnapshotEntry {
+    pub id: String,
+    pub kind: String,
+    pub created_at: chrono::DateTime<chrono::Utc>,
+    pub title: String,
+    pub pinned: bool,
+}
+
+impl From<PersonalSnapshot> for BrowserSnapshotEntry {
+    fn from(snap: PersonalSnapshot) -> Self {
+        Self {
+            id: snap.id,
+            kind: snap.kind,
+            created_at: snap.created_at,
+            title: snap.title,
+            pinned: snap.pinned,
+        }
+    }
+}
+
+impl From<RecoveryDeployment> for BrowserSnapshotEntry {
+    fn from(dep: RecoveryDeployment) -> Self {
+        Self {
+            id: dep.id,
+            kind: dep.kind,
+            created_at: dep.created_at,
+            title: dep.title,
+            pinned: dep.pinned,
+        }
+    }
+}
+
+impl BrowserSnapshotEntry {
+    fn into_personal_snapshot(self) -> PersonalSnapshot {
+        PersonalSnapshot {
+            id: self.id,
+            kind: self.kind,
+            state: "ready".into(),
+            created_at: self.created_at,
+            title: self.title,
+            reason: String::new(),
+            pinned: self.pinned,
+        }
+    }
+}
+
 #[derive(Clone)]
 struct BrowserState {
     window: glib::WeakRef<adw::Window>,
     scope: BrowserScope,
     snapshot_id: Rc<RefCell<String>>,
     snapshot_title: Rc<RefCell<String>>,
-    snapshots: Rc<RefCell<Vec<PersonalSnapshot>>>,
+    snapshots: Rc<RefCell<Vec<BrowserSnapshotEntry>>>,
     mode: Rc<Cell<BrowserMode>>,
     status_filter: Rc<Cell<StatusFilter>>,
     current_path: Rc<RefCell<String>>,
@@ -232,8 +284,9 @@ pub fn show_browser(
     initial_path: &str,
     highlighted_name: Option<String>,
 ) {
-    show_browser_with_snapshots(
-        parent,
+    show_browser_with_entries(
+        Some(parent.as_ref()),
+        parent.application().and_then(|a| a.downcast::<adw::Application>().ok()).as_ref(),
         scope,
         snapshot_id,
         title,
@@ -252,25 +305,199 @@ pub fn show_browser_with_snapshots(
     highlighted_name: Option<String>,
     initial_snapshots: Vec<PersonalSnapshot>,
 ) {
+    show_browser_with_entries(
+        Some(parent.as_ref()),
+        parent.application().and_then(|a| a.downcast::<adw::Application>().ok()).as_ref(),
+        scope,
+        snapshot_id,
+        title,
+        initial_path,
+        highlighted_name,
+        initial_snapshots.into_iter().map(Into::into).collect(),
+    );
+}
+
+pub(crate) fn show_system_browser_with_lease(
+    parent: &impl IsA<gtk::Window>,
+    lease: Arc<SystemBrowserLease>,
+    snapshot_id: &str,
+    title: &str,
+    initial_path: &str,
+    highlighted_name: Option<String>,
+    initial_deployments: Vec<RecoveryDeployment>,
+) {
+    show_browser_with_entries(
+        Some(parent.as_ref()),
+        parent.application().and_then(|a| a.downcast::<adw::Application>().ok()).as_ref(),
+        BrowserScope::System(lease),
+        snapshot_id,
+        title,
+        initial_path,
+        highlighted_name,
+        initial_deployments.into_iter().map(Into::into).collect(),
+    );
+}
+
+/// Launch File Time Machine directly at a Home folder from Nautilus ("Restore Earlier or Deleted Files…").
+pub(crate) fn show_home_folder_for_app(app: &adw::Application, initial_path: String) {
+    let hold = app.hold();
+    let app_owned = app.clone();
+    glib::spawn_future_local(async move {
+        let loaded = gio::spawn_blocking(|| -> anyhow::Result<Vec<PersonalSnapshot>> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let status = client.recovery_engine_status()?;
+            let mut snaps: Vec<PersonalSnapshot> = status
+                .personal_snapshots
+                .into_iter()
+                .filter(|s| s.state == "ready")
+                .collect();
+            snaps.sort_by_key(|s| std::cmp::Reverse(s.created_at));
+            Ok(snaps)
+        })
+        .await
+        .map_err(|_| anyhow::anyhow!("The Personal Files snapshot query stopped unexpectedly"))
+        .and_then(|res| res);
+
+        match loaded {
+            Ok(snaps) if !snaps.is_empty() => {
+                let newest = snaps[0].clone();
+                let entries: Vec<BrowserSnapshotEntry> = snaps.into_iter().map(Into::into).collect();
+                show_browser_with_entries(
+                    None,
+                    Some(&app_owned),
+                    BrowserScope::Home,
+                    &newest.id,
+                    &newest.title,
+                    &initial_path,
+                    None,
+                    entries,
+                );
+                drop(hold);
+            }
+            Ok(_) => {
+                app_error_dialog(
+                    &app_owned,
+                    &tr("No Home Snapshots Available"),
+                    &tr("No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."),
+                    hold,
+                );
+            }
+            Err(error) => {
+                app_error_dialog(
+                    &app_owned,
+                    &tr("Personal History Unavailable"),
+                    &error.to_string(),
+                    hold,
+                );
+            }
+        }
+    });
+}
+
+/// Launch System Snapshot Browser directly at an `@root` folder from Nautilus ("Browse System Folder in Snapshots…").
+pub(crate) fn show_system_folder_for_app(app: &adw::Application, initial_path: String) {
+    let hold = app.hold();
+    let app_owned = app.clone();
+    glib::spawn_future_local(async move {
+        let loaded = gio::spawn_blocking(|| -> anyhow::Result<(String, Vec<RecoveryDeployment>)> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let token = client.begin_system_history_browse()?;
+            let status = match client.recovery_engine_status() {
+                Ok(status) => status,
+                Err(error) => {
+                    let _ = client.end_system_snapshot_browse(token);
+                    return Err(error);
+                }
+            };
+            let mut deps: Vec<RecoveryDeployment> = status
+                .deployments
+                .into_iter()
+                .filter(|d| d.state == "ready")
+                .collect();
+            deps.sort_by_key(|d| std::cmp::Reverse(d.created_at));
+            if deps.is_empty() {
+                let _ = client.end_system_snapshot_browse(token);
+                return Ok((String::new(), deps));
+            }
+            Ok((token, deps))
+        })
+        .await
+        .map_err(|_| anyhow::anyhow!("System snapshot authorization stopped unexpectedly"))
+        .and_then(|res| res);
+
+        match loaded {
+            Ok((token, deps)) if !deps.is_empty() => {
+                let newest = deps[0].clone();
+                let lease = Arc::new(SystemBrowserLease::new_multi(token));
+                let entries: Vec<BrowserSnapshotEntry> = deps.into_iter().map(Into::into).collect();
+                show_browser_with_entries(
+                    None,
+                    Some(&app_owned),
+                    BrowserScope::System(lease),
+                    &newest.id,
+                    &newest.title,
+                    &initial_path,
+                    None,
+                    entries,
+                );
+                drop(hold);
+            }
+            Ok(_) => {
+                app_error_dialog(
+                    &app_owned,
+                    &tr("No System Snapshots Available"),
+                    &tr("No ready system snapshots are available to browse."),
+                    hold,
+                );
+            }
+            Err(error) => {
+                app_error_dialog(
+                    &app_owned,
+                    &tr("Could Not Browse System Snapshot"),
+                    &error.to_string(),
+                    hold,
+                );
+            }
+        }
+    });
+}
+
+#[allow(clippy::too_many_arguments)]
+fn show_browser_with_entries(
+    parent: Option<&gtk::Window>,
+    app: Option<&adw::Application>,
+    scope: BrowserScope,
+    snapshot_id: &str,
+    title: &str,
+    initial_path: &str,
+    highlighted_name: Option<String>,
+    initial_snapshots: Vec<BrowserSnapshotEntry>,
+) {
     let (window, state) = build_browser_window(
-        Some(parent),
+        parent,
+        app,
         scope,
         snapshot_id,
         title,
         initial_path,
         initial_snapshots,
     );
-    if state.scope.is_home() && state.snapshots.borrow().is_empty() {
-        load_home_snapshot_list(&state);
+    if state.scope.supports_snapshot_switching() && state.snapshots.borrow().is_empty() {
+        load_snapshot_list(&state);
     }
     load_directory(&state, highlighted_name);
     window.present();
 }
 
 pub fn build_smoke_window(parent: &adw::ApplicationWindow) -> adw::Window {
-    let sample_snapshots = smoke_snapshots();
+    let sample_snapshots: Vec<BrowserSnapshotEntry> =
+        smoke_snapshots().into_iter().map(Into::into).collect();
     let (window, state) = build_browser_window(
-        Some(parent),
+        Some(parent.upcast_ref()),
+        parent
+            .application()
+            .and_then(|a| a.downcast::<adw::Application>().ok())
+            .as_ref(),
         BrowserScope::Home,
         "00000000-0000-0000-0000-000000000001",
         "Today 14:00 · Hourly Snapshot",
@@ -324,9 +551,14 @@ pub fn build_smoke_window(parent: &adw::ApplicationWindow) -> adw::Window {
 }
 
 pub fn build_smoke_deleted_window(parent: &adw::ApplicationWindow) -> adw::Window {
-    let sample_snapshots = smoke_snapshots();
+    let sample_snapshots: Vec<BrowserSnapshotEntry> =
+        smoke_snapshots().into_iter().map(Into::into).collect();
     let (window, state) = build_browser_window(
-        Some(parent),
+        Some(parent.upcast_ref()),
+        parent
+            .application()
+            .and_then(|a| a.downcast::<adw::Application>().ok())
+            .as_ref(),
         BrowserScope::Home,
         "00000000-0000-0000-0000-000000000001",
         "Today 14:00 · Hourly Snapshot",
@@ -387,12 +619,13 @@ fn smoke_snapshots() -> Vec<PersonalSnapshot> {
 }
 
 fn build_browser_window(
-    parent: Option<&impl IsA<gtk::Window>>,
+    parent: Option<&gtk::Window>,
+    app: Option<&adw::Application>,
     scope: BrowserScope,
     snapshot_id: &str,
     snapshot_title: &str,
     initial_path: &str,
-    initial_snapshots: Vec<PersonalSnapshot>,
+    initial_snapshots: Vec<BrowserSnapshotEntry>,
 ) -> (adw::Window, BrowserState) {
     let window = adw::Window::new();
     glass::apply_glass_window(&window);
@@ -404,9 +637,17 @@ fn build_browser_window(
     window.set_default_size(BROWSER_DEFAULT_WIDTH, BROWSER_DEFAULT_HEIGHT);
     if let Some(parent) = parent {
         window.set_transient_for(Some(parent));
-        if let Some(app) = parent.application() {
-            window.set_application(Some(&app));
-        }
+    }
+    if let Some(app) = app {
+        window.set_application(Some(app));
+    } else if let Some(parent) = parent
+        && let Some(app) = parent.application()
+    {
+        window.set_application(Some(&app));
+    }
+
+    if let BrowserScope::System(lease) = &scope {
+        lease.acquire_window();
     }
 
     let toolbar = adw::ToolbarView::new();
@@ -417,7 +658,7 @@ fn build_browser_window(
     up_button.set_tooltip_text(Some(&tr("Parent folder")));
     header.pack_start(&up_button);
 
-    let switcher = if scope.is_home() {
+    let switcher = if scope.supports_snapshot_switching() {
         let title_lbl = gtk::Label::new(Some(&browser_title));
         title_lbl.add_css_class("bsm-header-title");
         title_lbl.set_margin_start(6);
@@ -711,7 +952,7 @@ fn build_browser_window(
         }
         preview_close.cleanup();
         if let BrowserScope::System(lease) = &scope_close {
-            lease.release();
+            lease.release_window();
         }
         glib::Propagation::Proceed
     });
@@ -1030,7 +1271,7 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
 
     let versions_button = gtk::Button::with_label(&tr("Versions"));
     versions_button.add_css_class("bsm-btn-secondary");
-    versions_button.set_visible(scope.is_home());
+    versions_button.set_visible(scope.supports_snapshot_switching());
     versions_button.set_sensitive(false);
     versions_button.set_tooltip_text(Some(&tr("Inspect all snapshot versions of this item")));
 
@@ -1426,10 +1667,10 @@ fn wire_browser_events(
         }
     });
 
-    // Inspector "Versions" button -> opens File / Folder History for inspected item
+    // Inspector "Versions" button -> opens File / Folder History (Home) or System File History (@root)
     let st = state.clone();
     state.inspector.versions_button.connect_clicked(move |_| {
-        if !st.scope.is_home() {
+        if !st.scope.supports_snapshot_switching() {
             return;
         }
         let Some(selection) = st.inspected.borrow().clone() else {
@@ -1448,7 +1689,31 @@ fn wire_browser_events(
         } else {
             HistoryTargetKind::File
         };
-        timeline::show_target(&app, HistoryTarget { relative_path: rel, kind });
+        match &st.scope {
+            BrowserScope::Home => {
+                timeline::show_target(
+                    &app,
+                    HistoryTarget {
+                        scope: HistoryScope::Home,
+                        relative_path: rel,
+                        kind,
+                    },
+                );
+            }
+            BrowserScope::System(lease) => {
+                if kind == HistoryTargetKind::File {
+                    timeline::show_system_target(
+                        &app,
+                        HistoryTarget {
+                            scope: HistoryScope::System,
+                            relative_path: rel,
+                            kind,
+                        },
+                        Some(Arc::clone(lease)),
+                    );
+                }
+            }
+        }
     });
 
     // Footer: Open in Files buttons
@@ -1570,7 +1835,9 @@ fn wire_browser_events(
             st.search_entry.grab_focus();
             return glib::Propagation::Stop;
         }
-        if modifiers.contains(gdk::ModifierType::ALT_MASK) && st.scope.is_home() {
+        if modifiers.contains(gdk::ModifierType::ALT_MASK)
+            && st.scope.supports_snapshot_switching()
+        {
             if keyval == gdk::Key::Left {
                 step_snapshot(&st, 1);
                 return glib::Propagation::Stop;
@@ -1658,22 +1925,33 @@ fn sync_mode_ui(state: &BrowserState) {
     update_footer_buttons(state);
 }
 
-fn load_home_snapshot_list(state: &BrowserState) {
+fn load_snapshot_list(state: &BrowserState) {
     if state.is_smoke() {
         return;
     }
+    let is_home = state.scope.is_home();
     let st = state.clone();
     glib::spawn_future_local(async move {
-        let loaded = gio::spawn_blocking(|| -> anyhow::Result<Vec<PersonalSnapshot>> {
+        let loaded = gio::spawn_blocking(move || -> anyhow::Result<Vec<BrowserSnapshotEntry>> {
             let client = SnapshotsManagerHelperClient::new()?;
             let status = client.recovery_engine_status()?;
-            let mut snaps: Vec<PersonalSnapshot> = status
-                .personal_snapshots
-                .into_iter()
-                .filter(|s| s.state == "ready")
-                .collect();
-            snaps.sort_by_key(|s| std::cmp::Reverse(s.created_at));
-            Ok(snaps)
+            let mut entries: Vec<BrowserSnapshotEntry> = if is_home {
+                status
+                    .personal_snapshots
+                    .into_iter()
+                    .filter(|s| s.state == "ready")
+                    .map(Into::into)
+                    .collect()
+            } else {
+                status
+                    .deployments
+                    .into_iter()
+                    .filter(|d| d.state == "ready")
+                    .map(Into::into)
+                    .collect()
+            };
+            entries.sort_by_key(|s| std::cmp::Reverse(s.created_at));
+            Ok(entries)
         })
         .await
         .ok()
@@ -1696,7 +1974,7 @@ fn current_snapshot_index(state: &BrowserState) -> Option<usize> {
 }
 
 fn step_snapshot(state: &BrowserState, delta: isize) {
-    if !state.scope.is_home() || state.is_restoring() {
+    if !state.scope.supports_snapshot_switching() || state.is_restoring() {
         return;
     }
     let snapshots = state.snapshots.borrow();
@@ -1712,7 +1990,7 @@ fn step_snapshot(state: &BrowserState, delta: isize) {
     switch_to_snapshot(state, target);
 }
 
-fn switch_to_snapshot(state: &BrowserState, snapshot: PersonalSnapshot) {
+fn switch_to_snapshot(state: &BrowserState, snapshot: BrowserSnapshotEntry) {
     *state.snapshot_id.borrow_mut() = snapshot.id;
     *state.snapshot_title.borrow_mut() = snapshot.title;
     state.selected_names.borrow_mut().clear();
@@ -1950,7 +2228,13 @@ fn load_deleted_across_history(state: &BrowserState) {
 
     let path = state.current_path.borrow().clone();
     let local_dir = state.local_folder_path();
-    let existing_snaps = state.snapshots.borrow().clone();
+    let existing_snaps: Vec<PersonalSnapshot> = state
+        .snapshots
+        .borrow()
+        .iter()
+        .cloned()
+        .map(BrowserSnapshotEntry::into_personal_snapshot)
+        .collect();
     let st = state.clone();
 
     glib::spawn_future_local(async move {
@@ -2003,7 +2287,7 @@ fn load_deleted_across_history(state: &BrowserState) {
         match result {
             Ok((entries, scanned, snaps)) => {
                 if st.snapshots.borrow().is_empty() {
-                    *st.snapshots.borrow_mut() = snaps;
+                    *st.snapshots.borrow_mut() = snaps.into_iter().map(Into::into).collect();
                 }
                 apply_loaded_deleted_entries(&st, entries, scanned);
             }
@@ -2592,7 +2876,10 @@ fn update_footer_buttons(state: &BrowserState) {
             .footer
             .secondary_btn
             .set_label(&tr("Copy This Folder…"));
-        state.footer.secondary_btn.set_sensitive(true);
+        state
+            .footer
+            .secondary_btn
+            .set_sensitive(!state.folder_missing.get());
     } else {
         state
             .footer
@@ -2603,7 +2890,10 @@ fn update_footer_buttons(state: &BrowserState) {
             .footer
             .secondary_btn
             .set_label(&tr("Copy This Folder…"));
-        state.footer.secondary_btn.set_sensitive(true);
+        state
+            .footer
+            .secondary_btn
+            .set_sensitive(!state.folder_missing.get());
     }
 }
 
@@ -2718,7 +3008,11 @@ fn inspect_selection(state: &BrowserState, selection: Option<InspectedSelection>
     }
 
     state.inspector.open_button.set_sensitive(true);
-    state.inspector.versions_button.set_sensitive(state.scope.is_home());
+    let versions_enabled = match &state.scope {
+        BrowserScope::Home => true,
+        BrowserScope::System(lease) => lease.multi_snapshot && entry.kind != "directory",
+    };
+    state.inspector.versions_button.set_sensitive(versions_enabled);
     update_footer_buttons(state);
 
     if entry.kind == "directory" {

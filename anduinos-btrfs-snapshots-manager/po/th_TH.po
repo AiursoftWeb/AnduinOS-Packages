@@ -2899,3 +2899,187 @@ msgstr "{0} แพ็กเกจ"
 #: src/btrfs-snapshots-manager/src/ui/mod.rs
 msgid "{0}% free"
 msgstr "ว่าง {0}%"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "APT Hook"
+msgstr "APT ฮุก"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Authorized once for this window · Lease releases automatically on close."
+msgstr "ยืนยันสิทธิ์ครั้งเดียวสำหรับหน้าต่างนี้ · ปล่อยสิทธิ์โดยอัตโนมัติเมื่อปิด"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Auto"
+msgstr "อัตโนมัติ"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse earlier system snapshot versions of this folder (administrator authorization required)"
+msgstr "เรียกดูเวอร์ชันสแนปช็อตระบบก่อนหน้าของโฟลเดอร์นี้ (ต้องได้รับอนุญาตจากผู้ดูแลระบบ)"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse snapshots and recover earlier or deleted files in this folder"
+msgstr "เรียกดูสแนปช็อตและกู้คืนไฟล์ก่อนหน้าหรือไฟล์ที่ถูกลบในโฟลเดอร์นี้"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse System Folder in Snapshots…"
+msgstr "เรียกดูโฟลเดอร์ระบบในสแนปช็อต…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Browse {0} in Snapshot"
+msgstr "เรียกดู {0} ในสแนปช็อต"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Captured in {0} snapshots"
+msgstr "บันทึกไว้ใน {0} สแนปช็อต"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Copy Snapshot Content"
+msgstr "คัดลอกเนื้อหาสแนปช็อต"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Could Not Inspect System File History"
+msgstr "ไม่สามารถตรวจสอบประวัติไฟล์ระบบได้"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Diff vs Live System"
+msgstr "เปรียบเทียบกับระบบปัจจุบัน"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export Copy to Home…"
+msgstr "ส่งออกสำเนาไปยังโฟลเดอร์หลัก…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export System Snapshot File Copy"
+msgstr "ส่งออกสำเนาไฟล์สแนปช็อตระบบ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exported read-only snapshot copy safely."
+msgstr "ส่งออกสำเนาสแนปช็อตแบบอ่านอย่างเดียวอย่างปลอดภัยแล้ว"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exporting system snapshot copy…"
+msgstr "กำลังส่งออกสำเนาสแนปช็อตระบบ…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Hide {0} unchanged system snapshots"
+msgstr "ซ่อนสแนปช็อตระบบที่ไม่เปลี่ยนแปลง {0} รายการ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely."
+msgstr "ไม่รองรับการแสดงตัวอย่างในตัวสำหรับไฟล์ประเภทนี้ โปรดใช้ «ส่งออกสำเนาไปยังโฟลเดอร์หลัก» เพื่อตรวจสอบอย่างปลอดภัย"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Inspect earlier system snapshot versions of this file (administrator authorization required)"
+msgstr "ตรวจสอบเวอร์ชันสแนปช็อตระบบก่อนหน้าของไฟล์นี้ (ต้องได้รับอนุญาตจากผู้ดูแลระบบ)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally."
+msgstr "ไม่รองรับการเปรียบเทียบทีละบรรทัดสำหรับไฟล์ไบนารี โปรดส่งออกสำเนาไปยังโฟลเดอร์หลักเพื่อเปรียบเทียบภายนอก"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy."
+msgstr "ไม่สามารถอ่านไฟล์ระบบปัจจุบันได้โดยไม่มีสิทธิ์ root สลับไปที่ «ไฟล์สแนปช็อต» เพื่อตรวจสอบสำเนา"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live {0} on disk"
+msgstr "{0} ปัจจุบันบนดิสก์"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "No differences — this snapshot version is identical to the running system."
+msgstr "ไม่มีความแตกต่าง — สแนปช็อตเวอร์ชันนี้เหมือนกับระบบที่กำลังทำงานทุกประการ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Home Snapshots Available"
+msgstr "ไม่มีสแนปช็อตโฟลเดอร์หลัก"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."
+msgstr "ยังไม่มีสแนปช็อตไฟล์ส่วนตัว สร้างสแนปช็อตในตัวจัดการสแนปช็อตดิสก์เพื่อเรียกดูไฟล์ก่อนหน้าหรือที่ถูกลบ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No ready system snapshots are available to browse."
+msgstr "ไม่มีสแนปช็อตระบบที่พร้อมสำหรับเรียกดู"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No System Snapshots Available"
+msgstr "ไม่มีสแนปช็อตระบบ"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Previous Versions…"
+msgstr "เวอร์ชันก่อนหน้า…"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Restore Earlier or Deleted Files…"
+msgstr "กู้คืนไฟล์ก่อนหน้าหรือที่ถูกลบ…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Roll Back System…"
+msgstr "ย้อนกลับระบบ…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Running OS"
+msgstr "ระบบที่กำลังทำงาน"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety"
+msgstr "ความปลอดภัย"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback."
+msgstr "ขอบเขตความปลอดภัย: เพื่อปกป้องความสมบูรณ์ของระบบ การเรียกดูบนเดสก์ท็อปจะไม่เขียนทับไฟล์ @root ที่ใช้งานอยู่โดยตรง โปรดส่งออกสำเนาหรือใช้การย้อนกลับระบบแบบอะตอมมิก"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Show {0} unchanged system snapshots"
+msgstr "แสดงสแนปช็อตระบบที่ไม่เปลี่ยนแปลง {0} รายการ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot content copied to clipboard."
+msgstr "คัดลอกเนื้อหาสแนปช็อตไปยังคลิปบอร์ดแล้ว"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot File"
+msgstr "ไฟล์สแนปช็อต"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System File History"
+msgstr "ประวัติไฟล์ระบบ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System History Unavailable"
+msgstr "ประวัติระบบไม่พร้อมใช้งาน"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshot · Administrator Read-Only Lease"
+msgstr "สแนปช็อตระบบ · สิทธิ์อ่านอย่างเดียวของผู้ดูแลระบบ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshots (@root)"
+msgstr "สแนปช็อตระบบ (@root)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy."
+msgstr "ไฟล์นี้ไม่มีอยู่ในระบบที่กำลังทำงานแล้ว สลับไปที่ «ไฟล์สแนปช็อต» เพื่ออ่านหรือส่งออกสำเนา"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file was not present in the available system snapshots."
+msgstr "ไม่พบไฟล์นี้ในสแนปช็อตระบบที่มีอยู่"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image could not be previewed. Use Export Copy to Home to inspect it."
+msgstr "ไม่สามารถแสดงตัวอย่างรูปภาพนี้ได้ โปรดใช้ «ส่งออกสำเนาไปยังโฟลเดอร์หลัก» เพื่อตรวจสอบ"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image is larger than {0}. Use Export Copy to Home to inspect it."
+msgstr "รูปภาพนี้ใหญ่กว่า {0} โปรดใช้ «ส่งออกสำเนาไปยังโฟลเดอร์หลัก» เพื่อตรวจสอบ"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View earlier versions and compare changes for this file"
+msgstr "ดูเวอร์ชันก่อนหน้าและเปรียบเทียบการเปลี่ยนแปลงของไฟล์นี้"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View System File History…"
+msgstr "ดูประวัติไฟล์ระบบ…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "{0} changed · {1} hidden"
+msgstr "เปลี่ยน {0} · ซ่อน {1}"

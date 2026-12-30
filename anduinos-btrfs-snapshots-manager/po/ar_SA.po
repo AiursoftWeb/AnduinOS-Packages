@@ -2899,3 +2899,187 @@ msgstr "{0} حزم"
 #: src/btrfs-snapshots-manager/src/ui/mod.rs
 msgid "{0}% free"
 msgstr "{0}% متاح"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "APT Hook"
+msgstr "خطاف APT"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Authorized once for this window · Lease releases automatically on close."
+msgstr "تمت المصادقة مرة واحدة لهذه النافذة · يُحرَّر التفويض تلقائياً عند الإغلاق."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Auto"
+msgstr "تلقائي"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse earlier system snapshot versions of this folder (administrator authorization required)"
+msgstr "تصفح الإصدارات السابقة لهذا المجلد في لقطات النظام (يتطلب مصادقة المسؤول)"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse snapshots and recover earlier or deleted files in this folder"
+msgstr "تصفح اللقطات واستعد الملفات السابقة أو المحذوفة في هذا المجلد"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse System Folder in Snapshots…"
+msgstr "تصفح مجلد النظام في اللقطات…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Browse {0} in Snapshot"
+msgstr "تصفح {0} في اللقطة"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Captured in {0} snapshots"
+msgstr "محفوظ في {0} لقطات"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Copy Snapshot Content"
+msgstr "نسخ محتوى اللقطة"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Could Not Inspect System File History"
+msgstr "تعذر فحص سجل ملف النظام"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Diff vs Live System"
+msgstr "الفرق مع النظام الحالي"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export Copy to Home…"
+msgstr "تصدير نسخة إلى المجلد الشخصي…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export System Snapshot File Copy"
+msgstr "تصدير نسخة من ملف لقطة النظام"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exported read-only snapshot copy safely."
+msgstr "تم تصدير نسخة القراءة فقط من اللقطة بأمان."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exporting system snapshot copy…"
+msgstr "جارٍ تصدير نسخة من لقطة النظام…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Hide {0} unchanged system snapshots"
+msgstr "إخفاء {0} لقطات نظام دون تغيير"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely."
+msgstr "المعاينة المضمّنة غير متاحة لهذا النوع من الملفات. استخدم تصدير نسخة إلى المجلد الشخصي لفحصه بأمان."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Inspect earlier system snapshot versions of this file (administrator authorization required)"
+msgstr "افحص الإصدارات السابقة لهذا الملف في لقطات النظام (يتطلب مصادقة المسؤول)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally."
+msgstr "المقارنة سطراً بسطر غير متاحة للملفات الثنائية. استخدم تصدير نسخة إلى المجلد الشخصي لمقارنتها خارجياً."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy."
+msgstr "لا يمكن قراءة ملف النظام الحالي دون صلاحيات الجذر. بدّل إلى «ملف اللقطة» لفحص نسخة اللقطة."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live {0} on disk"
+msgstr "الملف الحالي {0} على القرص"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "No differences — this snapshot version is identical to the running system."
+msgstr "لا توجد فروقات — نسخة اللقطة هذه مطابقة للنظام قيد التشغيل."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Home Snapshots Available"
+msgstr "لا توجد لقطات للمجلد الشخصي"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."
+msgstr "لا توجد لقطات للملفات الشخصية بعد. أنشئ لقطة في مدير لقطات القرص الفورية لتصفح الملفات السابقة أو المحذوفة."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No ready system snapshots are available to browse."
+msgstr "لا توجد لقطات نظام جاهزة للتصفح."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No System Snapshots Available"
+msgstr "لا توجد لقطات نظام متاحة"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Previous Versions…"
+msgstr "الإصدارات السابقة…"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Restore Earlier or Deleted Files…"
+msgstr "استعادة الملفات السابقة أو المحذوفة…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Roll Back System…"
+msgstr "تراجع عن النظام…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Running OS"
+msgstr "النظام قيد التشغيل"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety"
+msgstr "أمان"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback."
+msgstr "حد الأمان: لحماية سلامة النظام، لا يقوم تصفح سطح المكتب بالكتابة فوق ملفات @root الحية مباشرة. صدّر نسخة أو استخدم التراجع الذري للنظام."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Show {0} unchanged system snapshots"
+msgstr "إظهار {0} لقطات نظام دون تغيير"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot content copied to clipboard."
+msgstr "تم نسخ محتوى اللقطة إلى الحافظة."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot File"
+msgstr "ملف اللقطة"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System File History"
+msgstr "سجل ملفات النظام"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System History Unavailable"
+msgstr "سجل النظام غير متاح"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshot · Administrator Read-Only Lease"
+msgstr "لقطة النظام · تفويض قراءة فقط للمسؤول"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshots (@root)"
+msgstr "لقطات النظام (@root)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy."
+msgstr "لم يعد هذا الملف موجوداً على النظام قيد التشغيل. بدّل إلى «ملف اللقطة» لقراءته أو تصدير نسخة."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file was not present in the available system snapshots."
+msgstr "لم يكن هذا الملف موجوداً في لقطات النظام المتاحة."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image could not be previewed. Use Export Copy to Home to inspect it."
+msgstr "تعذرت معاينة هذه الصورة. استخدم تصدير نسخة إلى المجلد الشخصي لفحصها."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image is larger than {0}. Use Export Copy to Home to inspect it."
+msgstr "هذه الصورة أكبر من {0}. استخدم تصدير نسخة إلى المجلد الشخصي لفحصها."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View earlier versions and compare changes for this file"
+msgstr "اعرض الإصدارات السابقة وقارن التغييرات لهذا الملف"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View System File History…"
+msgstr "عرض سجل ملف النظام…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "{0} changed · {1} hidden"
+msgstr "{0} متغيّر · {1} مخفي"

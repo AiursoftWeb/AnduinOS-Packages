@@ -1891,11 +1891,69 @@ fn snapshot_icon_well_class(item: &SnapshotItem) -> Option<&'static str> {
     }
 }
 
+pub(crate) fn launch_system_rollback_from_window(
+    parent: &adw::Window,
+    deployment_id: String,
+    title: String,
+) {
+    let parent_win: gtk::Window = parent.clone().upcast();
+    let id_for_check = deployment_id.clone();
+    let title_for_dialog = title.clone();
+    run_operation(
+        &parent_win,
+        &tr("Checking rollback safety…"),
+        move || {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let result = client.verify_snapshot(id_for_check.clone())?;
+            if result.is_valid {
+                client.check_deployment_restore_readiness(id_for_check)?;
+            }
+            Ok(result)
+        },
+        move |parent_win, result| match result {
+            Ok(result) if result.is_valid => {
+                let dialog = rollback_confirmation(parent_win, &title_for_dialog, SnapshotScope::System);
+                let weak_parent = parent_win.downgrade();
+                let id_for_schedule = deployment_id.clone();
+                dialog.connect_response(None, move |_, response| {
+                    if response != "rollback" {
+                        return;
+                    }
+                    let Some(parent_win) = weak_parent.upgrade() else {
+                        return;
+                    };
+                    let id = id_for_schedule.clone();
+                    run_operation(
+                        &parent_win,
+                        &tr("Preparing safe rollback…"),
+                        move || {
+                            let client = SnapshotsManagerHelperClient::new()?;
+                            let result = client.schedule_deployment_restore(id)?;
+                            if !result.0 {
+                                anyhow::bail!(result.1);
+                            }
+                            Ok(())
+                        },
+                        |parent_win, result| match result {
+                            Ok(()) => show_rollback_ready(parent_win),
+                            Err(problem) => show_error(parent_win, &problem.to_string()),
+                        },
+                    );
+                });
+                dialog.present();
+            }
+            Ok(result) => show_verification_result(parent_win, result),
+            Err(problem) => show_error(parent_win, &problem.to_string()),
+        },
+    );
+}
+
 pub(crate) fn rollback_confirmation(
-    parent: &adw::ApplicationWindow,
+    parent: &impl IsA<gtk::Window>,
     title: &str,
     scope: SnapshotScope,
 ) -> adw::MessageDialog {
+    let parent = parent.as_ref();
     let dialog = adw::MessageDialog::new(
         Some(parent),
         Some(&trf("Roll Back to {0}?", &[title])),
@@ -2078,11 +2136,12 @@ fn factory_reset_target(
     Ok(Some(factory.clone()))
 }
 
-fn run_operation<F, T, C>(parent: &adw::ApplicationWindow, title: &str, operation: F, complete: C)
+fn run_operation<W, F, T, C>(parent: &W, title: &str, operation: F, complete: C)
 where
+    W: IsA<gtk::Window>,
     F: FnOnce() -> anyhow::Result<T> + Send + 'static,
     T: Send + 'static,
-    C: FnOnce(&adw::ApplicationWindow, anyhow::Result<T>) + 'static,
+    C: FnOnce(&W, anyhow::Result<T>) + 'static,
 {
     let progress = adw::Window::builder()
         .transient_for(parent)
@@ -2125,7 +2184,7 @@ where
     });
 }
 
-fn show_verification_result(parent: &adw::ApplicationWindow, result: VerificationResult) {
+fn show_verification_result(parent: &impl IsA<gtk::Window>, result: VerificationResult) {
     let mut details = if result.is_valid {
         tr("This snapshot is available for recovery.")
     } else if result.errors.is_empty() {
@@ -2188,7 +2247,8 @@ fn space_detail_row(title: &str, bytes: Option<u64>) -> adw::ActionRow {
     row
 }
 
-fn show_rollback_ready(parent: &adw::ApplicationWindow) {
+fn show_rollback_ready(parent: &impl IsA<gtk::Window>) {
+    let parent = parent.as_ref();
     let dialog = adw::MessageDialog::new(
         Some(parent),
         Some(&tr("Restart Required — Rollback Armed")),
@@ -2260,7 +2320,7 @@ fn restart_countdown_label(seconds: u32) -> String {
     trf("Restart Now ({0} s)", &[&seconds.to_string()])
 }
 
-fn request_system_reboot_from_ui(parent: &adw::ApplicationWindow) {
+fn request_system_reboot_from_ui(parent: &impl IsA<gtk::Window>) {
     run_operation(
         parent,
         &tr("Requesting restart…"),
@@ -2308,7 +2368,7 @@ fn request_system_reboot_with(program: &std::path::Path) -> anyhow::Result<()> {
     anyhow::bail!("The system restart request was refused: {diagnostic}")
 }
 
-fn show_error(parent: &adw::ApplicationWindow, message: &str) {
+fn show_error(parent: &impl IsA<gtk::Window>, message: &str) {
     let localized;
     let message = if message.contains("This older snapshot requires offline recovery.") {
         localized = tr(
@@ -2321,7 +2381,7 @@ fn show_error(parent: &adw::ApplicationWindow, message: &str) {
     show_information(parent, &tr("Operation Failed"), message);
 }
 
-fn show_information(parent: &adw::ApplicationWindow, title: &str, message: &str) {
+fn show_information(parent: &impl IsA<gtk::Window>, title: &str, message: &str) {
     let dialog = adw::MessageDialog::new(Some(parent), Some(title), Some(message));
     dialog.add_response("close", &tr("Close"));
     dialog.present();

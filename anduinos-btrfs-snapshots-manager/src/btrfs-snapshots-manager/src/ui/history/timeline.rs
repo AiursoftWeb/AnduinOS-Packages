@@ -1,4 +1,5 @@
 use std::cell::{Cell, RefCell};
+use std::io::Read;
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -10,8 +11,10 @@ use adw::prelude::*;
 use gtk::{gdk, gio, glib};
 use libadwaita as adw;
 
-use crate::dbus_client::{PersonalDirectoryEntry, PersonalSnapshot, SnapshotsManagerHelperClient};
-use crate::file_history_request::{HistoryTarget, HistoryTargetKind};
+use crate::dbus_client::{
+    PersonalDirectoryEntry, PersonalSnapshot, RecoveryDeployment, SnapshotsManagerHelperClient,
+};
+use crate::file_history_request::{HistoryScope, HistoryTarget, HistoryTargetKind};
 use crate::i18n::{tr, trf};
 use crate::ui::glass;
 use crate::ui::history::browser;
@@ -23,26 +26,86 @@ use crate::ui::history::diff::{
     read_local_file_for_diff, render_diff_to_buffer,
 };
 use crate::ui::history::model::{
-    display_relative_path, entry_icon_name, entry_type_badge, format_human_size,
-    format_size_with_exact, format_timestamp, history_query_failed, is_previewable_image,
-    split_file_target,
+    display_relative_path, display_system_path, entry_icon_name, entry_type_badge,
+    format_human_size, format_size_with_exact, format_timestamp, history_query_failed,
+    is_previewable_image, split_file_target,
 };
 use crate::ui::history::preview::{
     PreviewContent, TempPreviewGuard, load_local_image_bytes, load_preview_from_reader,
+    looks_binary,
 };
 use crate::ui::history::restore::{
     RestoreItem, RestoreOutcome, RestoreProgress, RestoreTarget, ensure_safe_replace_target,
     execute_batch_restore, reveal_in_file_manager,
 };
-use crate::ui::history::{BrowserScope, clear_list, error_dialog};
+use crate::ui::history::{
+    BrowserScope, SystemBrowserLease, app_error_dialog, clear_list, error_dialog, export_file,
+    list_files,
+};
 
 const TIMELINE_DEFAULT_WIDTH: i32 = 1140;
 const TIMELINE_DEFAULT_HEIGHT: i32 = 720;
 const SMOKE_SNAPSHOT_PREFIX: &str = "00000000-0000-0000-0000-";
+const MAX_CLIPBOARD_COPY_BYTES: usize = 512 * 1024;
+
+#[derive(Clone)]
+enum TimelineScope {
+    Home,
+    System(Arc<SystemBrowserLease>),
+}
+
+impl TimelineScope {
+    fn is_system(&self) -> bool {
+        matches!(self, Self::System(_))
+    }
+
+    fn as_browser_scope(&self) -> BrowserScope {
+        match self {
+            Self::Home => BrowserScope::Home,
+            Self::System(lease) => BrowserScope::System(Arc::clone(lease)),
+        }
+    }
+}
+
+#[derive(Clone)]
+struct TimelineSnapshotMeta {
+    id: String,
+    kind: String,
+    created_at: chrono::DateTime<chrono::Utc>,
+    title: String,
+    pinned: bool,
+    kernel_release: Option<String>,
+}
+
+impl From<PersonalSnapshot> for TimelineSnapshotMeta {
+    fn from(snap: PersonalSnapshot) -> Self {
+        Self {
+            id: snap.id,
+            kind: snap.kind,
+            created_at: snap.created_at,
+            title: snap.title,
+            pinned: snap.pinned,
+            kernel_release: None,
+        }
+    }
+}
+
+impl From<RecoveryDeployment> for TimelineSnapshotMeta {
+    fn from(dep: RecoveryDeployment) -> Self {
+        Self {
+            id: dep.id,
+            kind: dep.kind,
+            created_at: dep.created_at,
+            title: dep.title,
+            pinned: dep.pinned,
+            kernel_release: dep.kernel_release,
+        }
+    }
+}
 
 #[derive(Clone)]
 struct TargetVersion {
-    snapshot: PersonalSnapshot,
+    snapshot: TimelineSnapshotMeta,
     entry: Option<PersonalDirectoryEntry>,
 }
 
@@ -80,13 +143,29 @@ enum LoadedRightPane {
         limit_bytes: u64,
     },
     MissingLiveOnDisk,
+    LivePermissionDenied,
+}
+
+enum LoadedVersions {
+    Home {
+        versions: Vec<TargetVersion>,
+        ready_snaps: Vec<PersonalSnapshot>,
+        issue_count: usize,
+    },
+    System {
+        versions: Vec<TargetVersion>,
+        ready_deployments: Vec<RecoveryDeployment>,
+        issue_count: usize,
+    },
 }
 
 #[derive(Clone)]
 struct TimelineState {
     window: glib::WeakRef<adw::Window>,
+    scope: TimelineScope,
     target: HistoryTarget,
-    all_ready_snapshots: Rc<RefCell<Vec<PersonalSnapshot>>>,
+    all_ready_home_snapshots: Rc<RefCell<Vec<PersonalSnapshot>>>,
+    all_ready_deployments: Rc<RefCell<Vec<RecoveryDeployment>>>,
     all_versions: Rc<RefCell<Vec<TargetVersion>>>,
     displayed_rows: Rc<RefCell<Vec<TimelineRowItem>>>,
     selected: Rc<RefCell<Option<TimelineRowItem>>>,
@@ -118,6 +197,7 @@ struct TimelineState {
     diff_mode_btn: Option<gtk::ToggleButton>,
     diff_removed_pill: gtk::Label,
     diff_added_pill: gtk::Label,
+    copy_content_btn: Option<gtk::Button>,
     preview_stack: gtk::Stack,
     picture: gtk::Picture,
     image_dims: gtk::Label,
@@ -146,6 +226,9 @@ struct TimelineState {
     save_as_btn: gtk::Button,
     replace_current_btn: gtk::Button,
     restore_copy_btn: gtk::Button,
+    sys_browse_btn: Option<gtk::Button>,
+    sys_rollback_btn: Option<gtk::Button>,
+    sys_export_btn: Option<gtk::Button>,
     stop_btn: gtk::Button,
 }
 
@@ -155,12 +238,21 @@ impl TimelineState {
     }
 
     fn live_disk_path(&self) -> Option<PathBuf> {
-        let home = dirs::home_dir()?;
-        Some(if self.target.relative_path.is_empty() {
-            home
-        } else {
-            home.join(&self.target.relative_path)
-        })
+        match &self.scope {
+            TimelineScope::Home => {
+                let home = dirs::home_dir()?;
+                Some(if self.target.relative_path.is_empty() {
+                    home
+                } else {
+                    home.join(&self.target.relative_path)
+                })
+            }
+            TimelineScope::System(_) => Some(if self.target.relative_path.is_empty() {
+                PathBuf::from("/")
+            } else {
+                PathBuf::from("/").join(&self.target.relative_path)
+            }),
+        }
     }
 
     fn selected_snapshot_version(&self) -> Option<TargetVersion> {
@@ -169,22 +261,78 @@ impl TimelineState {
             _ => None,
         }
     }
+
+    fn display_target_path(&self) -> String {
+        match &self.scope {
+            TimelineScope::Home => display_relative_path(&self.target.relative_path),
+            TimelineScope::System(_) => display_system_path(&self.target.relative_path),
+        }
+    }
 }
 
-/// Open the focused File/Folder History surface used by the Nautilus extension
+/// Open the focused Personal Files File/Folder History surface used by Nautilus
 /// and the Time Machine "Versions" action.
 pub fn show_target(app: &adw::Application, target: HistoryTarget) {
-    let (window, state) = build_timeline_window(app, target);
+    let (window, state) = build_timeline_window(app, TimelineScope::Home, target);
     load_target_versions(&state);
     window.present();
 }
 
+/// Open the administrator read-only System File History surface for an `@root`
+/// regular file (Prototype 06). When `existing_lease` is `None` (e.g., launched
+/// from Nautilus), authorizes once via `BeginSystemHistoryBrowse` while holding
+/// the `GApplication` alive.
+pub(crate) fn show_system_target(
+    app: &adw::Application,
+    target: HistoryTarget,
+    existing_lease: Option<Arc<SystemBrowserLease>>,
+) {
+    if let Some(lease) = existing_lease {
+        let (window, state) = build_timeline_window(app, TimelineScope::System(lease), target);
+        load_target_versions(&state);
+        window.present();
+        return;
+    }
+
+    let hold = app.hold();
+    let app_owned = app.clone();
+    glib::spawn_future_local(async move {
+        let result = gio::spawn_blocking(move || {
+            SnapshotsManagerHelperClient::new()
+                .and_then(|client| client.begin_system_history_browse())
+        })
+        .await
+        .map_err(|_| anyhow::anyhow!("System snapshot authorization stopped unexpectedly"))
+        .and_then(|res| res);
+
+        match result {
+            Ok(token) => {
+                let lease = Arc::new(SystemBrowserLease::new_multi(token));
+                let (window, state) =
+                    build_timeline_window(&app_owned, TimelineScope::System(lease), target);
+                load_target_versions(&state);
+                window.present();
+                drop(hold);
+            }
+            Err(error) => {
+                app_error_dialog(
+                    &app_owned,
+                    &tr("Could Not Inspect System File History"),
+                    &error.to_string(),
+                    hold,
+                );
+            }
+        }
+    });
+}
+
 pub fn build_smoke_window(app: &adw::Application) -> adw::Window {
     let target = HistoryTarget {
+        scope: HistoryScope::Home,
         relative_path: "Documents/architecture-notes.md".to_string(),
         kind: HistoryTargetKind::File,
     };
-    let (window, state) = build_timeline_window(app, target);
+    let (window, state) = build_timeline_window(app, TimelineScope::Home, target);
     *state.live_meta.borrow_mut() = Some(LiveFileMeta {
         size: 43_820,
         modified_unix_seconds: 1_767_020_000,
@@ -192,14 +340,13 @@ pub fn build_smoke_window(app: &adw::Application) -> adw::Window {
     });
     let sample = vec![
         TargetVersion {
-            snapshot: PersonalSnapshot {
+            snapshot: TimelineSnapshotMeta {
                 id: "00000000-0000-0000-0000-000000000001".into(),
                 kind: "automatic".into(),
-                state: "ready".into(),
                 created_at: chrono::Utc::now() - chrono::Duration::hours(1),
                 title: "Today 14:00 · Automatic".into(),
-                reason: "Automatic".into(),
                 pinned: false,
+                kernel_release: None,
             },
             entry: Some(PersonalDirectoryEntry {
                 name: "architecture-notes.md".into(),
@@ -209,14 +356,13 @@ pub fn build_smoke_window(app: &adw::Application) -> adw::Window {
             }),
         },
         TargetVersion {
-            snapshot: PersonalSnapshot {
+            snapshot: TimelineSnapshotMeta {
                 id: "00000000-0000-0000-0000-000000000002".into(),
                 kind: "automatic".into(),
-                state: "ready".into(),
                 created_at: chrono::Utc::now() - chrono::Duration::hours(2),
                 title: "Today 13:00 · Automatic".into(),
-                reason: "Automatic".into(),
                 pinned: false,
+                kernel_release: None,
             },
             entry: Some(PersonalDirectoryEntry {
                 name: "architecture-notes.md".into(),
@@ -226,14 +372,13 @@ pub fn build_smoke_window(app: &adw::Application) -> adw::Window {
             }),
         },
         TargetVersion {
-            snapshot: PersonalSnapshot {
+            snapshot: TimelineSnapshotMeta {
                 id: "00000000-0000-0000-0000-000000000003".into(),
                 kind: "manual".into(),
-                state: "ready".into(),
                 created_at: chrono::Utc::now() - chrono::Duration::days(1),
                 title: "Before chapter 3 rewrite".into(),
-                reason: "Manual".into(),
                 pinned: true,
+                kernel_release: None,
             },
             entry: Some(PersonalDirectoryEntry {
                 name: "architecture-notes.md".into(),
@@ -253,60 +398,198 @@ pub fn build_smoke_window(app: &adw::Application) -> adw::Window {
     window
 }
 
+pub fn build_smoke_system_window(app: &adw::Application) -> adw::Window {
+    let target = HistoryTarget {
+        scope: HistoryScope::System,
+        relative_path: "etc/fstab".to_string(),
+        kind: HistoryTargetKind::File,
+    };
+    let lease = Arc::new(SystemBrowserLease::new_multi(
+        "00000000-0000-0000-0000-smoke-lease".into(),
+    ));
+    let (window, state) = build_timeline_window(app, TimelineScope::System(lease), target);
+    *state.live_meta.borrow_mut() = Some(LiveFileMeta {
+        size: 742,
+        modified_unix_seconds: 1_767_020_000,
+        is_symlink: false,
+    });
+    let sample = vec![
+        TargetVersion {
+            snapshot: TimelineSnapshotMeta {
+                id: "00000000-0000-0000-0000-000000000101".into(),
+                kind: "apt-pre".into(),
+                created_at: chrono::Utc::now() - chrono::Duration::hours(2),
+                title: "Before package changes".into(),
+                pinned: false,
+                kernel_release: Some("7.0.0-48-generic".into()),
+            },
+            entry: Some(PersonalDirectoryEntry {
+                name: "fstab".into(),
+                kind: "file".into(),
+                size: 688,
+                modified_unix_seconds: 1_767_010_000,
+            }),
+        },
+        TargetVersion {
+            snapshot: TimelineSnapshotMeta {
+                id: "00000000-0000-0000-0000-000000000102".into(),
+                kind: "automatic".into(),
+                created_at: chrono::Utc::now() - chrono::Duration::hours(4),
+                title: "Scheduled Snapshot".into(),
+                pinned: false,
+                kernel_release: Some("7.0.0-48-generic".into()),
+            },
+            entry: Some(PersonalDirectoryEntry {
+                name: "fstab".into(),
+                kind: "file".into(),
+                size: 688,
+                modified_unix_seconds: 1_767_010_000,
+            }),
+        },
+        TargetVersion {
+            snapshot: TimelineSnapshotMeta {
+                id: "00000000-0000-0000-0000-000000000103".into(),
+                kind: "manual".into(),
+                created_at: chrono::Utc::now() - chrono::Duration::days(5),
+                title: "Before NVMe mount tweak".into(),
+                pinned: true,
+                kernel_release: Some("7.0.0-48-generic".into()),
+            },
+            entry: Some(PersonalDirectoryEntry {
+                name: "fstab".into(),
+                kind: "file".into(),
+                size: 614,
+                modified_unix_seconds: 1_766_600_000,
+            }),
+        },
+        TargetVersion {
+            snapshot: TimelineSnapshotMeta {
+                id: "00000000-0000-0000-0000-000000000104".into(),
+                kind: "factory".into(),
+                created_at: chrono::Utc::now() - chrono::Duration::days(15),
+                title: "New OS".into(),
+                pinned: true,
+                kernel_release: Some("7.0.0-44-generic".into()),
+            },
+            entry: Some(PersonalDirectoryEntry {
+                name: "fstab".into(),
+                kind: "file".into(),
+                size: 589,
+                modified_unix_seconds: 1_765_700_000,
+            }),
+        },
+    ];
+    apply_versions(&state, sample, 0);
+    window
+}
+
 fn build_timeline_window(
     app: &adw::Application,
+    scope: TimelineScope,
     target: HistoryTarget,
 ) -> (adw::Window, TimelineState) {
+    let is_system = scope.is_system();
+    if let TimelineScope::System(lease) = &scope {
+        lease.acquire_window();
+    }
+
     let window = adw::Window::new();
     glass::apply_glass_window(&window);
     window.set_application(Some(app));
-    let win_title = match target.kind {
-        HistoryTargetKind::File => tr("File History"),
-        HistoryTargetKind::Directory => tr("Folder History"),
+    let win_title = if is_system {
+        tr("System File History")
+    } else {
+        match target.kind {
+            HistoryTargetKind::File => tr("File History"),
+            HistoryTargetKind::Directory => tr("Folder History"),
+        }
     };
     window.set_title(Some(&win_title));
     window.set_default_size(TIMELINE_DEFAULT_WIDTH, TIMELINE_DEFAULT_HEIGHT);
 
     let toolbar = adw::ToolbarView::new();
     let header = adw::HeaderBar::new();
-    let display_path = display_relative_path(&target.relative_path);
+    let display_path = if is_system {
+        display_system_path(&target.relative_path)
+    } else {
+        display_relative_path(&target.relative_path)
+    };
+    let display_path_ltr = format!("\u{2066}{display_path}\u{2069}");
 
-    let (dedup_segment, dedup_changed_btn, dedup_all_btn) =
-        if target.kind == HistoryTargetKind::File {
-            let start_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-            start_box.set_valign(gtk::Align::Center);
-            start_box.set_margin_start(4);
-            let t_lbl = gtk::Label::new(Some(&win_title));
-            t_lbl.add_css_class("bsm-header-title");
-            t_lbl.set_halign(gtk::Align::Start);
-            let p_lbl = gtk::Label::new(Some(&display_path));
-            p_lbl.add_css_class("caption");
-            p_lbl.add_css_class("dim-label");
-            p_lbl.add_css_class("bsm-mono");
-            p_lbl.set_halign(gtk::Align::Start);
-            p_lbl.set_max_width_chars(34);
-            p_lbl.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-            start_box.append(&t_lbl);
-            start_box.append(&p_lbl);
-            header.pack_start(&start_box);
+    let (dedup_segment, dedup_changed_btn, dedup_all_btn) = if is_system {
+        let start_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        start_row.set_valign(gtk::Align::Center);
+        start_row.set_margin_start(4);
+        let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
+        app_icon.set_pixel_size(22);
+        let start_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        start_box.set_valign(gtk::Align::Center);
+        let t_lbl = gtk::Label::new(Some(&win_title));
+        t_lbl.add_css_class("bsm-header-title");
+        t_lbl.set_halign(gtk::Align::Start);
+        let p_lbl = gtk::Label::new(Some(&display_path_ltr));
+        p_lbl.add_css_class("caption");
+        p_lbl.add_css_class("dim-label");
+        p_lbl.add_css_class("bsm-mono");
+        p_lbl.set_halign(gtk::Align::Start);
+        p_lbl.set_max_width_chars(34);
+        p_lbl.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+        start_box.append(&t_lbl);
+        start_box.append(&p_lbl);
+        start_row.append(&app_icon);
+        start_row.append(&start_box);
+        header.pack_start(&start_row);
 
-            let seg = gtk::Box::new(gtk::Orientation::Horizontal, 2);
-            seg.add_css_class("bsm-segment");
-            seg.add_css_class("bsm-segment-compact");
-            seg.set_valign(gtk::Align::Center);
-            seg.set_visible(false);
-            let changed_btn = gtk::ToggleButton::with_label(&tr("Changed Versions"));
-            changed_btn.set_active(true);
-            let all_btn = gtk::ToggleButton::with_label(&tr("All Snapshots"));
-            all_btn.set_group(Some(&changed_btn));
-            seg.append(&changed_btn);
-            seg.append(&all_btn);
-            header.set_title_widget(Some(&seg));
-            (Some(seg), Some(changed_btn), Some(all_btn))
-        } else {
-            header.set_title_widget(Some(&adw::WindowTitle::new(&win_title, &display_path)));
-            (None, None, None)
-        };
+        let lease_pill = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        lease_pill.add_css_class("bsm-pill");
+        lease_pill.add_css_class("bsm-badge-amber");
+        lease_pill.add_css_class("bsm-lease-pill");
+        lease_pill.set_valign(gtk::Align::Center);
+        let shield = gtk::Image::from_icon_name("security-high-symbolic");
+        shield.set_pixel_size(13);
+        let pill_lbl = gtk::Label::new(Some(&tr(
+            "System Snapshot · Administrator Read-Only Lease",
+        )));
+        pill_lbl.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        lease_pill.append(&shield);
+        lease_pill.append(&pill_lbl);
+        header.set_title_widget(Some(&lease_pill));
+        (None, None, None)
+    } else if target.kind == HistoryTargetKind::File {
+        let start_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        start_box.set_valign(gtk::Align::Center);
+        start_box.set_margin_start(4);
+        let t_lbl = gtk::Label::new(Some(&win_title));
+        t_lbl.add_css_class("bsm-header-title");
+        t_lbl.set_halign(gtk::Align::Start);
+        let p_lbl = gtk::Label::new(Some(&display_path_ltr));
+        p_lbl.add_css_class("caption");
+        p_lbl.add_css_class("dim-label");
+        p_lbl.add_css_class("bsm-mono");
+        p_lbl.set_halign(gtk::Align::Start);
+        p_lbl.set_max_width_chars(34);
+        p_lbl.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+        start_box.append(&t_lbl);
+        start_box.append(&p_lbl);
+        header.pack_start(&start_box);
+
+        let seg = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+        seg.add_css_class("bsm-segment");
+        seg.add_css_class("bsm-segment-compact");
+        seg.set_valign(gtk::Align::Center);
+        seg.set_visible(false);
+        let changed_btn = gtk::ToggleButton::with_label(&tr("Changed Versions"));
+        changed_btn.set_active(true);
+        let all_btn = gtk::ToggleButton::with_label(&tr("All Snapshots"));
+        all_btn.set_group(Some(&changed_btn));
+        seg.append(&changed_btn);
+        seg.append(&all_btn);
+        header.set_title_widget(Some(&seg));
+        (Some(seg), Some(changed_btn), Some(all_btn))
+    } else {
+        header.set_title_widget(Some(&adw::WindowTitle::new(&win_title, &display_path_ltr)));
+        (None, None, None)
+    };
 
     let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
     refresh.set_tooltip_text(Some(&tr("Refresh file history")));
@@ -329,7 +612,7 @@ fn build_timeline_window(
     paned.set_shrink_end_child(false);
     paned.set_resize_start_child(false);
     paned.set_resize_end_child(true);
-    paned.set_position(390);
+    paned.set_position(if is_system { 404 } else { 390 });
 
     // Left glass card: Version timeline list
     let left_card = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -343,7 +626,12 @@ fn build_timeline_window(
     left_head.set_margin_bottom(10);
     left_head.set_margin_start(14);
     left_head.set_margin_end(14);
-    let kicker = gtk::Label::new(Some(&tr("Version Timeline")));
+    let kicker_text = if is_system {
+        tr("System Snapshots (@root)")
+    } else {
+        tr("Version Timeline")
+    };
+    let kicker = gtk::Label::new(Some(&kicker_text));
     kicker.add_css_class("caption-heading");
     kicker.add_css_class("dim-label");
     kicker.set_halign(gtk::Align::Start);
@@ -365,15 +653,18 @@ fn build_timeline_window(
 
     let loading = adw::StatusPage::new();
     loading.set_title(&tr("Looking for earlier versions…"));
-    loading.set_description(Some(&display_path));
+    loading.set_description(Some(&display_path_ltr));
     loading.set_icon_name(Some("document-open-recent-symbolic"));
     list_stack.add_named(&loading, Some("loading"));
 
     let empty = adw::StatusPage::new();
     empty.set_title(&tr("No earlier version was found"));
-    empty.set_description(Some(&tr(
-        "This item was not present in the available Home snapshots.",
-    )));
+    let empty_desc = if is_system {
+        tr("This file was not present in the available system snapshots.")
+    } else {
+        tr("This item was not present in the available Home snapshots.")
+    };
+    empty.set_description(Some(&empty_desc));
     empty.set_icon_name(Some("document-open-recent-symbolic"));
     list_stack.add_named(&empty, Some("empty"));
 
@@ -409,7 +700,7 @@ fn build_timeline_window(
 
     paned.set_start_child(Some(&left_card));
 
-    // Right glass card: Live Version Inspector, Preview & Diff vs Current
+    // Right glass card: Live Version Inspector, Preview & Diff vs Current / Live System
     let right_card = gtk::Box::new(gtk::Orientation::Vertical, 0);
     right_card.add_css_class("bsm-card");
     right_card.add_css_class("bsm-inspector");
@@ -425,14 +716,33 @@ fn build_timeline_window(
     right_inner.set_vexpand(true);
 
     let right_head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    let default_view_mode = if is_system {
+        TimelineViewMode::DiffVsCurrent
+    } else {
+        TimelineViewMode::Preview
+    };
     let (preview_mode_btn, diff_mode_btn) = if target.kind == HistoryTargetKind::File {
         let mode_seg = gtk::Box::new(gtk::Orientation::Horizontal, 2);
         mode_seg.add_css_class("bsm-segment");
         mode_seg.add_css_class("bsm-segment-compact");
-        let prev_btn = gtk::ToggleButton::with_label(&tr("Preview"));
-        prev_btn.set_active(true);
-        let diff_btn = gtk::ToggleButton::with_label(&tr("Diff vs Current"));
+        let prev_label = if is_system {
+            tr("Snapshot File")
+        } else {
+            tr("Preview")
+        };
+        let diff_label = if is_system {
+            tr("Diff vs Live System")
+        } else {
+            tr("Diff vs Current")
+        };
+        let prev_btn = gtk::ToggleButton::with_label(&prev_label);
+        let diff_btn = gtk::ToggleButton::with_label(&diff_label);
         diff_btn.set_group(Some(&prev_btn));
+        if default_view_mode == TimelineViewMode::DiffVsCurrent {
+            diff_btn.set_active(true);
+        } else {
+            prev_btn.set_active(true);
+        }
         diff_btn.set_sensitive(false);
         mode_seg.append(&prev_btn);
         mode_seg.append(&diff_btn);
@@ -461,6 +771,18 @@ fn build_timeline_window(
     diff_added_pill.set_visible(false);
     right_head.append(&diff_removed_pill);
     right_head.append(&diff_added_pill);
+
+    let copy_content_btn = if is_system {
+        let btn = icon_label_button("edit-copy-symbolic", &tr("Copy Snapshot Content"));
+        btn.add_css_class("bsm-btn-secondary");
+        btn.add_css_class("bsm-row-action-btn");
+        btn.set_sensitive(false);
+        right_head.append(&btn);
+        Some(btn)
+    } else {
+        None
+    };
+
     right_inner.append(&right_head);
 
     let preview_well = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -576,6 +898,9 @@ fn build_timeline_window(
     text_view.set_right_margin(12);
     text_view.add_css_class("bsm-mono");
     text_view.add_css_class("bsm-text-preview");
+    if is_system {
+        text_view.set_direction(gtk::TextDirection::Ltr);
+    }
     text_scroll.set_child(Some(&text_view));
     let text_truncated = gtk::Label::new(Some(&tr("Showing preview excerpt")));
     text_truncated.add_css_class("caption");
@@ -628,7 +953,7 @@ fn build_timeline_window(
     preview_well.append(&preview_stack);
     right_inner.append(&preview_well);
 
-    // Selected version title + secondary actions row (zero collision even in DE/RU)
+    // Selected version metadata / secondary actions
     let detail_head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let detail_title = gtk::Label::new(None);
     detail_title.add_css_class("heading");
@@ -638,18 +963,20 @@ fn build_timeline_window(
 
     let open_temp_btn = gtk::Button::with_label(&tr("Open Temporary Copy"));
     open_temp_btn.add_css_class("bsm-btn-secondary");
-    open_temp_btn.set_visible(target.kind == HistoryTargetKind::File);
+    open_temp_btn.set_visible(!is_system && target.kind == HistoryTargetKind::File);
     open_temp_btn.set_sensitive(false);
 
     let browse_folder_btn = gtk::Button::with_label(&tr("Browse Folder at This Time"));
     browse_folder_btn.add_css_class("bsm-btn-secondary");
-    browse_folder_btn.set_visible(target.kind == HistoryTargetKind::File);
+    browse_folder_btn.set_visible(!is_system && target.kind == HistoryTargetKind::File);
     browse_folder_btn.set_sensitive(false);
 
     detail_head.append(&detail_title);
     detail_head.append(&open_temp_btn);
     detail_head.append(&browse_folder_btn);
-    right_inner.append(&detail_head);
+    if !is_system {
+        right_inner.append(&detail_head);
+    }
 
     let meta_row = gtk::Box::new(gtk::Orientation::Horizontal, 14);
     let detail_size = gtk::Label::new(None);
@@ -668,6 +995,28 @@ fn build_timeline_window(
     meta_row.append(&detail_modified);
     meta_row.append(&detail_snapshot_time);
     right_inner.append(&meta_row);
+
+    if is_system {
+        // Explicit amber Safety Boundary card (Prototype 06)
+        let boundary = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        boundary.add_css_class("bsm-status-strip");
+        boundary.add_css_class("bsm-status-strip-warn");
+        let b_icon = gtk::Image::from_icon_name("security-high-symbolic");
+        b_icon.set_pixel_size(16);
+        b_icon.add_css_class("bsm-status-warn");
+        b_icon.set_valign(gtk::Align::Center);
+        let b_label = gtk::Label::new(Some(&tr(
+            "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback.",
+        )));
+        b_label.add_css_class("caption");
+        b_label.set_halign(gtk::Align::Start);
+        b_label.set_wrap(true);
+        b_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        b_label.set_hexpand(true);
+        boundary.append(&b_icon);
+        boundary.append(&b_label);
+        right_inner.append(&boundary);
+    }
 
     right_card.append(&right_inner);
     paned.set_end_child(Some(&right_card));
@@ -688,16 +1037,28 @@ fn build_timeline_window(
     footer_stack.set_transition_type(gtk::StackTransitionType::Crossfade);
 
     let hint_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    let shield_icon = gtk::Image::from_icon_name("security-high-symbolic");
+    let shield_icon = gtk::Image::from_icon_name(if is_system {
+        "changes-prevent-symbolic"
+    } else {
+        "security-high-symbolic"
+    });
     shield_icon.set_pixel_size(16);
-    shield_icon.add_css_class("bsm-status-ok");
-    let hint_label = gtk::Label::new(Some(&match target.kind {
-        HistoryTargetKind::File => tr(
-            "Snapshot is read-only. Restore as Copy keeps your current file untouched.",
-        ),
-        HistoryTargetKind::Directory => tr(
-            "Choose an earlier version to browse or recover. Your current files will not be changed automatically.",
-        ),
+    shield_icon.add_css_class(if is_system {
+        "bsm-status-warn"
+    } else {
+        "bsm-status-ok"
+    });
+    let hint_label = gtk::Label::new(Some(&if is_system {
+        tr("Authorized once for this window · Lease releases automatically on close.")
+    } else {
+        match target.kind {
+            HistoryTargetKind::File => tr(
+                "Snapshot is read-only. Restore as Copy keeps your current file untouched.",
+            ),
+            HistoryTargetKind::Directory => tr(
+                "Choose an earlier version to browse or recover. Your current files will not be changed automatically.",
+            ),
+        }
     }));
     hint_label.add_css_class("caption");
     hint_label.add_css_class("dim-label");
@@ -758,11 +1119,12 @@ fn build_timeline_window(
         HistoryTargetKind::Directory => tr("Recover Folder to…"),
     });
     save_as_btn.add_css_class("bsm-btn-secondary");
+    save_as_btn.set_visible(!is_system);
     save_as_btn.set_sensitive(false);
 
     let replace_current_btn = gtk::Button::with_label(&tr("Replace Current…"));
     replace_current_btn.add_css_class("bsm-btn-warning");
-    replace_current_btn.set_visible(target.kind == HistoryTargetKind::File);
+    replace_current_btn.set_visible(!is_system && target.kind == HistoryTargetKind::File);
     replace_current_btn.set_sensitive(false);
 
     let restore_copy_btn = gtk::Button::with_label(&match target.kind {
@@ -770,15 +1132,39 @@ fn build_timeline_window(
         HistoryTargetKind::Directory => tr("Browse Folder"),
     });
     restore_copy_btn.add_css_class("suggested-action");
+    restore_copy_btn.set_visible(!is_system);
     restore_copy_btn.set_sensitive(false);
+
+    let (sys_browse_btn, sys_rollback_btn, sys_export_btn) = if is_system {
+        let (parent_rel, _) = split_file_target(&target.relative_path);
+        let parent_display = format!("\u{2066}{}\u{2069}", display_system_path(parent_rel));
+        let browse_label = trf("Browse {0} in Snapshot", &[&parent_display]);
+        let browse_btn = icon_label_button("folder-symbolic", &browse_label);
+        browse_btn.add_css_class("bsm-btn-secondary");
+        browse_btn.set_sensitive(false);
+
+        let rollback_btn = icon_label_button("document-revert-symbolic", &tr("Roll Back System…"));
+        rollback_btn.add_css_class("bsm-btn-secondary");
+        rollback_btn.set_sensitive(false);
+
+        let export_btn = icon_label_button("edit-copy-symbolic", &tr("Export Copy to Home…"));
+        export_btn.add_css_class("suggested-action");
+        export_btn.set_sensitive(false);
+
+        actions.append(&browse_btn);
+        actions.append(&rollback_btn);
+        actions.append(&export_btn);
+        (Some(browse_btn), Some(rollback_btn), Some(export_btn))
+    } else {
+        actions.append(&save_as_btn);
+        actions.append(&replace_current_btn);
+        actions.append(&restore_copy_btn);
+        (None, None, None)
+    };
 
     let stop_btn = gtk::Button::with_label(&tr("Stop Recovery"));
     stop_btn.add_css_class("destructive-action");
     stop_btn.set_visible(false);
-
-    actions.append(&save_as_btn);
-    actions.append(&replace_current_btn);
-    actions.append(&restore_copy_btn);
     actions.append(&stop_btn);
     footer.append(&actions);
     toolbar.add_bottom_bar(&footer);
@@ -788,15 +1174,17 @@ fn build_timeline_window(
     let temp_preview = Arc::new(TempPreviewGuard::new());
     let state = TimelineState {
         window: window.downgrade(),
+        scope: scope.clone(),
         target,
-        all_ready_snapshots: Rc::new(RefCell::new(Vec::new())),
+        all_ready_home_snapshots: Rc::new(RefCell::new(Vec::new())),
+        all_ready_deployments: Rc::new(RefCell::new(Vec::new())),
         all_versions: Rc::new(RefCell::new(Vec::new())),
         displayed_rows: Rc::new(RefCell::new(Vec::new())),
         selected: Rc::new(RefCell::new(None)),
         live_meta: Rc::new(RefCell::new(None)),
         replaced_snapshot_id: Rc::new(RefCell::new(None)),
         show_all_snapshots: Rc::new(Cell::new(false)),
-        view_mode: Rc::new(Cell::new(TimelineViewMode::Preview)),
+        view_mode: Rc::new(Cell::new(default_view_mode)),
         last_diff: Rc::new(RefCell::new(None)),
         load_generation: Rc::new(Cell::new(0)),
         preview_generation: Rc::new(Cell::new(0)),
@@ -821,6 +1209,7 @@ fn build_timeline_window(
         diff_mode_btn,
         diff_removed_pill,
         diff_added_pill,
+        copy_content_btn,
         preview_stack,
         picture,
         image_dims,
@@ -849,6 +1238,9 @@ fn build_timeline_window(
         save_as_btn,
         replace_current_btn,
         restore_copy_btn,
+        sys_browse_btn,
+        sys_rollback_btn,
+        sys_export_btn,
         stop_btn,
     };
 
@@ -870,11 +1262,15 @@ fn build_timeline_window(
 
     let cancel_close = Rc::clone(&state.active_cancel);
     let preview_close = Arc::clone(&temp_preview);
+    let scope_close = scope;
     window.connect_close_request(move |_| {
         if let Some(cancel) = cancel_close.borrow().as_ref() {
             cancel.store(true, Ordering::Relaxed);
         }
         preview_close.cleanup();
+        if let TimelineScope::System(lease) = &scope_close {
+            lease.release_window();
+        }
         glib::Propagation::Proceed
     });
 
@@ -888,7 +1284,7 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
         load_target_versions(&st);
     });
 
-    // Header deduplication toggles: Changed Versions / All Snapshots
+    // Header deduplication toggles: Changed Versions / All Snapshots (Home)
     if let (Some(changed_btn), Some(all_btn)) = (&state.dedup_changed_btn, &state.dedup_all_btn) {
         let st = state.clone();
         changed_btn.connect_toggled(move |btn| {
@@ -910,19 +1306,24 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
         });
     }
 
-    // Bottom "Show N unchanged snapshots" button
+    // Bottom "Show N unchanged snapshots" / "Hide unchanged snapshots" button
     let st = state.clone();
     state.show_unchanged_btn.connect_clicked(move |_| {
-        st.show_all_snapshots.set(true);
-        if let Some(all_btn) = &st.dedup_all_btn {
+        let next = !st.show_all_snapshots.get();
+        st.show_all_snapshots.set(next);
+        if let (Some(changed_btn), Some(all_btn)) = (&st.dedup_changed_btn, &st.dedup_all_btn) {
             st.syncing_dedup_toggles.set(true);
-            all_btn.set_active(true);
+            if next {
+                all_btn.set_active(true);
+            } else {
+                changed_btn.set_active(true);
+            }
             st.syncing_dedup_toggles.set(false);
         }
         rebuild_timeline_list(&st);
     });
 
-    // Right pane mode toggles: Preview / Diff vs Current
+    // Right pane mode toggles: Preview / Diff vs Current (or Snapshot File / Diff vs Live System)
     if let (Some(prev_btn), Some(diff_btn)) = (&state.preview_mode_btn, &state.diff_mode_btn) {
         let st = state.clone();
         prev_btn.connect_toggled(move |btn| {
@@ -945,6 +1346,14 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
                 let current = st.selected.borrow().clone();
                 inspect_row_item(&st, current);
             }
+        });
+    }
+
+    // Copy Snapshot Content (System File History)
+    if let Some(copy_btn) = &state.copy_content_btn {
+        let st = state.clone();
+        copy_btn.connect_clicked(move |_| {
+            copy_selected_snapshot_content(&st);
         });
     }
 
@@ -999,67 +1408,51 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
         }
     });
 
-    // Save As / Recover Folder to…
+    // System File History footer actions
+    if let Some(browse_btn) = &state.sys_browse_btn {
+        let st = state.clone();
+        browse_btn.connect_clicked(move |_| {
+            open_selected_in_browser(&st);
+        });
+    }
+    if let Some(rollback_btn) = &state.sys_rollback_btn {
+        let st = state.clone();
+        rollback_btn.connect_clicked(move |_| {
+            let Some(window) = st.window() else {
+                return;
+            };
+            let Some(version) = st.selected_snapshot_version() else {
+                return;
+            };
+            crate::ui::launch_system_rollback_from_window(
+                &window,
+                version.snapshot.id,
+                version.snapshot.title,
+            );
+        });
+    }
+    if let Some(export_btn) = &state.sys_export_btn {
+        let st = state.clone();
+        export_btn.connect_clicked(move |_| {
+            prompt_export_file_copy(&st);
+        });
+    }
+
+    // Home Save As / Recover Folder to…
     let st = state.clone();
     state.save_as_btn.connect_clicked(move |_| {
         if st.restoring.get() {
             return;
         }
-        let Some(version) = st.selected_snapshot_version() else {
-            return;
-        };
-        let Some(window) = st.window() else {
-            return;
-        };
         match st.target.kind {
-            HistoryTargetKind::File => {
-                let (_, name) = split_file_target(&st.target.relative_path);
-                let dialog = gtk::FileDialog::new();
-                dialog.set_title(&tr("Recover Historical File"));
-                dialog.set_initial_name(Some(name));
-                if let Some(folder) = st.last_destination.borrow().as_ref()
-                    && folder.is_dir()
-                {
-                    dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
-                }
-                let st_save = st.clone();
-                let snapshot_id = version.snapshot.id;
-                let rel = st.target.relative_path.clone();
-                let name_owned = name.to_string();
-                dialog.save(
-                    Some(&window),
-                    None::<&gio::Cancellable>,
-                    move |result| {
-                        let Ok(dest) = result else { return };
-                        let Some(path) = dest.path() else {
-                            if let Some(win) = st_save.window() {
-                                error_dialog(
-                                    &win,
-                                    &tr("Unsupported Destination"),
-                                    &tr("Choose a local filesystem destination."),
-                                );
-                            }
-                            return;
-                        };
-                        if let Some(parent) = path.parent() {
-                            *st_save.last_destination.borrow_mut() = Some(parent.to_path_buf());
-                        }
-                        run_timeline_restore(
-                            &st_save,
-                            snapshot_id,
-                            RestoreItem {
-                                relative_path: rel,
-                                name: name_owned,
-                                is_directory: false,
-                                snapshot_id: None,
-                            },
-                            RestoreTarget::ExplicitFilePath { destination: path },
-                            false,
-                        );
-                    },
-                );
-            }
+            HistoryTargetKind::File => prompt_export_file_copy(&st),
             HistoryTargetKind::Directory => {
+                let Some(version) = st.selected_snapshot_version() else {
+                    return;
+                };
+                let Some(window) = st.window() else {
+                    return;
+                };
                 let dialog = gtk::FileDialog::new();
                 dialog.set_title(&tr("Choose Where to Recover This Folder"));
                 if let Some(folder) = st.last_destination.borrow().as_ref()
@@ -1113,10 +1506,10 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
         }
     });
 
-    // Replace Current… (guarded atomic overwrite for personal files only)
+    // Replace Current… (guarded atomic overwrite for personal files ONLY; never exposed for @root)
     let st = state.clone();
     state.replace_current_btn.connect_clicked(move |_| {
-        if st.restoring.get() || st.target.kind != HistoryTargetKind::File {
+        if st.restoring.get() || st.scope.is_system() || st.target.kind != HistoryTargetKind::File {
             return;
         }
         let Some(version) = st.selected_snapshot_version() else {
@@ -1193,10 +1586,10 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
         dialog.present();
     });
 
-    // Restore as Copy / Browse Folder
+    // Home Restore as Copy / Browse Folder
     let st = state.clone();
     state.restore_copy_btn.connect_clicked(move |_| {
-        if st.restoring.get() {
+        if st.restoring.get() || st.scope.is_system() {
             return;
         }
         if st.target.kind == HistoryTargetKind::Directory {
@@ -1242,6 +1635,72 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
     });
 }
 
+fn prompt_export_file_copy(state: &TimelineState) {
+    if state.restoring.get() {
+        return;
+    }
+    let Some(version) = state.selected_snapshot_version() else {
+        return;
+    };
+    let Some(window) = state.window() else {
+        return;
+    };
+    let (_, name) = split_file_target(&state.target.relative_path);
+    let dialog = gtk::FileDialog::new();
+    dialog.set_title(&if state.scope.is_system() {
+        tr("Export System Snapshot File Copy")
+    } else {
+        tr("Recover Historical File")
+    });
+    dialog.set_initial_name(Some(name));
+    if let Some(folder) = state.last_destination.borrow().as_ref()
+        && folder.is_dir()
+    {
+        dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
+    } else if state.scope.is_system()
+        && let Some(home) = dirs::home_dir()
+        && home.is_dir()
+    {
+        dialog.set_initial_folder(Some(&gio::File::for_path(&home)));
+    }
+    let st_save = state.clone();
+    let snapshot_id = version.snapshot.id;
+    let rel = state.target.relative_path.clone();
+    let name_owned = name.to_string();
+    dialog.save(
+        Some(&window),
+        None::<&gio::Cancellable>,
+        move |result| {
+            let Ok(dest) = result else { return };
+            let Some(path) = dest.path() else {
+                if let Some(win) = st_save.window() {
+                    error_dialog(
+                        &win,
+                        &tr("Unsupported Destination"),
+                        &tr("Choose a local filesystem destination."),
+                    );
+                }
+                return;
+            };
+            if let Some(parent) = path.parent() {
+                *st_save.last_destination.borrow_mut() = Some(parent.to_path_buf());
+            }
+            run_timeline_restore(
+                &st_save,
+                snapshot_id,
+                RestoreItem {
+                    relative_path: rel,
+                    name: name_owned,
+                    is_directory: false,
+                    snapshot_id: None,
+                },
+                RestoreTarget::ExplicitFilePath { destination: path },
+                false,
+            );
+        },
+    );
+}
+
 fn load_target_versions(state: &TimelineState) {
     let request_generation = state.load_generation.get().wrapping_add(1);
     state.load_generation.set(request_generation);
@@ -1261,58 +1720,103 @@ fn load_target_versions(state: &TimelineState) {
     }
 
     let target_for_query = state.target.clone();
+    let scope_for_query = state.scope.clone();
     let st = state.clone();
     glib::spawn_future_local(async move {
-        let result = gio::spawn_blocking(
-            move || -> anyhow::Result<(Vec<TargetVersion>, Vec<PersonalSnapshot>, usize)> {
-                let client = SnapshotsManagerHelperClient::new()?;
-                let status = client.recovery_engine_status()?;
-                let mut ready_snaps: Vec<PersonalSnapshot> = status
-                    .personal_snapshots
-                    .into_iter()
-                    .filter(|snapshot| snapshot.state == "ready")
-                    .collect();
-                ready_snaps.sort_by_key(|s| std::cmp::Reverse(s.created_at));
+        let result = gio::spawn_blocking(move || -> anyhow::Result<LoadedVersions> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let status = client.recovery_engine_status()?;
+            match scope_for_query {
+                TimelineScope::Home => {
+                    let mut ready_snaps: Vec<PersonalSnapshot> = status
+                        .personal_snapshots
+                        .into_iter()
+                        .filter(|snapshot| snapshot.state == "ready")
+                        .collect();
+                    ready_snaps.sort_by_key(|s| std::cmp::Reverse(s.created_at));
 
-                let mut versions = Vec::new();
-                for snapshot in &ready_snaps {
-                    match target_for_query.kind {
-                        HistoryTargetKind::Directory => {
-                            match client.list_personal_files(
-                                snapshot.id.clone(),
-                                target_for_query.relative_path.clone(),
-                            ) {
-                                Ok(_) => versions.push(TargetVersion {
-                                    snapshot: snapshot.clone(),
-                                    entry: None,
-                                }),
-                                Err(error) if history_query_failed(&error) => return Err(error),
-                                Err(_) => {}
+                    let mut versions = Vec::new();
+                    for snapshot in &ready_snaps {
+                        match target_for_query.kind {
+                            HistoryTargetKind::Directory => {
+                                match client.list_personal_files(
+                                    snapshot.id.clone(),
+                                    target_for_query.relative_path.clone(),
+                                ) {
+                                    Ok(_) => versions.push(TargetVersion {
+                                        snapshot: snapshot.clone().into(),
+                                        entry: None,
+                                    }),
+                                    Err(error) if history_query_failed(&error) => return Err(error),
+                                    Err(_) => {}
+                                }
                             }
-                        }
-                        HistoryTargetKind::File => {
-                            let (parent, name) = split_file_target(&target_for_query.relative_path);
-                            let entry = match client
-                                .list_personal_files(snapshot.id.clone(), parent.to_string())
-                            {
-                                Ok(entries) => entries
-                                    .into_iter()
-                                    .find(|entry| entry.name == name && entry.kind != "directory"),
-                                Err(error) if history_query_failed(&error) => return Err(error),
-                                Err(_) => None,
-                            };
-                            if let Some(entry) = entry {
-                                versions.push(TargetVersion {
-                                    snapshot: snapshot.clone(),
-                                    entry: Some(entry),
-                                });
+                            HistoryTargetKind::File => {
+                                let (parent, name) =
+                                    split_file_target(&target_for_query.relative_path);
+                                let entry = match client
+                                    .list_personal_files(snapshot.id.clone(), parent.to_string())
+                                {
+                                    Ok(entries) => entries.into_iter().find(|entry| {
+                                        entry.name == name && entry.kind != "directory"
+                                    }),
+                                    Err(error) if history_query_failed(&error) => return Err(error),
+                                    Err(_) => None,
+                                };
+                                if let Some(entry) = entry {
+                                    versions.push(TargetVersion {
+                                        snapshot: snapshot.clone().into(),
+                                        entry: Some(entry),
+                                    });
+                                }
                             }
                         }
                     }
+                    Ok(LoadedVersions::Home {
+                        versions,
+                        ready_snaps,
+                        issue_count: status.personal_issues.len(),
+                    })
                 }
-                Ok((versions, ready_snaps, status.personal_issues.len()))
-            },
-        )
+                TimelineScope::System(lease) => {
+                    let mut ready_deployments: Vec<RecoveryDeployment> = status
+                        .deployments
+                        .into_iter()
+                        .filter(|dep| dep.state == "ready")
+                        .collect();
+                    ready_deployments.sort_by_key(|d| std::cmp::Reverse(d.created_at));
+
+                    let (parent, name) = split_file_target(&target_for_query.relative_path);
+                    let browser_scope = BrowserScope::System(lease);
+                    let mut versions = Vec::new();
+                    for deployment in &ready_deployments {
+                        let entry = match list_files(
+                            &client,
+                            &browser_scope,
+                            deployment.id.clone(),
+                            parent.to_string(),
+                        ) {
+                            Ok(entries) => entries
+                                .into_iter()
+                                .find(|entry| entry.name == name && entry.kind != "directory"),
+                            Err(error) if history_query_failed(&error) => return Err(error),
+                            Err(_) => None,
+                        };
+                        if let Some(entry) = entry {
+                            versions.push(TargetVersion {
+                                snapshot: deployment.clone().into(),
+                                entry: Some(entry),
+                            });
+                        }
+                    }
+                    Ok(LoadedVersions::System {
+                        versions,
+                        ready_deployments,
+                        issue_count: status.issues.len(),
+                    })
+                }
+            }
+        })
         .await
         .map_err(|_| anyhow::anyhow!("The file-history query stopped unexpectedly"))
         .and_then(|res| res);
@@ -1324,17 +1828,30 @@ fn load_target_versions(state: &TimelineState) {
             return;
         };
         match result {
-            Ok((versions, ready_snaps, issue_count)) => {
-                *st.all_ready_snapshots.borrow_mut() = ready_snaps;
+            Ok(LoadedVersions::Home {
+                versions,
+                ready_snaps,
+                issue_count,
+            }) => {
+                *st.all_ready_home_snapshots.borrow_mut() = ready_snaps;
+                apply_versions(&st, versions, issue_count);
+            }
+            Ok(LoadedVersions::System {
+                versions,
+                ready_deployments,
+                issue_count,
+            }) => {
+                *st.all_ready_deployments.borrow_mut() = ready_deployments;
                 apply_versions(&st, versions, issue_count);
             }
             Err(error) => {
                 st.list_stack.set_visible_child_name("empty");
-                error_dialog(
-                    &window,
-                    &tr("Personal History Unavailable"),
-                    &error.to_string(),
-                );
+                let err_title = if st.scope.is_system() {
+                    tr("System History Unavailable")
+                } else {
+                    tr("Personal History Unavailable")
+                };
+                error_dialog(&window, &err_title, &error.to_string());
             }
         }
     });
@@ -1359,6 +1876,7 @@ fn rebuild_timeline_list(state: &TimelineState) {
     let all = state.all_versions.borrow().clone();
     let total_count = all.len();
     let live_meta = state.live_meta.borrow().clone();
+    let is_system = state.scope.is_system();
 
     state.syncing_selection.set(true);
     clear_list(&state.list);
@@ -1405,12 +1923,32 @@ fn rebuild_timeline_list(state: &TimelineState) {
 
     let show_all = !is_file || state.show_all_snapshots.get();
     if is_file && !show_all && hidden_count > 0 {
-        state.count_label.set_text(&trf(
-            "{0} unchanged hidden",
-            &[&hidden_count.to_string()],
-        ));
+        if is_system {
+            state.count_label.set_text(&trf(
+                "{0} changed · {1} hidden",
+                &[&changed_count.to_string(), &hidden_count.to_string()],
+            ));
+            state.show_unchanged_btn.set_label(&trf(
+                "Show {0} unchanged system snapshots",
+                &[&hidden_count.to_string()],
+            ));
+        } else {
+            state.count_label.set_text(&trf(
+                "{0} unchanged hidden",
+                &[&hidden_count.to_string()],
+            ));
+            state.show_unchanged_btn.set_label(&trf(
+                "Show {0} unchanged snapshots",
+                &[&hidden_count.to_string()],
+            ));
+        }
+        state.show_unchanged_box.set_visible(true);
+    } else if is_system && is_file && show_all && hidden_count > 0 {
+        state
+            .count_label
+            .set_text(&trf("{0} snapshots", &[&total_count.to_string()]));
         state.show_unchanged_btn.set_label(&trf(
-            "Show {0} unchanged snapshots",
+            "Hide {0} unchanged system snapshots",
             &[&hidden_count.to_string()],
         ));
         state.show_unchanged_box.set_visible(true);
@@ -1427,7 +1965,7 @@ fn rebuild_timeline_list(state: &TimelineState) {
 
     if is_file && let Some(live) = live_meta.clone() {
         rows.push(TimelineRowItem::LiveDisk(live));
-        initial_select_index = 1; // Select newest snapshot by default so Restore / Diff are ready!
+        initial_select_index = 1; // Select newest snapshot by default so Diff / Export are ready
     }
 
     if show_all {
@@ -1459,8 +1997,15 @@ fn rebuild_timeline_list(state: &TimelineState) {
     }
 
     let replaced_id = state.replaced_snapshot_id.borrow().clone();
+    let target_display = state.display_target_path();
     for item in &rows {
-        let row = build_timeline_row(item, live_meta.as_ref(), replaced_id.as_deref());
+        let row = build_timeline_row(
+            is_system,
+            &target_display,
+            item,
+            live_meta.as_ref(),
+            replaced_id.as_deref(),
+        );
         state.list.append(&row);
     }
     *state.displayed_rows.borrow_mut() = rows.clone();
@@ -1480,6 +2025,8 @@ fn rebuild_timeline_list(state: &TimelineState) {
 }
 
 fn build_timeline_row(
+    is_system: bool,
+    target_display: &str,
     item: &TimelineRowItem,
     live_meta: Option<&LiveFileMeta>,
     replaced_snapshot_id: Option<&str>,
@@ -1499,12 +2046,23 @@ fn build_timeline_row(
             let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
             dot.add_css_class("bsm-live-dot");
             dot.set_valign(gtk::Align::Center);
-            let title = gtk::Label::new(Some(&tr("Current file on disk")));
+            let title_text = if is_system {
+                let path_ltr = format!("\u{2066}{target_display}\u{2069}");
+                trf("Live {0} on disk", &[&path_ltr])
+            } else {
+                tr("Current file on disk")
+            };
+            let title = gtk::Label::new(Some(&title_text));
             title.add_css_class("bsm-file-name");
             title.set_halign(gtk::Align::Start);
             title.set_hexpand(true);
             title.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            let pill = gtk::Label::new(Some(&tr("Live")));
+            let pill_text = if is_system {
+                tr("Running OS")
+            } else {
+                tr("Live")
+            };
+            let pill = gtk::Label::new(Some(&pill_text));
             pill.add_css_class("bsm-pill");
             pill.add_css_class("bsm-badge-live");
             pill.set_valign(gtk::Align::Center);
@@ -1532,6 +2090,12 @@ fn build_timeline_row(
             captured_in_snapshots,
         } => {
             let top = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+            if is_system {
+                let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+                dot.add_css_class("bsm-timeline-dot");
+                dot.set_valign(gtk::Align::Center);
+                top.append(&dot);
+            }
             let title = gtk::Label::new(Some(&version.snapshot.title));
             title.add_css_class("bsm-file-name");
             title.set_halign(gtk::Align::Start);
@@ -1539,41 +2103,52 @@ fn build_timeline_row(
             title.set_ellipsize(gtk::pango::EllipsizeMode::End);
             top.append(&title);
 
-            if version.snapshot.pinned {
-                let pin_icon = gtk::Image::from_icon_name("security-high-symbolic");
-                pin_icon.set_pixel_size(14);
-                pin_icon.add_css_class("dim-label");
-                pin_icon.set_tooltip_text(Some(&tr("Protected snapshot")));
-                top.append(&pin_icon);
-            }
+            if is_system {
+                let (badge_label, badge_class) = system_kind_badge(&version.snapshot.kind);
+                let pill = gtk::Label::new(Some(&badge_label));
+                pill.add_css_class("bsm-pill");
+                if let Some(css) = badge_class {
+                    pill.add_css_class(css);
+                }
+                pill.set_valign(gtk::Align::Center);
+                top.append(&pill);
+            } else {
+                if version.snapshot.pinned {
+                    let pin_icon = gtk::Image::from_icon_name("security-high-symbolic");
+                    pin_icon.set_pixel_size(14);
+                    pin_icon.add_css_class("dim-label");
+                    pin_icon.set_tooltip_text(Some(&tr("Protected snapshot")));
+                    top.append(&pin_icon);
+                }
 
-            if let (Some(entry), Some(live)) = (&version.entry, live_meta) {
-                let is_just_replaced =
-                    replaced_snapshot_id == Some(version.snapshot.id.as_str())
-                        && entry.size == live.size;
-                if (entry.size == live.size
-                    && entry.modified_unix_seconds == live.modified_unix_seconds)
-                    || is_just_replaced
-                {
-                    let same_pill = gtk::Label::new(Some(&tr("Same")));
-                    same_pill.add_css_class("bsm-pill");
-                    same_pill.add_css_class("bsm-badge-unchanged");
-                    same_pill.set_valign(gtk::Align::Center);
-                    top.append(&same_pill);
-                } else {
-                    let delta = (entry.size as i128 - live.size as i128)
-                        .clamp(i64::MIN as i128, i64::MAX as i128)
-                        as i64;
-                    let pill_text = if delta != 0 {
-                        format_signed_size_delta(delta)
+                if let (Some(entry), Some(live)) = (&version.entry, live_meta) {
+                    let is_just_replaced =
+                        replaced_snapshot_id == Some(version.snapshot.id.as_str())
+                            && entry.size == live.size;
+                    if (entry.size == live.size
+                        && entry.modified_unix_seconds == live.modified_unix_seconds)
+                        || is_just_replaced
+                    {
+                        let same_pill = gtk::Label::new(Some(&tr("Same")));
+                        same_pill.add_css_class("bsm-pill");
+                        same_pill.add_css_class("bsm-badge-unchanged");
+                        same_pill.set_valign(gtk::Align::Center);
+                        top.append(&same_pill);
                     } else {
-                        tr("Changed")
-                    };
-                    let delta_pill = gtk::Label::new(Some(&pill_text));
-                    delta_pill.add_css_class("bsm-pill");
-                    delta_pill.add_css_class("bsm-badge-changed");
-                    delta_pill.set_valign(gtk::Align::Center);
-                    top.append(&delta_pill);
+                        let delta = (entry.size as i128 - live.size as i128)
+                            .clamp(i64::MIN as i128, i64::MAX as i128)
+                            as i64;
+                        let pill_text = if delta != 0 {
+                            format_signed_size_delta(delta)
+                        } else {
+                            tr("Changed")
+                        };
+                        let delta_pill = gtk::Label::new(Some(&pill_text));
+                        delta_pill.add_css_class("bsm-pill");
+                        delta_pill.add_css_class("bsm-badge-changed");
+                        delta_pill.set_valign(gtk::Align::Center);
+                        top.append(&delta_pill);
+                    }
                 }
             }
             vbox.append(&top);
@@ -1585,7 +2160,25 @@ fn build_timeline_row(
                 .format("%Y-%m-%d %H:%M")
                 .to_string();
             let sub_text = if let Some(entry) = &version.entry {
-                if *captured_in_snapshots > 1 {
+                if is_system {
+                    let mut parts = vec![format_human_size(entry.size), created];
+                    if let Some(kernel) = version.snapshot.kernel_release.as_deref()
+                        && !kernel.trim().is_empty()
+                    {
+                        let kernel_ltr = format!("\u{2066}{}\u{2069}", kernel.trim());
+                        parts.push(trf("Kernel {0}", &[&kernel_ltr]));
+                    }
+                    if version.snapshot.pinned && version.snapshot.kind != "factory" {
+                        parts.push(tr("Protected"));
+                    }
+                    if *captured_in_snapshots > 1 {
+                        parts.push(trf(
+                            "Captured in {0} snapshots",
+                            &[&captured_in_snapshots.to_string()],
+                        ));
+                    }
+                    parts.join(" · ")
+                } else if *captured_in_snapshots > 1 {
                     trf(
                         "{0} · {1} · Captured in {2} snapshots",
                         &[
@@ -1613,6 +2206,18 @@ fn build_timeline_row(
     row
 }
 
+fn system_kind_badge(kind: &str) -> (String, Option<&'static str>) {
+    match kind {
+        "apt-pre" | "apt-post" => (tr("APT Hook"), Some("bsm-badge-changed")),
+        "factory" => (tr("Factory"), Some("bsm-badge-amber")),
+        "automatic" => (tr("Auto"), None),
+        "manual" => (tr("Manual"), None),
+        "pre-rollback" => (tr("Safety"), None),
+        "imported" => (tr("Imported"), None),
+        _ => (tr("Snapshot"), None),
+    }
+}
+
 fn inspect_row_item(state: &TimelineState, row_item: Option<TimelineRowItem>) {
     let generation = state.preview_generation.get().wrapping_add(1);
     state.preview_generation.set(generation);
@@ -1620,6 +2225,21 @@ fn inspect_row_item(state: &TimelineState, row_item: Option<TimelineRowItem>) {
     *state.last_diff.borrow_mut() = None;
     state.diff_removed_pill.set_visible(false);
     state.diff_added_pill.set_visible(false);
+
+    let set_system_actions = |sensitive: bool| {
+        if let Some(btn) = &state.copy_content_btn {
+            btn.set_sensitive(sensitive);
+        }
+        if let Some(btn) = &state.sys_browse_btn {
+            btn.set_sensitive(sensitive);
+        }
+        if let Some(btn) = &state.sys_rollback_btn {
+            btn.set_sensitive(sensitive);
+        }
+        if let Some(btn) = &state.sys_export_btn {
+            btn.set_sensitive(sensitive);
+        }
+    };
 
     let Some(row_item) = row_item else {
         state.preview_stack.set_visible_child_name("empty");
@@ -1632,6 +2252,7 @@ fn inspect_row_item(state: &TimelineState, row_item: Option<TimelineRowItem>) {
         state.save_as_btn.set_sensitive(false);
         state.replace_current_btn.set_sensitive(false);
         state.restore_copy_btn.set_sensitive(false);
+        set_system_actions(false);
         if let Some(diff_btn) = &state.diff_mode_btn {
             diff_btn.set_sensitive(false);
         }
@@ -1640,19 +2261,30 @@ fn inspect_row_item(state: &TimelineState, row_item: Option<TimelineRowItem>) {
 
     match row_item {
         TimelineRowItem::LiveDisk(live) => {
-            state.detail_title.set_text(&tr("Current file on disk"));
+            let live_title = if state.scope.is_system() {
+                let path_ltr = format!("\u{2066}{}\u{2069}", state.display_target_path());
+                trf("Live {0} on disk", &[&path_ltr])
+            } else {
+                tr("Current file on disk")
+            };
+            state.detail_title.set_text(&live_title);
             state.detail_size.set_text(&format_size_with_exact(live.size));
             state.detail_modified.set_visible(true);
             state.detail_modified.set_text(&trf(
                 "Modified {0}",
                 &[&format_timestamp(live.modified_unix_seconds)],
             ));
-            state.detail_snapshot_time.set_text(&tr("Live"));
+            state.detail_snapshot_time.set_text(&if state.scope.is_system() {
+                tr("Running OS")
+            } else {
+                tr("Live")
+            });
             state.open_temp_btn.set_sensitive(false);
             state.browse_folder_btn.set_sensitive(false);
             state.save_as_btn.set_sensitive(false);
             state.replace_current_btn.set_sensitive(false);
             state.restore_copy_btn.set_sensitive(false);
+            set_system_actions(false);
             if let (Some(prev_btn), Some(diff_btn)) = (&state.preview_mode_btn, &state.diff_mode_btn)
             {
                 diff_btn.set_sensitive(false);
@@ -1708,15 +2340,26 @@ fn load_live_disk_preview(state: &TimelineState, generation: u64, live: &LiveFil
     state.preview_stack.set_visible_child_name("loading");
     let st = state.clone();
     glib::spawn_future_local(async move {
-        let loaded = gio::spawn_blocking(move || -> anyhow::Result<PreviewContent> {
+        let loaded = gio::spawn_blocking(move || -> anyhow::Result<LoadedRightPane> {
             use std::os::unix::fs::OpenOptionsExt;
-            let mut file = std::fs::OpenOptions::new()
+            let open_res = std::fs::OpenOptions::new()
                 .read(true)
                 .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW | libc::O_NONBLOCK)
-                .open(&path)?;
+                .open(&path);
+            let mut file = match open_res {
+                Ok(file) => file,
+                Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
+                    return Ok(LoadedRightPane::LivePermissionDenied);
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                    return Ok(LoadedRightPane::MissingLiveOnDisk);
+                }
+                Err(error) => return Err(error.into()),
+            };
             let meta = file.metadata()?;
             anyhow::ensure!(meta.is_file(), "Not a regular file");
-            load_preview_from_reader(&name_owned, size, &mut file)
+            let preview = load_preview_from_reader(&name_owned, size, &mut file)?;
+            Ok(LoadedRightPane::Preview(preview))
         })
         .await
         .map_err(|_| anyhow::anyhow!("Preview worker stopped unexpectedly"))
@@ -1725,12 +2368,7 @@ fn load_live_disk_preview(state: &TimelineState, generation: u64, live: &LiveFil
         if st.preview_generation.get() != generation {
             return;
         }
-        apply_right_pane_result(
-            &st,
-            loaded.map(LoadedRightPane::Preview),
-            icon_name,
-            &badge_hint,
-        );
+        apply_right_pane_result(&st, loaded, icon_name, &badge_hint);
     });
 }
 
@@ -1760,6 +2398,18 @@ fn inspect_snapshot_version(
     let can_act = !state.restoring.get();
     state.save_as_btn.set_sensitive(can_act);
     state.restore_copy_btn.set_sensitive(can_act);
+    if let Some(btn) = &state.sys_browse_btn {
+        btn.set_sensitive(can_act);
+    }
+    if let Some(btn) = &state.sys_rollback_btn {
+        btn.set_sensitive(can_act);
+    }
+    if let Some(btn) = &state.sys_export_btn {
+        btn.set_sensitive(can_act);
+    }
+    if let Some(btn) = &state.copy_content_btn {
+        btn.set_sensitive(can_act);
+    }
 
     let Some(entry) = version.entry else {
         state.detail_size.set_text(&tr("Folder"));
@@ -1767,6 +2417,9 @@ fn inspect_snapshot_version(
         state.detail_modified.set_visible(false);
         state.open_temp_btn.set_sensitive(false);
         state.replace_current_btn.set_sensitive(false);
+        if let Some(btn) = &state.copy_content_btn {
+            btn.set_sensitive(false);
+        }
         state
             .unsupported_icon
             .set_icon_name(Some("folder-symbolic"));
@@ -1782,10 +2435,10 @@ fn inspect_snapshot_version(
         .borrow()
         .as_ref()
         .is_some_and(|m| !m.is_symlink);
-    state.open_temp_btn.set_sensitive(true);
+    state.open_temp_btn.set_sensitive(!state.scope.is_system());
     state
         .replace_current_btn
-        .set_sensitive(can_act && live_exists_regular);
+        .set_sensitive(!state.scope.is_system() && can_act && live_exists_regular);
     if let Some(diff_btn) = &state.diff_mode_btn {
         diff_btn.set_sensitive(true);
     }
@@ -1804,7 +2457,30 @@ fn inspect_snapshot_version(
 
     // Smoke-test synthetic ID populates deterministic sample preview / diff without D-Bus.
     if version.snapshot.id.starts_with(SMOKE_SNAPSHOT_PREFIX) {
-        if view_mode == TimelineViewMode::DiffVsCurrent {
+        if state.scope.is_system() {
+            let sample_old = "# AnduinOS Btrfs Root Layout\nUUID=8c2f-94a1  /         btrfs  subvol=@root,compress=zstd:1,discard=async  0 0\nUUID=8c2f-94a1  /home     btrfs  subvol=@home,compress=zstd:1,discard=async  0 0\nUUID=8c2f-94a1  /var/log  btrfs  subvol=@log,compress=zstd:1                 0 0\nUUID=41B0-9E2C  /boot/efi vfat   umask=0077                                  0 1\ntmpfs           /tmp      tmpfs  defaults,nosuid,nodev                       0 0\n";
+            let sample_new = "# AnduinOS Btrfs Root Layout\nUUID=8c2f-94a1  /         btrfs  subvol=@root,compress=zstd:1,discard=async  0 0\nUUID=8c2f-94a1  /home     btrfs  subvol=@home,compress=zstd:1,discard=async  0 0\nUUID=8c2f-94a1  /var/log  btrfs  subvol=@log,compress=zstd:1                 0 0\nUUID=41B0-9E2C  /boot/efi vfat   umask=0077,noatime                          0 1\nUUID=9f11-c80a  /mnt/data btrfs  defaults,nofail,compress=zstd:3             0 0\ntmpfs           /tmp      tmpfs  defaults,nosuid,nodev                       0 0\n";
+            if view_mode == TimelineViewMode::DiffVsCurrent {
+                apply_right_pane_result(
+                    state,
+                    Ok(LoadedRightPane::TextDiff(compute_text_diff(
+                        sample_old, sample_new,
+                    ))),
+                    icon_name,
+                    &badge_hint,
+                );
+            } else {
+                apply_right_pane_result(
+                    state,
+                    Ok(LoadedRightPane::Preview(PreviewContent::Text {
+                        text: sample_old.to_string(),
+                        truncated: false,
+                    })),
+                    icon_name,
+                    &badge_hint,
+                );
+            }
+        } else if view_mode == TimelineViewMode::DiffVsCurrent {
             let sample_old = "# Recovery Transport Design\nAll historical file reads cross D-Bus as read-only file descriptors.\nThe helper resolves every path with openat2(RESOLVE_BENEATH).\nRecovery writes one file at a time via a modal save dialog.\nPreviews are not supported inside the snapshot browser.\n";
             let sample_new = "# Recovery Transport Design\nAll historical file reads cross D-Bus as read-only file descriptors.\nThe helper resolves every path with openat2(RESOLVE_BENEATH).\nBatch recovery streams selected files with inline cancellation.\nImage and UTF-8 text previews decode directly from the read-only FD.\nCompleted restores highlight output items in Nautilus via ShowItems.\n";
             apply_right_pane_result(
@@ -1828,6 +2504,7 @@ fn inspect_snapshot_version(
     state.preview_stack.set_visible_child_name("loading");
 
     let snapshot_id = version.snapshot.id.clone();
+    let browser_scope = state.scope.as_browser_scope();
     let rel = state.target.relative_path.clone();
     let name = entry.name.clone();
     let size = entry.size;
@@ -1838,7 +2515,7 @@ fn inspect_snapshot_version(
     glib::spawn_future_local(async move {
         let loaded = gio::spawn_blocking(move || -> anyhow::Result<LoadedRightPane> {
             let client = SnapshotsManagerHelperClient::new()?;
-            let mut file = client.export_personal_file(snapshot_id, rel)?;
+            let mut file = export_file(&client, &browser_scope, snapshot_id, rel)?;
             match view_mode {
                 TimelineViewMode::Preview => {
                     let preview = load_preview_from_reader(&name, size, &mut file)?;
@@ -1874,11 +2551,25 @@ fn inspect_snapshot_version(
                                 limit_lines: crate::ui::history::diff::MAX_DIFF_LINES,
                             }));
                         };
-                        let Some(live_bytes) = read_local_file_for_diff(&live_path)? else {
-                            return Ok(LoadedRightPane::TextDiff(DiffOutcome::TooLarge {
-                                limit_bytes: crate::ui::history::diff::MAX_DIFF_BYTES,
-                                limit_lines: crate::ui::history::diff::MAX_DIFF_LINES,
-                            }));
+                        let live_bytes = match read_local_file_for_diff(&live_path) {
+                            Ok(Some(bytes)) => bytes,
+                            Ok(None) => {
+                                return Ok(LoadedRightPane::TextDiff(DiffOutcome::TooLarge {
+                                    limit_bytes: crate::ui::history::diff::MAX_DIFF_BYTES,
+                                    limit_lines: crate::ui::history::diff::MAX_DIFF_LINES,
+                                }));
+                            }
+                            Err(error) => {
+                                if let Some(io_err) = error.downcast_ref::<std::io::Error>() {
+                                    if io_err.kind() == std::io::ErrorKind::PermissionDenied {
+                                        return Ok(LoadedRightPane::LivePermissionDenied);
+                                    }
+                                    if io_err.kind() == std::io::ErrorKind::NotFound {
+                                        return Ok(LoadedRightPane::MissingLiveOnDisk);
+                                    }
+                                }
+                                return Err(error);
+                            }
                         };
                         Ok(LoadedRightPane::TextDiff(compute_bytes_diff(
                             &snap_bytes,
@@ -1926,9 +2617,11 @@ fn apply_right_pane_result(
                 }
                 Err(_) => {
                     state.unsupported_icon.set_icon_name(Some(icon_name));
-                    state.unsupported_label.set_text(&tr(
-                        "This image could not be previewed. Use Open Temporary Copy to view it.",
-                    ));
+                    state.unsupported_label.set_text(&if state.scope.is_system() {
+                        tr("This image could not be previewed. Use Export Copy to Home to inspect it.")
+                    } else {
+                        tr("This image could not be previewed. Use Open Temporary Copy to view it.")
+                    });
                     state.preview_stack.set_visible_child_name("unsupported");
                 }
             }
@@ -1941,17 +2634,27 @@ fn apply_right_pane_result(
         Ok(LoadedRightPane::Preview(PreviewContent::TooLarge { limit_bytes }))
         | Ok(LoadedRightPane::ImageTooLarge { limit_bytes }) => {
             state.unsupported_icon.set_icon_name(Some(icon_name));
-            state.unsupported_label.set_text(&trf(
-                "This image is larger than {0}. Use Open Temporary Copy to view it.",
-                &[&format_human_size(limit_bytes)],
-            ));
+            let msg = if state.scope.is_system() {
+                trf(
+                    "This image is larger than {0}. Use Export Copy to Home to inspect it.",
+                    &[&format_human_size(limit_bytes)],
+                )
+            } else {
+                trf(
+                    "This image is larger than {0}. Use Open Temporary Copy to view it.",
+                    &[&format_human_size(limit_bytes)],
+                )
+            };
+            state.unsupported_label.set_text(&msg);
             state.preview_stack.set_visible_child_name("unsupported");
         }
         Ok(LoadedRightPane::Preview(PreviewContent::Unsupported)) => {
             state.unsupported_icon.set_icon_name(Some(icon_name));
-            state.unsupported_label.set_text(&tr(
-                "Inline preview is unavailable for this file type. Use Open Temporary Copy to open it safely.",
-            ));
+            state.unsupported_label.set_text(&if state.scope.is_system() {
+                tr("Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely.")
+            } else {
+                tr("Inline preview is unavailable for this file type. Use Open Temporary Copy to open it safely.")
+            });
             state.preview_stack.set_visible_child_name("unsupported");
         }
         Ok(LoadedRightPane::ImageCompare {
@@ -1991,9 +2694,11 @@ fn apply_right_pane_result(
                 state
                     .unsupported_icon
                     .set_icon_name(Some("object-select-symbolic"));
-                state.unsupported_label.set_text(&tr(
-                    "No differences — this snapshot version is identical to your current file on disk.",
-                ));
+                state.unsupported_label.set_text(&if state.scope.is_system() {
+                    tr("No differences — this snapshot version is identical to the running system.")
+                } else {
+                    tr("No differences — this snapshot version is identical to your current file on disk.")
+                });
                 state.preview_stack.set_visible_child_name("unsupported");
             } else {
                 let is_dark = adw::StyleManager::default().is_dark();
@@ -2018,9 +2723,11 @@ fn apply_right_pane_result(
         }
         Ok(LoadedRightPane::TextDiff(DiffOutcome::Binary)) => {
             state.unsupported_icon.set_icon_name(Some(icon_name));
-            state.unsupported_label.set_text(&tr(
-                "Line-by-line diff is unavailable for binary files. Use Open Temporary Copy to compare them externally.",
-            ));
+            state.unsupported_label.set_text(&if state.scope.is_system() {
+                tr("Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally.")
+            } else {
+                tr("Line-by-line diff is unavailable for binary files. Use Open Temporary Copy to compare them externally.")
+            });
             state.preview_stack.set_visible_child_name("unsupported");
         }
         Ok(LoadedRightPane::TextDiff(DiffOutcome::TooLarge {
@@ -2041,8 +2748,19 @@ fn apply_right_pane_result(
             state
                 .unsupported_icon
                 .set_icon_name(Some("user-trash-symbolic"));
+            state.unsupported_label.set_text(&if state.scope.is_system() {
+                tr("This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy.")
+            } else {
+                tr("This file is no longer on disk. Use Restore as Copy to bring it back under its original name.")
+            });
+            state.preview_stack.set_visible_child_name("unsupported");
+        }
+        Ok(LoadedRightPane::LivePermissionDenied) => {
+            state
+                .unsupported_icon
+                .set_icon_name(Some("changes-prevent-symbolic"));
             state.unsupported_label.set_text(&tr(
-                "This file is no longer on disk. Use Restore as Copy to bring it back under its original name.",
+                "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy.",
             ));
             state.preview_stack.set_visible_child_name("unsupported");
         }
@@ -2054,6 +2772,65 @@ fn apply_right_pane_result(
             state.preview_stack.set_visible_child_name("unsupported");
         }
     }
+}
+
+fn copy_selected_snapshot_content(state: &TimelineState) {
+    let Some(version) = state.selected_snapshot_version() else {
+        return;
+    };
+    let Some(copy_btn) = state.copy_content_btn.clone() else {
+        return;
+    };
+    let snapshot_id = version.snapshot.id;
+    let rel = state.target.relative_path.clone();
+    let browser_scope = state.scope.as_browser_scope();
+    let st = state.clone();
+    copy_btn.set_sensitive(false);
+
+    glib::spawn_future_local(async move {
+        let loaded = gio::spawn_blocking(move || -> anyhow::Result<String> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let mut file = export_file(&client, &browser_scope, snapshot_id, rel)?;
+            let mut buf = Vec::with_capacity(8192);
+            file.by_ref()
+                .take((MAX_CLIPBOARD_COPY_BYTES + 1) as u64)
+                .read_to_end(&mut buf)?;
+            anyhow::ensure!(
+                buf.len() <= MAX_CLIPBOARD_COPY_BYTES,
+                "Snapshot file exceeds the clipboard copy size limit (512 KiB). Use Export Copy to Home instead."
+            );
+            anyhow::ensure!(
+                !looks_binary(&buf),
+                "Binary snapshot files cannot be copied as text. Use Export Copy to Home instead."
+            );
+            String::from_utf8(buf).map_err(|_| {
+                anyhow::anyhow!(
+                    "Snapshot file is not valid UTF-8 text. Use Export Copy to Home instead."
+                )
+            })
+        })
+        .await
+        .map_err(|_| anyhow::anyhow!("Snapshot copy stopped unexpectedly"))
+        .and_then(|res| res);
+
+        copy_btn.set_sensitive(st.selected_snapshot_version().is_some());
+        match loaded {
+            Ok(text) => {
+                if let Some(display) = gdk::Display::default() {
+                    display.clipboard().set_text(&text);
+                    st.done_label
+                        .set_text(&tr("Snapshot content copied to clipboard."));
+                    st.done_open_btn.set_visible(false);
+                    st.footer_stack.set_visible_child_name("done");
+                }
+            }
+            Err(error) => {
+                st.error_label.set_text(&error.to_string());
+                st.error_open_btn.set_visible(false);
+                st.footer_stack.set_visible_child_name("error");
+            }
+        }
+    });
 }
 
 fn open_selected_in_browser(state: &TimelineState) {
@@ -2070,16 +2847,32 @@ fn open_selected_in_browser(state: &TimelineState) {
         }
         HistoryTargetKind::Directory => (state.target.relative_path.clone(), None),
     };
-    let snaps = state.all_ready_snapshots.borrow().clone();
-    browser::show_browser_with_snapshots(
-        &window,
-        BrowserScope::Home,
-        &version.snapshot.id,
-        &version.snapshot.title,
-        &initial_path,
-        highlighted,
-        snaps,
-    );
+    match &state.scope {
+        TimelineScope::Home => {
+            let snaps = state.all_ready_home_snapshots.borrow().clone();
+            browser::show_browser_with_snapshots(
+                &window,
+                BrowserScope::Home,
+                &version.snapshot.id,
+                &version.snapshot.title,
+                &initial_path,
+                highlighted,
+                snaps,
+            );
+        }
+        TimelineScope::System(lease) => {
+            let deployments = state.all_ready_deployments.borrow().clone();
+            browser::show_system_browser_with_lease(
+                &window,
+                Arc::clone(lease),
+                &version.snapshot.id,
+                &version.snapshot.title,
+                &initial_path,
+                highlighted,
+                deployments,
+            );
+        }
+    }
 }
 
 fn open_selected_temp_copy(state: &TimelineState) {
@@ -2092,6 +2885,7 @@ fn open_selected_temp_copy(state: &TimelineState) {
     let snapshot_id = version.snapshot.id;
     let rel = state.target.relative_path.clone();
     let name = entry.name;
+    let browser_scope = state.scope.as_browser_scope();
     let guard = Arc::clone(&state.temp_preview);
     let st = state.clone();
 
@@ -2099,14 +2893,14 @@ fn open_selected_temp_copy(state: &TimelineState) {
     glib::spawn_future_local(async move {
         let result = gio::spawn_blocking(move || -> anyhow::Result<PathBuf> {
             let client = SnapshotsManagerHelperClient::new()?;
-            let mut file = client.export_personal_file(snapshot_id, rel)?;
+            let mut file = export_file(&client, &browser_scope, snapshot_id, rel)?;
             guard.write_readonly_copy(&name, &mut file)
         })
         .await
         .map_err(|_| anyhow::anyhow!("Temporary copy export stopped unexpectedly"))
         .and_then(|res| res);
 
-        st.open_temp_btn.set_sensitive(true);
+        st.open_temp_btn.set_sensitive(!st.scope.is_system());
         let Some(window) = st.window() else {
             return;
         };
@@ -2146,22 +2940,40 @@ fn run_timeline_restore(
     state.restoring.set(true);
     state.last_restored_paths.borrow_mut().clear();
 
+    let is_system = state.scope.is_system();
     state.stop_btn.set_visible(true);
-    state.save_as_btn.set_visible(false);
-    state.replace_current_btn.set_visible(false);
-    state.restore_copy_btn.set_visible(false);
+    if is_system {
+        if let Some(btn) = &state.sys_browse_btn {
+            btn.set_visible(false);
+        }
+        if let Some(btn) = &state.sys_rollback_btn {
+            btn.set_visible(false);
+        }
+        if let Some(btn) = &state.sys_export_btn {
+            btn.set_visible(false);
+        }
+    } else {
+        state.save_as_btn.set_visible(false);
+        state.replace_current_btn.set_visible(false);
+        state.restore_copy_btn.set_visible(false);
+    }
     state.progress_bar.set_fraction(0.2);
-    state.progress_label.set_text(&tr("Recovering files…"));
+    state.progress_label.set_text(&if is_system {
+        tr("Exporting system snapshot copy…")
+    } else {
+        tr("Recovering files…")
+    });
     state.footer_stack.set_visible_child_name("progress");
 
     let (tx, rx) = mpsc::channel::<TimelineRestoreEvent>();
     let snapshot_id_for_done = snapshot_id.clone();
+    let browser_scope = state.scope.as_browser_scope();
     std::thread::Builder::new()
         .name("btrfs-snapshots-timeline-restore".into())
         .spawn(move || {
             let tx_progress = tx.clone();
             let outcome = execute_batch_restore(
-                BrowserScope::Home,
+                browser_scope,
                 &snapshot_id,
                 &[item],
                 &target,
@@ -2179,6 +2991,38 @@ fn run_timeline_restore(
         if st.window().is_none() {
             return glib::ControlFlow::Break;
         }
+        let restore_footer_buttons = |st: &TimelineState| {
+            st.stop_btn.set_visible(false);
+            if st.scope.is_system() {
+                let has_snap = st.selected_snapshot_version().is_some();
+                if let Some(btn) = &st.sys_browse_btn {
+                    btn.set_visible(true);
+                    btn.set_sensitive(has_snap);
+                }
+                if let Some(btn) = &st.sys_rollback_btn {
+                    btn.set_visible(true);
+                    btn.set_sensitive(has_snap);
+                }
+                if let Some(btn) = &st.sys_export_btn {
+                    btn.set_visible(true);
+                    btn.set_sensitive(has_snap);
+                }
+            } else {
+                let has_snap = st.selected_snapshot_version().is_some();
+                let live_ok = st
+                    .live_meta
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|m| !m.is_symlink);
+                st.save_as_btn.set_visible(true);
+                st.replace_current_btn
+                    .set_visible(st.target.kind == HistoryTargetKind::File);
+                st.restore_copy_btn.set_visible(true);
+                st.save_as_btn.set_sensitive(has_snap);
+                st.replace_current_btn.set_sensitive(has_snap && live_ok);
+                st.restore_copy_btn.set_sensitive(has_snap);
+            }
+        };
         loop {
             match rx.try_recv() {
                 Ok(TimelineRestoreEvent::Progress(progress)) => {
@@ -2194,11 +3038,7 @@ fn run_timeline_restore(
                     *st.active_cancel.borrow_mut() = None;
                     *st.last_restored_paths.borrow_mut() = outcome.restored_paths.clone();
                     let saved = outcome.restored_paths.len();
-                    st.stop_btn.set_visible(false);
-                    st.save_as_btn.set_visible(true);
-                    st.replace_current_btn
-                        .set_visible(st.target.kind == HistoryTargetKind::File);
-                    st.restore_copy_btn.set_visible(true);
+                    restore_footer_buttons(&st);
 
                     if outcome.cancelled {
                         st.error_label.set_text(&tr("Recovery cancelled."));
@@ -2210,7 +3050,7 @@ fn run_timeline_restore(
                         st.error_open_btn.set_visible(false);
                         st.footer_stack.set_visible_child_name("error");
                     } else {
-                        if refresh_live_after && saved > 0 {
+                        if refresh_live_after && saved > 0 && !st.scope.is_system() {
                             if st.target.kind == HistoryTargetKind::File {
                                 *st.live_meta.borrow_mut() =
                                     st.live_disk_path().as_deref().and_then(read_live_file_meta);
@@ -2219,6 +3059,9 @@ fn run_timeline_restore(
                             }
                             rebuild_timeline_list(&st);
                             st.done_label.set_text(&tr("Current file replaced safely."));
+                        } else if st.scope.is_system() {
+                            st.done_label
+                                .set_text(&tr("Exported read-only snapshot copy safely."));
                         } else {
                             st.done_label.set_text(&trf(
                                 "Restored {0} item(s) safely.",
@@ -2228,26 +3071,13 @@ fn run_timeline_restore(
                         st.done_open_btn.set_visible(saved > 0);
                         st.footer_stack.set_visible_child_name("done");
                     }
-                    let has_snap = st.selected_snapshot_version().is_some();
-                    let live_ok = st
-                        .live_meta
-                        .borrow()
-                        .as_ref()
-                        .is_some_and(|m| !m.is_symlink);
-                    st.save_as_btn.set_sensitive(has_snap);
-                    st.replace_current_btn.set_sensitive(has_snap && live_ok);
-                    st.restore_copy_btn.set_sensitive(has_snap);
                     return glib::ControlFlow::Break;
                 }
                 Err(mpsc::TryRecvError::Empty) => return glib::ControlFlow::Continue,
                 Err(mpsc::TryRecvError::Disconnected) => {
                     st.restoring.set(false);
                     *st.active_cancel.borrow_mut() = None;
-                    st.stop_btn.set_visible(false);
-                    st.save_as_btn.set_visible(true);
-                    st.replace_current_btn
-                        .set_visible(st.target.kind == HistoryTargetKind::File);
-                    st.restore_copy_btn.set_visible(true);
+                    restore_footer_buttons(&st);
                     st.error_label
                         .set_text(&tr("The file recovery stopped unexpectedly."));
                     st.error_open_btn.set_visible(false);
@@ -2257,4 +3087,18 @@ fn run_timeline_restore(
             }
         }
     });
+}
+
+fn icon_label_button(icon_name: &str, text: &str) -> gtk::Button {
+    let button = gtk::Button::new();
+    let content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    content.set_halign(gtk::Align::Center);
+    content.set_valign(gtk::Align::Center);
+    let icon = gtk::Image::from_icon_name(icon_name);
+    icon.set_pixel_size(14);
+    let label = gtk::Label::new(Some(text));
+    content.append(&icon);
+    content.append(&label);
+    button.set_child(Some(&content));
+    button
 }
