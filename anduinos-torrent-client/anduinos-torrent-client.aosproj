@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-torrent-client</PackageName>
-    <PackageVersion>2.1.2-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Torrent Client — a clean, single-process BitTorrent client built with GTK4, Libadwaita, and libtorrent-rasterbar.</PackageDescription>
     <Section>net</Section>
@@ -44,7 +44,7 @@
     <AppStreamApplication Include="data/com.anduinos.TorrentClient.desktop" Icon="data/com.anduinos.TorrentClient.svg" />
     <AppStreamScreenshot Include="screenshots/overview.png" Default="true" Caption="Manage BitTorrent transfers from a clean, uncluttered dashboard" Environment="GNOME:dark" />
     <AppStreamScreenshot Include="screenshots/inspector.png" Caption="Inspect piece maps, files, trackers, and peers in a slide-out sheet" Environment="GNOME:dark" />
-    <AppStreamScreenshot Include="screenshots/seeding.png" Caption="Dynamic category ambient tinting with live upload and download telemetry" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/seeding.png" Caption="Dynamic category ambient tinting with live upload and download statistics" Environment="GNOME:dark" />
   </ItemGroup>
 
   <ItemGroup>

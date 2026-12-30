@@ -261,7 +261,7 @@ impl StressTestView {
             .build();
         let growth_row = adw::ActionRow::builder()
             .title(&i18n("Growth speed"))
-            .subtitle(&format!("{}: {:.1} GB/s", i18n("Growth speed"), 2.0))
+            .subtitle(&format!("{}: {:.1} GiB/s", i18n("Growth speed"), 2.0))
             .build();
         growth_row.add_suffix(&growth_scale);
         expander.add_row(&growth_row);
@@ -411,7 +411,7 @@ impl StressTestView {
                 if let Some(v) = weak.upgrade() {
                     if let Some(row) = v.imp().growth_row.borrow().as_ref() {
                         let gb_s = s.value();
-                        row.set_subtitle(&format!("{}: {:.1} GB/s", i18n("Growth speed"), gb_s));
+                        row.set_subtitle(&format!("{}: {:.1} GiB/s", i18n("Growth speed"), gb_s));
                     }
                 }
             });
