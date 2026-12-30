@@ -2,30 +2,125 @@
 set -e
 
 # Provide an automatic GRUB escape entry whenever Kiosk Mode is enabled so
-# administrators can always boot into the normal password-protected desktop.
-root_uuid=$(/usr/sbin/grub-probe --target=fs_uuid / 2>/dev/null || true)
-[ -n "$root_uuid" ] || exit 0
+# administrators can boot once into the normal password-protected desktop
+# without modifying kiosk-grubenv (subsequent reboots return to Kiosk Mode).
 
-vmlinuz="$(ls -1 /boot/vmlinuz-* 2>/dev/null | sort -V | tail -n 1 || true)"
+GRUB_PROBE="${GRUB_PROBE:-/usr/sbin/grub-probe}"
+BOOT_DIR="${BOOT_DIR:-/boot}"
+GRUB_DEFAULT_FILE="${GRUB_DEFAULT_FILE:-/etc/default/grub}"
+GRUB_DEFAULT_D="${GRUB_DEFAULT_D:-/etc/default/grub.d}"
+ANDUINOS_LUKS_KEY_PATH="${ANDUINOS_LUKS_KEY_PATH:-/etc/anduinos-luks/machine.key}"
+
+root_uuid="$("$GRUB_PROBE" --target=fs_uuid / 2>/dev/null || true)"
+[ -n "$root_uuid" ] || exit 0
+root_fstype="$("$GRUB_PROBE" --target=fs / 2>/dev/null || true)"
+
+boot_uuid="$("$GRUB_PROBE" --target=fs_uuid "$BOOT_DIR" 2>/dev/null || true)"
+[ -n "$boot_uuid" ] || boot_uuid="$root_uuid"
+boot_fstype="$("$GRUB_PROBE" --target=fs "$BOOT_DIR" 2>/dev/null || true)"
+
+vmlinuz="$(ls -1 "$BOOT_DIR"/vmlinuz-* 2>/dev/null | sort -V | tail -n 1 || true)"
 [ -n "$vmlinuz" ] || exit 0
-kver="${vmlinuz#/boot/vmlinuz-}"
-initrd="/boot/initrd.img-${kver}"
+kver="${vmlinuz#"$BOOT_DIR"/vmlinuz-}"
+initrd="$BOOT_DIR/initrd.img-${kver}"
 [ -f "$initrd" ] || exit 0
 
-subvol_prefix=""
+# Load /etc/default/grub and /etc/default/grub.d/*.cfg so LUKS2 parameters
+# (rd.luks.uuid=...) and cryptodisk handoff flags are preserved identically
+# to 10_linux, while excluding Kiosk runtime args.
+if [ -r "$GRUB_DEFAULT_FILE" ]; then
+    # shellcheck disable=SC1090
+    . "$GRUB_DEFAULT_FILE"
+fi
+if [ -d "$GRUB_DEFAULT_D" ]; then
+    for cfg in "$GRUB_DEFAULT_D"/*.cfg; do
+        [ -r "$cfg" ] || continue
+        case "$(basename "$cfg")" in
+            95-anduinos-kiosk.cfg) continue ;;
+        esac
+        # shellcheck disable=SC1090
+        . "$cfg"
+    done
+fi
+
+# Resolve GRUB search UUID and kernel/initrd paths (supports separate /boot
+# partition as well as Btrfs /@root subvolume layout).
 rootflags=""
-fstype=$(/usr/sbin/grub-probe --target=fs / 2>/dev/null || true)
-if [ "$fstype" = "btrfs" ]; then
-    subvol_prefix="/@root"
+if [ "$root_fstype" = "btrfs" ]; then
     rootflags="rootflags=subvol=@root"
 fi
 
+if [ "$boot_uuid" != "$root_uuid" ]; then
+    search_uuid="$boot_uuid"
+    if [ "$boot_fstype" = "btrfs" ]; then
+        linux_path="/vmlinuz-${kver}"
+        initrd_path="/initrd.img-${kver}"
+    else
+        linux_path="/vmlinuz-${kver}"
+        initrd_path="/initrd.img-${kver}"
+    fi
+else
+    search_uuid="$root_uuid"
+    if [ "$root_fstype" = "btrfs" ]; then
+        linux_path="/@root/boot/vmlinuz-${kver}"
+        initrd_path="/@root/boot/initrd.img-${kver}"
+    else
+        linux_path="/boot/vmlinuz-${kver}"
+        initrd_path="/boot/initrd.img-${kver}"
+    fi
+fi
+
+# Assemble kernel cmdline from GRUB_CMDLINE_LINUX + GRUB_CMDLINE_LINUX_DEFAULT,
+# stripping any Kiosk parameters so this entry always boots the normal desktop.
+extra_args=""
+raw_args="${GRUB_CMDLINE_LINUX:-} ${GRUB_CMDLINE_LINUX_DEFAULT:-}"
+for tok in $raw_args; do
+    case "$tok" in
+        *anduinos_kiosk_args*|anduinos.kiosk|anduinos.kiosk=*|anduinos.kiosk.*)
+            continue
+            ;;
+        root=*|rootflags=*)
+            continue
+            ;;
+    esac
+    if [ -n "$extra_args" ]; then
+        extra_args="${extra_args} ${tok}"
+    else
+        extra_args="${tok}"
+    fi
+done
+if [ -z "$extra_args" ]; then
+    extra_args="quiet splash"
+fi
+
+# Preserve AnduinOS 2 Pro LUKS2 encrypted-root RAM key handoff (mirrors
+# anduinos-grub/patch-linux-generator.py) when active on encrypted roots.
+initrd_line="$initrd_path"
+if [ "${GRUB_ANDUINOS_CRYPT_HANDOFF:-}" = "y" ] \
+    && [ "${GRUB_ENABLE_CRYPTODISK:-}" = "y" ] \
+    && [ ! -L "$ANDUINOS_LUKS_KEY_PATH" ] \
+    && [ -f "$ANDUINOS_LUKS_KEY_PATH" ] \
+    && [ "$(wc -c < "$ANDUINOS_LUKS_KEY_PATH")" -eq 64 ]; then
+    if [ "$root_fstype" = "btrfs" ]; then
+        handoff_key="/@root/etc/anduinos-luks/machine.key"
+    else
+        handoff_key="/etc/anduinos-luks/machine.key"
+    fi
+    initrd_line="${initrd_line} newc:/anduinos-unlock.key:${handoff_key}"
+fi
+
+linux_line="${linux_path} root=UUID=${root_uuid} ro"
+if [ -n "$rootflags" ]; then
+    linux_line="${linux_line} ${rootflags}"
+fi
+linux_line="${linux_line} ${extra_args}"
+
 cat <<EOF
 if [ "\${anduinos_kiosk}" = "1" ]; then
-  menuentry 'AnduinOS 2 Pro (Exit Kiosk / Normal Desktop)' --class anduinos --class gnu-linux --id anduinos-kiosk-escape {
-    search --no-floppy --fs-uuid --set=root $root_uuid
-    linux ${subvol_prefix}/boot/vmlinuz-${kver} root=UUID=${root_uuid} ro ${rootflags} quiet splash
-    initrd ${subvol_prefix}/boot/initrd.img-${kver}
+  menuentry 'AnduinOS 2 Pro (Normal Desktop — Bypass Kiosk Once)' --class anduinos --class gnu-linux --id anduinos-kiosk-escape {
+    search --no-floppy --fs-uuid --set=root $search_uuid
+    linux ${linux_line}
+    initrd ${initrd_line}
   }
 fi
 EOF
