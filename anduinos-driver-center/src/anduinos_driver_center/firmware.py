@@ -213,9 +213,11 @@ class FirmwareManager:
         self._state_changed(self.snapshot)
 
     def _connected(self, client, result) -> None:
+        from . import __version__
+
         try:
             client.connect_finish(result)
-            client.set_user_agent_for_package("anduinos-driver-center", "2.0.0")
+            client.set_user_agent_for_package("anduinos-driver-center", __version__)
             bindings = _fwupd_bindings()
             client.set_feature_flags(bindings.FeatureFlags(CLIENT_FEATURE_FLAGS))
         except GLib.Error as error:

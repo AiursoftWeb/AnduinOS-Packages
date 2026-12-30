@@ -95,7 +95,7 @@ impl SwapcontrolApplication {
             .application_name("Swap Control")
             .application_icon(config::APP_ID)
             .developer_name("AnduinOS Team")
-            .version(config::VERSION)
+            .version(config::app_version())
             .website("https://github.com/AiursoftWeb/AnduinOS-Packages")
             .issue_url("https://github.com/AiursoftWeb/AnduinOS-Packages/issues")
             .license_type(gtk::License::Gpl30)

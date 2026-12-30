@@ -11,6 +11,18 @@ pub const GETTEXT_PACKAGE: &str = "anduinos-torrent-client";
 pub const APP_NAME: &str = "Torrent Client";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+pub fn app_version() -> String {
+    std::process::Command::new("dpkg-query")
+        .args(["-W", "-f=${Version}", "anduinos-torrent-client"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| VERSION.to_string())
+}
+
 pub fn default_download_dir() -> PathBuf {
     dirs::download_dir()
         .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))

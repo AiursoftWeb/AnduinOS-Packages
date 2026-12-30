@@ -3928,11 +3928,13 @@ class DriverCenterApplication(Adw.Application):
         self.add_action(about_action)
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
+        from . import __version__
+
         dialog = Adw.AboutDialog()
         dialog.set_application_name(_("AnduinOS Driver Center"))
         dialog.set_application_icon(APP_ID)
         dialog.set_developer_name(_("AnduinOS Team"))
-        dialog.set_version("2.1.0")
+        dialog.set_version(__version__)
         dialog.set_comments(
             _("Install, inspect, and repair hardware drivers on AnduinOS.")
         )

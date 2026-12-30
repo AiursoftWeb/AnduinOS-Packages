@@ -3393,6 +3393,23 @@ class OobeApp(Adw.Application):
         about_action.connect('activate', self._on_about)
         self.add_action(about_action)
 
+    @staticmethod
+    def _resolve_app_version():
+        try:
+            result = subprocess.run(
+                ['dpkg-query', '-W', '-f=${Version}', 'anduinos-oobe'],
+                capture_output=True,
+                text=True,
+                timeout=2,
+                check=False,
+            )
+            version = result.stdout.strip()
+            if result.returncode == 0 and version:
+                return version
+        except (OSError, subprocess.SubprocessError):
+            pass
+        return '2.1.2'
+
     def _on_about(self, action, param):
         dialog = Adw.AboutDialog()
         dialog.set_application_name(_('AnduinOS Welcome'))
@@ -3401,7 +3418,7 @@ class OobeApp(Adw.Application):
         dialog.set_website('https://www.anduinos.com')
         dialog.set_issue_url('https://github.com/AiursoftWeb/AnduinOS-Packages/issues')
         dialog.set_license_type(Gtk.License.GPL_3_0)
-        dialog.set_version('2.0.5')
+        dialog.set_version(self._resolve_app_version())
         dialog.present(self.get_active_window())
 
     def do_activate(self):
