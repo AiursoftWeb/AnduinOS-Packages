@@ -174,6 +174,25 @@ class GamingUiTests(unittest.TestCase):
         tuning_desc = win.tuning_group.get_description()
         self.assertNotIn("reversible configuration files", tuning_desc)
 
+        # ARM64 keeps calm green styling without harsh warning, while stating x86_64 limits honestly.
+        self.assertTrue(win.spotlight_box.has_css_class("cp-gaming-spotlight-ready"))
+        self.assertIn("ARM64", win.spotlight_title.get_text())
+        self.assertIn("x86_64", win.spotlight_subtitle.get_text())
+
+    def test_partial_kernel_and_empty_gpu_avoid_false_green_claims(self):
+        win_partial = self._open(self._make_state(ntsync_available=False, ntsync_world_rw=False))
+        self.assertTrue(win_partial.spotlight_box.has_css_class("cp-gaming-spotlight-ready"))
+        self.assertEqual(win_partial.spotlight_title.get_text(), "Ready for Gaming")
+        self.assertIn("not active on this kernel", win_partial.spotlight_subtitle.get_text())
+        self.assertNotIn("kernel performance optimizations are active", win_partial.spotlight_subtitle.get_text())
+        self.assertTrue(win_partial.kernel_pill.get_visible())
+        self.assertTrue(win_partial.spotlight_button.get_visible())
+
+        win_no_gpu = self._open(self._make_state(gpus=()))
+        self.assertTrue(win_no_gpu.gpu_icon.has_css_class("dim-label"))
+        self.assertFalse(win_no_gpu.gpu_icon.has_css_class("success"))
+        self.assertTrue(win_no_gpu.gpu_button.get_visible())
+
     def test_x86_64_keeps_split_lock_and_i386_free_copy(self):
         win = self._open(
             self._make_state(
