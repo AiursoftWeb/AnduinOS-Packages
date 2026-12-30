@@ -272,6 +272,11 @@ class RecommendationsAuditTest(unittest.TestCase):
             ("Illustrator_CS6_Setup.exe", "org.inkscape.Inkscape"),
             ("RobloxPlayerLauncher.exe", "org.vinegarhq.Sober"),
             ("RobloxStudioLauncher.exe", "org.vinegarhq.Vinegar"),
+            ("Adobe_Illustrator_Installer.exe", "org.inkscape.Inkscape"),
+            ("Skype-8.120.exe", "https://teams.microsoft.com/"),
+            ("LastPassInstaller.exe", "https://lastpass.com/"),
+            ("TunnelBear-Installer.exe", "https://www.tunnelbear.com/blog/setting-up-tunnelbear-on-linux/"),
+            ("iTunes64Setup.exe", "org.strawberrymusicplayer.strawberry"),
             ("LyX-2.4.2-Installer.exe", "org.lyx.LyX"),
             ("Zed-0.165-x86_64.exe", "dev.zed.Zed"),
         ]
@@ -344,6 +349,32 @@ class RecommendationsAuditTest(unittest.TestCase):
                 self.assertIn(target_name, rb_heading)
                 self.assertIn(app_name, rb_body)
                 self.assertIn("非官方社区兼容层", rb_body)
+
+            # Verify Audit #034 six corrected recommendations
+            illu = next(r for r in self.recs if r["target"] == "Adobe Illustrator")
+            self.assertEqual(illu["template"], "creative_drm")
+            self.assertEqual(illu["app_id"], "org.inkscape.Inkscape")
+            self.assertNotIn("docs_url", illu)
+
+            skype = next(r for r in self.recs if r["target"] == "Skype (Microsoft Teams)")
+            self.assertEqual(skype["template"], "web_app")
+            self.assertEqual(skype["docs_url"], "https://teams.microsoft.com/")
+
+            lastpass = next(r for r in self.recs if r["target"] == "LastPass")
+            self.assertEqual(lastpass["template"], "web_app")
+            self.assertEqual(lastpass["docs_url"], "https://lastpass.com/")
+
+            tb = next(r for r in self.recs if r["target"] == "TunnelBear VPN")
+            self.assertEqual(tb["app_name"], "TunnelBear (OpenVPN)")
+
+            itunes = next(r for r in self.recs if r["target"] == "Apple iTunes")
+            self.assertEqual(itunes["template"], "native_alternative")
+            self.assertEqual(itunes["app_id"], "org.strawberrymusicplayer.strawberry")
+            self.assertNotIn("docs_url", itunes)
+
+            netease = next(r for r in self.recs if r["target"] == "NetEase Cloud Music")
+            self.assertEqual(netease["template"], "native_alternative")
+            self.assertEqual(netease["app_name"], "NetEase Cloud Music GTK (Community)")
 
     def test_is_supported_windows_file(self):
         with tempfile.TemporaryDirectory() as tmpdir:
