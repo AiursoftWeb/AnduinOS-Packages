@@ -2899,3 +2899,191 @@ msgstr "{0} 个包"
 #: src/btrfs-snapshots-manager/src/ui/mod.rs
 msgid "{0}% free"
 msgstr "可用 {0}%"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "APT Hook"
+msgstr "APT 钩子"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Authorized once for this window · Lease releases automatically on close."
+msgstr "本窗口已授权一次 · 关闭后自动释放只读租约。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Auto"
+msgstr "自动"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse earlier system snapshot versions of this folder (administrator authorization required)"
+msgstr "浏览此文件夹在历史系统快照中的版本（需要管理员授权）"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse snapshots and recover earlier or deleted files in this folder"
+msgstr "浏览快照并恢复此文件夹中的历史或已删除文件"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse System Folder in Snapshots…"
+msgstr "在快照中浏览系统文件夹…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Browse {0} in Snapshot"
+msgstr "在快照中浏览 {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Captured in {0} snapshots"
+msgstr "已记录于 {0} 个快照"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Copy Snapshot Content"
+msgstr "复制快照内容"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Could Not Inspect System File History"
+msgstr "无法查看系统文件历史"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Diff vs Live System"
+msgstr "与运行中系统对比"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export Copy to Home…"
+msgstr "导出副本到主目录…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export System Snapshot File Copy"
+msgstr "导出系统快照文件副本"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exported read-only snapshot copy safely."
+msgstr "已安全导出只读快照副本。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exporting system snapshot copy…"
+msgstr "正在导出系统快照副本…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Hide {0} unchanged system snapshots"
+msgstr "隐藏 {0} 个未变动的系统快照"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely."
+msgstr "此文件类型不支持内联预览。请使用「导出副本到主目录」安全查看。"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Inspect earlier system snapshot versions of this file (administrator authorization required)"
+msgstr "查看此文件在历史系统快照中的版本（需要管理员授权）"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally."
+msgstr "二进制文件不支持逐行对比。请使用「导出副本到主目录」进行外部对比。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy."
+msgstr "无 root 权限无法读取运行中的系统文件。请切换至「快照文件」查看快照副本。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live {0} on disk"
+msgstr "磁盘上的当前 {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "No differences — this snapshot version is identical to the running system."
+msgstr "无差异 — 此快照版本与当前运行中的系统完全一致。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Home Snapshots Available"
+msgstr "尚无主目录快照"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."
+msgstr "尚无个人文件快照。请在磁盘快照管理器中创建快照，以浏览历史或已删除文件。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No ready system snapshots are available to browse."
+msgstr "当前没有可供浏览的就绪系统快照。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No System Snapshots Available"
+msgstr "尚无系统快照"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Previous Versions…"
+msgstr "历史版本…"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Restore Earlier or Deleted Files…"
+msgstr "恢复历史或已删除文件…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Roll Back System…"
+msgstr "回滚系统…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Running OS"
+msgstr "当前系统"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety"
+msgstr "安全"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback."
+msgstr "安全边界：为保护系统完整性，桌面端浏览绝不直接覆盖运行中的 @root 文件。请导出副本或使用原子系统回滚。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Show {0} unchanged system snapshots"
+msgstr "显示 {0} 个未变动的系统快照"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot content copied to clipboard."
+msgstr "已将快照内容复制到剪贴板。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot File"
+msgstr "快照文件"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System File History"
+msgstr "系统文件历史"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System History Unavailable"
+msgstr "系统历史不可用"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshot · Administrator Read-Only Lease"
+msgstr "系统快照 · 管理员只读租约"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshots (@root)"
+msgstr "系统快照 (@root)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy."
+msgstr "此文件在当前运行中的系统上已不存在。请切换至「快照文件」阅读或导出副本。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file was not present in the available system snapshots."
+msgstr "可用系统快照中未包含此文件。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image could not be previewed. Use Export Copy to Home to inspect it."
+msgstr "无法预览此图片。请使用「导出副本到主目录」查看。"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image is larger than {0}. Use Export Copy to Home to inspect it."
+msgstr "此图片大小超过 {0}。请使用「导出副本到主目录」查看。"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View earlier versions and compare changes for this file"
+msgstr "查看此文件的历史版本并对比差异"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View System File History…"
+msgstr "查看系统文件历史…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "{0} changed · {1} hidden"
+msgstr "{0} 处变动 · {1} 个已隐藏"
+
+#: src/btrfs-snapshots-manager/src/ui/history/mod.rs
+msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
+msgstr "管理员授权已取消或被拒绝。系统快照保持锁定状态。"

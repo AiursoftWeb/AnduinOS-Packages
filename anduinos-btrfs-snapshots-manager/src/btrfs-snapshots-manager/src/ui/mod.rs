@@ -6,7 +6,7 @@ mod glass;
 pub(crate) mod history;
 mod snapshot_model;
 mod snapshot_page;
-pub(crate) use snapshot_page::rollback_confirmation;
+pub(crate) use snapshot_page::{launch_system_rollback_from_window, rollback_confirmation};
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;

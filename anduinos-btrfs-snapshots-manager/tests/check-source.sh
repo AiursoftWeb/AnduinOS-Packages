@@ -67,4 +67,5 @@ for name in sys.argv[1:]:
 PY
 
 python3 "$ROOT/scripts/check-i18n.py"
+PYTHONDONTWRITEBYTECODE=1 python3 "$ROOT/tests/test_nautilus_extension.py"
 bash "$ROOT/tests/test-initramfs-integration.sh"

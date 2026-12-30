@@ -348,10 +348,21 @@ pub fn display_relative_path(relative_path: &str) -> String {
     }
 }
 
+pub fn display_system_path(relative_path: &str) -> String {
+    if relative_path.is_empty() {
+        "/".to_string()
+    } else {
+        format!("/{relative_path}")
+    }
+}
+
 pub fn history_query_failed(error: &anyhow::Error) -> bool {
     let message = error.to_string();
     message.contains("Authorization failed")
+        || message.contains("authorization expired")
+        || message.contains("does not match this caller")
         || message.contains("Failed to browse historical Personal Files")
+        || message.contains("Failed to browse system snapshot")
 }
 
 /// Choose a non-overwriting file path inside `parent`.

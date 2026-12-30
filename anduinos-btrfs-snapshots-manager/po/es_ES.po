@@ -2899,3 +2899,191 @@ msgstr "{0} paq."
 #: src/btrfs-snapshots-manager/src/ui/mod.rs
 msgid "{0}% free"
 msgstr "{0}% libre"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "APT Hook"
+msgstr "Hook de APT"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Authorized once for this window · Lease releases automatically on close."
+msgstr "Autorizado una vez para esta ventana · El permiso se libera automáticamente al cerrar."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Auto"
+msgstr "Auto"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse earlier system snapshot versions of this folder (administrator authorization required)"
+msgstr "Explora versiones anteriores de esta carpeta en instantáneas del sistema (requiere autorización de administrador)"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse snapshots and recover earlier or deleted files in this folder"
+msgstr "Explora instantáneas y recupera archivos anteriores o eliminados en esta carpeta"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse System Folder in Snapshots…"
+msgstr "Explorar carpeta del sistema en instantáneas…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Browse {0} in Snapshot"
+msgstr "Explorar {0} en instantánea"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Captured in {0} snapshots"
+msgstr "Capturado en {0} instantáneas"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Copy Snapshot Content"
+msgstr "Copiar contenido de instantánea"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Could Not Inspect System File History"
+msgstr "No se pudo inspeccionar el historial del archivo del sistema"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Diff vs Live System"
+msgstr "Diferencias vs sistema activo"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export Copy to Home…"
+msgstr "Exportar copia a Carpeta personal…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export System Snapshot File Copy"
+msgstr "Exportar copia de archivo de instantánea del sistema"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exported read-only snapshot copy safely."
+msgstr "Copia de solo lectura de la instantánea exportada de forma segura."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exporting system snapshot copy…"
+msgstr "Exportando copia de la instantánea del sistema…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Hide {0} unchanged system snapshots"
+msgstr "Ocultar {0} instantáneas del sistema sin cambios"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely."
+msgstr "La vista previa integrada no está disponible para este tipo de archivo. Usa «Exportar copia a Carpeta personal» para inspeccionarlo con seguridad."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Inspect earlier system snapshot versions of this file (administrator authorization required)"
+msgstr "Inspecciona versiones anteriores de este archivo en instantáneas del sistema (requiere autorización de administrador)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally."
+msgstr "La comparación línea por línea no está disponible para archivos binarios. Usa «Exportar copia a Carpeta personal» para compararlos externamente."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy."
+msgstr "No se puede leer el archivo del sistema activo sin privilegios root. Cambia a «Archivo de instantánea» para inspeccionar la copia."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live {0} on disk"
+msgstr "{0} activo en disco"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "No differences — this snapshot version is identical to the running system."
+msgstr "Sin diferencias — esta versión de la instantánea es idéntica al sistema en ejecución."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Home Snapshots Available"
+msgstr "No hay instantáneas personales disponibles"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."
+msgstr "Aún no hay instantáneas de archivos personales. Crea una instantánea en el Administrador de instantáneas de disco para explorar archivos anteriores o eliminados."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No ready system snapshots are available to browse."
+msgstr "No hay instantáneas del sistema listas para explorar."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No System Snapshots Available"
+msgstr "No hay instantáneas del sistema disponibles"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Previous Versions…"
+msgstr "Versiones anteriores…"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Restore Earlier or Deleted Files…"
+msgstr "Restaurar archivos anteriores o eliminados…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Roll Back System…"
+msgstr "Revertir sistema…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Running OS"
+msgstr "SO en ejecución"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety"
+msgstr "Seguridad"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback."
+msgstr "Límite de seguridad: para proteger la integridad del sistema, la exploración desde el escritorio nunca sobrescribe directamente archivos @root activos. Exporta una copia o usa la reversión atómica del sistema."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Show {0} unchanged system snapshots"
+msgstr "Mostrar {0} instantáneas del sistema sin cambios"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot content copied to clipboard."
+msgstr "Contenido de la instantánea copiado al portapapeles."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot File"
+msgstr "Archivo de instantánea"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System File History"
+msgstr "Historial de archivos del sistema"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System History Unavailable"
+msgstr "Historial del sistema no disponible"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshot · Administrator Read-Only Lease"
+msgstr "Instantánea del sistema · Permiso de solo lectura de administrador"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshots (@root)"
+msgstr "Instantáneas del sistema (@root)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy."
+msgstr "Este archivo ya no existe en el sistema en ejecución. Cambia a «Archivo de instantánea» para leerlo o exportar una copia."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file was not present in the available system snapshots."
+msgstr "Este archivo no estaba presente en las instantáneas del sistema disponibles."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image could not be previewed. Use Export Copy to Home to inspect it."
+msgstr "No se pudo previsualizar esta imagen. Usa «Exportar copia a Carpeta personal» para inspeccionarla."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image is larger than {0}. Use Export Copy to Home to inspect it."
+msgstr "Esta imagen supera los {0}. Usa «Exportar copia a Carpeta personal» para inspeccionarla."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View earlier versions and compare changes for this file"
+msgstr "Ver versiones anteriores y comparar cambios de este archivo"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View System File History…"
+msgstr "Ver historial del archivo del sistema…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "{0} changed · {1} hidden"
+msgstr "{0} cambiados · {1} ocultos"
+
+#: src/btrfs-snapshots-manager/src/ui/history/mod.rs
+msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
+msgstr "Se canceló o denegó la autorización de administrador. Las instantáneas del sistema permanecen bloqueadas."

@@ -582,6 +582,17 @@ impl SnapshotsManagerHelperClient {
         Ok(result)
     }
 
+    pub fn begin_system_history_browse(&self) -> Result<String> {
+        let (success, result): (bool, String) = self
+            .proxy()?
+            .call("BeginSystemHistoryBrowse", &())
+            .context("Failed to authorize system file history")?;
+        if !success {
+            anyhow::bail!(result);
+        }
+        Ok(result)
+    }
+
     pub fn end_system_snapshot_browse(&self, token: String) -> Result<()> {
         let (success, result): (bool, String) = self
             .proxy()?

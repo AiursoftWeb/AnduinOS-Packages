@@ -138,11 +138,14 @@ impl RateLimiter {
 struct SnapshotsManagerHelper {
     rate_limiter: RateLimiter,
     personal_snapshot_quota: PersonalSnapshotQuota,
-    browse_leases: std::sync::Mutex<std::collections::HashMap<String, SystemBrowseLease>>,
+    browse_leases: std::sync::Mutex<BrowseLeaseStore>,
     smart_query: tokio::sync::Mutex<SmartQueryCache>,
 }
 
 const SMART_QUERY_CACHE_TTL: std::time::Duration = std::time::Duration::from_secs(30);
+const SINGLE_BROWSE_LEASE_TTL: std::time::Duration = std::time::Duration::from_secs(4 * 60 * 60);
+const HISTORY_BROWSE_LEASE_TTL: std::time::Duration = std::time::Duration::from_secs(60 * 60);
+const MAX_ACTIVE_BROWSE_LEASES: usize = 64;
 
 #[derive(Default)]
 struct SmartQueryCache {
@@ -162,10 +165,122 @@ impl SmartQueryCache {
     }
 }
 
-struct SystemBrowseLease {
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+struct LeaseCallerIdentity {
+    uid: u32,
     pid: u32,
-    deployment_id: DeploymentId,
+    start_time: u64,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum SystemBrowseLeaseScope {
+    SingleDeployment(DeploymentId),
+    AllReadyDeployments,
+}
+
+#[derive(Clone, Debug)]
+struct SystemBrowseLease {
+    caller: LeaseCallerIdentity,
+    scope: SystemBrowseLeaseScope,
     expires_at: std::time::Instant,
+}
+
+#[derive(Default)]
+struct BrowseLeaseStore {
+    leases: std::collections::HashMap<String, SystemBrowseLease>,
+}
+
+impl BrowseLeaseStore {
+    fn prune<F>(&mut self, now: std::time::Instant, mut is_caller_alive: F)
+    where
+        F: FnMut(LeaseCallerIdentity) -> bool,
+    {
+        self.leases
+            .retain(|_, lease| lease.expires_at > now && is_caller_alive(lease.caller));
+    }
+
+    fn issue<F>(
+        &mut self,
+        caller: LeaseCallerIdentity,
+        scope: SystemBrowseLeaseScope,
+        ttl: std::time::Duration,
+        now: std::time::Instant,
+        is_caller_alive: F,
+    ) -> Result<String>
+    where
+        F: FnMut(LeaseCallerIdentity) -> bool,
+    {
+        self.prune(now, is_caller_alive);
+        anyhow::ensure!(
+            self.leases.len() < MAX_ACTIVE_BROWSE_LEASES,
+            "Too many active system snapshot browse sessions"
+        );
+        let token = uuid::Uuid::new_v4().to_string();
+        self.leases.insert(
+            token.clone(),
+            SystemBrowseLease {
+                caller,
+                scope,
+                expires_at: now + ttl,
+            },
+        );
+        Ok(token)
+    }
+
+    fn validate<F>(
+        &mut self,
+        token: &str,
+        caller: LeaseCallerIdentity,
+        deployment_id: DeploymentId,
+        now: std::time::Instant,
+        is_caller_alive: F,
+    ) -> Result<()>
+    where
+        F: FnMut(LeaseCallerIdentity) -> bool,
+    {
+        self.prune(now, is_caller_alive);
+        let lease = self
+            .leases
+            .get(token)
+            .context("System snapshot browser authorization expired")?;
+        anyhow::ensure!(
+            lease.caller == caller,
+            "System snapshot browser authorization does not match this caller"
+        );
+        let scope_matches = match lease.scope {
+            SystemBrowseLeaseScope::SingleDeployment(bound_id) => bound_id == deployment_id,
+            SystemBrowseLeaseScope::AllReadyDeployments => true,
+        };
+        anyhow::ensure!(
+            scope_matches,
+            "System snapshot browser authorization does not cover this snapshot"
+        );
+        Ok(())
+    }
+
+    fn release<F>(
+        &mut self,
+        token: &str,
+        caller: LeaseCallerIdentity,
+        now: std::time::Instant,
+        is_caller_alive: F,
+    ) -> Result<()>
+    where
+        F: FnMut(LeaseCallerIdentity) -> bool,
+    {
+        self.prune(now, is_caller_alive);
+        match self.leases.get(token) {
+            Some(lease) if lease.caller == caller => {
+                self.leases.remove(token);
+                Ok(())
+            }
+            _ => anyhow::bail!("Browse lease does not belong to this caller"),
+        }
+    }
+}
+
+fn caller_process_is_alive(caller: LeaseCallerIdentity) -> bool {
+    get_process_start_time(caller.pid).is_ok_and(|start_time| start_time == caller.start_time)
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -197,9 +312,26 @@ impl SnapshotsManagerHelper {
                 4,
                 std::time::Duration::from_secs(60),
             ),
-            browse_leases: std::sync::Mutex::new(std::collections::HashMap::new()),
+            browse_leases: std::sync::Mutex::new(BrowseLeaseStore::default()),
             smart_query: tokio::sync::Mutex::new(SmartQueryCache::default()),
         }
+    }
+
+    async fn get_caller_identity(
+        hdr: &zbus::message::Header<'_>,
+        connection: &Connection,
+    ) -> Result<LeaseCallerIdentity> {
+        let uid = Self::get_caller_uid(hdr, connection)
+            .await?
+            .parse::<u32>()
+            .context("D-Bus returned an invalid caller UID")?;
+        let pid = Self::get_caller_pid(hdr, connection).await?;
+        let start_time = get_process_start_time(pid)?;
+        Ok(LeaseCallerIdentity {
+            uid,
+            pid,
+            start_time,
+        })
     }
 
     async fn validate_browse_lease(
@@ -209,20 +341,18 @@ impl SnapshotsManagerHelper {
         token: &str,
         deployment_id: DeploymentId,
     ) -> Result<()> {
-        let pid = Self::get_caller_pid(hdr, connection).await?;
+        let caller = Self::get_caller_identity(hdr, connection).await?;
         let mut leases = self
             .browse_leases
             .lock()
             .map_err(|_| anyhow::anyhow!("Browse lease store is unavailable"))?;
-        leases.retain(|_, lease| lease.expires_at > std::time::Instant::now());
-        let lease = leases
-            .get(token)
-            .context("System snapshot browser authorization expired")?;
-        anyhow::ensure!(
-            lease.pid == pid && lease.deployment_id == deployment_id,
-            "System snapshot browser authorization does not match this caller"
-        );
-        Ok(())
+        leases.validate(
+            token,
+            caller,
+            deployment_id,
+            std::time::Instant::now(),
+            caller_process_is_alive,
+        )
     }
 
     /// Get caller's user ID from D-Bus header
@@ -1184,15 +1314,17 @@ impl SnapshotsManagerHelper {
         Ok(std::os::fd::OwnedFd::from(file).into())
     }
 
-    /// List one directory in a system snapshot. Every call requires an
-    /// active window/process-bound administrator lease.
+    /// Authorize a single-snapshot administrator read-only browse/export lease
+    /// bound to the calling process `(uid, pid, start_time)`.
     async fn begin_system_snapshot_browse(
         &self,
         #[zbus(header)] hdr: zbus::message::Header<'_>,
         #[zbus(connection)] connection: &Connection,
         deployment_id: String,
     ) -> (bool, String) {
+        let (uid, pid) = Self::get_caller_info(&hdr, connection).await;
         if let Err(error) = check_authorization(&hdr, connection, POLKIT_ACTION_RESTORE).await {
+            audit::log_auth_failure(uid, pid, POLKIT_ACTION_RESTORE, &error.to_string());
             return (false, format!("Authorization failed: {error}"));
         }
         let id = match deployment_id.parse::<DeploymentId>() {
@@ -1204,21 +1336,83 @@ impl SnapshotsManagerHelper {
         {
             return (false, error.to_string());
         }
-        let pid = match Self::get_caller_pid(&hdr, connection).await {
-            Ok(pid) => pid,
+        let caller = match Self::get_caller_identity(&hdr, connection).await {
+            Ok(caller) => caller,
             Err(error) => return (false, error.to_string()),
         };
-        let token = uuid::Uuid::new_v4().to_string();
-        let lease = SystemBrowseLease {
-            pid,
-            deployment_id: id,
-            expires_at: std::time::Instant::now() + std::time::Duration::from_secs(4 * 60 * 60),
+        match self.browse_leases.lock() {
+            Ok(mut leases) => match leases.issue(
+                caller,
+                SystemBrowseLeaseScope::SingleDeployment(id),
+                SINGLE_BROWSE_LEASE_TTL,
+                std::time::Instant::now(),
+                caller_process_is_alive,
+            ) {
+                Ok(token) => {
+                    audit::log_operation(
+                        uid,
+                        pid,
+                        "begin_system_snapshot_browse",
+                        &deployment_id,
+                        true,
+                        None,
+                    );
+                    (true, token)
+                }
+                Err(error) => (false, error.to_string()),
+            },
+            Err(_) => (false, "Browse lease store is unavailable".into()),
+        }
+    }
+
+    /// Authorize a process-bound read-only multi-snapshot lease so the
+    /// System File History window can inspect and diff an `@root` path across
+    /// ready system snapshots with one Polkit authentication.
+    async fn begin_system_history_browse(
+        &self,
+        #[zbus(header)] hdr: zbus::message::Header<'_>,
+        #[zbus(connection)] connection: &Connection,
+    ) -> (bool, String) {
+        let (uid, pid) = Self::get_caller_info(&hdr, connection).await;
+        if let Err(error) = check_authorization(&hdr, connection, POLKIT_ACTION_RESTORE).await {
+            audit::log_auth_failure(uid, pid, POLKIT_ACTION_RESTORE, &error.to_string());
+            return (false, format!("Authorization failed: {error}"));
+        }
+        let layout_report = layout::inspect_current();
+        if !layout_report.is_supported() {
+            return (
+                false,
+                format!(
+                    "System snapshot browsing requires the standard AnduinOS layout: {}",
+                    layout_report.issues.join("; ")
+                ),
+            );
+        }
+        let caller = match Self::get_caller_identity(&hdr, connection).await {
+            Ok(caller) => caller,
+            Err(error) => return (false, error.to_string()),
         };
         match self.browse_leases.lock() {
-            Ok(mut leases) => {
-                leases.insert(token.clone(), lease);
-                (true, token)
-            }
+            Ok(mut leases) => match leases.issue(
+                caller,
+                SystemBrowseLeaseScope::AllReadyDeployments,
+                HISTORY_BROWSE_LEASE_TTL,
+                std::time::Instant::now(),
+                caller_process_is_alive,
+            ) {
+                Ok(token) => {
+                    audit::log_operation(
+                        uid,
+                        pid,
+                        "begin_system_history_browse",
+                        "all-ready-system-snapshots",
+                        true,
+                        None,
+                    );
+                    (true, token)
+                }
+                Err(error) => (false, error.to_string()),
+            },
             Err(_) => (false, "Browse lease store is unavailable".into()),
         }
     }
@@ -1229,17 +1423,30 @@ impl SnapshotsManagerHelper {
         #[zbus(connection)] connection: &Connection,
         token: String,
     ) -> (bool, String) {
-        let pid = match Self::get_caller_pid(&hdr, connection).await {
-            Ok(pid) => pid,
+        let (uid, pid) = Self::get_caller_info(&hdr, connection).await;
+        let caller = match Self::get_caller_identity(&hdr, connection).await {
+            Ok(caller) => caller,
             Err(error) => return (false, error.to_string()),
         };
         match self.browse_leases.lock() {
-            Ok(mut leases) => match leases.get(&token) {
-                Some(lease) if lease.pid == pid => {
-                    leases.remove(&token);
+            Ok(mut leases) => match leases.release(
+                &token,
+                caller,
+                std::time::Instant::now(),
+                caller_process_is_alive,
+            ) {
+                Ok(()) => {
+                    audit::log_operation(
+                        uid,
+                        pid,
+                        "end_system_snapshot_browse",
+                        "system-browse-lease",
+                        true,
+                        None,
+                    );
                     (true, "released".into())
                 }
-                _ => (false, "Browse lease does not belong to this caller".into()),
+                Err(error) => (false, error.to_string()),
             },
             Err(_) => (false, "Browse lease store is unavailable".into()),
         }
@@ -3428,5 +3635,129 @@ mod tests {
         assert_eq!(apt_history_file_rank("history.log.0.gz"), None);
         assert_eq!(apt_history_file_rank("history.log.old.gz"), None);
         assert_eq!(apt_history_file_rank("term.log.1.gz"), None);
+    }
+
+    #[test]
+    fn single_deployment_browse_lease_is_scoped_and_caller_bound() {
+        let mut store = BrowseLeaseStore::default();
+        let now = std::time::Instant::now();
+        let dep_a = DeploymentId::new();
+        let dep_b = DeploymentId::new();
+        let alice = LeaseCallerIdentity {
+            uid: 1000,
+            pid: 4242,
+            start_time: 111_222,
+        };
+        let token = store
+            .issue(
+                alice,
+                SystemBrowseLeaseScope::SingleDeployment(dep_a),
+                SINGLE_BROWSE_LEASE_TTL,
+                now,
+                |_| true,
+            )
+            .unwrap();
+
+        assert!(store.validate(&token, alice, dep_a, now, |_| true).is_ok());
+        assert!(store.validate(&token, alice, dep_b, now, |_| true).is_err());
+
+        // Different PID, different UID, and recycled PID (different start_time) are all rejected.
+        let other_pid = LeaseCallerIdentity { pid: 4243, ..alice };
+        let other_uid = LeaseCallerIdentity { uid: 1001, ..alice };
+        let recycled_pid = LeaseCallerIdentity {
+            start_time: 999_999,
+            ..alice
+        };
+        assert!(store.validate(&token, other_pid, dep_a, now, |_| true).is_err());
+        assert!(store.validate(&token, other_uid, dep_a, now, |_| true).is_err());
+        assert!(store.validate(&token, recycled_pid, dep_a, now, |_| true).is_err());
+
+        // Non-owner cannot release the lease.
+        assert!(store.release(&token, other_pid, now, |_| true).is_err());
+        assert!(store.validate(&token, alice, dep_a, now, |_| true).is_ok());
+
+        // Owner releases cleanly.
+        assert!(store.release(&token, alice, now, |_| true).is_ok());
+        assert!(store.validate(&token, alice, dep_a, now, |_| true).is_err());
+    }
+
+    #[test]
+    fn history_browse_lease_spans_ready_deployments_with_expiry_reaping_and_cap() {
+        let mut store = BrowseLeaseStore::default();
+        let now = std::time::Instant::now();
+        let dep_a = DeploymentId::new();
+        let dep_b = DeploymentId::new();
+        let caller = LeaseCallerIdentity {
+            uid: 1000,
+            pid: 7001,
+            start_time: 55_000,
+        };
+        let token = store
+            .issue(
+                caller,
+                SystemBrowseLeaseScope::AllReadyDeployments,
+                HISTORY_BROWSE_LEASE_TTL,
+                now,
+                |_| true,
+            )
+            .unwrap();
+
+        assert!(store.validate(&token, caller, dep_a, now, |_| true).is_ok());
+        assert!(store.validate(&token, caller, dep_b, now, |_| true).is_ok());
+
+        // Expired lease is rejected and pruned.
+        assert!(
+            store
+                .validate(
+                    &token,
+                    caller,
+                    dep_a,
+                    now + HISTORY_BROWSE_LEASE_TTL,
+                    |_| true,
+                )
+                .is_err()
+        );
+        assert!(store.leases.is_empty());
+
+        // Dead caller process is reaped even before TTL expires.
+        let dead_token = store
+            .issue(
+                caller,
+                SystemBrowseLeaseScope::AllReadyDeployments,
+                HISTORY_BROWSE_LEASE_TTL,
+                now,
+                |_| true,
+            )
+            .unwrap();
+        assert!(
+            store
+                .validate(&dead_token, caller, dep_a, now, |_| false)
+                .is_err()
+        );
+        assert!(store.leases.is_empty());
+
+        // Active lease count is bounded to prevent unbounded memory growth.
+        for _ in 0..MAX_ACTIVE_BROWSE_LEASES {
+            store
+                .issue(
+                    caller,
+                    SystemBrowseLeaseScope::AllReadyDeployments,
+                    HISTORY_BROWSE_LEASE_TTL,
+                    now,
+                    |_| true,
+                )
+                .unwrap();
+        }
+        assert!(
+            store
+                .issue(
+                    caller,
+                    SystemBrowseLeaseScope::AllReadyDeployments,
+                    HISTORY_BROWSE_LEASE_TTL,
+                    now,
+                    |_| true,
+                )
+                .is_err()
+        );
     }
 }

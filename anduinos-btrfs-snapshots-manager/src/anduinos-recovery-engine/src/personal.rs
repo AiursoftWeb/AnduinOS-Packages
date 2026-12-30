@@ -1144,10 +1144,12 @@ impl PersonalSnapshotBrowser {
 
     pub fn open_file(&self, relative_path: &str) -> Result<File, PersonalError> {
         validate_relative_path(relative_path, false)?;
+        // Open with O_NONBLOCK so a user-created FIFO inside @home cannot hang
+        // the privileged helper waiting for a writer before is_file() rejects it.
         let file = open_beneath(
             self.user_root.as_raw_fd(),
             Path::new(relative_path),
-            libc::O_RDONLY | libc::O_CLOEXEC,
+            libc::O_RDONLY | libc::O_CLOEXEC | libc::O_NONBLOCK,
         )?;
         let metadata = file
             .metadata()
@@ -1158,6 +1160,8 @@ impl PersonalSnapshotBrowser {
                 "Only regular personal files can be exported",
             ));
         }
+        crate::system_browser::clear_nonblock(&file)
+            .map_err(|error| personal_io("Could not configure exported personal file", error))?;
         Ok(file)
     }
 }

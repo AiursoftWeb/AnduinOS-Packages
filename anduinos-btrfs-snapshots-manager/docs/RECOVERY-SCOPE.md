@@ -40,31 +40,65 @@ store path and cannot browse another local user's Home history.
 
 ## System snapshot browsing is administrator-only
 
-Browsing a System snapshot begins with administrator authorization and an
-opaque, caller-bound browse lease. After the user chooses a destination, every
-explicit copy operation obtains a separate administrator-authorized export
-lease; one folder copy uses one export lease for its bounded traversal. The
-helper validates every listing and file descriptor. A second user cannot reuse
-either lease. Closing the browser or completing an export releases its lease
-asynchronously.
+Browsing a System snapshot or inspecting `@root` System File History begins with
+administrator Polkit authorization (`restore-snapshot`, exposed over system
+D-Bus only to `root` and members of `sudo`) and an opaque browse lease bound to
+the caller's `(UID, PID, process start_time)`.
 
-The browser lists names after one authorization, but every exported file remains
-constrained to a regular file below the immutable snapshot root. Symbolic links
-are not followed; devices, sockets, and FIFOs are not exported. The helper only
-provides read-only descriptors. Destination selection and writing remain in the
-unprivileged GTK process.
+1. Single-snapshot browsing (`BeginSystemSnapshotBrowse`) binds a lease to one
+   verified deployment ID (up to 4 hours). Multi-snapshot System File History
+   and snapshot switching (`BeginSystemHistoryBrowse`) bind a shorter-lived
+   read-only lease (up to 1 hour) across ready system deployments so the user
+   authenticates once per window.
+2. The helper caps concurrent active leases, prunes expired leases and leases
+   whose owning `(PID, start_time)` process has exited, and rejects cross-UID,
+   cross-PID, or PID-reuse callers. Closing the window releases its lease
+   asynchronously via `EndSystemSnapshotBrowse` once the last window sharing
+   that lease closes.
+3. After the user chooses a destination, every explicit copy operation obtains a
+   separate administrator-authorized single-deployment export lease; one folder
+   copy uses one export lease for its bounded traversal.
+4. The helper validates every listing and file descriptor through `openat2(2)`
+   with `RESOLVE_BENEATH`, `RESOLVE_NO_SYMLINKS`, `RESOLVE_NO_MAGICLINKS`, and
+   `RESOLVE_NO_XDEV`, opening candidate files with `O_NONBLOCK` before verifying
+   that the descriptor refers to a regular file so FIFOs cannot stall the
+   privileged helper. Devices, sockets, FIFOs, and symlinks are never exported.
+5. Desktop browsing never overwrites live `@root` files directly. The helper
+   only provides read-only descriptors; destination selection and writing remain
+   in the unprivileged GTK process (exporting copies to Home) or through atomic
+   System Rollback via the trusted recovery coordinator.
 
 ## Nautilus only activates the unprivileged application
 
-The Nautilus 4 extension exposes File History for one native local Home item or
-a local Home folder background. It hides the action for remote/GVfs locations,
-Trash, special files, multiple selections, paths outside Home, and paths that
-contain symbolic links.
+The Nautilus 4 extension exposes focused actions for safe local `@home` and
+`@root` paths without performing any snapshot I/O or system-bus D-Bus calls:
 
-Menu creation performs no snapshot I/O. Activation sends `(mode, URI)` to the
-session `file-history` GApplication action. Disk Snapshots Manager canonicalizes and validates
-the request again before converting it to a relative source. The extension never
-contacts the system bus helper and the URI is not placed in process arguments.
+1. **Personal `@home`**:
+   - Right-clicking a single regular file shows **Previous Versions…**
+     (`selection` mode, opening File History timeline + Diff).
+   - Right-clicking a folder, empty folder background, or multiple items that
+     all share the same local `@home` parent directory shows **Restore Earlier
+     or Deleted Files…** (`folder` mode, opening File Time Machine at that
+     folder).
+2. **System `@root`** (administrators in `sudo` / `root` only):
+   - Right-clicking a single regular file on the local `@root` filesystem
+     (`st_dev == lstat("/").st_dev`, outside excluded mount/virtual prefixes
+     `/home`, `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, `/.snapshots`, `/mnt`,
+     `/media`, `/lost+found`, `/cdrom`, `/var/tmp`, `/var/run`, `/var/log`,
+     `/var/lib/containers`, `/var/lib/libvirt`, and `/boot/efi`) shows
+     **View System File History…** (`system-selection` mode).
+   - Right-clicking a valid `@root` directory or its empty background shows
+     **Browse System Folder in Snapshots…** (`system-folder` mode).
+3. Remote/GVfs locations, Trash, special files (FIFOs/sockets/devices), paths
+   on other mounts, and paths containing symbolic links in any component are
+   silently hidden.
+
+Activation sends `(mode, URI)` to the session `file-history` GApplication
+action. Disk Snapshots Manager canonicalizes and re-validates every constraint
+(URI scheme, no symlinks, containment, `st_dev` match, excluded prefixes, and
+regular-file/directory kind) before converting it to a relative path. The
+extension never contacts the system bus helper and the URI is not placed in
+process arguments.
 
 ## Rollback boundary
 

@@ -651,6 +651,25 @@ window.bsm-window.bsm-light .bsm-status-strip-warn {
   font-size: 12.5px;
   font-weight: 600;
 }
+
+/* Wave 4: System File History read-only lease header pill and timeline dots */
+.bsm-lease-pill {
+  padding: 4px 12px;
+  font-size: 11.5px;
+}
+
+.bsm-timeline-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+  border: 2px solid alpha(@window_fg_color, 0.42);
+  background-color: transparent;
+}
+
+window.bsm-window list.bsm-file-list > row.bsm-file-row:selected .bsm-timeline-dot {
+  border-color: var(--bsm-accent);
+  background-color: var(--bsm-accent);
+}
 "#;
 
 pub fn install_css() {

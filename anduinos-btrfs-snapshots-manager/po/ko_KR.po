@@ -2899,3 +2899,191 @@ msgstr "{0} 패키지"
 #: src/btrfs-snapshots-manager/src/ui/mod.rs
 msgid "{0}% free"
 msgstr "{0}% 여유"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "APT Hook"
+msgstr "APT 훅"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Authorized once for this window · Lease releases automatically on close."
+msgstr "이 창에 대해 한 번 인증됨 · 창을 닫으면 권한이 자동으로 해제됩니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Auto"
+msgstr "자동"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse earlier system snapshot versions of this folder (administrator authorization required)"
+msgstr "이 폴더의 이전 시스템 스냅샷 버전을 찾아봅니다 (관리자 인증 필요)"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse snapshots and recover earlier or deleted files in this folder"
+msgstr "스냅샷을 탐색하여 이 폴더의 이전 파일이나 삭제된 파일을 복구합니다"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Browse System Folder in Snapshots…"
+msgstr "스냅샷에서 시스템 폴더 찾아보기…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Browse {0} in Snapshot"
+msgstr "스냅샷에서 {0} 찾아보기"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Captured in {0} snapshots"
+msgstr "{0}개 스냅샷에 기록됨"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Copy Snapshot Content"
+msgstr "스냅샷 내용 복사"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Could Not Inspect System File History"
+msgstr "시스템 파일 기록을 확인할 수 없음"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Diff vs Live System"
+msgstr "실행 중인 시스템과 비교"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export Copy to Home…"
+msgstr "홈으로 사본 내보내기…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Export System Snapshot File Copy"
+msgstr "시스템 스냅샷 파일 사본 내보내기"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exported read-only snapshot copy safely."
+msgstr "읽기 전용 스냅샷 사본을 안전하게 내보냈습니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Exporting system snapshot copy…"
+msgstr "시스템 스냅샷 사본 내보내는 중…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Hide {0} unchanged system snapshots"
+msgstr "변경 없는 시스템 스냅샷 {0}개 숨기기"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Inline preview is unavailable for this file type. Use Export Copy to Home to inspect it safely."
+msgstr "이 파일 형식은 인라인 미리보기를 지원하지 않습니다. 안전하게 확인하려면 «홈으로 사본 내보내기»를 사용하세요."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Inspect earlier system snapshot versions of this file (administrator authorization required)"
+msgstr "이 파일의 이전 시스템 스냅샷 버전을 확인합니다 (관리자 인증 필요)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Line-by-line diff is unavailable for binary files. Use Export Copy to Home to compare them externally."
+msgstr "바이너리 파일은 줄 단위 비교를 지원하지 않습니다. 외부에서 비교하려면 홈으로 사본을 내보내세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live system file cannot be read without root privileges. Switch to Snapshot File to inspect the snapshot copy."
+msgstr "루트 권한 없이는 실행 중인 시스템 파일을 읽을 수 없습니다. 스냅샷 사본을 확인하려면 «스냅샷 파일»로 전환하세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Live {0} on disk"
+msgstr "디스크의 현재 {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "No differences — this snapshot version is identical to the running system."
+msgstr "차이 없음 — 이 스냅샷 버전은 실행 중인 시스템과 동일합니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Home Snapshots Available"
+msgstr "홈 스냅샷이 없음"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No Personal Files snapshots are available yet. Create a snapshot in Disk Snapshots Manager to browse earlier or deleted files."
+msgstr "아직 개인 파일 스냅샷이 없습니다. 디스크 스냅샷 관리자에서 스냅샷을 만들어 이전 파일이나 삭제된 파일을 탐색하세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No ready system snapshots are available to browse."
+msgstr "탐색할 수 있는 준비된 시스템 스냅샷이 없습니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "No System Snapshots Available"
+msgstr "시스템 스냅샷이 없음"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Previous Versions…"
+msgstr "이전 버전…"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "Restore Earlier or Deleted Files…"
+msgstr "이전 또는 삭제된 파일 복원…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Roll Back System…"
+msgstr "시스템 롤백…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Running OS"
+msgstr "실행 중인 OS"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety"
+msgstr "안전"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Safety Boundary: To protect system integrity, desktop browsing never overwrites live @root files directly. Export a copy or use atomic System Rollback."
+msgstr "안전 경계: 시스템 무결성을 보호하기 위해 데스크톱 탐색에서는 실행 중인 @root 파일을 직접 덮어쓰지 않습니다. 사본을 내보내거나 원자적 시스템 롤백을 사용하세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Show {0} unchanged system snapshots"
+msgstr "변경 없는 시스템 스냅샷 {0}개 표시"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot content copied to clipboard."
+msgstr "스냅샷 내용이 클립보드에 복사되었습니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "Snapshot File"
+msgstr "스냅샷 파일"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System File History"
+msgstr "시스템 파일 기록"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System History Unavailable"
+msgstr "시스템 기록을 사용할 수 없음"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshot · Administrator Read-Only Lease"
+msgstr "시스템 스냅샷 · 관리자 읽기 전용 권한"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "System Snapshots (@root)"
+msgstr "시스템 스냅샷 (@root)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file is no longer present on the running system. Switch to Snapshot File to read it or export a copy."
+msgstr "이 파일은 더 이상 실행 중인 시스템에 없습니다. 내용을 읽거나 사본을 내보내려면 «스냅샷 파일»로 전환하세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This file was not present in the available system snapshots."
+msgstr "이 파일은 사용 가능한 시스템 스냅샷에 존재하지 않았습니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image could not be previewed. Use Export Copy to Home to inspect it."
+msgstr "이 이미지를 미리 볼 수 없습니다. 확인하려면 홈으로 사본을 내보내세요."
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "This image is larger than {0}. Use Export Copy to Home to inspect it."
+msgstr "이 이미지는 {0}보다 큽니다. 확인하려면 홈으로 사본을 내보내세요."
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View earlier versions and compare changes for this file"
+msgstr "이 파일의 이전 버전을 보고 변경 사항을 비교합니다"
+
+#: data/anduinos_btrfs_snapshots_manager_file_history.py
+msgid "View System File History…"
+msgstr "시스템 파일 기록 보기…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/timeline.rs
+msgid "{0} changed · {1} hidden"
+msgstr "{0}개 변경됨 · {1}개 숨김"
+
+#: src/btrfs-snapshots-manager/src/ui/history/mod.rs
+msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
+msgstr "관리자 인증이 취소되었거나 거부되었습니다. 시스템 스냅샷은 잠긴 상태로 유지됩니다."
