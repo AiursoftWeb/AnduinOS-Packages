@@ -75,4 +75,4 @@ def require_pro_license_exact(*, bypass_payment: bool = False) -> None:
     if bypass_payment:
         return
     if not _read_system_license(require_exact_hardware=True).licensed:
-        raise LicenseError(PRO_REQUIRED_MESSAGE)
+        raise LicenseError(_(PRO_REQUIRED_MESSAGE))
