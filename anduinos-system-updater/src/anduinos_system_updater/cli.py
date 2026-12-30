@@ -51,7 +51,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--set-unattended",
         choices=("on", "off"),
         default=None,
-        help="Enable or disable automatic security updates via Polkit override file.",
+        help="Enable or disable automatic system updates via Polkit override file.",
     )
     mode.add_argument(
         "--reboot-status-json",

@@ -56,6 +56,7 @@ def _compose_notification_copy(
     status: SystemUpdateStatus,
     *,
     has_store: bool,
+    clickable: bool = True,
 ) -> tuple[str, str, str]:
     """Return `(kind, title, body)` in active locale, tailored for App Center vs headless CLI."""
     if status.environment.reboot_required:
@@ -68,7 +69,7 @@ def _compose_notification_copy(
     size_str = format_bytes(status.total_download_bytes)
     title = _("System Updates Available")
 
-    if has_store:
+    if has_store and clickable:
         if count == 1 and sec > 0:
             body = (
                 _("1 security update is ready (%(size)s). Click to review in App Center.")
@@ -87,6 +88,27 @@ def _compose_notification_copy(
         else:
             body = (
                 _("%(count)d system updates are ready (%(size)s). Click to review in App Center.")
+                % {"count": count, "size": size_str}
+            )
+    elif has_store:
+        if count == 1 and sec > 0:
+            body = (
+                _("1 security update is ready (%(size)s).")
+                % {"size": size_str}
+            )
+        elif sec > 0:
+            body = (
+                _("%(count)d system updates are ready (%(security)d security · %(size)s).")
+                % {"count": count, "security": sec, "size": size_str}
+            )
+        elif count == 1:
+            body = (
+                _("1 system update is ready (%(size)s).")
+                % {"size": size_str}
+            )
+        else:
+            body = (
+                _("%(count)d system updates are ready (%(size)s).")
                 % {"count": count, "size": size_str}
             )
     else:
@@ -316,7 +338,10 @@ def dispatch_update_notification(
     if decision.route == "store_gtk":
         delivered = g_send(decision.title, decision.body, urgent)
         if not delivered:
-            delivered = f_send(decision.title, decision.body, urgent)
+            _kind, fb_title, fb_body = _compose_notification_copy(
+                status, has_store=has_store, clickable=False
+            )
+            delivered = f_send(fb_title, fb_body, urgent)
             actual_route = "fdo_fallback" if delivered else "store_gtk"
     else:
         delivered = f_send(decision.title, decision.body, urgent)
