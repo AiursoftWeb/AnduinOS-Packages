@@ -1960,7 +1960,8 @@ msgstr "Spazio libero minimo"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Si applica alle istantanee automatiche del sistema e della cartella personale. Impostare su 0 per disattivare."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Istantanee automatiche in pausa"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Elimina i file delle cartelle personali di tutti gli utenti e la cronologia delle istantanee. L’operazione è irreversibile."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Ripristina il sistema allo stato New OS. I file personali vengono conservati per impostazione predefinita."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Ripristina i dati utente"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Ripristina i file e le impostazioni di tutti gli utenti allo stato iniziale. La cronologia delle istantanee viene conservata."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Prima del ripristino vengono create istantanee di sicurezza. Il riavvio avverrà entro 60 secondi dalla preparazione."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Eliminando New OS si disabilita il ripristino di fabbrica per questa categoria di istantanee. I file attuali e le altre istantanee vengono conservati."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "File e impostazioni di tutti gli utenti"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Prima viene creata un’istantanea di sicurezza. La cronologia delle istantanee viene conservata."
 
@@ -2027,10 +2030,6 @@ msgstr "Il ripristino è pronto. Salva il lavoro; il computer verrà riavviato e
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "La conferma del ripristino non è riuscita. Ripristino dello stato precedente."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Ripristina anche i dati utente. Dopo il ripristino riuscito, elimina le istantanee non di fabbrica; conserva entrambi i punti New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Mostra altri ({0} rimanenti)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0} elementi · {1} selezionati ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Ripristina anche i dati utente. Elimina tutte le istantanee non di fabbrica (incluse quelle contrassegnate come Conserva per sempre) dopo il completamento del ripristino; conserva entrambi i punti di ripristino New OS."
+
+msgid "Automatic (async)"
+msgstr "Automatico (asincrono)"
+
+msgid "Automatic (sync)"
+msgstr "Automatico (sincrono)"
+
+msgid "Cancel Balance"
+msgstr "Annulla bilanciamento"
+
+msgid "Cancel Defragmentation"
+msgstr "Annulla deframmentazione"
+
+msgid "Defragmenting Home Files"
+msgstr "Deframmentazione dei file della Home"
+
+msgid "File system is mounted read-only"
+msgstr "Il file system è montato in sola lettura"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Limite di velocità I/O non disponibile"
+
+msgid "Off"
+msgstr "Disattivato"
+
+msgid "On battery power"
+msgstr "Alimentazione a batteria"
+
+msgid "Optimizing Space Allocation"
+msgstr "Ottimizzazione allocazione spazio"
+
+msgid "Relocating underused block groups…"
+msgstr "Ricollocazione dei gruppi di blocchi poco utilizzati…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Ripristina il sistema (incluse le impostazioni /etc e le password degli account) a New OS. I file personali sono conservati per impostazione predefinita."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Torna all’istantanea selezionata (incluse le impostazioni /etc e le password degli account)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Riscrittura delle estensioni dei file della Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Il punto di ripristino di fabbrica iniziale «New OS» non è stato trovato (potrebbe essere stato eliminato), quindi il ripristino alle impostazioni di fabbrica non è disponibile su questa installazione."

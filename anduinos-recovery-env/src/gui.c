@@ -351,11 +351,12 @@ static void confirm(lv_event_t *event)
     lv_msgbox_add_text(dialog, snapshot->title);
     lv_msgbox_add_text(dialog, snapshot->date);
     lv_msgbox_add_text(dialog,
-        "System files and installed applications will return to this snapshot. Personal files will "
-        "stay unchanged.\n\nNo new backup snapshot will be created.");
+        "System files, installed applications, and system settings (including /etc account "
+        "passwords) will return to this snapshot. Personal files in /home will stay unchanged.\n\n"
+        "No new backup snapshot will be created.");
     if (!current_saved) {
         lv_obj_t *warning = lv_msgbox_add_text(dialog,
-            "DATA NOT INCLUDED IN A SNAPSHOT WILL BE LOST!");
+            "UNSAVED SYSTEM CHANGES WILL BE LOST!");
         lv_obj_set_style_text_font(warning, title_font, 0);
         lv_obj_set_style_text_color(warning, lv_color_hex(0xffb4ab), 0);
         /* Long snapshot titles must not push the warning below the visible content. */
@@ -538,7 +539,7 @@ static void information(jv report)
         return;
     }
     page("System Information",
-        "Read-only details. Missing information does not prevent snapshot recovery.");
+        "Read-only details. Missing information does not prevent recovery tools from running.");
     lv_obj_t *list = lv_obj_create(body);
     lv_obj_set_width(list, lv_pct(100));
     lv_obj_set_flex_grow(list, 1);

@@ -10,7 +10,7 @@ done
 
 factory_messages=(
     "Delete all snapshot history"
-    "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
+    "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
     "Restore all users’ files and settings to their initial state."
     "Delete Factory Recovery Point?"
     "Delete and Disable Factory Recovery"
@@ -18,6 +18,7 @@ factory_messages=(
     "Checking factory reset availability…"
     "Factory Reset Is Not Available"
     "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+    "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
     "Factory Reset Is Not Ready"
     "Reset AnduinOS to Its Initial State?"
     "Factory reset will restore system files, installed packages, and system settings to the original New OS state. Personal files in Home will not change. A safety snapshot of the current system will be created first. Recovery will then be armed and this computer will restart automatically within 60 seconds."
@@ -26,7 +27,7 @@ factory_messages=(
     "Reset and Restart"
     "“New OS” is the original system state created during installation. Deleting it will disable the ability to reset AnduinOS to its initial state. This cannot be undone without reinstalling the operating system. Your personal files will not be deleted by this action."
     "Preparing factory reset…"
-    "Restore the system to New OS. Personal files are kept by default."
+    "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
     "Roll back user data"
     "Restore all users’ files and settings to their initial state. Snapshot history is kept."
     "Unavailable because the factory Home recovery point is missing or damaged."

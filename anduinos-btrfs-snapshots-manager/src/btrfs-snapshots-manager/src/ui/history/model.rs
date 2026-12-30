@@ -426,7 +426,7 @@ pub fn unique_dir_destination(parent: &Path, leaf: &str) -> PathBuf {
         }
     }
     parent.join(format!(
-        "Recovered Personal Files {}",
+        "{leaf} {}",
         chrono::Local::now().timestamp()
     ))
 }

@@ -1960,7 +1960,8 @@ msgstr "Minsta lediga utrymme"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Gäller automatiska ögonblicksbilder av både systemet och hemkatalogen. Ange 0 för att inaktivera."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automatiska ögonblicksbilder är pausade"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Radera alla användares filer i hemkatalogerna och historiken över ögonblicksbilder. Detta kan inte ångras."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Återställ systemet till New OS. Personliga filer behålls som standard."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Återställ användardata"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Återställ alla användares filer och inställningar till ursprungsläget. Ögonblicksbildshistoriken behålls."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Säkerhetsögonblicksbilder skapas före återställningen. Datorn startas om inom 60 sekunder efter förberedelsen."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Om New OS tas bort inaktiveras fabriksåterställning för denna kategori av ögonblicksbilder. Aktuella filer och andra ögonblicksbilder behålls."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Alla användares filer och inställningar"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "En säkerhetsögonblicksbild skapas först. Ögonblicksbildshistoriken behålls."
 
@@ -2027,10 +2030,6 @@ msgstr "Återställningen är klar att genomföras. Spara ditt arbete; datorn st
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Bekräftelsen av återställningen misslyckades. Återställer föregående tillstånd."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Återställ även användardata. Radera alla andra ögonblicksbilder än fabriksbilder efter lyckad återställning; behåll båda New OS-återställningspunkterna."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Visa fler ({0} kvar)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Visar {0} objekt · {1} markerade ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Återställ även användardata. Ta bort alla icke-fabriksögonblicksbilder (inklusive de som markerats som Behåll för alltid) när återställningen lyckats; behåll båda New OS-återställningspunkterna."
+
+msgid "Automatic (async)"
+msgstr "Automatisk (asynkron)"
+
+msgid "Automatic (sync)"
+msgstr "Automatisk (synkron)"
+
+msgid "Cancel Balance"
+msgstr "Avbryt balansering"
+
+msgid "Cancel Defragmentation"
+msgstr "Avbryt defragmentering"
+
+msgid "Defragmenting Home Files"
+msgstr "Defragmenterar filer i hemkatalogen"
+
+msgid "File system is mounted read-only"
+msgstr "Filsystemet är monterat skrivskyddat"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O-hastighetsgräns är inte tillgänglig"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "On battery power"
+msgstr "På batteridrift"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optimerar utrymmesallokering"
+
+msgid "Relocating underused block groups…"
+msgstr "Flyttar lågt utnyttjade blockgrupper…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Återställ systemet (inklusive /etc-inställningar och kontolösenord) till New OS. Personliga filer behålls som standard."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Återgå till vald ögonblicksbild (inklusive /etc-inställningar och kontolösenord)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Skriver om filsegment i hemkatalogen…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Den ursprungliga fabriksåterställningspunkten ”New OS” hittades inte (den kan ha tagits bort), så fabriksåterställning är inte tillgänglig på denna installation."

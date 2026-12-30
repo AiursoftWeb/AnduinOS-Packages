@@ -1960,7 +1960,8 @@ msgstr "Spațiu liber minim"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Se aplică instantaneelor automate ale sistemului și ale dosarului personal. Setați la 0 pentru dezactivare."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Instantaneele automate sunt suspendate"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Ștergeți fișierele din dosarele personale ale tuturor utilizatorilor și istoricul instantaneelor. Acțiunea este ireversibilă."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Restabiliți sistemul la starea New OS. Fișierele personale sunt păstrate implicit."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Restaurează datele utilizatorilor"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Restabilește fișierele și setările tuturor utilizatorilor la starea inițială. Istoricul instantaneelor este păstrat."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Se creează instantanee de siguranță înainte de restaurare. Calculatorul va reporni în 60 de secunde după pregătire."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Ștergerea New OS dezactivează restaurarea din fabrică pentru această categorie de instantanee. Fișierele actuale și celelalte instantanee sunt păstrate."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Fișierele și setările tuturor utilizatorilor"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Mai întâi se creează un instantaneu de siguranță. Istoricul instantaneelor este păstrat."
 
@@ -2027,10 +2030,6 @@ msgstr "Restaurarea este pregătită. Salvați lucrul; calculatorul va reporni �
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Confirmarea restaurării a eșuat. Se restabilește starea anterioară."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Restaurează și datele utilizatorilor. După recuperarea reușită, șterge instantaneele care nu sunt din fabrică; păstrează ambele puncte New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Arată mai multe ({0} rămase)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Se afișează {0} elemente · {1} selectate ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Restaurează și datele utilizatorului. Șterge toate instantaneele care nu sunt din fabrică (inclusiv pe cele marcate Păstrează permanent) după reușita recuperării; păstrează ambele puncte de recuperare New OS."
+
+msgid "Automatic (async)"
+msgstr "Automat (asincron)"
+
+msgid "Automatic (sync)"
+msgstr "Automat (sincron)"
+
+msgid "Cancel Balance"
+msgstr "Anulează echilibrarea"
+
+msgid "Cancel Defragmentation"
+msgstr "Anulează defragmentarea"
+
+msgid "Defragmenting Home Files"
+msgstr "Se defragmentează fișierele din Home"
+
+msgid "File system is mounted read-only"
+msgstr "Sistemul de fișiere este montat doar pentru citire"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Limita de viteză I/O nu este disponibilă"
+
+msgid "Off"
+msgstr "Dezactivat"
+
+msgid "On battery power"
+msgstr "Pe baterie"
+
+msgid "Optimizing Space Allocation"
+msgstr "Se optimizează alocarea spațiului"
+
+msgid "Relocating underused block groups…"
+msgstr "Se mută grupurile de blocuri puțin utilizate…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Restaurează sistemul (inclusiv setările /etc și parolele conturilor) la starea New OS. Fișierele personale sunt păstrate implicit."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Revine la instantaneul selectat (inclusiv setările /etc și parolele conturilor)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Se rescriu segmentele fișierelor din Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Punctul inițial de recuperare din fabrică „New OS” nu a fost găsit (este posibil să fi fost șters), astfel că resetarea din fabrică nu este disponibilă pe această instalare."

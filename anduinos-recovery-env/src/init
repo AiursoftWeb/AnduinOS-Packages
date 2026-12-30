@@ -66,9 +66,9 @@ while :; do
         index=$(awk -v n="$choice" 'BEGIN {print n - 1}')
         identifier=$(jq -r ".[${index}].id" /run/recovery-ready.json)
         jq -r ".[${index}] | \"Restore: \(.title | @json) (\(.created_at))\"" /run/recovery-ready.json
-        echo 'This permanently replaces system files and applications. Personal files remain unchanged.'
+        echo 'This permanently replaces system files, applications, and /etc settings (including account passwords). Personal files remain unchanged.'
         if [ -z "$(jq -r '.current_snapshot_id // ""' /run/recovery-choices.json)" ]; then
-            echo 'DATA NOT INCLUDED IN A SNAPSHOT WILL BE LOST!'
+            echo 'UNSAVED SYSTEM CHANGES WILL BE LOST!'
         fi
         echo 'No new backup snapshot will be created. Type RESTORE to confirm, or press Enter to cancel.'
         read -r answer

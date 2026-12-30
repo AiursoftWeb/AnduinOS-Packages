@@ -1960,7 +1960,8 @@ msgstr "Minimale vrije ruimte"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Geldt voor automatische momentopnamen van het systeem en de persoonlijke map. Stel in op 0 om uit te schakelen."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automatische momentopnamen gepauzeerd"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Wis de bestanden in de persoonlijke mappen van alle gebruikers en de momentopnamegeschiedenis. Dit kan niet ongedaan worden gemaakt."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Herstel het systeem naar New OS. Persoonlijke bestanden blijven standaard behouden."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Gebruikersgegevens terugzetten"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Zet de bestanden en instellingen van alle gebruikers terug naar de oorspronkelijke staat. De momentopnamegeschiedenis blijft behouden."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Vóór het terugzetten worden veiligheidsmomentopnamen gemaakt. Binnen 60 seconden na de voorbereiding wordt de computer opnieuw opgestart."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Als u New OS verwijdert, wordt fabrieksherstel voor deze categorie momentopnamen uitgeschakeld. Huidige bestanden en andere momentopnamen blijven behouden."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Bestanden en instellingen van alle gebruikers"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Eerst wordt een veiligheidsmomentopname gemaakt. De momentopnamegeschiedenis blijft behouden."
 
@@ -2027,10 +2030,6 @@ msgstr "Het terugzetten is gereed. Sla uw werk op; deze computer start binnen 60
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Het bevestigen van de herstelactie is mislukt. De vorige staat wordt hersteld."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Herstel ook gebruikersgegevens. Verwijder na geslaagd herstel alle niet-fabrieksmomentopnamen; behoud beide New OS-herstelpunten."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Meer tonen ({0} over)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0} items · {1} geselecteerd ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Herstel ook gebruikersgegevens. Verwijder na geslaagd herstel alle niet-fabrieksmomentopnamen (inclusief momentopnamen gemarkeerd als Voor altijd bewaren); behoud beide New OS-herstelpunten."
+
+msgid "Automatic (async)"
+msgstr "Automatisch (asynchroon)"
+
+msgid "Automatic (sync)"
+msgstr "Automatisch (synchroon)"
+
+msgid "Cancel Balance"
+msgstr "Balanceren annuleren"
+
+msgid "Cancel Defragmentation"
+msgstr "Defragmenteren annuleren"
+
+msgid "Defragmenting Home Files"
+msgstr "Bestanden in Home defragmenteren"
+
+msgid "File system is mounted read-only"
+msgstr "Bestandssysteem is alleen-lezen aangekoppeld"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O-snelheidslimiet is niet beschikbaar"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "On battery power"
+msgstr "Op accuvoeding"
+
+msgid "Optimizing Space Allocation"
+msgstr "Ruimtetoewijzing optimaliseren"
+
+msgid "Relocating underused block groups…"
+msgstr "Weinig gebruikte blokgroepen verplaatsen…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Herstel het systeem (inclusief /etc-instellingen en accountwachtwoorden) naar New OS. Persoonlijke bestanden worden standaard behouden."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Terugkeren naar de geselecteerde momentopname (inclusief /etc-instellingen en accountwachtwoorden)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Bestandsextents in Home herschrijven…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Het oorspronkelijke fabrieksherstelpunt “New OS” is niet gevonden (mogelijk verwijderd), waardoor terugzetten naar fabrieksinstellingen op deze installatie niet beschikbaar is."

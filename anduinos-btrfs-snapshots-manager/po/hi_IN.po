@@ -1960,7 +1960,8 @@ msgstr "न्यूनतम खाली स्थान"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "सिस्टम और होम फ़ोल्डर, दोनों के स्वचालित स्नैपशॉट पर लागू होता है। अक्षम करने के लिए 0 पर सेट करें।"
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "स्वचालित स्नैपशॉट रुके हुए हैं"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "सभी उपयोगकर्ताओं की होम फ़ाइलें और स्नैपशॉट इतिहास मिटाएँ। इसे वापस नहीं लिया जा सकता।"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "सिस्टम को New OS की स्थिति में बहाल करें। व्यक्तिगत फ़ाइलें डिफ़ॉल्ट रूप से सुरक्षित रहेंगी।"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "उपयोगकर्ता डेटा वापस लौटाएँ"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "सभी उपयोगकर्ताओं की फ़ाइलों और सेटिंग्स को शुरुआती स्थिति में लौटाएँ। स्नैपशॉट इतिहास सुरक्षित रहेगा।"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "वापस लौटाने से पहले सुरक्षा स्नैपशॉट बनाए जाते हैं। तैयारी के बाद 60 सेकंड के भीतर पुनः आरंभ होगा।"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "New OS हटाने से इस श्रेणी के स्नैपशॉट के लिए फ़ैक्टरी बहाली बंद हो जाती है। वर्तमान फ़ाइलें और अन्य स्नैपशॉट सुरक्षित रहेंगे।"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "सभी उपयोगकर्ताओं की फ़ाइलें और सेटिंग्स"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "पहले एक सुरक्षा स्नैपशॉट बनाया जाता है। स्नैपशॉट इतिहास सुरक्षित रहेगा।"
 
@@ -2027,10 +2030,6 @@ msgstr "वापस लौटाने की तैयारी पूरी �
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "वापस लौटाने की पुष्टि विफल रही। पिछली स्थिति बहाल की जा रही है।"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "उपयोगकर्ता डेटा भी पुनर्स्थापित करें। सफल पुनर्प्राप्ति के बाद फ़ैक्टरी के अलावा सभी स्नैपशॉट मिटाएँ; दोनों New OS पुनर्प्राप्ति बिंदु रखें।"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "और दिखाएँ ({0} शेष)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0} आइटम · {1} चयनित ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "उपयोगकर्ता डेटा भी पुनर्स्थापित करें। रिकवरी सफल होने के बाद सभी गैर-फ़ैक्टरी स्नैपशॉट (हमेशा रखें के रूप में चिह्नित स्नैपशॉट सहित) हटाएं; दोनों New OS रिकवरी पॉइंट रखें।"
+
+msgid "Automatic (async)"
+msgstr "स्वचालित (असिंक्रोनस)"
+
+msgid "Automatic (sync)"
+msgstr "स्वचालित (सिंक्रोनस)"
+
+msgid "Cancel Balance"
+msgstr "बैलेंस रद्द करें"
+
+msgid "Cancel Defragmentation"
+msgstr "डीफ़्रैग्मेंटेशन रद्द करें"
+
+msgid "Defragmenting Home Files"
+msgstr "होम फ़ाइलों को डीफ़्रैग्मेंट किया जा रहा है"
+
+msgid "File system is mounted read-only"
+msgstr "फ़ाइल सिस्टम केवल-पढ़ने के लिए माउंट है"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O गति सीमा उपलब्ध नहीं है"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "On battery power"
+msgstr "बैटरी पावर पर"
+
+msgid "Optimizing Space Allocation"
+msgstr "स्थान आवंटन अनुकूलित किया जा रहा है"
+
+msgid "Relocating underused block groups…"
+msgstr "कम उपयोग किए गए ब्लॉक समूहों को स्थानांतरित किया जा रहा है…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "सिस्टम (/etc सेटिंग्स और खाता पासवर्ड सहित) को New OS स्थिति में पुनर्स्थापित करें। व्यक्तिगत फ़ाइलें डिफ़ॉल्ट रूप से सुरक्षित रहती हैं।"
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "चयनित स्नैपशॉट पर लौटें (/etc सेटिंग्स और खाता पासवर्ड सहित)"
+
+msgid "Rewriting Home file extents…"
+msgstr "होम फ़ाइल एक्सटेंट पुनः लिखे जा रहे हैं…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "प्रारंभिक “New OS” फ़ैक्टरी रिकवरी पॉइंट नहीं मिला (हो सकता है इसे हटा दिया गया हो), इसलिए इस इंस्टॉलेशन पर फ़ैक्टरी रीसेट उपलब्ध नहीं है।"

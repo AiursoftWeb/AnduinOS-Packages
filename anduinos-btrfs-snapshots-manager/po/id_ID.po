@@ -1960,7 +1960,8 @@ msgstr "Ruang kosong minimum"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Berlaku untuk snapshot otomatis Sistem dan folder Home. Atur ke 0 untuk menonaktifkan."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Snapshot otomatis dijeda"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Hapus berkas Home semua pengguna dan riwayat snapshot. Tindakan ini tidak dapat dibatalkan."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Pulihkan sistem ke New OS. Berkas pribadi dipertahankan secara bawaan."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Kembalikan data pengguna"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Kembalikan berkas dan pengaturan semua pengguna ke keadaan awal. Riwayat snapshot dipertahankan."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Snapshot pengaman dibuat sebelum pemulihan. Komputer akan dimulai ulang dalam 60 detik setelah persiapan."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Menghapus New OS menonaktifkan pemulihan pabrik untuk kategori snapshot ini. Berkas saat ini dan snapshot lainnya dipertahankan."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Berkas dan pengaturan semua pengguna"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Snapshot pengaman dibuat terlebih dahulu. Riwayat snapshot dipertahankan."
 
@@ -2027,10 +2030,6 @@ msgstr "Pemulihan siap. Simpan pekerjaan Anda; komputer akan dimulai ulang dalam
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Konfirmasi pemulihan gagal. Memulihkan keadaan sebelumnya."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Pulihkan juga data pengguna. Setelah pemulihan berhasil, hapus snapshot selain bawaan pabrik; pertahankan kedua titik pemulihan New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Tampilkan lebih banyak ({0} tersisa)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Menampilkan {0} item · {1} dipilih ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Pulihkan juga data pengguna. Hapus semua snapshot non-pabrik (termasuk yang ditandai Simpan Selamanya) setelah pemulihan berhasil; simpan kedua titik pemulihan New OS."
+
+msgid "Automatic (async)"
+msgstr "Otomatis (asinkron)"
+
+msgid "Automatic (sync)"
+msgstr "Otomatis (sinkron)"
+
+msgid "Cancel Balance"
+msgstr "Batalkan Penyeimbangan"
+
+msgid "Cancel Defragmentation"
+msgstr "Batalkan Defragmentasi"
+
+msgid "Defragmenting Home Files"
+msgstr "Mendefragmentasi Berkas Home"
+
+msgid "File system is mounted read-only"
+msgstr "Sistem berkas terpasang hanya-baca"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Batas kecepatan I/O tidak tersedia"
+
+msgid "Off"
+msgstr "Mati"
+
+msgid "On battery power"
+msgstr "Menggunakan daya baterai"
+
+msgid "Optimizing Space Allocation"
+msgstr "Mengoptimalkan Alokasi Ruang"
+
+msgid "Relocating underused block groups…"
+msgstr "Memindahkan grup blok yang kurang terpakai…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Pulihkan sistem (termasuk pengaturan /etc dan kata sandi akun) ke New OS. Berkas pribadi dipertahankan secara default."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Kembali ke snapshot terpilih (termasuk pengaturan /etc dan kata sandi akun)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Menulis ulang ekstensi berkas Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Titik pemulihan pabrik awal “New OS” tidak ditemukan (mungkin telah dihapus), sehingga reset pabrik tidak tersedia pada instalasi ini."

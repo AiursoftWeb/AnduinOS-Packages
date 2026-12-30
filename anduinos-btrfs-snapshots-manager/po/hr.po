@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-btrfs-snapshots-manager\n"
-"Report-Msgid-Bugs-To: https://github.com/AiursoftWeb/AnduinOS-Packages/"
-"issues\n"
+"Report-Msgid-Bugs-To: https://github.com/AiursoftWeb/AnduinOS-Packages/issues\n"
+"POT-Creation-Date: 2026-08-06 00:00+0800\n"
 "PO-Revision-Date: 2026-11-23 04:29+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian\n"
@@ -13,29 +13,19 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "A critical threshold is failing now"
 msgstr "Kritična granična vrijednost trenutačno je prekoračena"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/balance.rs
-msgid ""
-"A limited balance improves allocation layout. It does not check file "
-"integrity or guarantee that visible free space will increase."
-msgstr ""
-"Ograničeno uravnoteživanje poboljšava raspored dodijeljenog prostora. Ne "
-"provjerava integritet datoteka niti jamči povećanje vidljivog slobodnog "
-"prostora."
+msgid "A limited balance improves allocation layout. It does not check file integrity or guarantee that visible free space will increase."
+msgstr "Ograničeno uravnoteživanje poboljšava raspored dodijeljenog prostora. Ne provjerava integritet datoteka niti jamči povećanje vidljivog slobodnog prostora."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
-msgid ""
-"A limited balance only relocates data and metadata block groups that are at "
-"most 50% full."
-msgstr ""
-"Ograničeno uravnoteživanje premješta samo grupe blokova podataka i "
-"metapodataka koje su popunjene najviše 50 %."
+msgid "A limited balance only relocates data and metadata block groups that are at most 50% full."
+msgstr "Ograničeno uravnoteživanje premješta samo grupe blokova podataka i metapodataka koje su popunjene najviše 50 %."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
 msgid "A scheduled Home snapshot will start in 10 seconds."
@@ -253,16 +243,8 @@ msgid "Btrfs did not start a new maintenance task"
 msgstr "Btrfs nije pokrenuo novi zadatak održavanja"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Btrfs does not provide an on/off real-time deduplication switch. Tools such "
-"as duperemove and BEES use different strategies, resource limits, and scan "
-"scopes. Disk Snapshots Manager will not silently install or run one without "
-"a complete policy."
-msgstr ""
-"Btrfs nema prekidač za deduplikaciju u stvarnom vremenu. Alati poput "
-"duperemovea i BEES-a razlikuju se po postupcima, ograničenjima resursa i "
-"opsegu pregleda. Upravitelj snimki diska neće ih potajno instalirati ni "
-"pokrenuti bez potpunih postavki."
+msgid "Btrfs does not provide an on/off real-time deduplication switch. Tools such as duperemove and BEES use different strategies, resource limits, and scan scopes. Disk Snapshots Manager will not silently install or run one without a complete policy."
+msgstr "Btrfs nema prekidač za deduplikaciju u stvarnom vremenu. Alati poput duperemovea i BEES-a razlikuju se po postupcima, ograničenjima resursa i opsegu pregleda. Upravitelj snimki diska neće ih potajno instalirati ni pokrenuti bez potpunih postavki."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/balance.rs
 msgid "Btrfs examined {0} block groups and relocated {1}."
@@ -270,25 +252,15 @@ msgstr "Btrfs je pregledao grupe blokova ({0}) i premjestio ih {1}."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/balance.rs
 msgid "Btrfs finished relocating underused data and metadata block groups."
-msgstr ""
-"Btrfs je dovršio premještanje slabo popunjenih grupa blokova podataka i "
-"metapodataka."
+msgstr "Btrfs je dovršio premještanje slabo popunjenih grupa blokova podataka i metapodataka."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/defrag.rs
-msgid ""
-"Btrfs finished rewriting eligible file extents below /home with ZSTD "
-"compression."
-msgstr ""
-"Btrfs je dovršio ponovno zapisivanje prikladnih raspona datoteka pod /home "
-"uz kompresiju ZSTD."
+msgid "Btrfs finished rewriting eligible file extents below /home with ZSTD compression."
+msgstr "Btrfs je dovršio ponovno zapisivanje prikladnih raspona datoteka pod /home uz kompresiju ZSTD."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
-msgid ""
-"Btrfs found errors that could not be repaired. Back up important files and "
-"investigate the storage device."
-msgstr ""
-"Btrfs je pronašao pogreške koje nije mogao popraviti. Sigurnosno kopirajte "
-"važne datoteke i provjerite uređaj za pohranu."
+msgid "Btrfs found errors that could not be repaired. Back up important files and investigate the storage device."
+msgstr "Btrfs je pronašao pogreške koje nije mogao popraviti. Sigurnosno kopirajte važne datoteke i provjerite uređaj za pohranu."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/task_dialog.rs
 msgid "Btrfs maintenance status is unavailable"
@@ -300,21 +272,15 @@ msgstr "Radnja Btrfs-a nije uspjela"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Btrfs repaired {0} damaged copies using valid redundant data."
-msgstr ""
-"Btrfs je popravio oštećene kopije ({0}) koristeći ispravne redundantne "
-"podatke."
+msgstr "Btrfs je popravio oštećene kopije ({0}) koristeći ispravne redundantne podatke."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/shared.rs
 msgid "Btrfs request completed"
 msgstr "Zahtjev za Btrfs je dovršen"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Btrfs will scan existing subvolumes in the background. Size statistics may "
-"remain incomplete until the scan finishes."
-msgstr ""
-"Btrfs će u pozadini pregledati postojeće podvolumene. Statistika veličine "
-"može ostati nepotpuna do završetka pregleda."
+msgid "Btrfs will scan existing subvolumes in the background. Size statistics may remain incomplete until the scan finishes."
+msgstr "Btrfs će u pozadini pregledati postojeće podvolumene. Statistika veličine može ostati nepotpuna do završetka pregleda."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Calculating snapshot size…"
@@ -393,12 +359,8 @@ msgid "Choose a local filesystem destination."
 msgstr "Odaberite odredište na lokalnom datotečnom sustavu."
 
 #: src/btrfs-snapshots-manager/src/ui/personal_history.rs
-msgid ""
-"Choose an earlier version to browse or recover. Your current files will not "
-"be changed automatically."
-msgstr ""
-"Odaberite raniju verziju za pregled ili oporavak. Trenutačne se datoteke "
-"neće automatski promijeniti."
+msgid "Choose an earlier version to browse or recover. Your current files will not be changed automatically."
+msgstr "Odaberite raniju verziju za pregled ili oporavak. Trenutačne se datoteke neće automatski promijeniti."
 
 #: src/btrfs-snapshots-manager/src/ui/personal_history.rs
 msgid "Choose Where to Recover This Folder"
@@ -509,20 +471,12 @@ msgid "Defragment Home files?"
 msgstr "Defragmentirati datoteke početne mape?"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/defrag.rs
-msgid ""
-"Defragmentation can increase disk usage when files share data with snapshots "
-"or reflinks."
-msgstr ""
-"Defragmentacija može povećati zauzeće diska kad datoteke dijele podatke sa "
-"snimkama stanja ili reflink kopijama."
+msgid "Defragmentation can increase disk usage when files share data with snapshots or reflinks."
+msgstr "Defragmentacija može povećati zauzeće diska kad datoteke dijele podatke sa snimkama stanja ili reflink kopijama."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
-msgid ""
-"Defragmentation rewrites file extents and can increase disk usage by "
-"breaking shared snapshot or reflink data."
-msgstr ""
-"Defragmentacija ponovno zapisuje raspone datoteka i može povećati zauzeće "
-"diska razdvajanjem podataka koje dijele snimke stanja ili reflink kopije."
+msgid "Defragmentation rewrites file extents and can increase disk usage by breaking shared snapshot or reflink data."
+msgstr "Defragmentacija ponovno zapisuje raspone datoteka i može povećati zauzeće diska razdvajanjem podataka koje dijele snimke stanja ili reflink kopije."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
 msgid "Defragment…"
@@ -546,8 +500,7 @@ msgstr "Izbrisati snimke stanja?"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Delete {0} selected snapshot(s)? This cannot be undone."
-msgstr ""
-"Izbrisati odabrane snimke stanja ({0})? Ovu radnju nije moguće poništiti."
+msgstr "Izbrisati odabrane snimke stanja ({0})? Ovu radnju nije moguće poništiti."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting"
@@ -608,8 +561,7 @@ msgstr "Upravitelj snimki diska"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Disk Snapshots Manager requires the standard AnduinOS Btrfs layout."
-msgstr ""
-"Upravitelj snimki diska zahtijeva standardni Btrfs raspored AnduinOS-a."
+msgstr "Upravitelj snimki diska zahtijeva standardni Btrfs raspored AnduinOS-a."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Duration: {0}"
@@ -709,12 +661,8 @@ msgid "Forever"
 msgstr "Zauvijek"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Four copies on separate devices · damaged copies can be repaired "
-"automatically"
-msgstr ""
-"Četiri kopije na zasebnim uređajima · oštećene kopije mogu se automatski "
-"popraviti"
+msgid "Four copies on separate devices · damaged copies can be repaired automatically"
+msgstr "Četiri kopije na zasebnim uređajima · oštećene kopije mogu se automatski popraviti"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "Healthy"
@@ -858,12 +806,8 @@ msgid "Media errors"
 msgstr "Pogreške medija"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Mirrored and striped across devices · redundant copies are available for "
-"repair"
-msgstr ""
-"Zrcaljeno i raspodijeljeno po uređajima · dostupne su redundantne kopije za "
-"popravak"
+msgid "Mirrored and striped across devices · redundant copies are available for repair"
+msgstr "Zrcaljeno i raspodijeljeno po uređajima · dostupne su redundantne kopije za popravak"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Name"
@@ -882,11 +826,8 @@ msgid "No errors detected so far"
 msgstr "Još nisu otkrivene pogreške"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
-msgid ""
-"No file system integrity errors were found in allocated data and metadata."
-msgstr ""
-"U dodijeljenim podacima i metapodacima nisu pronađene pogreške integriteta "
-"datotečnog sustava."
+msgid "No file system integrity errors were found in allocated data and metadata."
+msgstr "U dodijeljenim podacima i metapodacima nisu pronađene pogreške integriteta datotečnog sustava."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "No important S.M.A.R.T. warning signs were detected"
@@ -958,15 +899,11 @@ msgstr "starih snimki stanja sustava uklonjeno."
 
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Older snapshots are kept less frequently to save disk space."
-msgstr ""
-"Starije se snimke stanja čuvaju u većim razmacima radi uštede prostora."
+msgstr "Starije se snimke stanja čuvaju u većim razmacima radi uštede prostora."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"One copy · damage can be detected, but there is no spare copy for repair"
-msgstr ""
-"Jedna kopija · oštećenje se može otkriti, ali nema pričuvne kopije za "
-"popravak"
+msgid "One copy · damage can be detected, but there is no spare copy for repair"
+msgstr "Jedna kopija · oštećenje se može otkriti, ali nema pričuvne kopije za popravak"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "One or more reliability indicators should be reviewed"
@@ -977,23 +914,16 @@ msgid "Only /home · snapshot storage is excluded"
 msgstr "Samo /home · pohrana snimki stanja je izuzeta"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/balance.rs
-msgid ""
-"Only block groups at most 50% full will be relocated. The operation can use "
-"significant disk bandwidth but can be cancelled safely."
-msgstr ""
-"Premjestit će se samo grupe blokova popunjene najviše 50 %. Postupak može "
-"znatno opteretiti disk, ali može se sigurno prekinuti."
+msgid "Only block groups at most 50% full will be relocated. The operation can use significant disk bandwidth but can be cancelled safely."
+msgstr "Premjestit će se samo grupe blokova popunjene najviše 50 %. Postupak može znatno opteretiti disk, ali može se sigurno prekinuti."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "Only partial S.M.A.R.T. data was returned"
 msgstr "Vraćen je samo dio podataka S.M.A.R.T."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
-msgid ""
-"Only physical drives backing the current root Btrfs file system are shown."
-msgstr ""
-"Prikazani su samo fizički diskovi na kojima se nalazi trenutačni korijenski "
-"datotečni sustav Btrfs."
+msgid "Only physical drives backing the current root Btrfs file system are shown."
+msgstr "Prikazani su samo fizički diskovi na kojima se nalazi trenutačni korijenski datotečni sustav Btrfs."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Only the display name changes."
@@ -1076,12 +1006,8 @@ msgid "Preparing safe rollback…"
 msgstr "Priprema sigurnog vraćanja…"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Preparing the rollback will arm recovery immediately and automatically "
-"restart this computer within 60 seconds. Save your work before continuing."
-msgstr ""
-"Pripremom vraćanja oporavak se odmah zakazuje, a računalo se automatski "
-"ponovno pokreće u roku od 60 sekundi. Spremite svoj rad prije nastavka."
+msgid "Preparing the rollback will arm recovery immediately and automatically restart this computer within 60 seconds. Save your work before continuing."
+msgstr "Pripremom vraćanja oporavak se odmah zakazuje, a računalo se automatski ponovno pokreće u roku od 60 sekundi. Spremite svoj rad prije nastavka."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Properties"
@@ -1092,12 +1018,8 @@ msgid "Protected while the rollback is pending"
 msgstr "Zaštićeno dok je vraćanje na čekanju"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Quota accounting provides shared and exclusive sizes for subvolumes, but its "
-"initial scan can take time."
-msgstr ""
-"Praćenje kvota prikazuje dijeljeni i nedijeljeni prostor podvolumena. "
-"Početni pregled može potrajati."
+msgid "Quota accounting provides shared and exclusive sizes for subvolumes, but its initial scan can take time."
+msgstr "Praćenje kvota prikazuje dijeljeni i nedijeljeni prostor podvolumena. Početni pregled može potrajati."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Read errors: {0}"
@@ -1240,21 +1162,12 @@ msgid "Roll Back to {0}?"
 msgstr "Vratiti sustav na {0}?"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Rollback confirmation failed. The protected previous system is being "
-"restored."
-msgstr ""
-"Potvrda vraćanja nije uspjela. Vraća se zaštićeno prethodno stanje sustava."
+msgid "Rollback confirmation failed. The protected previous system is being restored."
+msgstr "Potvrda vraćanja nije uspjela. Vraća se zaštićeno prethodno stanje sustava."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Rollback is armed. To prevent new system changes from being lost, this "
-"computer will restart automatically when the 60-second countdown ends. Save "
-"any open personal files now."
-msgstr ""
-"Vraćanje je zakazano. Kako se ne bi izgubile nove promjene sustava, računalo "
-"će se automatski ponovno pokrenuti nakon odbrojavanja od 60 sekundi. Sada "
-"spremite sve otvorene osobne datoteke."
+msgid "Rollback is armed. To prevent new system changes from being lost, this computer will restart automatically when the 60-second countdown ends. Save any open personal files now."
+msgstr "Vraćanje je zakazano. Kako se ne bi izgubile nove promjene sustava, računalo će se automatski ponovno pokrenuti nakon odbrojavanja od 60 sekundi. Sada spremite sve otvorene osobne datoteke."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback to {0} is being applied during startup."
@@ -1262,13 +1175,11 @@ msgstr "Vraćanje na {0} primjenjuje se tijekom pokretanja."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback to {0} is ready. Restart to apply it."
-msgstr ""
-"Vraćanje na {0} je pripremljeno. Ponovno pokrenite računalo za primjenu."
+msgstr "Vraćanje na {0} je pripremljeno. Ponovno pokrenite računalo za primjenu."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback to {0} was applied, but system confirmation has not completed."
-msgstr ""
-"Vraćanje na {0} je primijenjeno, ali potvrda sustava još nije dovršena."
+msgstr "Vraćanje na {0} je primijenjeno, ali potvrda sustava još nije dovršena."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/task_dialog.rs
@@ -1309,20 +1220,12 @@ msgid "Scanning data and metadata…"
 msgstr "Pregled podataka i metapodataka…"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
-msgid ""
-"Scrub reads allocated data and metadata, verifies checksums, and reports "
-"damage without modifying file data."
-msgstr ""
-"Provjera integriteta čita dodijeljene podatke i metapodatke, provjerava "
-"kontrolne zbrojeve i prijavljuje oštećenja bez mijenjanja sadržaja datoteka."
+msgid "Scrub reads allocated data and metadata, verifies checksums, and reports damage without modifying file data."
+msgstr "Provjera integriteta čita dodijeljene podatke i metapodatke, provjerava kontrolne zbrojeve i prijavljuje oštećenja bez mijenjanja sadržaja datoteka."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
-msgid ""
-"Scrub verifies allocated Btrfs data and metadata. It does not test unused "
-"space or predict sudden drive failure."
-msgstr ""
-"Provjera integriteta provjerava dodijeljene podatke i metapodatke Btrfs-a. "
-"Ne ispituje neiskorišteni prostor niti predviđa iznenadni kvar diska."
+msgid "Scrub verifies allocated Btrfs data and metadata. It does not test unused space or predict sudden drive failure."
+msgstr "Provjera integriteta provjerava dodijeljene podatke i metapodatke Btrfs-a. Ne ispituje neiskorišteni prostor niti predviđa iznenadni kvar diska."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Search snapshots"
@@ -1345,12 +1248,8 @@ msgid "Selected file · {0}"
 msgstr "Odabrana datoteka · {0}"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Shared and exclusive size statistics and any subvolume limits will be "
-"removed. Snapshots themselves are not deleted."
-msgstr ""
-"Uklonit će se statistika dijeljenog i nedijeljenog prostora te sva "
-"ograničenja podvolumena. Snimke stanja neće se izbrisati."
+msgid "Shared and exclusive size statistics and any subvolume limits will be removed. Snapshots themselves are not deleted."
+msgstr "Uklonit će se statistika dijeljenog i nedijeljenog prostora te sva ograničenja podvolumena. Snimke stanja neće se izbrisati."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Shared Data"
@@ -1542,8 +1441,7 @@ msgstr "Temperatura je izvan sigurnog raspona"
 
 #: src/btrfs-snapshots-manager/src/ui/advanced_settings.rs
 msgid "The automatic snapshot infrastructure cannot be disabled here."
-msgstr ""
-"Infrastrukturu automatskih snimki stanja nije moguće onemogućiti ovdje."
+msgstr "Infrastrukturu automatskih snimki stanja nije moguće onemogućiti ovdje."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "The device reported an unknown warning bit"
@@ -1586,24 +1484,16 @@ msgid "The root filesystem is {0}."
 msgstr "Korijenski datotečni sustav: {0}."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
-msgid ""
-"The scheduled Home snapshot could not be created. Check Disk Snapshots "
-"Manager for details."
-msgstr ""
-"Zakazanu snimku stanja početne mape nije bilo moguće izraditi. Pojedinosti "
-"provjerite u Upravitelju snimki diska."
+msgid "The scheduled Home snapshot could not be created. Check Disk Snapshots Manager for details."
+msgstr "Zakazanu snimku stanja početne mape nije bilo moguće izraditi. Pojedinosti provjerite u Upravitelju snimki diska."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
 msgid "The scheduled Home snapshot was created successfully."
 msgstr "Zakazana snimka stanja početne mape uspješno je izrađena."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
-msgid ""
-"The scheduled system snapshot could not be created. Check Disk Snapshots "
-"Manager for details."
-msgstr ""
-"Zakazanu snimku stanja sustava nije bilo moguće izraditi. Pojedinosti "
-"provjerite u Upravitelju snimki diska."
+msgid "The scheduled system snapshot could not be created. Check Disk Snapshots Manager for details."
+msgstr "Zakazanu snimku stanja sustava nije bilo moguće izraditi. Pojedinosti provjerite u Upravitelju snimki diska."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
 msgid "The scheduled system snapshot was created successfully."
@@ -1654,14 +1544,8 @@ msgid "This item was not present in the available Home snapshots."
 msgstr "Ova stavka nije postojala u dostupnim snimkama stanja početne mape."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/defrag.rs
-msgid ""
-"This rewrites files below /home using ZSTD compression. It does not "
-"enter /.snapshots, but shared extents with existing snapshots may become "
-"private and consume more space."
-msgstr ""
-"Time se datoteke pod /home ponovno zapisuju uz kompresiju ZSTD. Postupak ne "
-"ulazi u /.snapshots, ali rasponi dijeljeni s postojećim snimkama stanja mogu "
-"postati zasebni i zauzeti više prostora."
+msgid "This rewrites files below /home using ZSTD compression. It does not enter /.snapshots, but shared extents with existing snapshots may become private and consume more space."
+msgstr "Time se datoteke pod /home ponovno zapisuju uz kompresiju ZSTD. Postupak ne ulazi u /.snapshots, ali rasponi dijeljeni s postojećim snimkama stanja mogu postati zasebni i zauzeti više prostora."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "This snapshot is available for recovery."
@@ -1672,12 +1556,8 @@ msgid "This snapshot is not available for recovery."
 msgstr "Ova snimka stanja nije dostupna za oporavak."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Three copies on separate devices · damaged copies can be repaired "
-"automatically"
-msgstr ""
-"Tri kopije na zasebnim uređajima · oštećene kopije mogu se automatski "
-"popraviti"
+msgid "Three copies on separate devices · damaged copies can be repaired automatically"
+msgstr "Tri kopije na zasebnim uređajima · oštećene kopije mogu se automatski popraviti"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "Time above critical temperature"
@@ -1708,17 +1588,12 @@ msgid "Try a different name, date, or snapshot reason."
 msgstr "Pokušajte s drugim nazivom, datumom ili razlogom izrade snimke stanja."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Two copies on separate devices · a damaged copy can be repaired automatically"
-msgstr ""
-"Dvije kopije na zasebnim uređajima · oštećena kopija može se automatski "
-"popraviti"
+msgid "Two copies on separate devices · a damaged copy can be repaired automatically"
+msgstr "Dvije kopije na zasebnim uređajima · oštećena kopija može se automatski popraviti"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/filesystem.rs
-msgid ""
-"Two copies on this device · a damaged copy can be repaired automatically"
-msgstr ""
-"Dvije kopije na ovom uređaju · oštećena kopija može se automatski popraviti"
+msgid "Two copies on this device · a damaged copy can be repaired automatically"
+msgstr "Dvije kopije na ovom uređaju · oštećena kopija može se automatski popraviti"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Unable to calculate"
@@ -1897,12 +1772,8 @@ msgid "backup"
 msgstr "sigurnosna kopija"
 
 #: data/org.anduinos.BtrfsSnapshotsManager.desktop:41
-msgid ""
-"snapshot;snapshots;restore;recovery;btrfs;rollback;backup;backups;time "
-"machine;file history;deleted files;"
-msgstr ""
-"snimka stanja;snimke stanja;vraćanje;oporavak;btrfs;povrat;sigurnosna "
-"kopija;sigurnosne kopije;povijest datoteka;izbrisane datoteke;"
+msgid "snapshot;snapshots;restore;recovery;btrfs;rollback;backup;backups;time machine;file history;deleted files;"
+msgstr "snimka stanja;snimke stanja;vraćanje;oporavak;btrfs;povrat;sigurnosna kopija;sigurnosne kopije;povijest datoteka;izbrisane datoteke;"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:24
 msgid "Authentication is required to delete a system snapshot"
@@ -1913,14 +1784,8 @@ msgid "Override the Home snapshot creation limit"
 msgstr "Zaobiđi ograničenje izrade snimki stanja početne mape"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:11
-msgid ""
-"A system rollback validates the selected snapshot, protects a current-system "
-"fallback while the transaction is pending, and prepares a verified one-shot "
-"GRUB entry. Personal Files are explicitly unchanged."
-msgstr ""
-"Vraćanje sustava provjerava odabranu snimku stanja, štiti pričuvno stanje "
-"trenutačnog sustava dok je postupak na čekanju i priprema provjerenu GRUB "
-"stavku za jednokratno pokretanje. Osobne datoteke ostaju nepromijenjene."
+msgid "A system rollback validates the selected snapshot, protects a current-system fallback while the transaction is pending, and prepares a verified one-shot GRUB entry. Personal Files are explicitly unchanged."
+msgstr "Vraćanje sustava provjerava odabranu snimku stanja, štiti pričuvno stanje trenutačnog sustava dok je postupak na čekanju i priprema provjerenu GRUB stavku za jednokratno pokretanje. Osobne datoteke ostaju nepromijenjene."
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:37
 msgid "btrfs"
@@ -1928,9 +1793,7 @@ msgstr "btrfs"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:36
 msgid "Authentication is required to access or restore a system snapshot"
-msgstr ""
-"Za pristup snimci stanja sustava ili vraćanje iz nje potrebna je "
-"autentifikacija"
+msgstr "Za pristup snimci stanja sustava ili vraćanje iz nje potrebna je autentifikacija"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:36
 msgid "recovery"
@@ -1945,12 +1808,8 @@ msgid "restore"
 msgstr "vraćanje"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:10
-msgid ""
-"Disk Snapshots Manager creates immutable Btrfs system snapshots for the "
-"AnduinOS system and independent snapshots for Personal Files."
-msgstr ""
-"Upravitelj snimki diska izrađuje nepromjenjive Btrfs snimke stanja sustava "
-"AnduinOS i neovisne snimke stanja osobnih datoteka."
+msgid "Disk Snapshots Manager creates immutable Btrfs system snapshots for the AnduinOS system and independent snapshots for Personal Files."
+msgstr "Upravitelj snimki diska izrađuje nepromjenjive Btrfs snimke stanja sustava AnduinOS i neovisne snimke stanja osobnih datoteka."
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:34
 msgid "snapshot"
@@ -1965,11 +1824,8 @@ msgid "System Recovery and File History"
 msgstr "Oporavak sustava i povijest datoteka"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:84
-msgid ""
-"Authentication is required to create more than four Home snapshots per minute"
-msgstr ""
-"Za izradu više od četiri snimke stanja početne mape u minuti potrebna je "
-"autentifikacija"
+msgid "Authentication is required to create more than four Home snapshots per minute"
+msgstr "Za izradu više od četiri snimke stanja početne mape u minuti potrebna je autentifikacija"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:70
 msgid "Create a Home history snapshot"
@@ -1977,28 +1833,15 @@ msgstr "Izradi snimku povijesti početne mape"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:72
 msgid "A local active user may create a Home history snapshot"
-msgstr ""
-"Aktivan lokalni korisnik može izraditi snimku povijesti svoje početne mape"
+msgstr "Aktivan lokalni korisnik može izraditi snimku povijesti svoje početne mape"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:12
-msgid ""
-"Independent Home snapshots capture the @home subvolume on a separate "
-"schedule. Users can browse earlier versions and recover files or folders "
-"without rolling back the operating system."
-msgstr ""
-"Neovisne snimke početne mape bilježe stanje podvolumena @home prema zasebnom "
-"rasporedu. Korisnici mogu pregledati ranije verzije i oporaviti datoteke ili "
-"mape bez vraćanja operacijskog sustava."
+msgid "Independent Home snapshots capture the @home subvolume on a separate schedule. Users can browse earlier versions and recover files or folders without rolling back the operating system."
+msgstr "Neovisne snimke početne mape bilježe stanje podvolumena @home prema zasebnom rasporedu. Korisnici mogu pregledati ranije verzije i oporaviti datoteke ili mape bez vraćanja operacijskog sustava."
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:13
-msgid ""
-"Nautilus provides File History actions for one selected home item and for a "
-"folder background, opening a focused Disk Snapshots Manager window for "
-"earlier versions and deleted files."
-msgstr ""
-"Nautilus nudi radnje povijesti datoteka za jednu odabranu stavku u početnoj "
-"mapi i za pozadinu mape. Otvaraju zaseban prozor Upravitelja snimki diska s "
-"ranijim verzijama i izbrisanim datotekama."
+msgid "Nautilus provides File History actions for one selected home item and for a folder background, opening a focused Disk Snapshots Manager window for earlier versions and deleted files."
+msgstr "Nautilus nudi radnje povijesti datoteka za jednu odabranu stavku u početnoj mapi i za pozadinu mape. Otvaraju zaseban prozor Upravitelja snimki diska s ranijim verzijama i izbrisanim datotekama."
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:60
 msgid "Authentication is required to access historical Personal Files"
@@ -2021,14 +1864,8 @@ msgid "Authentication is required to change recovery settings"
 msgstr "Za promjenu postavki oporavka potrebna je autentifikacija"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:14
-msgid ""
-"Automatic schedules can show desktop notifications after successful "
-"creation, while retention cleanup is reported as one quiet aggregate "
-"notification."
-msgstr ""
-"Automatski zadaci mogu prikazati obavijest radne površine nakon uspješne "
-"izrade snimke stanja. Čišćenje prema pravilima zadržavanja prijavljuje se "
-"jednom tihom zbirnom obavijesti."
+msgid "Automatic schedules can show desktop notifications after successful creation, while retention cleanup is reported as one quiet aggregate notification."
+msgstr "Automatski zadaci mogu prikazati obavijest radne površine nakon uspješne izrade snimke stanja. Čišćenje prema pravilima zadržavanja prijavljuje se jednom tihom zbirnom obavijesti."
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:58
 msgid "Browse and export historical Personal Files"
@@ -2062,12 +1899,8 @@ msgstr "Provjera dostupnosti vraćanja na tvorničke postavke…"
 msgid "Factory Reset Is Not Available"
 msgstr "Vraćanje na tvorničke postavke nije dostupno"
 
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Ovaj sustav ne podržava vraćanje na tvorničke postavke. Ponovno instalirajte "
-"AnduinOS i odaberite datotečni sustav Btrfs da biste ga omogućili."
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Ovaj sustav ne podržava vraćanje na tvorničke postavke. Ponovno instalirajte AnduinOS i odaberite datotečni sustav Btrfs da biste ga omogućili."
 
 msgid "Factory Reset Is Not Ready"
 msgstr "Vraćanje na tvorničke postavke nije spremno"
@@ -2075,18 +1908,8 @@ msgstr "Vraćanje na tvorničke postavke nije spremno"
 msgid "Reset AnduinOS to Its Initial State?"
 msgstr "Vratiti AnduinOS u početno stanje?"
 
-msgid ""
-"Factory reset will restore system files, installed packages, and system "
-"settings to the original New OS state. Personal files in Home will not "
-"change. A safety snapshot of the current system will be created first. "
-"Recovery will then be armed and this computer will restart automatically "
-"within 60 seconds."
-msgstr ""
-"Vraćanje na tvorničke postavke vratit će sistemske datoteke, instalirane "
-"pakete i postavke sustava u izvorno stanje „New OS”. Osobne datoteke u "
-"početnoj mapi neće se promijeniti. Prvo će se izraditi sigurnosna snimka "
-"trenutačnog stanja sustava. Zatim će se pripremiti oporavak i računalo će se "
-"automatski ponovno pokrenuti u roku od 60 sekundi."
+msgid "Factory reset will restore system files, installed packages, and system settings to the original New OS state. Personal files in Home will not change. A safety snapshot of the current system will be created first. Recovery will then be armed and this computer will restart automatically within 60 seconds."
+msgstr "Vraćanje na tvorničke postavke vratit će sistemske datoteke, instalirane pakete i postavke sustava u izvorno stanje „New OS”. Osobne datoteke u početnoj mapi neće se promijeniti. Prvo će se izraditi sigurnosna snimka trenutačnog stanja sustava. Zatim će se pripremiti oporavak i računalo će se automatski ponovno pokrenuti u roku od 60 sekundi."
 
 msgid "Return to the initial New OS state"
 msgstr "Vrati u početno stanje „New OS”"
@@ -2097,32 +1920,16 @@ msgstr "Spremljeno kao sigurnosna snimka prije vraćanja na tvorničke postavke"
 msgid "Reset and Restart"
 msgstr "Vrati i ponovno pokreni"
 
-msgid ""
-"“New OS” is the original system state created during installation. Deleting "
-"it will disable the ability to reset AnduinOS to its initial state. This "
-"cannot be undone without reinstalling the operating system. Your personal "
-"files will not be deleted by this action."
-msgstr ""
-"„New OS” izvorno je stanje sustava nastalo tijekom instalacije. Njegovim "
-"brisanjem onemogućit ćete vraćanje AnduinOS-a u početno stanje. To ne možete "
-"poništiti bez ponovne instalacije operacijskog sustava. Ova radnja neće "
-"izbrisati vaše osobne datoteke."
+msgid "“New OS” is the original system state created during installation. Deleting it will disable the ability to reset AnduinOS to its initial state. This cannot be undone without reinstalling the operating system. Your personal files will not be deleted by this action."
+msgstr "„New OS” izvorno je stanje sustava nastalo tijekom instalacije. Njegovim brisanjem onemogućit ćete vraćanje AnduinOS-a u početno stanje. To ne možete poništiti bez ponovne instalacije operacijskog sustava. Ova radnja neće izbrisati vaše osobne datoteke."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Erase user files"
 msgstr "Izbriši korisničke datoteke"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Factory reset will restore system files, installed packages, and system "
-"settings to the original New OS state. A safety snapshot of the current "
-"system will be created first. Recovery will then be armed and this computer "
-"will restart automatically within 60 seconds."
-msgstr ""
-"Vraćanje na tvorničke postavke vratit će sistemske datoteke, instalirane "
-"pakete i postavke sustava u izvorno stanje „New OS”. Prvo će se izraditi "
-"sigurnosna snimka trenutačnog stanja sustava. Zatim će se pripremiti "
-"oporavak i računalo će se automatski ponovno pokrenuti u roku od 60 sekundi."
+msgid "Factory reset will restore system files, installed packages, and system settings to the original New OS state. A safety snapshot of the current system will be created first. Recovery will then be armed and this computer will restart automatically within 60 seconds."
+msgstr "Vraćanje na tvorničke postavke vratit će sistemske datoteke, instalirane pakete i postavke sustava u izvorno stanje „New OS”. Prvo će se izraditi sigurnosna snimka trenutačnog stanja sustava. Zatim će se pripremiti oporavak i računalo će se automatski ponovno pokrenuti u roku od 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Preparing factory reset…"
@@ -2133,19 +1940,12 @@ msgid "Preserved unless you choose to erase them below"
 msgstr "Ostat će sačuvane osim ako ih u nastavku odlučite izbrisati"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Unavailable because the factory Home recovery point is missing or damaged."
-msgstr ""
-"Nedostupno jer tvornička točka oporavka početne mape nedostaje ili je "
-"oštećena."
+msgid "Unavailable because the factory Home recovery point is missing or damaged."
+msgstr "Nedostupno jer tvornička točka oporavka početne mape nedostaje ili je oštećena."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Restore Home to its initial installed state and erase Home snapshot history. "
-"This cannot be undone after recovery is confirmed."
-msgstr ""
-"Vrati početne mape u stanje nakon instalacije i izbriši povijest njihovih "
-"snimki stanja. Nakon potvrde oporavka ovo nije moguće poništiti."
+msgid "Restore Home to its initial installed state and erase Home snapshot history. This cannot be undone after recovery is confirmed."
+msgstr "Vrati početne mape u stanje nakon instalacije i izbriši povijest njihovih snimki stanja. Nakon potvrde oporavka ovo nije moguće poništiti."
 
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Disk Space Protection"
@@ -2160,11 +1960,8 @@ msgid "Minimum free space"
 msgstr "Najmanje slobodnog prostora"
 
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
-msgid ""
-"Applies to both System and Home automatic snapshots. Set to 0 to disable."
-msgstr ""
-"Primjenjuje se na automatske snimke stanja sustava i početne mape. Postavite "
-"na 0 za onemogućavanje."
+msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
+msgstr "Primjenjuje se na automatske snimke stanja sustava i početne mape. Postavite na 0 za onemogućavanje."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
@@ -2176,49 +1973,28 @@ msgid "Home snapshots are waiting for more free space."
 msgstr "Za snimke stanja početne mape potrebno je više slobodnog prostora."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
-msgid ""
-"Low disk space paused scheduled Home snapshots. They will resume "
-"automatically when space is available."
-msgstr ""
-"Zakazane snimke stanja početne mape pauzirane su zbog nedostatka prostora. "
-"Nastavit će se automatski kad prostora bude dovoljno."
+msgid "Low disk space paused scheduled Home snapshots. They will resume automatically when space is available."
+msgstr "Zakazane snimke stanja početne mape pauzirane su zbog nedostatka prostora. Nastavit će se automatski kad prostora bude dovoljno."
 
 #: src/btrfs-snapshots-manager-notifier/src/main.rs
-msgid ""
-"Low disk space paused scheduled system snapshots. They will resume "
-"automatically when space is available."
-msgstr ""
-"Zakazane snimke stanja sustava pauzirane su zbog nedostatka prostora. "
-"Nastavit će se automatski kad prostora bude dovoljno."
+msgid "Low disk space paused scheduled system snapshots. They will resume automatically when space is available."
+msgstr "Zakazane snimke stanja sustava pauzirane su zbog nedostatka prostora. Nastavit će se automatski kad prostora bude dovoljno."
 
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "System and Home snapshots are waiting for more free space."
-msgstr ""
-"Za snimke stanja sustava i početne mape potrebno je više slobodnog prostora."
+msgstr "Za snimke stanja sustava i početne mape potrebno je više slobodnog prostora."
 
 #: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "System snapshots are waiting for more free space."
 msgstr "Za snimke stanja sustava potrebno je više slobodnog prostora."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid ""
-"A system safety snapshot is created first. Restart follows within 60 seconds."
-msgstr ""
-"Prvo se izrađuje sigurnosna snimka stanja sustava. Računalo se ponovno "
-"pokreće u roku od 60 sekundi."
+msgid "A system safety snapshot is created first. Restart follows within 60 seconds."
+msgstr "Prvo se izrađuje sigurnosna snimka stanja sustava. Računalo se ponovno pokreće u roku od 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid ""
-"Erase all users’ Home files and snapshot history. This cannot be undone."
-msgstr ""
-"Izbriši datoteke svih korisnika u početnim mapama i povijest snimki stanja. "
-"Ovu radnju nije moguće poništiti."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr ""
-"Vrati sustav u stanje „New OS”. Osobne datoteke zadržavaju se prema zadanim "
-"postavkama."
+msgid "Erase all users’ Home files and snapshot history. This cannot be undone."
+msgstr "Izbriši datoteke svih korisnika u početnim mapama i povijest snimki stanja. Ovu radnju nije moguće poništiti."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
@@ -2227,30 +2003,18 @@ msgstr "Vrati korisničke podatke"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Restore all users’ files and settings to their initial state. Snapshot "
-"history is kept."
-msgstr ""
-"Vrati datoteke i postavke svih korisnika u početno stanje. Povijest snimki "
-"stanja ostaje sačuvana."
+msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
+msgstr "Vrati datoteke i postavke svih korisnika u početno stanje. Povijest snimki stanja ostaje sačuvana."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Safety snapshots are created before rollback. Restart follows within 60 "
-"seconds."
-msgstr ""
-"Prije vraćanja izrađuju se sigurnosne snimke stanja. Računalo se ponovno "
-"pokreće u roku od 60 sekundi."
+msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
+msgstr "Prije vraćanja izrađuju se sigurnosne snimke stanja. Računalo se ponovno pokreće u roku od 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Deleting New OS disables factory recovery for this snapshot category. "
-"Current files and other snapshots are kept."
-msgstr ""
-"Brisanje točke „New OS” onemogućuje tvornički oporavak za ovu kategoriju "
-"snimki stanja. Trenutačne datoteke i druge snimke stanja ostaju sačuvane."
+msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
+msgstr "Brisanje točke „New OS” onemogućuje tvornički oporavak za ovu kategoriju snimki stanja. Trenutačne datoteke i druge snimke stanja ostaju sačuvane."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
@@ -2260,29 +2024,15 @@ msgstr "Datoteke i postavke svih korisnika"
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
-msgstr ""
-"Prvo se izrađuje sigurnosna snimka stanja. Povijest snimki stanja ostaje "
-"sačuvana."
+msgstr "Prvo se izrađuje sigurnosna snimka stanja. Povijest snimki stanja ostaje sačuvana."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Rollback is ready. Save your work; this computer will restart within 60 "
-"seconds."
-msgstr ""
-"Vraćanje je spremno. Spremite svoj rad. Računalo će se ponovno pokrenuti u "
-"roku od 60 sekundi."
+msgid "Rollback is ready. Save your work; this computer will restart within 60 seconds."
+msgstr "Vraćanje je spremno. Spremite svoj rad. Računalo će se ponovno pokrenuti u roku od 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Potvrda vraćanja nije uspjela. Vraća se prethodno stanje."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid ""
-"Also restore user data. Delete non-factory snapshots after recovery "
-"succeeds; keep both New OS recovery points."
-msgstr ""
-"Vrati i korisničke podatke. Nakon uspješnog oporavka izbriši sve netvorničke "
-"snimke stanja. Zadrži obje točke oporavka „New OS”."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -2293,35 +2043,20 @@ msgid "Restore all users’ files and settings to their initial state."
 msgstr "Vrati datoteke i postavke svih korisnika u početno stanje."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid ""
-"Safety snapshots are created before rollback so recovery can be reversed if "
-"it fails. After recovery succeeds, they are deleted along with all non-"
-"factory snapshots. Restart follows within 60 seconds."
-msgstr ""
-"Prije vraćanja izrađuju se sigurnosne snimke stanja kako bi se oporavak "
-"mogao poništiti ako ne uspije. Nakon uspješnog oporavka brišu se zajedno sa "
-"svim netvorničkim snimkama stanja. Računalo se ponovno pokreće u roku od 60 "
-"sekundi."
+msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Prije vraćanja izrađuju se sigurnosne snimke stanja kako bi se oporavak mogao poništiti ako ne uspije. Nakon uspješnog oporavka brišu se zajedno sa svim netvorničkim snimkama stanja. Računalo se ponovno pokreće u roku od 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds."
 msgstr "Povijest snimki bit će uklonjena nakon oporavka, pa se ovo poništavanje ne može vratiti. Ponovno pokretanje slijedi unutar 60 sekundi."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Recovery may restart this computer again. You may need to unlock encrypted "
-"disks again."
-msgstr ""
-"Oporavak može ponovno pokrenuti računalo još jednom. Možda ćete morati "
-"ponovno otključati šifrirane diskove."
+msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
+msgstr "Oporavak može ponovno pokrenuti računalo još jednom. Možda ćete morati ponovno otključati šifrirane diskove."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
-msgid ""
-"Restore this older snapshot using Live Rescue Center from an installation "
-"USB, or use Recovery Environment."
-msgstr ""
-"Vratite ovu stariju snimku stanja Centrom za oporavak s pokrenutog "
-"instalacijskog USB medija ili upotrijebite Okruženje za oporavak."
+msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
+msgstr "Vratite ovu stariju snimku stanja Centrom za oporavak s pokrenutog instalacijskog USB medija ili upotrijebite Okruženje za oporavak."
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
 msgid "A scheduled follow-up check is waiting for AC power."
@@ -3366,3 +3101,51 @@ msgstr "Prikaži više (preostalo {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Prikazano {0} stavki · odabrano {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Vrati i korisničke podatke. Nakon uspješnog oporavka izbriši sve snimke koje nisu tvorničke (uključujući i one označene kao Zadrži zauvijek); zadrži obje točke oporavka New OS."
+
+msgid "Automatic (async)"
+msgstr "Automatski (asinkrono)"
+
+msgid "Automatic (sync)"
+msgstr "Automatski (sinkrono)"
+
+msgid "Cancel Balance"
+msgstr "Odustani od uravnoteženja"
+
+msgid "Cancel Defragmentation"
+msgstr "Odustani od defragmentacije"
+
+msgid "Defragmenting Home Files"
+msgstr "Defragmentiranje datoteka u mapi Home"
+
+msgid "File system is mounted read-only"
+msgstr "Datotečni sustav je montiran samo za čitanje"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Ograničenje I/O brzine nije dostupno"
+
+msgid "Off"
+msgstr "Isključeno"
+
+msgid "On battery power"
+msgstr "Na bateriji"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optimiziranje dodjele prostora"
+
+msgid "Relocating underused block groups…"
+msgstr "Premještanje slabo iskorištenih grupa blokova…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Vrati sustav (uključujući postavke /etc i lozinke računa) u stanje New OS. Osobne datoteke zadano se čuvaju."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Vrati na odabranu snimku (uključujući postavke /etc i lozinke računa)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Ponovno zapisivanje segmenata datoteka u mapi Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Početna tvornička točka oporavka „New OS“ nije pronađena (možda je izbrisana), pa vraćanje na tvorničke postavke nije dostupno na ovoj instalaciji."

@@ -1960,7 +1960,8 @@ msgstr "最小空き容量"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "システムとホームの両方の自動スナップショットに適用されます。無効にするには 0 に設定してください。"
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "自動スナップショットは一時停止中です"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "すべてのユーザーのホーム内のファイルとスナップショット履歴を消去します。元に戻せません。"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "システムを New OS の状態に戻します。個人ファイルは既定で保持されます。"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "ユーザーデータをロールバック"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "すべてのユーザーのファイルと設定を初期状態に戻します。スナップショット履歴は保持されます。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "ロールバック前に安全用スナップショットを作成します。準備完了後、60 秒以内に再起動します。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "New OS を削除すると、この種類のスナップショットによる初期状態への復元が無効になります。現在のファイルと他のスナップショットは保持されます。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "すべてのユーザーのファイルと設定"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "最初に安全用スナップショットを作成します。スナップショット履歴は保持されます。"
 
@@ -2027,10 +2030,6 @@ msgstr "ロールバックの準備ができました。作業を保存してく
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "ロールバックの確認に失敗しました。以前の状態に戻しています。"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "ユーザーデータも復元します。復元成功後に出荷時以外のスナップショットを削除し、2つの New OS 復元ポイントを保持します。"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "さらに表示（残り {0} 件）"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0} 件を表示中 · {1} 件選択済み ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "ユーザーデータも復元します。復元完了後、出荷時以外のすべてのスナップショット（「永久に保持」とマークされたものを含む）を削除し、2 つの New OS 復元ポイントのみを保持します。"
+
+msgid "Automatic (async)"
+msgstr "自動（非同期）"
+
+msgid "Automatic (sync)"
+msgstr "自動（同期）"
+
+msgid "Cancel Balance"
+msgstr "バランスをキャンセル"
+
+msgid "Cancel Defragmentation"
+msgstr "デフラグをキャンセル"
+
+msgid "Defragmenting Home Files"
+msgstr "ホームファイルをデフラグしています"
+
+msgid "File system is mounted read-only"
+msgstr "ファイルシステムは読み取り専用でマウントされています"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O 速度制限が利用できません"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "On battery power"
+msgstr "バッテリー駆動中"
+
+msgid "Optimizing Space Allocation"
+msgstr "領域割り当てを最適化しています"
+
+msgid "Relocating underused block groups…"
+msgstr "使用率の低いブロックグループを再配置しています…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "システム（/etc の設定およびアカウントのパスワードを含む）を New OS の状態に復元します。個人ファイルは既定で保持されます。"
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "選択したスナップショットへ戻す（/etc の設定およびアカウントのパスワードを含む）"
+
+msgid "Rewriting Home file extents…"
+msgstr "ホームファイルのエクステントを再書き込みしています…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "初期の「New OS」出荷時復元ポイントが見つからないため（削除された可能性があります）、この環境では出荷時リセットを利用できません。"

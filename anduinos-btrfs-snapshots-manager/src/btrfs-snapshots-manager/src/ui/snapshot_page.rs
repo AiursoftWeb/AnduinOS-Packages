@@ -31,6 +31,7 @@ enum FactoryResetPreparation {
         item: SnapshotItem,
         factory_home_available: bool,
     },
+    MissingFactorySnapshot,
     Unsupported,
 }
 
@@ -188,6 +189,9 @@ impl SnapshotPage {
                 let client = SnapshotsManagerHelperClient::new()?;
                 let status = client.recovery_engine_status()?;
                 let Some(target) = factory_reset_target(&status)? else {
+                    if status.available && status.layout.root_filesystem.as_deref() == Some("btrfs") {
+                        return Ok(FactoryResetPreparation::MissingFactorySnapshot);
+                    }
                     return Ok(FactoryResetPreparation::Unsupported);
                 };
                 client.check_factory_reset_readiness(target.id.clone(), false)?;
@@ -205,6 +209,13 @@ impl SnapshotPage {
                         page.confirm_factory_reset_impact(&item, factory_home_available);
                     }
                 }
+                Ok(FactoryResetPreparation::MissingFactorySnapshot) => show_information(
+                    parent,
+                    &tr("Factory Reset Is Not Available"),
+                    &tr(
+                        "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation.",
+                    ),
+                ),
                 Ok(FactoryResetPreparation::Unsupported) => show_information(
                     parent,
                     &tr("Factory Reset Is Not Available"),
@@ -1970,7 +1981,7 @@ pub(crate) fn rollback_confirmation(
         &if home {
             tr("Will not change")
         } else {
-            tr("Return to the selected snapshot")
+            tr("Return to the selected snapshot (including /etc settings and account passwords)")
         },
         "drive-harddisk-symbolic",
     ));

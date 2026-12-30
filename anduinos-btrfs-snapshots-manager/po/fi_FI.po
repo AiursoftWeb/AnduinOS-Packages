@@ -1960,7 +1960,8 @@ msgstr "Vapaan tilan vähimmäismäärä"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Koskee sekä järjestelmän että kotikansion automaattisia tilannekuvia. Poista käytöstä asettamalla arvoksi 0."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automaattiset tilannekuvat on keskeytetty"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Poista kaikkien käyttäjien kotikansioiden tiedostot ja tilannekuvahistoria. Tätä ei voi perua."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Palauta järjestelmä New OS -tilaan. Henkilökohtaiset tiedostot säilytetään oletuksena."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Palauta käyttäjätiedot"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Palauta kaikkien käyttäjien tiedostot ja asetukset alkutilaan. Tilannekuvahistoria säilytetään."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Ennen palautusta luodaan turvatilannekuvat. Tietokone käynnistyy uudelleen 60 sekunnin kuluessa valmistelun päättymisestä."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "New OS:n poistaminen poistaa tehdaspalautuksen käytöstä tässä tilannekuvaluokassa. Nykyiset tiedostot ja muut tilannekuvat säilytetään."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Kaikkien käyttäjien tiedostot ja asetukset"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Ensin luodaan turvatilannekuva. Tilannekuvahistoria säilytetään."
 
@@ -2027,10 +2030,6 @@ msgstr "Palautus on valmis käynnistettäväksi. Tallenna työsi; tietokone käy
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Palautuksen vahvistus epäonnistui. Palautetaan edellinen tila."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Palauta myös käyttäjätiedot. Poista onnistuneen palautuksen jälkeen muut kuin tehdastilannekuvat; säilytä molemmat New OS -palautuspisteet."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Näytä lisää ({0} jäljellä)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Näytetään {0} kohdetta · {1} valittu ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Palauta myös käyttäjätiedot. Poista kaikki muut kuin tehdasotokset (mukaan lukien Säilytä ikuisesti -merkityt) palautuksen onnistuttua; säilytä molemmat New OS -palautuspisteet."
+
+msgid "Automatic (async)"
+msgstr "Automaattinen (asynkroninen)"
+
+msgid "Automatic (sync)"
+msgstr "Automaattinen (synkroninen)"
+
+msgid "Cancel Balance"
+msgstr "Peruuta tasapainotus"
+
+msgid "Cancel Defragmentation"
+msgstr "Peruuta eheytys"
+
+msgid "Defragmenting Home Files"
+msgstr "Eheytetään kotikansion tiedostoja"
+
+msgid "File system is mounted read-only"
+msgstr "Tiedostojärjestelmä on liitetty vain luku -tilassa"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O-nopeusrajoitus ei ole käytettävissä"
+
+msgid "Off"
+msgstr "Pois"
+
+msgid "On battery power"
+msgstr "Akkukäytöllä"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optimoidaan tilan varausta"
+
+msgid "Relocating underused block groups…"
+msgstr "Siirretään vajaakäyttöisiä lohkoryhmiä…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Palauta järjestelmä (mukaan lukien /etc-asetukset ja tilien salasanat) New OS -tilaan. Henkilökohtaiset tiedostot säilytetään oletuksena."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Palaa valittuun tilannekuvaan (mukaan lukien /etc-asetukset ja tilien salasanat)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Kirjoitetaan kotikansion tiedostoalueita uudelleen…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Alkuperäistä “New OS” -tehdaspalautuspistettä ei löytynyt (se on saatettu poistaa), joten tehdasasetusten palautus ei ole käytettävissä tässä asennuksessa."
