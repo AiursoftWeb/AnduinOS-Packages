@@ -663,8 +663,14 @@ impl UfwallWindow {
             }
 
             let active = available && status_ok.map(|s| s.active).unwrap_or(false);
+            let logging_enabled = status_ok
+                .map(|s| !s.logging.eq_ignore_ascii_case("off") && !s.logging.trim().is_empty())
+                .unwrap_or(false);
             if let Some(view) = imp.network_audit_view.borrow().as_ref() {
                 view.set_ufw_active(active);
+            }
+            if let Some(view) = imp.ports_logs_view.borrow().as_ref() {
+                view.set_logging_state(active, logging_enabled);
             }
             if let Some(row) = imp.rules_row.borrow().as_ref() {
                 row.set_visible(active);
