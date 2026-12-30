@@ -981,7 +981,7 @@ msgstr "安全启动配置"
 msgid ""
 "Secure Boot is a motherboard security standard that ensures only trusted "
 "software loads at startup."
-msgstr "Secure Boot 是一种主板安全标准，确保仅在启动时加载受信任的软件"
+msgstr "Secure Boot 是一种主板安全标准，确保开机时仅加载受信任的软件。"
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py:132
 msgid "It protects your system from low-level malware and rootkits."
@@ -1156,7 +1156,7 @@ msgstr "成功！重启时将出现蓝屏。"
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py:487
 msgid "Select 'Enroll MOK' → 'Continue' → 'Yes', and enter password: 123456"
-msgstr "选择“注册 MOK” → “继续” → “是”，并输入密码：123456"
+msgstr "选择“Enroll MOK” → “Continue” → “Yes”，并输入密码：123456"
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py:491
 msgid "Certificate Created"
@@ -2264,7 +2264,7 @@ msgid "Install or update recovery package"
 msgstr "安装或更新恢复包"
 
 msgid "No package candidate could be verified from the local APT cache. Refresh sources in your software updater, then scan again."
-msgstr "无法从本地 APT 缓存确认候选版本。请在软件更新器中刷新软件源，然后重新扫描。"
+msgstr "无法从本地 APT 缓存确认候选版本。请刷新软件源后重新扫描。"
 
 msgid "Recovery repair completed."
 msgstr "恢复环境修复已完成。"
@@ -2385,7 +2385,7 @@ msgid "The current recovery key is incorrect. No credential was changed."
 msgstr "当前恢复密钥不正确。未更改任何凭据。"
 
 msgid "Enter the current recovery key once to identify this preview's credential roles."
-msgstr "请输入一次当前恢复密钥以识别此预览的凭据角色。"
+msgstr "请输入一次当前恢复密钥，以确认当前各解锁凭据的用途。"
 
 msgid "Choose a new credential that is not already used by this disk."
 msgstr "选择一个未被此磁盘使用的新凭据。"
@@ -2460,7 +2460,7 @@ msgid "The emergency recovery key is incorrect. No credential was changed."
 msgstr "紧急恢复密钥不正确，未更改任何解锁凭据。"
 
 msgid "Enter the current emergency recovery key once to identify this preview's credential roles."
-msgstr "请输入当前紧急恢复密钥，以确认此预览版本各解锁凭据的用途。"
+msgstr "请输入当前紧急恢复密钥，以确认当前各解锁凭据的用途。"
 
 msgid "New emergency recovery key"
 msgstr "新的紧急恢复密钥"
