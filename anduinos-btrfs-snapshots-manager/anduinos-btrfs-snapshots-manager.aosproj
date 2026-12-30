@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-btrfs-snapshots-manager</PackageName>
-    <PackageVersion>2.1.2-8+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-11+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Disk Snapshots Manager — graphical Btrfs system recovery and Personal Files history</PackageDescription>
     <Section>admin</Section>
@@ -119,6 +119,9 @@
                           Metainfo="data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml" />
     <AppStreamScreenshot Include="screenshots/overview.png" Default="true"
                          Caption="Review and manage System snapshots"
+                         Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/user-data.png"
+                         Caption="Browse and recover Personal Files from independent Home snapshots"
                          Environment="GNOME:dark" />
     <AppStreamScreenshot Include="screenshots/scheduled-recovery.png"
                          Caption="Configure automatic snapshots and automatic cleanup"

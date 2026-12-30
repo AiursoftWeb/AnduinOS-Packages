@@ -22,10 +22,10 @@ impl DiskInfoPage {
         root.set_vexpand(true);
 
         let header_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        header_box.set_margin_top(16);
+        header_box.set_margin_top(18);
         header_box.set_margin_bottom(8);
-        header_box.set_margin_start(22);
-        header_box.set_margin_end(22);
+        header_box.set_margin_start(24);
+        header_box.set_margin_end(24);
 
         let tab_bar = gtk::Box::new(gtk::Orientation::Horizontal, 4);
         tab_bar.add_css_class("bsm-segment");
@@ -42,7 +42,8 @@ impl DiskInfoPage {
         header_box.append(&tab_bar);
 
         let header_clamp = adw::Clamp::new();
-        header_clamp.set_maximum_size(880);
+        header_clamp.set_maximum_size(1000);
+        header_clamp.set_tightening_threshold(1000);
         header_clamp.set_child(Some(&header_box));
         root.append(&header_clamp);
 
@@ -108,7 +109,7 @@ impl DiskInfoPage {
 
 fn build_tab_scroll_container() -> (gtk::ScrolledWindow, gtk::Box) {
     let scrolled = gtk::ScrolledWindow::new();
-    scrolled.set_overlay_scrolling(false);
+    scrolled.set_overlay_scrolling(true);
     scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
     scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
     scrolled.set_vexpand(true);
@@ -116,11 +117,12 @@ fn build_tab_scroll_container() -> (gtk::ScrolledWindow, gtk::Box) {
     let container = gtk::Box::new(gtk::Orientation::Vertical, 22);
     container.set_margin_top(12);
     container.set_margin_bottom(28);
-    container.set_margin_start(22);
-    container.set_margin_end(22);
+    container.set_margin_start(24);
+    container.set_margin_end(24);
 
     let clamp = adw::Clamp::new();
-    clamp.set_maximum_size(880);
+    clamp.set_maximum_size(1000);
+    clamp.set_tightening_threshold(1000);
     clamp.set_child(Some(&container));
     scrolled.set_child(Some(&clamp));
     (scrolled, container)
