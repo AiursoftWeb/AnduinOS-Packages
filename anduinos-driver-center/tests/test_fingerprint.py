@@ -13,8 +13,8 @@ from anduinos_driver_center.fingerprint import (
     FingerprintDevice,
     FingerprintState,
     discover_usb_fingerprint_devices,
+    driver_search_query,
     fingerprint_state,
-    google_driver_search_url,
     linux_hardware_url,
     normalize_usb_id,
     query_fprintd_devices,
@@ -58,11 +58,11 @@ class FingerprintTests(unittest.TestCase):
             supported=False,
             usb_id="27c6:5335",
         )
-        search_url = google_driver_search_url(dev)
-        self.assertTrue(search_url.startswith("https://www.google.com/search?q="))
-        self.assertIn("27c6%3A5335", search_url)
-        self.assertIn("Goodix+Fingerprint+Device", search_url)
-        self.assertIn("linux+ubuntu+fingerprint+driver", search_url)
+        search_query = driver_search_query(dev)
+        self.assertIn("27c6:5335", search_query)
+        self.assertIn("Goodix Fingerprint Device", search_query)
+        self.assertIn("linux ubuntu fingerprint driver", search_query)
+        self.assertNotIn("google.com", search_query)
 
     def test_discover_usb_fingerprint_devices_from_sysfs_and_lsusb(self):
         with tempfile.TemporaryDirectory() as tmp:

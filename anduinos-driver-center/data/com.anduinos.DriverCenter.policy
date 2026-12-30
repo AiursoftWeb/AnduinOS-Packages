@@ -204,4 +204,138 @@
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-driver-center/recovery-probe</annotate>
   </action>
+  <action id="com.anduinos.DriverCenter.manage-encryption">
+    <description>Manage disk encryption settings</description>
+    <description xml:lang="hr">Upravljaj postavkama šifriranja diska</description>
+    <description xml:lang="ar">إدارة إعدادات تشفير القرص</description>
+    <description xml:lang="da">Administrer indstillinger for diskkryptering</description>
+    <description xml:lang="de">Festplattenverschlüsselung verwalten</description>
+    <description xml:lang="el">Διαχείριση ρυθμίσεων κρυπτογράφησης δίσκου</description>
+    <description xml:lang="en_GB">Manage disk encryption settings</description>
+    <description xml:lang="es">Administrar la configuración de cifrado de disco</description>
+    <description xml:lang="fi">Hallitse levyn salausasetuksia</description>
+    <description xml:lang="fr">Gérer les paramètres de chiffrement du disque</description>
+    <description xml:lang="hi">डिस्क एन्क्रिप्शन सेटिंग्स प्रबंधित करें</description>
+    <description xml:lang="id">Kelola pengaturan enkripsi disk</description>
+    <description xml:lang="it">Gestisci le impostazioni di crittografia del disco</description>
+    <description xml:lang="ja">ディスク暗号化設定の管理</description>
+    <description xml:lang="ko">디스크 암호화 설정 관리</description>
+    <description xml:lang="nl">Instellingen voor schijfversleuteling beheren</description>
+    <description xml:lang="pl">Zarządzaj ustawieniami szyfrowania dysku</description>
+    <description xml:lang="pt_BR">Gerenciar configurações de criptografia de disco</description>
+    <description xml:lang="pt">Gerir definições de encriptação de disco</description>
+    <description xml:lang="ro">Gestionați setările de criptare a discului</description>
+    <description xml:lang="ru">Управление настройками шифрования диска</description>
+    <description xml:lang="sv">Hantera inställningar för diskkryptering</description>
+    <description xml:lang="th">จัดการการตั้งค่าการเข้ารหัสดิสก์</description>
+    <description xml:lang="tr">Disk şifreleme ayarlarını yönet</description>
+    <description xml:lang="uk">Керування налаштуваннями шифрування диска</description>
+    <description xml:lang="vi">Quản lý cài đặt mã hóa đĩa</description>
+    <description xml:lang="zh_HK">管理磁碟加密設定</description>
+    <description xml:lang="zh_TW">管理磁碟加密設定</description>
+    <description xml:lang="zh_CN">管理磁盘加密设置</description>
+    <message>Authentication is required to manage disk encryption credentials and boot unlock settings</message>
+    <message xml:lang="hr">Za upravljanje vjerodajnicama šifriranja diska i postavkama otključavanja pri pokretanju potrebna je autentifikacija</message>
+    <message xml:lang="ar">المصادقة مطلوبة لإدارة بيانات اعتماد تشفير القرص وإعدادات فتح القفل عند الإقلاع</message>
+    <message xml:lang="da">Godkendelse kræves for at administrere diskkrypteringslegitimationsoplysninger og oplåsningsindstillinger ved opstart</message>
+    <message xml:lang="de">Authentifizierung ist erforderlich, um Zugangsdaten der Festplattenverschlüsselung und Einstellungen zum Entsperren beim Start zu verwalten</message>
+    <message xml:lang="el">Απαιτείται έλεγχος ταυτότητας για τη διαχείριση διαπιστευτηρίων κρυπτογράφησης δίσκου και ρυθμίσεων ξεκλειδώματος κατά την εκκίνηση</message>
+    <message xml:lang="en_GB">Authentication is required to manage disk encryption credentials and boot unlock settings</message>
+    <message xml:lang="es">Se requiere autenticación para administrar las credenciales de cifrado de disco y la configuración de desbloqueo al arrancar</message>
+    <message xml:lang="fi">Levyn salauksen tunnistetietojen ja käynnistyksen lukituksen avauksen hallinta vaatii todennuksen</message>
+    <message xml:lang="fr">L'authentification est requise pour gérer les identifiants de chiffrement du disque et les paramètres de déverrouillage au démarrage</message>
+    <message xml:lang="hi">डिस्क एन्क्रिप्शन क्रेडेंशियल और बूट अनलॉक सेटिंग्स प्रबंधित करने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk mengelola kredensial enkripsi disk dan pengaturan buka kunci saat boot</message>
+    <message xml:lang="it">È richiesta l'autenticazione per gestire le credenziali di crittografia del disco e le impostazioni di sblocco all'avvio</message>
+    <message xml:lang="ja">ディスク暗号化の認証情報や起動時のロック解除設定を管理するには認証が必要です</message>
+    <message xml:lang="ko">디스크 암호화 자격 증명 및 부팅 잠금 해제 설정을 관리하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om inloggegevens voor schijfversleuteling en ontgrendelingsinstellingen bij het opstarten te beheren</message>
+    <message xml:lang="pl">Wymagane jest uwierzytelnienie, aby zarządzać danymi uwierzytelniającymi szyfrowania dysku i ustawieniami odblokowywania podczas rozruchu</message>
+    <message xml:lang="pt_BR">É necessária autenticação para gerenciar credenciais de criptografia de disco e configurações de desbloqueio na inicialização</message>
+    <message xml:lang="pt">É necessária autenticação para gerir credenciais de encriptação de disco e definições de desbloqueio no arranque</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a gestiona datele de criptare a discului și setările de deblocare la pornire</message>
+    <message xml:lang="ru">Требуется аутентификация для управления учётными данными шифрования диска и параметрами разблокировки при загрузке</message>
+    <message xml:lang="sv">Autentisering krävs för att hantera inloggningsuppgifter för diskkryptering och upplåsningsinställningar vid start</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อจัดการข้อมูลรับรองการเข้ารหัสดิสก์และการตั้งค่าการปลดล็อกเมื่อบูต</message>
+    <message xml:lang="tr">Disk şifreleme kimlik bilgilerini ve önyükleme kilit açma ayarlarını yönetmek için kimlik doğrulaması gereklidir</message>
+    <message xml:lang="uk">Потрібна автентифікація для керування обліковими даними шифрування диска та налаштуваннями розблокування під час завантаження</message>
+    <message xml:lang="vi">Yêu cầu xác thực để quản lý thông tin xác thực mã hóa đĩa và cài đặt mở khóa khi khởi động</message>
+    <message xml:lang="zh_HK">管理磁碟加密憑證及開機解鎖設定需要身分驗證</message>
+    <message xml:lang="zh_TW">管理磁碟加密憑證與開機解鎖設定需要身分驗證</message>
+    <message xml:lang="zh_CN">管理磁盘加密凭据和启动解锁设置需要身份验证</message>
+    <icon_name>com.anduinos.DriverCenter</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-driver-center/encryption-helper</annotate>
+  </action>
+  <action id="com.anduinos.DriverCenter.manage-recovery">
+    <description>Manage Recovery Environment</description>
+    <description xml:lang="hr">Upravljaj okruženjem za oporavak</description>
+    <description xml:lang="ar">إدارة بيئة الاسترداد</description>
+    <description xml:lang="da">Administrer gendannelsesmiljø</description>
+    <description xml:lang="de">Wiederherstellungsumgebung verwalten</description>
+    <description xml:lang="el">Διαχείριση περιβάλλοντος ανάκτησης</description>
+    <description xml:lang="en_GB">Manage Recovery Environment</description>
+    <description xml:lang="es">Administrar el entorno de recuperación</description>
+    <description xml:lang="fi">Hallitse palautusympäristöä</description>
+    <description xml:lang="fr">Gérer l'environnement de récupération</description>
+    <description xml:lang="hi">पुनर्प्राप्ति परिवेश प्रबंधित करें</description>
+    <description xml:lang="id">Kelola Lingkungan Pemulihan</description>
+    <description xml:lang="it">Gestisci l'ambiente di ripristino</description>
+    <description xml:lang="ja">復旧環境の管理</description>
+    <description xml:lang="ko">복구 환경 관리</description>
+    <description xml:lang="nl">Herstelomgeving beheren</description>
+    <description xml:lang="pl">Zarządzaj środowiskiem odzyskiwania</description>
+    <description xml:lang="pt_BR">Gerenciar Ambiente de Recuperação</description>
+    <description xml:lang="pt">Gerir Ambiente de Recuperação</description>
+    <description xml:lang="ro">Gestionați mediul de recuperare</description>
+    <description xml:lang="ru">Управление средой восстановления</description>
+    <description xml:lang="sv">Hantera återställningsmiljö</description>
+    <description xml:lang="th">จัดการสภาพแวดล้อมการกู้คืน</description>
+    <description xml:lang="tr">Kurtarma Ortamını Yönet</description>
+    <description xml:lang="uk">Керування середовищем відновлення</description>
+    <description xml:lang="vi">Quản lý môi trường khôi phục</description>
+    <description xml:lang="zh_HK">管理復原環境</description>
+    <description xml:lang="zh_TW">管理復原環境</description>
+    <description xml:lang="zh_CN">管理恢复环境</description>
+    <message>Authentication is required to modify the Recovery Environment and boot menu</message>
+    <message xml:lang="hr">Za izmjenu okruženja za oporavak i izbornika za pokretanje potrebna je autentifikacija</message>
+    <message xml:lang="ar">المصادقة مطلوبة لتعديل بيئة الاسترداد وقائمة الإقلاع</message>
+    <message xml:lang="da">Godkendelse kræves for at ændre gendannelsesmiljøet og startmenuen</message>
+    <message xml:lang="de">Authentifizierung ist erforderlich, um die Wiederherstellungsumgebung und das Startmenü zu ändern</message>
+    <message xml:lang="el">Απαιτείται έλεγχος ταυτότητας για την τροποποίηση του περιβάλλοντος ανάκτησης και του μενού εκκίνησης</message>
+    <message xml:lang="en_GB">Authentication is required to modify the Recovery Environment and boot menu</message>
+    <message xml:lang="es">Se requiere autenticación para modificar el entorno de recuperación y el menú de arranque</message>
+    <message xml:lang="fi">Palautusympäristön ja käynnistysvalikon muokkaaminen vaatii todennuksen</message>
+    <message xml:lang="fr">L'authentification est requise pour modifier l'environnement de récupération et le menu de démarrage</message>
+    <message xml:lang="hi">पुनर्प्राप्ति परिवेश और बूट मेनू में बदलाव करने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk mengubah Lingkungan Pemulihan dan menu boot</message>
+    <message xml:lang="it">È richiesta l'autenticazione per modificare l'ambiente di ripristino e il menu di avvio</message>
+    <message xml:lang="ja">復旧環境と起動メニューを変更するには認証が必要です</message>
+    <message xml:lang="ko">복구 환경 및 부팅 메뉴를 수정하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om de herstelomgeving en het opstartmenu te wijzigen</message>
+    <message xml:lang="pl">Wymagane jest uwierzytelnienie, aby zmodyfikować środowisko odzyskiwania i menu rozruchowe</message>
+    <message xml:lang="pt_BR">É necessária autenticação para modificar o Ambiente de Recuperação e o menu de inicialização</message>
+    <message xml:lang="pt">É necessária autenticação para modificar o Ambiente de Recuperação e o menu de arranque</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a modifica mediul de recuperare și meniul de pornire</message>
+    <message xml:lang="ru">Требуется аутентификация для изменения среды восстановления и меню загрузки</message>
+    <message xml:lang="sv">Autentisering krävs för att ändra återställningsmiljön och startmenyn</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อแก้ไขสภาพแวดล้อมการกู้คืนและเมนูบูต</message>
+    <message xml:lang="tr">Kurtarma Ortamını ve önyükleme menüsünü değiştirmek için kimlik doğrulaması gereklidir</message>
+    <message xml:lang="uk">Потрібна автентифікація для зміни середовища відновлення та меню завантаження</message>
+    <message xml:lang="vi">Yêu cầu xác thực để sửa đổi môi trường khôi phục và menu khởi động</message>
+    <message xml:lang="zh_HK">修改復原環境及開機選單需要身分驗證</message>
+    <message xml:lang="zh_TW">修改復原環境與開機選單需要身分驗證</message>
+    <message xml:lang="zh_CN">修改恢复环境和启动菜单需要身份验证</message>
+    <icon_name>com.anduinos.DriverCenter</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-driver-center/recovery-helper</annotate>
+  </action>
 </policyconfig>

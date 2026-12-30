@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import re
-from urllib.parse import quote_plus
 
 from .core import PackageState, Runner, SubprocessRunner, package_state
 
@@ -104,15 +103,14 @@ def linux_hardware_url(usb_id: str) -> str | None:
     return f"https://linux-hardware.org/?id=usb:{normalized.replace(':', '-')}"
 
 
-def google_driver_search_url(device: FingerprintDevice) -> str:
+def driver_search_query(device: FingerprintDevice) -> str:
     parts: list[str] = []
     if device.usb_id:
         parts.append(device.usb_id)
     if device.name:
         parts.append(device.name)
     parts.append("linux ubuntu fingerprint driver")
-    query = " ".join(parts)
-    return f"https://www.google.com/search?q={quote_plus(query)}"
+    return " ".join(parts)
 
 
 def _is_fingerprint_text(text: str) -> bool:

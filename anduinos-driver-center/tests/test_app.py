@@ -370,6 +370,64 @@ Driver operation completed successfully.
         provider.load_from_data(css.encode("utf-8"))
         self.assertEqual(errors, [])
 
+    def test_firmware_state_changed_preserves_fingerprint_and_displays_on_home(self):
+        from anduinos_driver_center.firmware import FirmwareSnapshot
+
+        window = Mock()
+        window._firmware_row = None
+        window._selected_page_name = "home"
+        window.stack.get_child_by_name.side_effect = lambda name: object() if name == "home" else None
+        window._graphics_scan = Mock()
+        window._secure_boot = Mock()
+        window._xbox = Mock()
+        window._audio = Mock()
+        window._printing = Mock()
+        window._dkms = Mock()
+        window._recovery = Mock()
+        window._encryption = Mock()
+        window._fingerprint = Mock()
+        window._displays = Mock()
+        window._home_page.return_value = Mock()
+
+        DriverCenterWindow._firmware_state_changed(window, FirmwareSnapshot())
+
+        window._home_page.assert_called_once_with(
+            window._graphics_scan,
+            window._secure_boot,
+            window._xbox,
+            window._audio,
+            window._printing,
+            window._dkms,
+            window._recovery,
+            window._encryption,
+            window._fingerprint,
+            window._displays,
+        )
+
+    def test_recovery_actions_route_to_dedicated_recovery_helper(self):
+        for action, expected_helper in (
+            ("recovery-prepare", app.RECOVERY_HELPER),
+            ("recovery-install", app.RECOVERY_HELPER),
+            ("recovery-boot", app.RECOVERY_HELPER),
+            ("install-xbox", app.HELPER),
+        ):
+            with self.subTest(action=action):
+                window = Mock(_operation_running=False)
+                button = Mock()
+                process = MagicMock()
+                process.__enter__.return_value = process
+                process.stdout = io.StringIO("ok\n")
+                process.wait.return_value = 0
+                with (
+                    patch("anduinos_driver_center.operation_ui.OperationWindow"),
+                    patch("anduinos_driver_center.app.subprocess.Popen", return_value=process) as popen,
+                    patch("anduinos_driver_center.app.threading.Thread") as thread,
+                    patch("anduinos_driver_center.app.GLib.idle_add"),
+                ):
+                    thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                    DriverCenterWindow._run_update_action(window, button, [action])
+                self.assertEqual(popen.call_args.args[0], ["pkexec", expected_helper, action])
+
 
 if __name__ == "__main__":
     unittest.main()

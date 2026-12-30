@@ -344,3 +344,61 @@ class RecoveryTests(unittest.TestCase):
             root["fstype"] = "ext4"
             with self.assertRaises(RuntimeError):
                 recovery.require_recovery_volume(commands)
+
+    def test_require_recovery_volume_supports_single_layer_luks2_encrypted_root(self):
+        from anduinos_driver_center import recovery_partition
+        root = {"fstype": "btrfs", "fsroot": "/@root", "uuid": "root-btrfs-uuid"}
+        disk = {"name": "/dev/nvme0n1", "type": "disk"}
+        luks_part = {"name": "/dev/nvme0n1p5", "type": "part", "fstype": "crypto_LUKS",
+                     "uuid": "luks-outer-uuid", "pkname": "/dev/nvme0n1"}
+        crypt_root = {"name": "/dev/mapper/anduinos-root", "type": "crypt", "fstype": "btrfs",
+                      "uuid": "root-btrfs-uuid", "pkname": "/dev/nvme0n1p5"}
+        volume = {"name": "/dev/nvme0n1p4", "type": "part", "fstype": "ext4", "label": "AOS_RECOVERY",
+                  "uuid": "22222222-2222-4222-8222-222222222222", "pkname": "/dev/nvme0n1"}
+        blocks = [disk, luks_part, crypt_root, volume]
+        info = {"TYPE": "ext4", "LABEL": "AOS_RECOVERY", "UUID": volume["uuid"]}
+        commands = unittest.mock.Mock()
+        commands.text.side_effect = lambda *args: json.dumps(
+            {"filesystems": [root]} if args[0] == "findmnt" else {"blockdevices": blocks}
+        )
+        commands.run.return_value = subprocess.CompletedProcess([], 1, "", "")
+        self.binding.write_text(json.dumps({
+            "schema": 1,
+            "root_uuid": "root-btrfs-uuid",
+            "volume_uuid": volume["uuid"],
+            "luks_uuid": "luks-outer-uuid",
+        }))
+        with patch.object(recovery_partition, "BINDING", self.binding), \
+             patch.object(recovery_partition, "STATE", Path(self.directory.name, "state")), \
+             patch.object(recovery_partition, "identity", return_value=info):
+            self.assertEqual(recovery.require_recovery_volume(commands), volume["uuid"])
+            self.binding.write_text(json.dumps({
+                "schema": 1,
+                "root_uuid": "root-btrfs-uuid",
+                "volume_uuid": volume["uuid"],
+                "luks_uuid": "wrong-luks-uuid",
+            }))
+            with self.assertRaisesRegex(RuntimeError, "another installation"):
+                recovery.require_recovery_volume(commands)
+
+    def test_inspect_partition_reports_encrypted_root_or_existing_volume(self):
+        from anduinos_driver_center import recovery_partition
+        root = {"fstype": "btrfs", "fsroot": "/@root", "uuid": "root-btrfs-uuid"}
+        disk = {"name": "/dev/nvme0n1", "type": "disk"}
+        luks_part = {"name": "/dev/nvme0n1p5", "type": "part", "fstype": "crypto_LUKS",
+                     "uuid": "luks-outer-uuid", "pkname": "/dev/nvme0n1"}
+        crypt_root = {"name": "/dev/mapper/anduinos-root", "type": "crypt", "fstype": "btrfs",
+                      "uuid": "root-btrfs-uuid", "pkname": "/dev/nvme0n1p5"}
+        volume = {"name": "/dev/nvme0n1p4", "type": "part", "fstype": "ext4", "label": "AOS_RECOVERY",
+                  "uuid": "22222222-2222-4222-8222-222222222222", "pkname": "/dev/nvme0n1"}
+        blocks = [disk, luks_part, crypt_root]
+        commands = unittest.mock.Mock()
+        commands.text.side_effect = lambda *args: json.dumps(
+            {"filesystems": [root]} if args[0] == "findmnt" else {"blockdevices": blocks}
+        )
+        with patch.object(recovery_partition, "BINDING", self.binding), \
+             patch.object(recovery_partition, "STATE", Path(self.directory.name, "state")), \
+             patch.object(recovery_partition.shutil, "which", return_value="/usr/bin/true"):
+            self.assertEqual(recovery_partition.inspect_partition(commands), {"reason": "encrypted-root"})
+            blocks.append(volume)
+            self.assertEqual(recovery_partition.inspect_partition(commands), {"reason": "existing-volume"})

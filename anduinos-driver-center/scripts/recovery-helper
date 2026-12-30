@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+"""Restricted privileged recovery environment operations for AnduinOS Driver Center."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def require_pro_license_exact() -> None:
+    """Verify the signed offline Pro license against exact hardware fingerprint."""
+    try:
+        from anduinos_license.state import read_system_license
+    except ModuleNotFoundError:
+        _src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+        if str(_src) not in sys.path:
+            sys.path.insert(0, str(_src))
+        from anduinos_license.state import read_system_license
+
+    status = read_system_license(require_exact_hardware=True)
+    if not status.licensed:
+        raise RuntimeError(
+            "A valid AnduinOS 2 Pro activation is required on this device. Open About AnduinOS (aosver) to activate."
+        )
+
+
+def main(arguments: list[str]) -> int:
+    if os.geteuid() != 0:
+        print("This helper must be run through polkit.", file=sys.stderr)
+        return 77
+    try:
+        match arguments:
+            case ["recovery-prepare"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.recovery import require_recovery_bootloader
+                require_recovery_bootloader()
+                from anduinos_driver_center.recovery_partition import prepare
+                payload = sys.stdin.read(16385)
+                if len(payload) > 16384:
+                    raise ValueError("Recovery preparation request is too large")
+                prepare(json.loads(payload))
+            case ["recovery-install"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.recovery import install_recovery
+                install_recovery()
+            case ["recovery-boot"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.recovery import repair_boot
+                repair_boot()
+            case _:
+                print("Unknown or incomplete action.", file=sys.stderr)
+                return 64
+    except (OSError, ValueError, RuntimeError, SystemError, subprocess.SubprocessError) as error:
+        print(f"Recovery operation failed: {error}", file=sys.stderr)
+        return 1
+    print("Recovery operation completed successfully.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

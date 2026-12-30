@@ -180,6 +180,13 @@ def inspect_partition(commands=None):
             "--output", "NAME,TYPE,FSTYPE,LABEL,UUID,PKNAME,SIZE,MAJ:MIN"))["blockdevices"]
         roots = [b for b in blocks if b.get("uuid") == root.get("uuid") and b.get("type") == "part"]
         if len(roots) != 1 or not roots[0].get("pkname"):
+            from .recovery import resolve_system_root_partition
+            if root.get("fstype") == "btrfs" and root.get("fsroot") == "/@root":
+                resolved = resolve_system_root_partition(root.get("uuid"), blocks)
+                if resolved is not None and resolved[2]:
+                    if any(b.get("label") == "AOS_RECOVERY" for b in blocks):
+                        return {"reason": "existing-volume"}
+                    return {"reason": "encrypted-root"}
             return {"reason": "unsupported-root"}
         disk = roots[0]["pkname"]
         candidates = [b for b in blocks if b.get("pkname") == disk and b.get("fstype") == "swap"

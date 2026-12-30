@@ -153,14 +153,15 @@ def repair_step(
             return None, "existing-volume"
         if reason == "ready" and isinstance(state.preparation.get("plan"), dict):
             return "prepare", reason
-        if reason not in {"no-swap", "small-swap", "multiple-swaps", "unsupported-root", "unsupported-layout",
-                          "existing-volume", "bound-volume", "missing-tools", "memory", "swap-priority"}:
+        if reason not in {"no-swap", "small-swap", "multiple-swaps", "unsupported-root", "encrypted-root",
+                          "unsupported-layout", "existing-volume", "bound-volume", "missing-tools", "memory",
+                          "swap-priority"}:
             return "scan", "inspection-failed"
         return None, reason
     if state.package.installed and state.up_to_date is True and state.grub_entry is True:
         return None, "healthy"
     if reason not in {"existing-volume", "bound-volume"}:
-        if reason in {"unsupported-root", "missing-tools"}:
+        if reason in {"unsupported-root", "encrypted-root", "missing-tools"}:
             return None, reason
         return "scan", "inspection-failed"
     if not state.package.installed:
@@ -206,6 +207,37 @@ def require_recovery_bootloader(runner=None, *, efi_path: Path = Path("/sys/firm
         )
 
 
+def resolve_system_root_partition(root_uuid: str | None, blocks: list[dict]) -> tuple[dict, dict, bool] | None:
+    """Resolve an installed Btrfs root to (partition_block, disk_block, is_encrypted).
+
+    Supports both an ordinary unencrypted partition (part -> disk) and a
+    single-layer LUKS2 encrypted root (crypt -> part -> disk). Rejects
+    multi-device, LVM, nested-crypt, or ambiguous block graphs.
+    """
+    if not root_uuid:
+        return None
+    by_name = {b.get("name"): b for b in blocks if b.get("name")}
+    matches = [b for b in blocks if b.get("uuid") == root_uuid]
+    if len(matches) != 1:
+        return None
+    root_block = matches[0]
+    root_type = root_block.get("type")
+    if root_type == "part":
+        disk = by_name.get(root_block.get("pkname"))
+        if disk and disk.get("type") == "disk":
+            return root_block, disk, False
+        return None
+    if root_type == "crypt":
+        backing = by_name.get(root_block.get("pkname"))
+        if not backing or backing.get("type") != "part":
+            return None
+        disk = by_name.get(backing.get("pkname"))
+        if disk and disk.get("type") == "disk":
+            return backing, disk, True
+        return None
+    return None
+
+
 def require_recovery_volume(commands):
     """Validate the same system/volume contract before a fixed repair operation."""
     from .recovery_partition import BINDING, STATE, identity
@@ -218,21 +250,24 @@ def require_recovery_volume(commands):
         raise RuntimeError("Recovery requires the installed AnduinOS Btrfs @root system")
     blocks = json.loads(commands.text("lsblk", "--json", "--paths", "--list", "--output",
                                      "NAME,TYPE,FSTYPE,LABEL,UUID,PKNAME"))["blockdevices"]
-    roots = [b for b in blocks if b.get("uuid") == root["uuid"] and b.get("type") == "part"]
-    if len(roots) != 1 or not any(b.get("name") == roots[0].get("pkname")
-                                and b.get("type") == "disk" for b in blocks):
-        raise RuntimeError("Recovery requires an ordinary, unencrypted system partition")
+    resolved = resolve_system_root_partition(root.get("uuid"), blocks)
+    if resolved is None:
+        raise RuntimeError("Recovery requires an ordinary or single-layer LUKS2 encrypted system partition")
+    root_part, system_disk, is_encrypted = resolved
     binding = json.loads(BINDING.read_text()) if BINDING.exists() else None
     if binding is not None and (not isinstance(binding, dict) or binding.get("schema") != 1
                                 or binding.get("root_uuid") != root["uuid"] or not binding.get("volume_uuid")):
         raise RuntimeError("The recovery binding belongs to another installation")
+    if (binding is not None and is_encrypted and binding.get("luks_uuid")
+            and root_part.get("uuid") and binding.get("luks_uuid") != root_part.get("uuid")):
+        raise RuntimeError("The recovery binding belongs to another installation")
     volumes = [b for b in blocks if b.get("type") == "part" and b.get("fstype") == "ext4"
                and b.get("label") == "AOS_RECOVERY"
                and (not binding or b.get("uuid") == binding.get("volume_uuid"))]
-    if len(volumes) != 1 or volumes[0]["name"] == roots[0]["name"]:
+    if len(volumes) != 1 or volumes[0]["name"] == root_part["name"]:
         raise RuntimeError("Prepare one dedicated AOS_RECOVERY ext4 partition first")
     volume = volumes[0]
-    if not binding and volume.get("pkname") != roots[0].get("pkname"):
+    if not binding and volume.get("pkname") != system_disk["name"]:
         raise RuntimeError("The unconfigured recovery partition must be on the system disk")
     actual = identity(commands, volume["name"])
     if (actual.get("TYPE") != "ext4" or actual.get("LABEL") != "AOS_RECOVERY"

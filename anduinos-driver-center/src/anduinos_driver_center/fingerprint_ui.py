@@ -12,7 +12,7 @@ from .fingerprint import (
     LIBFPRINT_UNSUPPORTED_URL,
     FingerprintDevice,
     FingerprintState,
-    google_driver_search_url,
+    driver_search_query,
     linux_hardware_url,
 )
 
@@ -95,6 +95,29 @@ def _add_link_row(
     group.add(row)
 
 
+def _copy_to_clipboard(window: Any, text: str) -> None:
+    display = Gdk.Display.get_default()
+    if display is not None:
+        display.get_clipboard().set(text)
+    if hasattr(window, "_toast"):
+        window._toast(_("Copied to clipboard"))
+
+
+def _add_copy_row(
+    group: Adw.PreferencesGroup,
+    window: Any,
+    title: str,
+    text: str,
+) -> None:
+    row = Adw.ActionRow(title=_escape(title), subtitle=_escape(text))
+    row.set_activatable(True)
+    icon = Gtk.Image.new_from_icon_name("edit-copy-symbolic")
+    icon.add_css_class("dim-label")
+    row.add_suffix(icon)
+    row.connect("activated", lambda _r, value=text: _copy_to_clipboard(window, value))
+    group.add(row)
+
+
 def _build_unsupported_section(
     window: Any,
     content: Gtk.Box,
@@ -140,12 +163,11 @@ def _build_unsupported_section(
     content.append(guidance)
 
     for device in devices:
-        _add_link_row(
+        _add_copy_row(
             guidance,
             window,
-            _("Search Web for Linux Driver"),
-            device.usb_id or device.name,
-            google_driver_search_url(device),
+            _("Copy Driver Search Terms"),
+            driver_search_query(device),
         )
         hw_url = linux_hardware_url(device.usb_id) if device.usb_id else None
         if hw_url:

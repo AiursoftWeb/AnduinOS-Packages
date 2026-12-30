@@ -32,10 +32,21 @@ class PackageTests(unittest.TestCase):
         }
         self.assertEqual(paths, {
             "/usr/libexec/anduinos-driver-center/driver-helper",
+            "/usr/libexec/anduinos-driver-center/encryption-helper",
             "/usr/libexec/anduinos-driver-center/memory-helper",
+            "/usr/libexec/anduinos-driver-center/recovery-helper",
             "/usr/libexec/anduinos-driver-center/recovery-probe",
         })
         self.assertFalse(tree.findall(".//annotate[@key='org.freedesktop.policykit.exec.allow_gui']"))
+        for sensitive_action in (
+            "com.anduinos.DriverCenter.manage-encryption",
+            "com.anduinos.DriverCenter.manage-recovery",
+        ):
+            action_node = tree.find(f".//action[@id='{sensitive_action}']")
+            self.assertIsNotNone(action_node, f"Missing Polkit action {sensitive_action}")
+            allow_active = action_node.find("./defaults/allow_active")
+            self.assertIsNotNone(allow_active)
+            self.assertEqual(allow_active.text.strip(), "auth_admin")
 
     def test_every_supported_locale_is_complete_and_matches_the_ui(self):
         expected_locales = {

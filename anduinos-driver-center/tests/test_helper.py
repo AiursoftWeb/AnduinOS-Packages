@@ -996,6 +996,31 @@ class HelperTests(unittest.TestCase):
         nvidia_repair.assert_not_called()
         run.assert_called_once_with(["apt-get", "install", "-y", "lenovo-cfgservice"])
 
+    def test_dedicated_encryption_and_recovery_helpers_enforce_strict_allowlists(self):
+        from importlib.machinery import SourceFileLoader
+
+        root = Path(__file__).resolve().parents[1]
+        for script_name, allowed, forbidden in (
+            (
+                "encryption-helper",
+                ["encryption-inspect"],
+                (["recovery-boot"], ["install-xbox"], ["encryption-change", "extra"]),
+            ),
+            (
+                "recovery-helper",
+                ["recovery-install"],
+                (["encryption-inspect"], ["install-xbox"], ["recovery-boot", "extra"]),
+            ),
+        ):
+            loader = SourceFileLoader(script_name.replace("-", "_"), str(root / "scripts" / script_name))
+            mod = types.ModuleType(loader.name)
+            loader.exec_module(mod)
+            with patch.object(mod.os, "geteuid", return_value=1000):
+                self.assertEqual(mod.main(allowed), 77)
+            with patch.object(mod.os, "geteuid", return_value=0):
+                for bad in forbidden:
+                    self.assertEqual(mod.main(bad), 64, f"{script_name} should reject {bad}")
+
 
 if __name__ == "__main__":
     unittest.main()

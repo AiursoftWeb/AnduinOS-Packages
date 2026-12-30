@@ -117,6 +117,70 @@ class EncryptionTests(unittest.TestCase):
         runner.blocks[2]["pkname"] = "/dev/mapper/arbitrary"
         self.assertIsNone(inspect(runner).root.encrypted)
 
+    def test_encryption_summary_and_pill_reflect_home_and_swap_coverage(self):
+        import gi
+        gi.require_version("Gtk", "4.0")
+        gi.require_version("Adw", "1")
+        from anduinos_driver_center.encryption import EncryptionState, VolumeState
+        from anduinos_driver_center.encryption_ui import encryption_pill_class, encryption_summary
+
+        full = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "btrfs", True),
+            home=VolumeState("/dev/mapper/root", "btrfs", True),
+            swaps=(VolumeState("/dev/mapper/swap", "swap", True), VolumeState("/dev/zram0", memory=True)),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(full), "Encrypted")
+        self.assertEqual(encryption_pill_class(full), "success-pill")
+
+        zram_only = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "btrfs", True),
+            home=VolumeState("/dev/mapper/root", "btrfs", True),
+            swaps=(VolumeState("/dev/zram0", memory=True),),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(zram_only), "Encrypted")
+        self.assertEqual(encryption_pill_class(zram_only), "success-pill")
+
+        plain_home = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "ext4", True),
+            home=VolumeState("/dev/vda3", "ext4", False),
+            swaps=(),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(plain_home), "Partially encrypted")
+        self.assertEqual(encryption_pill_class(plain_home), "warning-pill")
+
+        plain_swap = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "btrfs", True),
+            home=VolumeState("/dev/mapper/root", "btrfs", True),
+            swaps=(VolumeState("/dev/vda2", "swap", False),),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(plain_swap), "Partially encrypted")
+        self.assertEqual(encryption_pill_class(plain_swap), "warning-pill")
+
+        unencrypted = EncryptionState(
+            root=VolumeState("/dev/vda1", "btrfs", False),
+            home=VolumeState("/dev/vda1", "btrfs", False),
+            swaps=(),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(unencrypted), "Not encrypted")
+        self.assertEqual(encryption_pill_class(unencrypted), "installed-pill")
+
+        self.assertEqual(encryption_summary(EncryptionState()), "Unknown")
+        self.assertEqual(encryption_pill_class(EncryptionState()), "installed-pill")
+
+        unknown_swap = EncryptionState(
+            root=VolumeState("/dev/mapper/root", "btrfs", True),
+            home=VolumeState("/dev/mapper/root", "btrfs", True),
+            swaps=(VolumeState("/dev/loop0", "swap", None),),
+            swap_known=True,
+        )
+        self.assertEqual(encryption_summary(unknown_swap), "Unknown")
+        self.assertEqual(encryption_pill_class(unknown_swap), "installed-pill")
+
 
 if __name__ == "__main__":
     unittest.main()

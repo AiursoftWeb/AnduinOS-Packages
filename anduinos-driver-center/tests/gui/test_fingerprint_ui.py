@@ -119,7 +119,7 @@ class FingerprintUiTests(unittest.TestCase):
         self.assertIn("Goodix Fingerprint Device", texts)
         self.assertIn("27c6:5335", texts)
         self.assertIn("Copy USB ID", texts)
-        self.assertIn("Search Web for Linux Driver", texts)
+        self.assertIn("Copy Driver Search Terms", texts)
         self.assertIn("Linux Hardware Database", texts)
         self.assertIn("libfprint Unsupported Devices", texts)
         self.assertIn("at your own risk", texts)
