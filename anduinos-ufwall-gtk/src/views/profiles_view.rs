@@ -511,6 +511,8 @@ mod tests {
             from: "Anywhere".to_string(),
             port: "22/tcp".to_string(),
             v6: false,
+            interface: None,
+            comment: None,
         }];
         assert_eq!(count_allowed_profiles(&rules, &[ssh, http]), 1);
     }

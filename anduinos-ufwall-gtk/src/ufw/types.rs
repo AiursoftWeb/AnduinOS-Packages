@@ -183,6 +183,14 @@ impl Protocol {
 
 
 
+    pub fn index(&self) -> u32 {
+        match self {
+            Self::Both => 0,
+            Self::Tcp => 1,
+            Self::Udp => 2,
+        }
+    }
+
     pub fn from_index(idx: u32) -> Self {
         match idx {
             0 => Self::Both,
@@ -210,6 +218,10 @@ pub struct UfwRule {
     pub to: String,
     /// Whether this is an IPv6 rule.
     pub v6: bool,
+    /// Optional network interface restriction (e.g. "eth0").
+    pub interface: Option<String>,
+    /// Optional UFW rule comment (trailing `# ...`).
+    pub comment: Option<String>,
 }
 
 impl UfwRule {

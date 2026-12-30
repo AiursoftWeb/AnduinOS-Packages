@@ -170,7 +170,7 @@ msgstr "删除规则"
 #: src/views/status_view.rs:126 src/views/status_view.rs:135
 #: src/widgets/add_rule_dialog.rs:95
 msgid "Deny"
-msgstr "拒绝"
+msgstr "静默阻止"
 
 #: src/widgets/add_rule_dialog.rs:135
 msgid "Destination IP"
@@ -339,7 +339,7 @@ msgstr "刷新"
 #: src/views/status_view.rs:128 src/views/status_view.rs:137
 #: src/widgets/add_rule_dialog.rs:97
 msgid "Reject"
-msgstr "驳回"
+msgstr "明确拒绝"
 
 #: src/views/network_audit_view.rs:195
 msgid "Resolve Domains"
@@ -991,3 +991,6 @@ msgstr "在概览页开启日志记录后即可查看防火墙事件。"
 
 msgid "Failed to read system journal"
 msgstr "读取系统日志失败"
+
+msgid "Edit Rule"
+msgstr "编辑规则"
