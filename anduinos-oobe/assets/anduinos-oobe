@@ -464,7 +464,7 @@ def create_welcome_page(navigate_next, is_pro=False):
     subtitle_text = (
         _('Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings.')
         if is_pro
-        else _('AnduinOS is ready. Just a few steps to shape it') + '\n' + _('into the perfect system tailored to your habits.')
+        else _('AnduinOS is ready. Just a few steps to shape it') + '\n' + _('into a desktop tailored to your habits.')
     )
     subtitle = Gtk.Label(label=subtitle_text)
     subtitle.add_css_class('dim-label')
@@ -1111,7 +1111,7 @@ def create_security_page():
     center.set_vexpand(True)
     page.append(center)
 
-    title = Gtk.Label(label=_('Digital Sovereignty, Under Your Control'))
+    title = Gtk.Label(label=_('Privacy & Control, In Your Hands'))
     title.add_css_class('title-1')
     title.set_halign(Gtk.Align.CENTER)
     title.set_wrap(True)
@@ -1978,7 +1978,7 @@ def create_apps_page():
         (_('GNOME Boxes'), 'org.gnome.Boxes',
          _('Virtualization made simple'), 'gnome-boxes.svg'),
         (_('VLC'), 'org.videolan.VLC',
-         _('The versatile media player that plays everything'), 'vlc.svg'),
+         _('Versatile media player with broad format support'), 'vlc.svg'),
         (_('Krita'), 'org.kde.krita',
          _('Professional free and open source painting program'), 'gnome-paint.svg'),
         (_('OBS Studio'), 'com.obsproject.Studio',
@@ -2642,7 +2642,7 @@ def create_support_page(is_pro=False):
     center.append(title)
 
     body = Gtk.Label(
-        label=_("Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here.") + '\n' + \
+        label=_("Whether you are switching from Windows or have used Linux for years, you are welcome in our community.") + '\n' + \
                 _('Found a bug? Want a feature? Tell us anytime.')
     )
     body.add_css_class('dim-label')
