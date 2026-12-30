@@ -26,28 +26,39 @@ gettext.bindtextdomain("anduinos-whisper-gtk", LOCALE_DIR)
 gettext.textdomain("anduinos-whisper-gtk")
 _ = gettext.gettext
 
+# Endonyms make every supported spoken language recognisable in every UI locale.
 LANGUAGES = [
     ("auto", _("Automatic detection")),
-    ("zh-Hans", _("Simplified Chinese")),
-    ("zh-Hant", _("Traditional Chinese")),
-    ("en", _("English")),
-    ("es", _("Spanish")),
-    ("fr", _("French")),
-    ("de", _("German")),
-    ("ja", _("Japanese")),
-    ("ko", _("Korean")),
-    ("ru", _("Russian")),
-    ("pt", _("Portuguese")),
+    ("zh-Hans", "简体中文"),
+    ("zh-Hant", "繁體中文"),
+    ("en", "English"),
+    ("es", "Español"),
+    ("fr", "Français"),
+    ("de", "Deutsch"),
+    ("ja", "日本語"),
+    ("ko", "한국어"),
+    ("ru", "Русский"),
+    ("pt", "Português"),
+    ("it", "Italiano"),
+    ("pl", "Polski"),
+    ("uk", "Українська"),
+    ("nl", "Nederlands"),
+    ("ro", "Română"),
+    ("cs", "Čeština"),
+    ("el", "Ελληνικά"),
+    ("hu", "Magyar"),
+    ("sv", "Svenska"),
+    ("bg", "Български"),
+    ("da", "Dansk"),
+    ("fi", "Suomi"),
+    ("sk", "Slovenčina"),
+    ("hr", "Hrvatski"),
+    ("lt", "Lietuvių"),
+    ("sl", "Slovenščina"),
+    ("lv", "Latviešu"),
+    ("et", "Eesti"),
+    ("mt", "Malti"),
 ]
-
-# Endonyms make every newly supported spoken language recognisable in every UI locale.
-LANGUAGES += [(code, name) for code, name in (
-    ("it", "Italiano"), ("pl", "Polski"), ("uk", "Українська"), ("nl", "Nederlands"),
-    ("ro", "Română"), ("cs", "Čeština"), ("el", "Ελληνικά"), ("hu", "Magyar"),
-    ("sv", "Svenska"), ("bg", "Български"), ("da", "Dansk"), ("fi", "Suomi"),
-    ("sk", "Slovenčina"), ("hr", "Hrvatski"), ("lt", "Lietuvių"), ("sl", "Slovenščina"),
-    ("lv", "Latviešu"), ("et", "Eesti"), ("mt", "Malti"),
-)]
 PARAKEET_HELP = _("Parakeet supports 25 European languages. Choose a supported language or a Whisper model.")
 
 STATE_LABELS = {
