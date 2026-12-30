@@ -411,6 +411,15 @@ def parse_flatpak_keyfile_permissions(keyfile_text: str) -> list[PermissionBadge
     )
 
 
+_SENSITIVE_FS_EXACT = frozenset(
+    {
+        "xdg-config",
+        "xdg-data",
+        "~/.config",
+        "~/.local/share",
+    }
+)
+
 _SENSITIVE_FS_PREFIXES = (
     "~/.ssh",
     "~/.gnupg",
@@ -434,7 +443,7 @@ def _fs_base_path(entry: str) -> str:
 
 def _is_full_system_fs(entry: str) -> bool:
     base = _fs_base_path(entry)
-    return base in ("host", "host-os", "host-etc", "/")
+    return base in ("host", "host-os", "host-etc", "host-reset", "/")
 
 
 def _is_home_fs(entry: str) -> bool:
@@ -444,6 +453,8 @@ def _is_home_fs(entry: str) -> bool:
 
 def _is_sensitive_fs(entry: str) -> bool:
     base = _fs_base_path(entry)
+    if base in _SENSITIVE_FS_EXACT:
+        return True
     return any(base == p or base.startswith(f"{p}/") for p in _SENSITIVE_FS_PREFIXES)
 
 
@@ -534,8 +545,11 @@ def build_permission_badges(
     for name in session_bus_talk:
         if name == "org.freedesktop.Flatpak" or name.startswith("org.freedesktop.Flatpak.") or name == "*":
             host_bus_hits.append(name)
+    for name in system_bus_talk:
+        if name and name not in host_bus_hits:
+            host_bus_hits.append(name)
     for sock in ("session-bus", "system-bus"):
-        if sock in sockets_active:
+        if sock in sockets_active and sock not in host_bus_hits:
             host_bus_hits.append(sock)
     if host_bus_hits:
         badges.append(

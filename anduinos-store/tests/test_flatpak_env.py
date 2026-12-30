@@ -138,8 +138,20 @@ org.freedesktop.Flatpak=talk
         root_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=/;\n")
         self.assertEqual({b.title: b.level for b in root_badges}["Full system files"], "broad")
 
+        reset_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=host-reset;\n")
+        self.assertEqual({b.title: b.level for b in reset_badges}["Full system files"], "broad")
+
         tilde_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=~;\n")
         self.assertEqual({b.title: b.level for b in tilde_badges}["Home folder access"], "standard")
+
+        parent_cfg = parse_flatpak_keyfile_permissions(
+            "[Context]\nfilesystems=xdg-config;~/.local/share;\n\n[System Bus Policy]\norg.freedesktop.systemd1=talk\norg.freedesktop.UDisks2=talk\n"
+        )
+        parent_map = {b.title: b for b in parent_cfg}
+        self.assertEqual(parent_map["Sensitive folder access"].level, "broad")
+        self.assertIn("xdg-config", parent_map["Sensitive folder access"].detail)
+        self.assertEqual(parent_map["Host & bus access"].level, "broad")
+        self.assertIn("org.freedesktop.systemd1", parent_map["Host & bus access"].detail)
 
     def test_permission_badges_use_translatable_templates_without_fstring_baking(self):
         from unittest import mock
