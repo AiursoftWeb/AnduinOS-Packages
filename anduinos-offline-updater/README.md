@@ -6,11 +6,11 @@ is installed, or run `anduinos-offline-updater` without arguments.
 The updater is hidden from application menus, like other Control Panel tools.
 
 The desktop and command line use the same native APT installation engine.
-Neither interface requires activation or checks your purchase status.
-Official update packages are a paid AnduinOS Pro benefit, available through the
+Both interfaces verify an activated **AnduinOS 2 Pro** license locally and
+offline (no internet connection is needed once activated; `--bypass-payment`
+is available for GPL/development use). Official `.atgz` update bundles are a
+paid AnduinOS Pro benefit, available through the
 [Pro benefits center](https://www.anduinos.com/pro/offline-update-package).
-The download page is not available yet; an existing local file can still be
-checked without visiting it or signing in.
 
 ```sh
 anduinos-offline-updater inspect update.atgz
@@ -166,6 +166,3 @@ and `plan_sha256`. Review that plan and run `install` with its new confirmation
 hash. The old confirmation cannot start the remaining update. A second bootstrap
 in the same job stops with `partial`; an unsupported installer capability also
 stops instead of retrying indefinitely.
-
-Production signing-key distribution and broader release qualification remain
-separate milestones. Official automated package downloads are not available yet.
