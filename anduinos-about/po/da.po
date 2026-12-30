@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "Denne aktiveringskode er blevet refunderet og er ikke længere aktiv."
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "Denne aktiveringskode bruges allerede på 7 aktive enheder. Besøg licenses.anduinos.com for at fjerne en ældre enhed og prøv igen (indløs koden først, hvis du købte uden konto)."
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Denne aktiveringskode har nået grænsen for aktive enheder. Besøg licenses.anduinos.com for at fjerne en ældre enhed og prøv igen (hvis du købte uden en konto, skal du indløse din kode først)."
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "Kunne ikke oprette forbindelse til licenses.anduinos.com, og denne kode blev ikke fundet i offlinearkivet. Tjek din internetforbindelse, og prøv igen (forhåndsvisningskoder kræver internetadgang)."
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "Aktiveringen kunne ikke fuldføres. Kontrollér din internetforbindelse, eller besøg licenses.anduinos.com."
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "Aktiveringen kunne ikke gennemføres. Prøv igen eller besøg licenses.anduinos.com."
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "For at aktivere AnduinOS 2 Pro online modtager AIURSOFT LIMITED din aktiveringskode, IP-adresse, bundkortmodel, computernavn og en lokal envejs-hashet hardware-id. Oplysningerne bruges udelukkende til licenskontrol, enhedsstyring og forebyggelse af misbrug, sælges eller deles aldrig og omfatter ingen baggrundstelemetri. AnduinOS Community indsamler ingen af disse oplysninger."
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "For at aktivere AnduinOS 2 Pro online modtager AIURSOFT LIMITED din aktiveringskode, forbindelsens IP-adresse, bundkortmodel, computernavn og et lokalt envejs-hashet hardware-id. Disse oplysninger bruges udelukkende til at verificere din licens, administrere tilknyttede enheder og forhindre misbrug. De sælges aldrig og indeholder ingen baggrundstelemetri. AnduinOS Community indsamler ingen af disse oplysninger."
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -327,16 +327,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "Nyd fulde sikkerhedsopdateringer, fuld systemydelse og snapshot-funktioner."
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro er installeret på denne enhed, og din aktiveringskode er gemt. Opret forbindelse til internettet og aktivér online for at låse op for diskkryptering og gendannelsesmiljøet."
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "AnduinOS 2 Pro er installeret på denne enhed, og din aktiveringskode er gemt. Opret forbindelse til internettet for at fuldføre onlineaktiveringen."
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "Der blev registreret større hardwareændringer på denne enhed. Besøg licenses.anduinos.com for at overføre din licens, eller aktivér online igen med din aktiveringskode."
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro er installeret på denne enhed, men onlineaktiveringen er endnu ikke fuldført. Aktivér online for at låse op for diskkryptering og gendannelsesmiljøet."
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "AnduinOS 2 Pro er installeret på denne enhed, men onlineaktiveringen er endnu ikke gennemført. Aktivér online for at aktivere Pro-funktioner."
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -370,3 +370,25 @@ msgstr "Open Source (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "OK"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "Aktiveringen kunne ikke gennemføres på grund af en lokal fejl. Prøv igen."
+
+msgid "Kiosk Mode"
+msgstr "Kiosktilstand"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "Kunne ikke installere {feature}. Denne enheds Pro-licens kunne ikke verificeres — tjek din aktiveringsstatus eller aktivér igen."
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "Kunne ikke installere {feature}. Ikke nok ledig diskplads."
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "Kunne ikke installere {feature}. En anden pakkehåndtering er optaget, eller dpkg skal repareres."
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "Kunne ikke installere {feature}. Åbn detaljer for at se fejlen."

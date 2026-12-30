@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "Bu etkinleştirme kodu iade edildi ve artık etkin değil."
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "Bu etkinleştirme kodu zaten 7 etkin cihazda kullanılıyor. Eski bir cihazı kaldırmak için licenses.anduinos.com adresini ziyaret edin ve tekrar deneyin (hesapsız satın aldıysanız önce kodunuzu tanımlayın)."
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Bu etkinleştirme kodu etkin cihaz sınırına ulaştı. Eski bir cihazı kaldırmak için licenses.anduinos.com adresini ziyaret edip tekrar deneyin (hesap olmadan satın aldıysanız önce kodunuzu kullanın)."
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "licenses.anduinos.com adresine ulaşılamadı ve bu kod çevrimdışı arşivde bulunamadı. İnternet bağlantınızı kontrol edip tekrar deneyin (önizleme kodları internet erişimi gerektirir)."
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "Etkinleştirme tamamlanamadı. Lütfen internet bağlantınızı kontrol edin veya licenses.anduinos.com adresini ziyaret edin."
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "Etkinleştirme tamamlanamadı. Lütfen tekrar deneyin veya licenses.anduinos.com adresini ziyaret edin."
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "AnduinOS 2 Pro'yu çevrimiçi etkinleştirmek için AIURSOFT LIMITED etkinleştirme kodunuzu, bağlantı IP adresinizi, anakart modelinizi, bilgisayar adınızı ve yerel olarak tek yönlü özetlenmiş donanım tanımlayıcısını alır. Bu bilgiler yalnızca lisans doğrulama, bağlı cihazları yönetme ve kötüye kullanımı önleme amacıyla kullanılır; asla satılmaz veya paylaşılmaz ve arka plan telemetrisi içermez. AnduinOS Community bu bilgilerin hiçbirini toplamaz."
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro’yu çevrimiçi etkinleştirmek için AIURSOFT LIMITED etkinleştirme kodunuzu, bağlantı IP adresinizi, anakart modelinizi, bilgisayar adınızı ve yerel olarak tek yönlü özetlenmiş donanım kimliğinizi alır. Bu bilgiler yalnızca lisansınızı doğrulamak, bağlı cihazları yönetmek ve kötüye kullanımı önlemek için kullanılır. Asla satılmaz ve arka plan telemetrisi içermez. AnduinOS Community bu bilgilerin hiçbirini toplamaz."
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -327,16 +327,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "Eksiksiz güvenlik güncellemelerinin, tam sistem performansının ve anlık görüntü özelliklerinin keyfini çıkarın."
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "Bu cihazda AnduinOS 2 Pro kurulu ve etkinleştirme kodunuz kaydedildi. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için internete bağlanın ve çevrimiçi etkinleştirin."
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "Bu cihazda AnduinOS 2 Pro yüklü ve etkinleştirme kodunuz kaydedildi. Çevrimiçi etkinleştirmeyi tamamlamak için internete bağlanın."
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "Bu cihazda önemli donanım değişiklikleri algılandı. Lisansınızı aktarmak için licenses.anduinos.com adresini ziyaret edin veya etkinleştirme kodunuzla yeniden çevrimiçi etkinleştirin."
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "Bu cihazda AnduinOS 2 Pro kurulu ancak çevrimiçi etkinleştirme henüz tamamlanmadı. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için çevrimiçi etkinleştirin."
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "Bu cihazda AnduinOS 2 Pro yüklü, ancak çevrimiçi etkinleştirme henüz tamamlanmadı. Pro özelliklerini etkinleştirmek için çevrimiçi etkinleştirin."
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -370,3 +370,25 @@ msgstr "Açık Kaynak (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "Tamam"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "Yerel bir hata nedeniyle etkinleştirme tamamlanamadı. Lütfen tekrar deneyin."
+
+msgid "Kiosk Mode"
+msgstr "Kiosk Modu"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "{feature} yüklenemedi. Bu cihazın Pro lisansı doğrulanamadı — etkinleştirme durumunuzu kontrol edin veya yeniden etkinleştirin."
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "{feature} yüklenemedi. Yeterli boş disk alanı yok."
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "{feature} yüklenemedi. Başka bir paket yöneticisi meşgul veya dpkg onarım gerektiriyor."
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "{feature} yüklenemedi. Hatayı görmek için ayrıntıları açın."

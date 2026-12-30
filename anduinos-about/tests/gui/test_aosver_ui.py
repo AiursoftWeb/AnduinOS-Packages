@@ -246,7 +246,7 @@ class AosverGuiTests(unittest.TestCase):
                     form.consent_check.set_active(True)
                     form.activate_button.emit("clicked")
                     self.assertTrue(form.status_box.get_visible())
-                    self.assertIn("7 active devices", form.status_label.get_label())
+                    self.assertIn("active device limit", form.status_label.get_label())
                 finally:
                     dialog.destroy()
             finally:
@@ -552,6 +552,7 @@ class AosverGuiTests(unittest.TestCase):
             offline_updater_installed=True,
             recovery_ready=True,
             disk_encrypted=True,
+            kiosk_installed=True,
         )
         with patch.object(aosver_app, "_", side_effect=lambda s: s):
             win = self.AboutAnduinOSWindow(
@@ -568,17 +569,19 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIn("Offline Updater", labels)
                 self.assertIn("Recovery Environment", labels)
                 self.assertIn("Full-Disk Encryption", labels)
+                self.assertIn("Kiosk Mode", labels)
                 self.assertIn("Enabled", labels)
                 self.assertNotIn("Requires a fresh installation to configure", labels)
 
                 self.assertEqual(
                     set(win.entitlement_buttons.keys()),
-                    {"wallpapers", "offline-updater", "recovery", "encryption"},
+                    {"wallpapers", "offline-updater", "recovery", "encryption", "kiosk"},
                 )
                 win.entitlement_buttons["wallpapers"].emit("clicked")
                 win.entitlement_buttons["offline-updater"].emit("clicked")
                 win.entitlement_buttons["recovery"].emit("clicked")
                 win.entitlement_buttons["encryption"].emit("clicked")
+                win.entitlement_buttons["kiosk"].emit("clicked")
                 self.assertEqual(
                     launched,
                     [
@@ -586,6 +589,7 @@ class AosverGuiTests(unittest.TestCase):
                         ["anduinos-offline-updater"],
                         ["anduinos-driver-center", "--page", "recovery"],
                         ["anduinos-driver-center", "--page", "encryption"],
+                        ["anduinos-kiosk"],
                     ],
                 )
             finally:

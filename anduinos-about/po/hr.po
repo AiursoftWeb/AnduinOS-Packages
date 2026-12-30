@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "Za ovaj aktivacijski kôd izvršen je povrat novca i više nije aktivan."
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "Ovaj aktivacijski kôd već se koristi na 7 aktivnih uređaja. Posjetite licenses.anduinos.com kako biste uklonili stariji uređaj i pokušajte ponovno (ako ste kupili bez računa, najprije iskoristite kôd)."
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Ovaj aktivacijski kôd dosegnuo je ograničenje aktivnih uređaja. Posjetite licenses.anduinos.com kako biste uklonili stariji uređaj i pokušajte ponovno (ako ste kupili bez računa, najprije iskoristite svoj kôd)."
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "Nije moguće povezati se s licenses.anduinos.com, a ovaj kod nije pronađen u izvanmrežnoj arhivi. Provjerite svoju internetsku vezu i pokušajte ponovno (kodovi za pretpregled zahtijevaju pristup internetu)."
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "Aktivaciju nije moguće dovršiti. Provjerite internetsku vezu ili posjetite licenses.anduinos.com."
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "Aktivaciju nije bilo moguće dovršiti. Pokušajte ponovno ili posjetite licenses.anduinos.com."
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "Za internetsku aktivaciju sustava AnduinOS 2 Pro, AIURSOFT LIMITED prima vaš aktivacijski kôd, IP adresu veze, model matične ploče, naziv računala i lokalno jednosmjerno sažeti identifikator hardvera. Podaci se koriste isključivo za provjeru licence, upravljanje povezanim uređajima i sprječavanje zlouporabe, nikada se ne prodaju niti dijele i ne uključuju pozadinsku telemetriju. AnduinOS Community ne prikuplja nijedan od ovih podataka."
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Za mrežnu aktivaciju sustava AnduinOS 2 Pro, AIURSOFT LIMITED prima vaš aktivacijski kôd, IP adresu veze, model matične ploče, naziv računala i lokalno jednosmjerno sažet identifikator hardvera. Ovi se podaci koriste isključivo za provjeru licence, upravljanje povezanim uređajima i sprječavanje zlouporabe. Nikada se ne prodaju i ne uključuju pozadinsku telemetriju. AnduinOS Community ne prikuplja nijedan od ovih podataka."
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -328,16 +328,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "Uživajte u potpunim sigurnosnim ažuriranjima, punim performansama i snimkama sustava."
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro je instaliran na ovom uređaju, a vaš aktivacijski kôd je spremljen. Povežite se s internetom i aktivirajte putem mreže kako biste otključali šifriranje diska i okruženje za oporavak."
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "AnduinOS 2 Pro je instaliran na ovom uređaju i vaš aktivacijski kôd je spremljen. Povežite se s internetom kako biste dovršili mrežnu aktivaciju."
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "Na ovom su uređaju otkrivene veće promjene hardvera. Posjetite licenses.anduinos.com za prijenos licence ili ponovno aktivirajte putem mreže svojim aktivacijskim kôdom."
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro je instaliran na ovom uređaju, ali mrežna aktivacija još nije dovršena. Aktivirajte putem mreže kako biste otključali šifriranje diska i okruženje za oporavak."
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "AnduinOS 2 Pro je instaliran na ovom uređaju, ali mrežna aktivacija još nije dovršena. Aktivirajte putem interneta kako biste omogućili Pro značajke."
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -371,3 +371,25 @@ msgstr "Otvoreni kod (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "U redu"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "Aktivaciju nije bilo moguće dovršiti zbog lokalne pogreške. Pokušajte ponovno."
+
+msgid "Kiosk Mode"
+msgstr "Kiosk način"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "Nije moguće instalirati {feature}. Pro licencu ovog uređaja nije bilo moguće provjeriti — provjerite status aktivacije ili ponovno aktivirajte."
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "Nije moguće instalirati {feature}. Nema dovoljno slobodnog prostora na disku."
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "Nije moguće instalirati {feature}. Drugi upravitelj paketa je zauzet ili dpkg zahtijeva popravak."
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "Nije moguće instalirati {feature}. Otvorite pojedinosti da biste vidjeli pogrešku."
