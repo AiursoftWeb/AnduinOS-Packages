@@ -910,5 +910,188 @@ class SandboxAndSecurityTests(unittest.TestCase):
             self.assertEqual(default_body, "This program can access your personal files.")
 
 
+class PreinstalledRuntimeDetectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(RECS_PATH, encoding="utf-8") as f:
+            cls.recs = json.load(f)
+        cls.runner = load_runner_module()
+
+    def _preinstalled_with_app_id(self):
+        return [
+            r for r in self.recs
+            if r.get("template") == "preinstalled" and r.get("app_id")
+        ]
+
+    def test_preinstalled_installed_uses_open_button_and_keeps_copy(self):
+        rules = self._preinstalled_with_app_id()
+        self.assertGreaterEqual(len(rules), 3)
+        for rec in rules:
+            fake_desktop = f"/usr/share/applications/{rec['app_id']}.desktop"
+            pres = self.runner.resolve_recommendation_presentation(
+                rec,
+                installed_desktop_finder=lambda app_id, p=fake_desktop: p,
+            )
+            self.assertEqual(pres["template"], "preinstalled")
+            self.assertEqual(pres["action_kind"], "open")
+            self.assertEqual(pres["action_label"], f"Open {rec['app_name']}")
+            self.assertEqual(pres["desktop_file"], fake_desktop)
+            self.assertIn("already includes", pres["body"])
+            self.assertNotIn("Get ", pres["action_label"])
+
+    def test_preinstalled_missing_degrades_to_native_alternative_with_get_button(self):
+        rules = self._preinstalled_with_app_id()
+        for rec in rules:
+            pres = self.runner.resolve_recommendation_presentation(
+                rec,
+                installed_desktop_finder=lambda _app_id: None,
+            )
+            self.assertEqual(pres["template"], "native_alternative")
+            self.assertEqual(pres["action_kind"], "install")
+            self.assertEqual(pres["action_label"], f"Get {rec['app_name']}")
+            self.assertIsNone(pres["desktop_file"])
+            self.assertIn("native Linux alternative", pres["body"])
+            self.assertNotIn("already includes", pres["body"])
+
+    def test_preinstalled_without_app_id_has_no_primary_action(self):
+        no_id_rules = [
+            r for r in self.recs
+            if r.get("template") == "preinstalled" and not r.get("app_id")
+        ]
+        self.assertGreater(len(no_id_rules), 0)
+        for rec in no_id_rules:
+            pres = self.runner.resolve_recommendation_presentation(rec)
+            self.assertEqual(pres["template"], "preinstalled")
+            self.assertIsNone(pres["action_kind"])
+            self.assertIsNone(pres["action_label"])
+
+    def test_desktop_detection_ignores_orphan_desktop_and_supports_flatpak_fallback(self):
+        app_id = "io.github.celluloid_player.Celluloid"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sys_apps = os.path.join(tmpdir, "sys_apps")
+            flatpak_apps = os.path.join(tmpdir, "flatpak_apps")
+            bin_dir = os.path.join(tmpdir, "bin")
+            os.makedirs(sys_apps)
+            os.makedirs(flatpak_apps)
+            os.makedirs(bin_dir)
+
+            # Simulate noble-addon: system .desktop exists without TryExec, binary missing
+            sys_desktop = os.path.join(sys_apps, f"{app_id}.desktop")
+            with open(sys_desktop, "w", encoding="utf-8") as f:
+                f.write("[Desktop Entry]\nName=Multimedia Player\nExec=celluloid %U\n")
+
+            found_noble = self.runner.find_installed_desktop_file(
+                app_id,
+                search_dirs=[sys_apps, flatpak_apps],
+                which_fn=lambda cmd: None,
+            )
+            self.assertIsNone(found_noble)
+
+            # Simulate 2.x native install: celluloid binary is on PATH
+            found_native = self.runner.find_installed_desktop_file(
+                app_id,
+                search_dirs=[sys_apps, flatpak_apps],
+                which_fn=lambda cmd: "/usr/bin/celluloid" if cmd == "celluloid" else None,
+            )
+            self.assertEqual(found_native, sys_desktop)
+
+            # Simulate 1.x user who installed Celluloid via Flatpak despite orphan system .desktop
+            fake_flatpak = os.path.join(bin_dir, "flatpak")
+            with open(fake_flatpak, "w", encoding="utf-8") as f:
+                f.write("#!/bin/sh\nexit 0\n")
+            os.chmod(fake_flatpak, 0o755)
+            flatpak_desktop = os.path.join(flatpak_apps, f"{app_id}.desktop")
+            with open(flatpak_desktop, "w", encoding="utf-8") as f:
+                f.write(f"[Desktop Entry]\nName=Celluloid\nExec={fake_flatpak} run {app_id} @@u %U @@\n")
+
+            found_flatpak = self.runner.find_installed_desktop_file(
+                app_id,
+                search_dirs=[sys_apps, flatpak_apps],
+                which_fn=lambda cmd: None,
+            )
+            self.assertEqual(found_flatpak, flatpak_desktop)
+
+            # Hidden=true or unsatisfied TryExec must be skipped
+            hidden_id = "org.gnome.Papers"
+            hidden_desktop = os.path.join(sys_apps, f"{hidden_id}.desktop")
+            with open(hidden_desktop, "w", encoding="utf-8") as f:
+                f.write("[Desktop Entry]\nHidden=true\nExec=papers %U\n")
+            self.assertIsNone(
+                self.runner.find_installed_desktop_file(
+                    hidden_id,
+                    search_dirs=[sys_apps],
+                    which_fn=lambda cmd: "/usr/bin/papers" if cmd == "papers" else None,
+                )
+            )
+            with open(hidden_desktop, "w", encoding="utf-8") as f:
+                f.write("[Desktop Entry]\nTryExec=missing-papers\nExec=papers %U\n")
+            self.assertIsNone(
+                self.runner.find_installed_desktop_file(
+                    hidden_id,
+                    search_dirs=[sys_apps],
+                    which_fn=lambda cmd: "/usr/bin/papers" if cmd == "papers" else None,
+                )
+            )
+
+    def test_search_recommendations_honors_runtime_preinstalled_state(self):
+        for query, expected_id in (
+            ("potplayer", "io.github.celluloid_player.Celluloid"),
+            ("adobe reader", "org.gnome.Papers"),
+        ):
+            installed_res = self.runner.search_recommendations(
+                query,
+                recommendations=self.recs,
+                installed_desktop_finder=lambda app_id: f"/usr/share/applications/{app_id}.desktop",
+            )
+            top_installed = installed_res["results"][0]
+            self.assertEqual(top_installed["app_id"], expected_id)
+            self.assertEqual(top_installed["template"], "preinstalled")
+            self.assertIn("already includes", top_installed["reason"])
+
+            missing_res = self.runner.search_recommendations(
+                query,
+                recommendations=self.recs,
+                installed_desktop_finder=lambda _app_id: None,
+            )
+            top_missing = missing_res["results"][0]
+            self.assertEqual(top_missing["app_id"], expected_id)
+            self.assertEqual(top_missing["template"], "native_alternative")
+            self.assertIn("native Linux alternative", top_missing["reason"])
+            self.assertNotIn("already includes", top_missing["reason"])
+
+    def test_open_button_translations_all_locales(self):
+        po_files = sorted(glob.glob(os.path.join(PO_DIR, "*.po")))
+        self.assertGreaterEqual(len(po_files), 28)
+        celluloid_rec = next(
+            r for r in self.recs
+            if r.get("app_id") == "io.github.celluloid_player.Celluloid"
+        )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for po_path in po_files:
+                locale = os.path.basename(po_path)[:-3]
+                mo_dir = os.path.join(tmpdir, "mo", locale, "LC_MESSAGES")
+                os.makedirs(mo_dir, exist_ok=True)
+                mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
+                res = subprocess.run(
+                    ["msgfmt", "--check", po_path, "-o", mo_path],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, f"msgfmt failed for {locale}: {res.stderr}")
+                trans = gettext.translation("anduinos-exe-runner", localedir=os.path.join(tmpdir, "mo"), languages=[locale])
+
+                pres = self.runner.resolve_recommendation_presentation(
+                    celluloid_rec,
+                    translator=trans.gettext,
+                    installed_desktop_finder=lambda _app_id: "/usr/share/applications/io.github.celluloid_player.Celluloid.desktop",
+                )
+                self.assertEqual(pres["action_kind"], "open")
+                self.assertIn("Celluloid", pres["action_label"], f"Missing app name in {locale}")
+                self.assertNotIn("{}", pres["action_label"], f"Unexpanded placeholder in {locale}")
+                if locale == "zh_CN":
+                    self.assertEqual(pres["action_label"], "打开 Celluloid")
+
+
 if __name__ == "__main__":
     unittest.main()
