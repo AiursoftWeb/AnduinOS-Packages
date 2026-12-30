@@ -15,7 +15,7 @@ safe rollback followed by a restart. File Time Machine provides a chronological
 snapshot timeline rail with live search and status filter pills (`All`,
 `Changed`, `Deleted`), a **Deleted Files** cross-snapshot aggregation view,
 instant right-pane previews (text/code with unified diff, images with
-side-by-side compare, PDF, audio/video, and metadata), cancellable
+side-by-side compare, and metadata with temporary-copy open for PDF and media), cancellable
 non-destructive copy/restore with conflict resolution, and bounded incremental
 rendering for large directories. System rollback changes only the system; Home
 rollback changes all users' Home files and settings without replacing the

@@ -26,16 +26,16 @@ pub struct SettingsPage {
 impl SettingsPage {
     pub fn new(parent: &adw::ApplicationWindow, toasts: &adw::ToastOverlay) -> Self {
         let scrolled = gtk::ScrolledWindow::new();
-        scrolled.set_overlay_scrolling(false);
+        scrolled.set_overlay_scrolling(true);
         scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
         scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
         scrolled.set_vexpand(true);
 
         let container = gtk::Box::new(gtk::Orientation::Vertical, 22);
-        container.set_margin_top(16);
+        container.set_margin_top(18);
         container.set_margin_bottom(28);
-        container.set_margin_start(22);
-        container.set_margin_end(22);
+        container.set_margin_start(24);
+        container.set_margin_end(24);
 
         let notifications = adw::PreferencesGroup::new();
         notifications.set_title(&tr("Notifications"));
@@ -76,7 +76,8 @@ impl SettingsPage {
         container.append(&save);
 
         let clamp = adw::Clamp::new();
-        clamp.set_maximum_size(880);
+        clamp.set_maximum_size(960);
+        clamp.set_tightening_threshold(960);
         clamp.set_child(Some(&container));
         scrolled.set_child(Some(&clamp));
 

@@ -23,7 +23,15 @@ use super::snapshot_model::{
 };
 
 const ROLLBACK_RESTART_COUNTDOWN_SECONDS: u32 = 60;
-const PAGE_CLAMP_MAX_WIDTH: i32 = 920;
+const PAGE_CLAMP_MAX_WIDTH: i32 = 960;
+
+fn page_clamp(child: &impl IsA<gtk::Widget>) -> adw::Clamp {
+    let clamp = adw::Clamp::new();
+    clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
+    clamp.set_tightening_threshold(PAGE_CLAMP_MAX_WIDTH);
+    clamp.set_child(Some(child));
+    clamp
+}
 
 #[derive(Clone, Debug)]
 enum FactoryResetPreparation {
@@ -283,9 +291,9 @@ impl SnapshotPage {
 
         let controls = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         controls.set_margin_top(18);
-        controls.set_margin_bottom(10);
-        controls.set_margin_start(18);
-        controls.set_margin_end(18);
+        controls.set_margin_bottom(12);
+        controls.set_margin_start(24);
+        controls.set_margin_end(24);
         let primary_actions = gtk::Box::new(gtk::Orientation::Horizontal, 8);
 
         let create = icon_label_button("list-add-symbolic", &tr("Create Snapshot Now"));
@@ -342,17 +350,15 @@ impl SnapshotPage {
         search_actions.append(&selection_toggle);
         controls.append(&search_actions);
 
-        let controls_clamp = adw::Clamp::new();
-        controls_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
-        controls_clamp.set_child(Some(&controls));
+        let controls_clamp = page_clamp(&controls);
         self.append(&controls_clamp);
 
         // Inline status strip (User Data Time Machine indicator & low-space pause shortcut)
         let status_strip_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         status_strip_box.add_css_class("bsm-status-strip");
-        status_strip_box.set_margin_start(18);
-        status_strip_box.set_margin_end(18);
-        status_strip_box.set_margin_bottom(10);
+        status_strip_box.set_margin_start(24);
+        status_strip_box.set_margin_end(24);
+        status_strip_box.set_margin_bottom(12);
 
         let status_strip_leading = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         status_strip_leading.set_hexpand(true);
@@ -390,9 +396,7 @@ impl SnapshotPage {
         status_strip_actions.set_visible(false);
         status_strip_box.append(&status_strip_actions);
 
-        let status_strip_clamp = adw::Clamp::new();
-        status_strip_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
-        status_strip_clamp.set_child(Some(&status_strip_box));
+        let status_strip_clamp = page_clamp(&status_strip_box);
         let status_strip_revealer = gtk::Revealer::new();
         status_strip_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
         status_strip_revealer.set_reveal_child(false);
@@ -401,9 +405,9 @@ impl SnapshotPage {
 
         let selection_bar = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         selection_bar.add_css_class("bsm-selection-bar");
-        selection_bar.set_margin_start(18);
-        selection_bar.set_margin_end(18);
-        selection_bar.set_margin_bottom(8);
+        selection_bar.set_margin_start(24);
+        selection_bar.set_margin_end(24);
+        selection_bar.set_margin_bottom(10);
         let selection_label = gtk::Label::new(Some(&tr("No snapshots selected")));
         selection_label.set_hexpand(true);
         selection_label.set_halign(gtk::Align::Start);
@@ -415,9 +419,7 @@ impl SnapshotPage {
         selection_bar.append(&selection_label);
         selection_bar.append(&cancel_selection);
         selection_bar.append(&delete_selected);
-        let selection_clamp = adw::Clamp::new();
-        selection_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
-        selection_clamp.set_child(Some(&selection_bar));
+        let selection_clamp = page_clamp(&selection_bar);
         let selection_revealer = gtk::Revealer::new();
         selection_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
         selection_revealer.set_child(Some(&selection_clamp));
@@ -456,17 +458,15 @@ impl SnapshotPage {
         stack.add_named(&error, Some("error"));
 
         let scrolled = gtk::ScrolledWindow::new();
-        scrolled.set_overlay_scrolling(false);
+        scrolled.set_overlay_scrolling(true);
         scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
         scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
-        let clamp = adw::Clamp::new();
-        clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
         let groups_box = gtk::Box::new(gtk::Orientation::Vertical, 18);
         groups_box.set_margin_top(6);
         groups_box.set_margin_bottom(24);
-        groups_box.set_margin_start(18);
-        groups_box.set_margin_end(18);
-        clamp.set_child(Some(&groups_box));
+        groups_box.set_margin_start(24);
+        groups_box.set_margin_end(24);
+        let clamp = page_clamp(&groups_box);
         scrolled.set_child(Some(&clamp));
         stack.add_named(&scrolled, Some("content"));
         self.append(&stack);
@@ -913,7 +913,7 @@ impl SnapshotPage {
             let heading = gtk::Label::new(Some(&date_group_heading(group)));
             heading.add_css_class("bsm-group-heading");
             heading.set_halign(gtk::Align::Start);
-            heading.set_margin_start(4);
+            heading.set_margin_start(2);
             section.append(&heading);
 
             let list = gtk::ListBox::new();
@@ -935,6 +935,7 @@ impl SnapshotPage {
         let row = gtk::ListBoxRow::new();
         row.set_activatable(false);
         row.set_selectable(false);
+        row.update_property(&[gtk::accessible::Property::Label(&item.title)]);
 
         let outer = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         outer.set_margin_top(12);
@@ -982,8 +983,8 @@ impl SnapshotPage {
         icon_well.append(&state_icon);
         outer.append(&icon_well);
 
-        // Center info column
-        let info = gtk::Box::new(gtk::Orientation::Vertical, 5);
+        // Center info column (clean 2-line hierarchy matching Prototypes 01 & 02)
+        let info = gtk::Box::new(gtk::Orientation::Vertical, 6);
         info.set_hexpand(true);
         info.set_valign(gtk::Align::Center);
 
@@ -1065,16 +1066,21 @@ impl SnapshotPage {
             kernel_pill.set_valign(gtk::Align::Center);
             pills_row.append(&kernel_pill);
         }
-        info.append(&pills_row);
 
-        // Line 3: Calm metadata line (timestamp, latest/packages, measured size)
-        let meta_label = gtk::Label::new(Some(&snapshot_meta_line(scope, item, is_latest_ready)));
+        // Calm metadata inline alongside pills on Line 2 (with tooltip on narrow viewports)
+        let meta_text = snapshot_meta_line(scope, item, is_latest_ready);
+        let meta_label = gtk::Label::new(Some(&meta_text));
         meta_label.add_css_class("caption");
         meta_label.add_css_class("dim-label");
         meta_label.set_halign(gtk::Align::Start);
-        meta_label.set_wrap(true);
-        meta_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-        info.append(&meta_label);
+        meta_label.set_valign(gtk::Align::Center);
+        meta_label.set_hexpand(true);
+        meta_label.set_margin_start(4);
+        meta_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        meta_label.set_tooltip_text(Some(&meta_text));
+        pills_row.append(&meta_label);
+
+        info.append(&pills_row);
 
         outer.append(&info);
 
