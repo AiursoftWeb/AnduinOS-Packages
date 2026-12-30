@@ -441,11 +441,8 @@ msgid "On"
 msgstr "開"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"僅儲存壓縮後 ≤ 原始大小此百分比的頁面。數值越高 = 快取越多頁面。建議：90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "快取池滿後回落至此使用率以下時，Zswap 恢復接收新頁。建議：90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

@@ -450,12 +450,8 @@ msgid "On"
 msgstr "Bật"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Chỉ lưu các trang nén xuống ≤ % này so với kích thước gốc. Giá trị cao hơn = "
-"nhiều trang được đệm hơn. Khuyến nghị: 90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "Tỷ lệ đầy vùng đệm (%) mà khi giảm xuống dưới mức này, Zswap sẽ tiếp tục nhận trang sau khi đạt kích thước tối đa. Khuyến nghị: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

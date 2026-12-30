@@ -453,12 +453,8 @@ msgid "On"
 msgstr "På"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Spara endast sidor som komprimeras till ≤ denna procentandel av originalet. "
-"Högre värde = fler sidor lagras i cache. Rekommenderat: 90 %"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "Poolfyllnad i % under vilken Zswap återupptar mottagning av sidor efter att max poolstorlek nåtts. Rekommenderas: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

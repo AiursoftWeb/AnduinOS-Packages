@@ -446,12 +446,8 @@ msgid "On"
 msgstr "활성화"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"원본의 이 % 이하로 압축되는 페이지만 저장합니다. 높을수록 더 많은 페이지가 캐"
-"시됩니다. 권장: 90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "풀이 최대 크기에 도달한 후 이 사용률(%) 미만으로 내려가면 Zswap이 페이지 수락을 재개합니다. 권장: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

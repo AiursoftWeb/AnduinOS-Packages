@@ -460,13 +460,8 @@ msgid "On"
 msgstr "Acceso"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Archivia solo le pagine che si comprimono fino a ≤ questa percentuale delle "
-"dimensioni originali. Un valore più alto consente di memorizzare più pagine "
-"nella cache. Valore consigliato: 90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "% di riempimento del pool sotto la quale Zswap riprende ad accettare pagine dopo aver raggiunto la dimensione massima. Consigliato: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

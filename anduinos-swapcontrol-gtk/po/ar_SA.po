@@ -452,12 +452,8 @@ msgid "On"
 msgstr "مفعّل"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"لا تخزّن إلا الصفحات التي يمكن ضغطها إلى نسبة ≤ هذه القيمة من حجمها الأصلي. "
-"كلما ارتفعت القيمة، زاد عدد الصفحات المخزنة مؤقتًا. القيمة الموصى بها: 90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "نسبة امتلاء المجمع التي يستأنف تحتها Zswap قبول الصفحات بعد بلوغ الحد الأقصى لحجم المجمع. الموصى به: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
