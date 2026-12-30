@@ -15,6 +15,40 @@ from .operation_ui import OperationWindow
 
 _ = gettext.gettext
 HELPER = "/usr/libexec/anduinos-driver-center/encryption-helper"
+AUTO_DECRYPTION_DOC_URL = (
+    "https://docs.anduinos.com/Skills/System-Management/Why-No-Automatic-Disk-Decryption.html"
+)
+
+
+def _open_uri(window, url: str) -> None:
+    launcher = Gtk.UriLauncher.new(url)
+    launcher.launch(window if isinstance(window, Gtk.Window) else None, None, None)
+
+
+def confirm_open_auto_decryption_doc(window) -> Adw.MessageDialog:
+    dialog = Adw.MessageDialog(
+        transient_for=window if isinstance(window, Gtk.Window) else None,
+        heading=_("Open documentation in browser?"),
+        body=_(
+            "AnduinOS requires a disk password at boot instead of passwordless "
+            "automatic decryption to keep your encrypted data protected against "
+            "pre-boot and recovery tampering.\n\n"
+            "Open the documentation page below in your web browser?\n%s"
+        ) % AUTO_DECRYPTION_DOC_URL,
+    )
+    dialog.add_response("cancel", _("Cancel"))
+    dialog.add_response("open", _("Yes, Open Documentation"))
+    dialog.set_default_response("open")
+    dialog.set_close_response("cancel")
+    dialog.set_response_appearance("open", Adw.ResponseAppearance.SUGGESTED)
+    dialog.connect(
+        "response",
+        lambda _dialog, response: _open_uri(window, AUTO_DECRYPTION_DOC_URL)
+        if response == "open"
+        else None,
+    )
+    dialog.present()
+    return dialog
 
 
 def _encryption_coverage(state: EncryptionState) -> str:
@@ -156,6 +190,26 @@ def create_encryption_page(window, state: EncryptionState, recovery):
                            CredentialDialog(window, selected, using).present())
             row.add_suffix(button)
             management.add(row)
+
+    info_group = Adw.PreferencesGroup()
+    info_row = Adw.ActionRow(
+        title=_("Why doesn't AnduinOS offer automatic decryption?"),
+        subtitle=_(
+            "Learn why full-disk encryption requires a boot password instead of "
+            "passwordless TPM unlock."
+        ),
+        activatable=True,
+        use_markup=False,
+    )
+    info_icon = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
+    info_icon.set_valign(Gtk.Align.CENTER)
+    info_row.add_prefix(info_icon)
+    arrow_icon = Gtk.Image.new_from_icon_name("go-next-symbolic")
+    arrow_icon.set_valign(Gtk.Align.CENTER)
+    info_row.add_suffix(arrow_icon)
+    info_row.connect("activated", lambda *_: confirm_open_auto_decryption_doc(window))
+    info_group.add(info_row)
+    content.append(info_group)
     return page
 
 
@@ -229,7 +283,7 @@ class BootKeyboardDialog(Adw.Window):
                     data = json.loads(result.stdout)
                 else:
                     data = None
-                    if "Pro activation is required" in (result.stderr or ""):
+                    if isinstance(result.stderr, str) and "Pro activation is required" in result.stderr:
                         error_code = "pro-license-required"
             except (OSError, ValueError):
                 data = None
@@ -386,7 +440,7 @@ class CredentialDialog(Adw.Window):
                 )
                 if result.returncode in (126, 127):
                     response = {"error": "authentication-cancelled"}
-                elif result.returncode != 0 and "Pro activation is required" in (result.stderr or ""):
+                elif result.returncode != 0 and isinstance(result.stderr, str) and "Pro activation is required" in result.stderr:
                     response = {"error": "pro-license-required"}
                 else:
                     response = json.loads(result.stdout)

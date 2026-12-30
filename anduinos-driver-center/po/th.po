@@ -2941,3 +2941,19 @@ msgstr "รีเฟรชแหล่งซอฟต์แวร์"
 
 msgid "Prepare a recovery partition manually"
 msgstr "เตรียมพาร์ติชันกู้คืนด้วยตนเอง"
+
+msgid "Open documentation in browser?"
+msgstr "เปิดเอกสารประกอบในเบราว์เซอร์หรือไม่?"
+
+#, python-format
+msgid "AnduinOS requires a disk password at boot instead of passwordless automatic decryption to keep your encrypted data protected against pre-boot and recovery tampering.\n\nOpen the documentation page below in your web browser?\n%s"
+msgstr "AnduinOS กำหนดให้ป้อนรหัสผ่านดิสก์ตอนบูตแทนการถอดรหัสอัตโนมัติแบบไม่ต้องใส่รหัสผ่าน เพื่อปกป้องข้อมูลที่เข้ารหัสของคุณจากการแทรกแซงก่อนบูตและในสภาพแวดล้อมกู้คืน\n\nต้องการเปิดหน้าเอกสารประกอบด้านล่างในเว็บเบราว์เซอร์ของคุณหรือไม่?\n%s"
+
+msgid "Yes, Open Documentation"
+msgstr "ใช่ เปิดเอกสารประกอบ"
+
+msgid "Why doesn't AnduinOS offer automatic decryption?"
+msgstr "ทำไม AnduinOS จึงไม่มีการถอดรหัสอัตโนมัติ?"
+
+msgid "Learn why full-disk encryption requires a boot password instead of passwordless TPM unlock."
+msgstr "เรียนรู้เหตุผลที่การเข้ารหัสดิสก์เต็มรูปแบบต้องใช้รหัสผ่านตอนบูตแทนการปลดล็อก TPM แบบไม่ใช้รหัสผ่าน"
