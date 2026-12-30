@@ -291,8 +291,9 @@ msgstr "Tự động"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d giây"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d giây"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -489,8 +490,9 @@ msgstr "Chờ vô thời hạn (khôi phục)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d giây (khôi phục)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d giây (khôi phục)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -502,13 +504,15 @@ msgstr "Ẩn"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Đã phát hiện lần khởi động bị gián đoạn. Lần khởi động tiếp theo sẽ hiển thị menu khôi phục trong %d giây."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Đã phát hiện lần khởi động bị gián đoạn. Lần khởi động tiếp theo sẽ hiển thị menu khôi phục trong %d giây."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Chính sách an toàn trình điều khiển đang bật yêu cầu hiển thị menu khởi động ít nhất %d giây."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Chính sách an toàn trình điều khiển đang bật yêu cầu hiển thị menu khởi động ít nhất %d giây."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

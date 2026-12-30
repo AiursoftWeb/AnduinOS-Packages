@@ -290,8 +290,10 @@ msgstr "Automático"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Esperar indefinidamente (recuperación)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (recuperación)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (recuperación)"
+msgstr[1] "%d s (recuperación)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Oculto"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Se detectó un inicio interrumpido. El próximo arranque mostrará el menú de recuperación durante %d segundos."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Se detectó un inicio interrumpido. El próximo arranque mostrará el menú de recuperación durante %d segundo."
+msgstr[1] "Se detectó un inicio interrumpido. El próximo arranque mostrará el menú de recuperación durante %d segundos."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Una política activa de seguridad de controladores exige un menú de arranque visible durante al menos %d segundos."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Una política activa de seguridad de controladores exige un menú de arranque visible durante al menos %d segundo."
+msgstr[1] "Una política activa de seguridad de controladores exige un menú de arranque visible durante al menos %d segundos."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

@@ -290,8 +290,10 @@ msgstr "Αυτόματα"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Αναμονή επ’ αόριστον (ανάκτηση)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (ανάκτηση)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (ανάκτηση)"
+msgstr[1] "%d s (ανάκτηση)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Κρυφό"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Εντοπίστηκε διακοπείσα εκκίνηση. Στην επόμενη εκκίνηση θα εμφανιστεί το μενού ανάκτησης για %d δευτερόλεπτα."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Εντοπίστηκε διακοπείσα εκκίνηση. Στην επόμενη εκκίνηση θα εμφανιστεί το μενού ανάκτησης για %d δευτερόλεπτο."
+msgstr[1] "Εντοπίστηκε διακοπείσα εκκίνηση. Στην επόμενη εκκίνηση θα εμφανιστεί το μενού ανάκτησης για %d δευτερόλεπτα."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Μια ενεργή πολιτική ασφαλείας οδηγού επιβάλλει ορατό μενού εκκίνησης για τουλάχιστον %d δευτερόλεπτα."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Μια ενεργή πολιτική ασφαλείας οδηγού επιβάλλει ορατό μενού εκκίνησης για τουλάχιστον %d δευτερόλεπτο."
+msgstr[1] "Μια ενεργή πολιτική ασφαλείας οδηγού επιβάλλει ορατό μενού εκκίνησης για τουλάχιστον %d δευτερόλεπτα."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

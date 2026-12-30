@@ -489,8 +489,9 @@ msgid "Paused transfers will appear here."
 msgstr "Transfer yang dijeda akan muncul di sini."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "{count} transfer dijeda"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "{count} transfer dijeda"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +642,9 @@ msgid "Resumed all transfers"
 msgstr "Semua transfer dilanjutkan"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "{count} transfer dilanjutkan"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "{count} transfer dilanjutkan"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +764,8 @@ msgstr "Tindakan ini menghapus berkas yang diunduh dari disk secara permanen dan
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Tindakan ini menghapus transfer dari daftar Anda."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Tindakan ini menghapus transfer dari daftar Anda."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1045,3 +1048,11 @@ msgstr "{mins} mnt {secs} dtk"
 
 msgid "{secs}s"
 msgstr "{secs} dtk"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "{count} transfer dihapus dan berkas dihapus"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "{count} transfer dihapus"

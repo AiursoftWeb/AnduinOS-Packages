@@ -106,6 +106,7 @@ class BootUiTests(unittest.TestCase):
         self.patches = [
             patch.object(app.ControlPanelWindow, '_rebuild_categories'),
             patch.object(app, '_', side_effect=lambda value: value),
+            patch.object(app, 'ngettext', side_effect=lambda singular, plural, n: singular if n == 1 else plural),
             patch.object(app, 'inspect_boot_policy', side_effect=lambda: self.initial_inspection),
             patch.object(app, 'read_boot_display_state', side_effect=lambda: self.initial_display_state),
             patch.object(app, 'read_grub_display_mode', return_value='automatic'),
@@ -237,6 +238,13 @@ class BootUiTests(unittest.TestCase):
         self.assertEqual(self.info_value('Boot failure detection'), 'Available')
         self.assertEqual(self.info_value('Effective boot menu timeout'), '3 seconds')
         self.assertEqual(self.info_value('Menu visibility'), 'Hidden')
+
+    def test_explicit_one_second_uses_singular_unit_label(self):
+        self.initial_inspection = build_inspection(mode='explicit', seconds=1)
+        self.load(inspection=self.initial_inspection)
+        timeout = self.rows['Boot menu wait time']
+        self.assertEqual(timeout.get_selected_item().get_string(), '1 second')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '1 second')
 
     def test_explicit_zero_seconds_and_indefinite_are_allowed_on_dual_boot(self):
         self.load()
@@ -473,7 +481,8 @@ class RecommendedInstallTests(unittest.TestCase):
                             "import sys,time; print('Downloading support'); time.sleep(.15); "
                             f"print('Finished', file=sys.stderr); sys.exit({code})"], **kwargs)
                     with patch.object(app.ControlPanelWindow, '_rebuild_categories'), \
-                         patch.object(app, '_', side_effect=lambda value: value), \
+                         patch.object(app, '_', side_effect=lambda value: value),
+            patch.object(app, 'ngettext', side_effect=lambda singular, plural, n: singular if n == 1 else plural), \
                          patch.object(app, 'command_available', return_value=False), \
                          patch.object(app.subprocess, 'Popen', side_effect=child):
                         parent = app.ControlPanelWindow(application)

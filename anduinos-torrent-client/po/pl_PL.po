@@ -489,8 +489,11 @@ msgid "Paused transfers will appear here."
 msgstr "Wstrzymane transfery pojawią się tutaj."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Wstrzymano transfery ({count})"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Wstrzymano {count} transfer"
+msgstr[1] "Wstrzymano {count} transfery"
+msgstr[2] "Wstrzymano {count} transferów"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +644,11 @@ msgid "Resumed all transfers"
 msgstr "Wznowiono wszystkie transfery"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Wznowiono transfery ({count})"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Wznowiono {count} transfer"
+msgstr[1] "Wznowiono {count} transfery"
+msgstr[2] "Wznowiono {count} transferów"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +768,10 @@ msgstr "Spowoduje to trwałe usunięcie pobranych plików z dysku oraz usunięci
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Spowoduje to usunięcie transferu z listy."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Spowoduje to usunięcie transferu z listy."
+msgstr[1] "Spowoduje to usunięcie tych transferów z listy."
+msgstr[2] "Spowoduje to usunięcie tych transferów z listy."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1061,3 +1070,15 @@ msgstr "{mins} min {secs} s"
 
 msgid "{secs}s"
 msgstr "{secs} s"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Usunięto {count} transfer i skasowano pliki"
+msgstr[1] "Usunięto {count} transfery i skasowano pliki"
+msgstr[2] "Usunięto {count} transferów i skasowano pliki"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Usunięto {count} transfer"
+msgstr[1] "Usunięto {count} transfery"
+msgstr[2] "Usunięto {count} transferów"

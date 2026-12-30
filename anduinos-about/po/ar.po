@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 
 #: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
 #: src/anduinos_license/aosver_app.py:82
@@ -75,8 +76,14 @@ msgstr "مفعّل بشكل دائم"
 
 #: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-msgid "{date} ({days} days left)"
-msgstr "{date} (متبقي {days} يومًا)"
+msgid "{date} ({days} day left)"
+msgid_plural "{date} ({days} days left)"
+msgstr[0] "{date} (متبقي {days} يوم)"
+msgstr[1] "{date} (متبقي يوم واحد — {days})"
+msgstr[2] "{date} (متبقي يومان — {days})"
+msgstr[3] "{date} (متبقي {days} أيام)"
+msgstr[4] "{date} (متبقي {days} يومًا)"
+msgstr[5] "{date} (متبقي {days} يوم)"
 
 #: src/anduinos_license/aosver_app.py:244
 #: src/anduinos_license/aosver_app.py:1514

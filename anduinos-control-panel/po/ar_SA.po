@@ -290,8 +290,14 @@ msgstr "تلقائي"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d ث"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d ث"
+msgstr[1] "%d ث"
+msgstr[2] "%d ث"
+msgstr[3] "%d ث"
+msgstr[4] "%d ث"
+msgstr[5] "%d ث"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +494,14 @@ msgstr "انتظار غير محدود (استرداد)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d ث (استرداد)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d ث (استرداد)"
+msgstr[1] "%d ث (استرداد)"
+msgstr[2] "%d ث (استرداد)"
+msgstr[3] "%d ث (استرداد)"
+msgstr[4] "%d ث (استرداد)"
+msgstr[5] "%d ث (استرداد)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +513,25 @@ msgstr "مخفية"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثانية."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثانية."
+msgstr[1] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة ثانية واحدة (%d)."
+msgstr[2] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة ثانيتين (%d)."
+msgstr[3] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثوانٍ."
+msgstr[4] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثانية."
+msgstr[5] "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثانية."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثانية."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثانية."
+msgstr[1] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن ثانية واحدة (%d)."
+msgstr[2] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن ثانيتين (%d)."
+msgstr[3] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثوانٍ."
+msgstr[4] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثانية."
+msgstr[5] "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثانية."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

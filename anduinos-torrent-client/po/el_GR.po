@@ -489,8 +489,10 @@ msgid "Paused transfers will appear here."
 msgstr "Οι μεταφορές σε παύση θα εμφανίζονται εδώ."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Τέθηκαν σε παύση {count} μεταφορές"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Τέθηκε σε παύση {count} μεταφορά"
+msgstr[1] "Τέθηκαν σε παύση {count} μεταφορές"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +643,10 @@ msgid "Resumed all transfers"
 msgstr "Συνεχίστηκαν όλες οι μεταφορές"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Συνεχίστηκαν {count} μεταφορές"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Συνεχίστηκε {count} μεταφορά"
+msgstr[1] "Συνεχίστηκαν {count} μεταφορές"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +766,9 @@ msgstr "Αυτό διαγράφει οριστικά τα ληφθέντα αρ�
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Αυτό αφαιρεί τη μεταφορά από τη λίστα σας."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Αυτό αφαιρεί τη μεταφορά από τη λίστα σας."
+msgstr[1] "Αυτό αφαιρεί αυτές τις μεταφορές από τη λίστα σας."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1053,3 +1059,13 @@ msgstr "{mins}λ {secs}δ"
 
 msgid "{secs}s"
 msgstr "{secs}δ"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Αφαιρέθηκε {count} μεταφορά και διαγράφηκαν τα αρχεία"
+msgstr[1] "Αφαιρέθηκαν {count} μεταφορές και διαγράφηκαν τα αρχεία"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Αφαιρέθηκε {count} μεταφορά"
+msgstr[1] "Αφαιρέθηκαν {count} μεταφορές"

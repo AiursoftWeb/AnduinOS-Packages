@@ -290,8 +290,9 @@ msgstr "자동"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d초"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d초"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +489,9 @@ msgstr "무기한 대기(복구)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d초(복구)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d초(복구)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +503,15 @@ msgstr "숨김"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "중단된 시작이 감지되었습니다. 다음 부팅 시 %d초 동안 복구 메뉴가 표시됩니다."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "중단된 시작이 감지되었습니다. 다음 부팅 시 %d초 동안 복구 메뉴가 표시됩니다."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "활성 드라이버 안전 정책에 따라 최소 %d초 동안 부팅 메뉴가 표시됩니다."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "활성 드라이버 안전 정책에 따라 최소 %d초 동안 부팅 메뉴가 표시됩니다."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

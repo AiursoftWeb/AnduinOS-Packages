@@ -290,8 +290,11 @@ msgstr "Автоматически"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d сек."
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d сек."
+msgstr[1] "%d сек."
+msgstr[2] "%d сек."
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +491,11 @@ msgstr "Ждать бесконечно (восстановление)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d сек. (восстановление)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d сек. (восстановление)"
+msgstr[1] "%d сек. (восстановление)"
+msgstr[2] "%d сек. (восстановление)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +507,19 @@ msgstr "Скрыто"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Обнаружен прерванный запуск. При следующей загрузке меню восстановления будет показано в течение %d сек."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Обнаружен прерванный запуск. При следующей загрузке меню восстановления будет показано в течение %d сек."
+msgstr[1] "Обнаружен прерванный запуск. При следующей загрузке меню восстановления будет показано в течение %d сек."
+msgstr[2] "Обнаружен прерванный запуск. При следующей загрузке меню восстановления будет показано в течение %d сек."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Активная политика безопасности драйвера требует отображения меню загрузки не менее %d сек."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Активная политика безопасности драйвера требует отображения меню загрузки не менее %d сек."
+msgstr[1] "Активная политика безопасности драйвера требует отображения меню загрузки не менее %d сек."
+msgstr[2] "Активная политика безопасности драйвера требует отображения меню загрузки не менее %d сек."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

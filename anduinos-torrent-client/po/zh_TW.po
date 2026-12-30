@@ -489,8 +489,9 @@ msgid "Paused transfers will appear here."
 msgstr "已暫停的傳輸會顯示於此。"
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "已暫停 {count} 項傳輸"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "已暫停 {count} 項傳輸"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +642,9 @@ msgid "Resumed all transfers"
 msgstr "已繼續全部傳輸"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "已繼續 {count} 項傳輸"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "已繼續 {count} 項傳輸"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +764,8 @@ msgstr "此動作會從磁碟永久刪除已下載的檔案並移除該傳輸。
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "此動作會從清單中移除該傳輸。"
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "此動作會從清單中移除所選傳輸。"
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1045,3 +1048,11 @@ msgstr "{mins}分 {secs}秒"
 
 msgid "{secs}s"
 msgstr "{secs}秒"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "已移除 {count} 項傳輸並刪除檔案"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "已移除 {count} 項傳輸"

@@ -489,8 +489,11 @@ msgid "Paused transfers will appear here."
 msgstr "Здесь будут отображаться приостановленные передачи."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Приостановлено передач: {count}"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Приостановлена {count} передача"
+msgstr[1] "Приостановлены {count} передачи"
+msgstr[2] "Приостановлено {count} передач"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +644,11 @@ msgid "Resumed all transfers"
 msgstr "Все передачи возобновлены"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Возобновлено передач: {count}"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Возобновлена {count} передача"
+msgstr[1] "Возобновлены {count} передачи"
+msgstr[2] "Возобновлено {count} передач"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +768,10 @@ msgstr "Это безвозвратно удалит загруженные фа
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Это удалит передачу из вашего списка."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Это удалит передачу из вашего списка."
+msgstr[1] "Это удалит выбранные передачи из вашего списка."
+msgstr[2] "Это удалит выбранные передачи из вашего списка."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1061,3 +1070,15 @@ msgstr "{mins} мин {secs} с"
 
 msgid "{secs}s"
 msgstr "{secs} с"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Удалена {count} передача и файлы"
+msgstr[1] "Удалены {count} передачи и файлы"
+msgstr[2] "Удалено {count} передач и файлы"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Удалена {count} передача"
+msgstr[1] "Удалены {count} передачи"
+msgstr[2] "Удалено {count} передач"

@@ -289,8 +289,11 @@ msgstr "Automatski"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
+msgstr[2] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -487,8 +490,11 @@ msgstr "Čekaj neograničeno (oporavak)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (oporavak)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (oporavak)"
+msgstr[1] "%d s (oporavak)"
+msgstr[2] "%d s (oporavak)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -500,13 +506,19 @@ msgstr "Skriveno"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se izbornik oporavka na %d s."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se izbornik oporavka na %d s."
+msgstr[1] "Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se izbornik oporavka na %d s."
+msgstr[2] "Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se izbornik oporavka na %d s."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik pokretanja najmanje %d s."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik pokretanja najmanje %d s."
+msgstr[1] "Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik pokretanja najmanje %d s."
+msgstr[2] "Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik pokretanja najmanje %d s."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

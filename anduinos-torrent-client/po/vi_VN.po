@@ -489,8 +489,9 @@ msgid "Paused transfers will appear here."
 msgstr "Các truyền tải đã tạm dừng sẽ xuất hiện tại đây."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Đã tạm dừng {count} truyền tải"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Đã tạm dừng {count} truyền tải"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +642,9 @@ msgid "Resumed all transfers"
 msgstr "Đã tiếp tục tất cả truyền tải"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Đã tiếp tục {count} truyền tải"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Đã tiếp tục {count} truyền tải"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +764,8 @@ msgstr "Thao tác này sẽ xóa vĩnh viễn các tệp đã tải xuống kh�
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Thao tác này sẽ gỡ bỏ truyền tải khỏi danh sách của bạn."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Thao tác này sẽ gỡ bỏ truyền tải khỏi danh sách của bạn."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1045,3 +1048,11 @@ msgstr "{mins} phút {secs} giây"
 
 msgid "{secs}s"
 msgstr "{secs} giây"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Đã gỡ bỏ {count} truyền tải và xóa tệp"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Đã gỡ bỏ {count} truyền tải"

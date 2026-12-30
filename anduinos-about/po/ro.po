@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 
 #: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
 #: src/anduinos_license/aosver_app.py:82
@@ -75,8 +76,11 @@ msgstr "Activat permanent"
 
 #: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-msgid "{date} ({days} days left)"
-msgstr "{date} ({days} zile rămase)"
+msgid "{date} ({days} day left)"
+msgid_plural "{date} ({days} days left)"
+msgstr[0] "{date} ({days} zi rămasă)"
+msgstr[1] "{date} ({days} zile rămase)"
+msgstr[2] "{date} ({days} de zile rămase)"
 
 #: src/anduinos_license/aosver_app.py:244
 #: src/anduinos_license/aosver_app.py:1514

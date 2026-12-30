@@ -290,8 +290,11 @@ msgstr "Automat"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
+msgstr[2] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +491,11 @@ msgstr "Așteaptă nelimitat (recuperare)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (recuperare)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (recuperare)"
+msgstr[1] "%d s (recuperare)"
+msgstr[2] "%d s (recuperare)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +507,19 @@ msgstr "Ascuns"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat meniul de recuperare timp de %d secunde."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat meniul de recuperare timp de %d secundă."
+msgstr[1] "A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat meniul de recuperare timp de %d secunde."
+msgstr[2] "A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat meniul de recuperare timp de %d de secunde."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "O politică activă de siguranță a driverului impune afișarea meniului de pornire timp de cel puțin %d secunde."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "O politică activă de siguranță a driverului impune afișarea meniului de pornire timp de cel puțin %d secundă."
+msgstr[1] "O politică activă de siguranță a driverului impune afișarea meniului de pornire timp de cel puțin %d secunde."
+msgstr[2] "O politică activă de siguranță a driverului impune afișarea meniului de pornire timp de cel puțin %d de secunde."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

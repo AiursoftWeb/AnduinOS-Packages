@@ -489,8 +489,10 @@ msgid "Paused transfers will appear here."
 msgstr "Pausade överföringar visas här."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Pausade {count} överföring(ar)"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Pausade {count} överföring"
+msgstr[1] "Pausade {count} överföringar"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +643,10 @@ msgid "Resumed all transfers"
 msgstr "Alla överföringar återupptagna"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Återupptog {count} överföring(ar)"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Återupptog {count} överföring"
+msgstr[1] "Återupptog {count} överföringar"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +766,9 @@ msgstr "Detta tar permanent bort de hämtade filerna från disken och tar bort �
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Detta tar bort överföringen från din lista."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Detta tar bort överföringen från din lista."
+msgstr[1] "Detta tar bort dessa överföringar från din lista."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1053,3 +1059,13 @@ msgstr "{mins} min {secs} s"
 
 msgid "{secs}s"
 msgstr "{secs} s"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Tog bort {count} överföring och raderade filer"
+msgstr[1] "Tog bort {count} överföringar och raderade filer"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Tog bort {count} överföring"
+msgstr[1] "Tog bort {count} överföringar"

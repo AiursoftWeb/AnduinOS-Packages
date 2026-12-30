@@ -111,6 +111,7 @@ BOOT_SETTINGS_HELPER = "/usr/libexec/anduinos-control-panel/boot-settings-helper
 gettext.bindtextdomain("anduinos-control-panel", LOCALE_DIR)
 gettext.textdomain("anduinos-control-panel")
 _ = gettext.gettext
+ngettext = gettext.ngettext
 
 ControlAction = tuple[str, str, Callable[[], None], tuple[str, ...]]
 
@@ -1613,7 +1614,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         labels: list[str] = [_("Automatic")]
         for value in sorted(explicit_values):
             specs.append(str(value))
-            labels.append(_("%d seconds") % value)
+            labels.append(ngettext("%d second", "%d seconds", value) % value)
         specs.append("indefinite")
         labels.append(_("Wait indefinitely"))
 
@@ -1965,12 +1966,19 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                         )
                     else:
                         effective_value.set_label(
-                            _("%d seconds (recovery)") % predicted
+                            ngettext(
+                                "%d second (recovery)",
+                                "%d seconds (recovery)",
+                                predicted,
+                            )
+                            % predicted
                         )
                 elif predicted == -1:
                     effective_value.set_label(_("Wait indefinitely"))
                 else:
-                    effective_value.set_label(_("%d seconds") % predicted)
+                    effective_value.set_label(
+                        ngettext("%d second", "%d seconds", predicted) % predicted
+                    )
 
                 if eff.menu_visibility.value == "visible":
                     visibility_value.set_label(_("Visible"))
@@ -1991,8 +1999,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 )
                 if fail_seconds > 0:
                     notices.append(
-                        _(
-                            "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+                        ngettext(
+                            "An interrupted startup was detected. The next boot will show the recovery menu for %d second.",
+                            "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds.",
+                            fail_seconds,
                         )
                         % fail_seconds
                     )
@@ -2003,8 +2013,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 and min_timeout > 0
             ):
                 notices.append(
-                    _(
-                        "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+                    ngettext(
+                        "An active driver safety policy enforces a visible boot menu for at least %d second.",
+                        "An active driver safety policy enforces a visible boot menu for at least %d seconds.",
+                        min_timeout,
                     )
                     % min_timeout
                 )

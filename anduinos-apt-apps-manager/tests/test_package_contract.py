@@ -68,6 +68,13 @@ class AptAppsManagerPackageContractTests(unittest.TestCase):
             content = py.read_text(encoding="utf-8")
             self.assertNotIn("type: ignore", content, f"Found type: ignore in {py}")
 
+    def test_ngettext_package_pluralization(self) -> None:
+        from anduinos_apt_apps_manager.i18n import ngettext, reload_translations
+
+        reload_translations(locale_tag="en_US")
+        self.assertEqual(ngettext("%d package", "%d packages", 1) % 1, "1 package")
+        self.assertEqual(ngettext("%d package", "%d packages", 2) % 2, "2 packages")
+
 
 if __name__ == "__main__":
     unittest.main()

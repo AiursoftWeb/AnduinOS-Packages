@@ -290,8 +290,10 @@ msgstr "Automatiskt"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Vänta på obestämd tid (återställning)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (återställning)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (återställning)"
+msgstr[1] "%d s (återställning)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Dold"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "En avbruten start upptäcktes. Nästa start visar återställningsmenyn i %d sekunder."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "En avbruten start upptäcktes. Nästa start visar återställningsmenyn i %d sekund."
+msgstr[1] "En avbruten start upptäcktes. Nästa start visar återställningsmenyn i %d sekunder."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "En aktiv säkerhetspolicy för drivrutiner kräver en synlig startmeny i minst %d sekunder."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "En aktiv säkerhetspolicy för drivrutiner kräver en synlig startmeny i minst %d sekund."
+msgstr[1] "En aktiv säkerhetspolicy för drivrutiner kräver en synlig startmeny i minst %d sekunder."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

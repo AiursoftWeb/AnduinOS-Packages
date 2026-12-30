@@ -489,8 +489,11 @@ msgid "Paused transfers will appear here."
 msgstr "Ovdje će se pojaviti pauzirani prijenosi."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Pauzirano prijenosa: {count}"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Pauziran {count} prijenos"
+msgstr[1] "Pauzirana {count} prijenosa"
+msgstr[2] "Pauzirano {count} prijenosa"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +644,11 @@ msgid "Resumed all transfers"
 msgstr "Svi prijenosi su nastavljeni"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Nastavljeno prijenosa: {count}"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Nastavljen {count} prijenos"
+msgstr[1] "Nastavljena {count} prijenosa"
+msgstr[2] "Nastavljeno {count} prijenosa"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +768,10 @@ msgstr "Ovim se trajno brišu preuzete datoteke s diska i uklanja prijenos."
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Ovim se prijenos uklanja s vašeg popisa."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Ovim se prijenos uklanja s vašeg popisa."
+msgstr[1] "Ovim se ovi prijenosi uklanjaju s vašeg popisa."
+msgstr[2] "Ovim se ovi prijenosi uklanjaju s vašeg popisa."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1061,3 +1070,15 @@ msgstr "{mins} min {secs} s"
 
 msgid "{secs}s"
 msgstr "{secs} s"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Uklonjen {count} prijenos i datoteke su izbrisane"
+msgstr[1] "Uklonjena {count} prijenosa i datoteke su izbrisane"
+msgstr[2] "Uklonjeno {count} prijenosa i datoteke su izbrisane"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Uklonjen {count} prijenos"
+msgstr[1] "Uklonjena {count} prijenosa"
+msgstr[2] "Uklonjeno {count} prijenosa"

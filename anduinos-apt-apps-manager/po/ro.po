@@ -165,8 +165,11 @@ msgstr "Elimină și"
 
 #: src/anduinos_apt_apps_manager/window.py:798
 #, python-format
-msgid "%d packages"
-msgstr "Pachete: %d"
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] "%d pachet"
+msgstr[1] "%d pachete"
+msgstr[2] "%d de pachete"
 
 #: src/anduinos_apt_apps_manager/window.py:821
 msgid "Section"

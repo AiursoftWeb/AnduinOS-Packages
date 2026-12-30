@@ -159,8 +159,11 @@ msgstr "Також буде вилучено"
 
 #: src/anduinos_apt_apps_manager/window.py:798
 #, python-format
-msgid "%d packages"
-msgstr "Пакетів: %d"
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] "%d пакет"
+msgstr[1] "%d пакети"
+msgstr[2] "%d пакетів"
 
 #: src/anduinos_apt_apps_manager/window.py:821
 msgid "Section"

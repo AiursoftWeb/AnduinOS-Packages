@@ -290,8 +290,10 @@ msgstr "स्वचालित"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d सेकंड"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d सेकंड"
+msgstr[1] "%d सेकंड"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "अनिश्चित काल तक प्रतीक्षा (�
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d सेकंड (रिकवरी)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d सेकंड (रिकवरी)"
+msgstr[1] "%d सेकंड (रिकवरी)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "छिपा हुआ"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "बाधित स्टार्टअप का पता चला। अगले बूट पर %d सेकंड के लिए रिकवरी मेनू दिखाया जाएगा।"
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "बाधित स्टार्टअप का पता चला। अगले बूट पर %d सेकंड के लिए रिकवरी मेनू दिखाया जाएगा।"
+msgstr[1] "बाधित स्टार्टअप का पता चला। अगले बूट पर %d सेकंड के लिए रिकवरी मेनू दिखाया जाएगा।"
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "सक्रिय ड्राइवर सुरक्षा नीति कम से कम %d सेकंड के लिए दृश्यमान बूट मेनू अनिवार्य करती है।"
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "सक्रिय ड्राइवर सुरक्षा नीति कम से कम %d सेकंड के लिए दृश्यमान बूट मेनू अनिवार्य करती है।"
+msgstr[1] "सक्रिय ड्राइवर सुरक्षा नीति कम से कम %d सेकंड के लिए दृश्यमान बूट मेनू अनिवार्य करती है।"
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
