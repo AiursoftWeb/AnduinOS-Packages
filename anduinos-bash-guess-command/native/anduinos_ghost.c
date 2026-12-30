@@ -57,7 +57,10 @@ static const char *prediction_setting(const char *configured, const char *legacy
 static int predictions_enabled(void)
 {
   const char *setting = prediction_setting("_ANDUINOS_GUESS_CONFIG_COMMAND", "ANDUINOS_GUESS_COMMAND");
-  return setting == NULL || strcmp(setting, "0") != 0;
+  if (setting != NULL && strcmp(setting, "0") == 0)
+    return 0;
+  const char *engine = prediction_setting("_ANDUINOS_GUESS_CONFIG_ENGINE", "ANDUINOS_GUESS_ENGINE");
+  return engine == NULL || strcmp(engine, "0") != 0;
 }
 
 static void terminal_write(const char *value, size_t length)
@@ -871,7 +874,6 @@ int anduinos_ghost_builtin(WORD_LIST *list)
       if (changed && daemon_fd >= 0)
         force_stop_daemon();
     }
-    (void)start_daemon();
     return EXECUTION_SUCCESS;
   }
   if (list != NULL && strcmp(list->word->word, "diagnose") == 0) {

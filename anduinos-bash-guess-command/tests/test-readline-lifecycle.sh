@@ -140,4 +140,59 @@ run_session paste_input "$TEST_ROOT/paste.typescript" \
    $(<"$TEST_ROOT/paste-two") == PASTE_TWO ]] ||
     fail 'native multiline paste did not execute normally after Enter'
 
+# Privacy variables exported AFTER sourcing the loader (at the end of ~/.bashrc)
+# must take effect before the daemon is ever launched (Audit #045).
+cat >"$TEST_ROOT/package/anduinos-quietd-spy" <<EOF
+#!/usr/bin/env bash
+printf 'HISTORY=%s PERSIST=%s\n' "\${ANDUINOS_GUESS_HISTORY:-unset}" "\${ANDUINOS_GUESS_PERSIST:-unset}" >>'$TEST_ROOT/spy.log'
+while IFS= read -r request; do
+    case \$request in
+        X) printf 'A\n'; exit 0 ;;
+        P) printf 'P\n' ;;
+        *) printf 'N\t0\n' ;;
+    esac
+done
+EOF
+chmod 755 "$TEST_ROOT/package/anduinos-quietd-spy"
+
+cat >"$TEST_ROOT/late-disable-bashrc" <<EOF
+PS1='READLINE_TEST> '
+PS2='READLINE_MORE> '
+HISTFILE=/dev/null
+stty columns 120 rows 40
+export ANDUINOS_QUIETD='$TEST_ROOT/package/anduinos-quietd-spy'
+unset ANDUINOS_GUESS_COMMAND ANDUINOS_GUESS_ENGINE
+source '$TEST_ROOT/package/loader'
+export ANDUINOS_GUESS_ENGINE=0
+EOF
+
+late_exit_input() {
+    wait_ready
+    printf 'exit\n'
+}
+
+rm -f "$TEST_ROOT/spy.log"
+run_session late_exit_input "$TEST_ROOT/late-disable.typescript" \
+    "$TEST_ROOT/late-disable-bashrc" "$TEST_ROOT/inputrc-default"
+[[ ! -s "$TEST_ROOT/spy.log" ]] ||
+    fail "daemon was spawned prematurely before late ANDUINOS_GUESS_ENGINE=0: $(<"$TEST_ROOT/spy.log")"
+
+cat >"$TEST_ROOT/late-privacy-bashrc" <<EOF
+PS1='READLINE_TEST> '
+PS2='READLINE_MORE> '
+HISTFILE=/dev/null
+stty columns 120 rows 40
+export ANDUINOS_QUIETD='$TEST_ROOT/package/anduinos-quietd-spy'
+unset ANDUINOS_GUESS_COMMAND ANDUINOS_GUESS_ENGINE
+source '$TEST_ROOT/package/loader'
+export ANDUINOS_GUESS_HISTORY=0
+export ANDUINOS_GUESS_PERSIST=0
+EOF
+
+rm -f "$TEST_ROOT/spy.log"
+run_session late_exit_input "$TEST_ROOT/late-privacy.typescript" \
+    "$TEST_ROOT/late-privacy-bashrc" "$TEST_ROOT/inputrc-default"
+grep -Fq 'HISTORY=0 PERSIST=0' "$TEST_ROOT/spy.log" ||
+    fail "daemon did not observe late ANDUINOS_GUESS_HISTORY=0 / ANDUINOS_GUESS_PERSIST=0: $(cat "$TEST_ROOT/spy.log" 2>/dev/null || true)"
+
 printf 'Readline lifecycle checks passed.\n'
