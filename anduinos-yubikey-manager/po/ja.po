@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "別の SSH キーを追加"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "この公開鍵を GitHub に署名キーとして追加します。"
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "この公開鍵を署名鍵としてお使いの Git ホスティングサービスに追加してください。"
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -122,10 +122,6 @@ msgstr "SSH エージェントで利用可能"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "ローカルキーハンドルで利用可能"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "YubiKey を購入する"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -653,10 +649,6 @@ msgstr "未検査"
 msgid "Not inspected yet · {0}"
 msgstr "まだ検査されていません · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "公式の Yubico ストアを開く"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git をインストール"
@@ -883,10 +875,8 @@ msgid "Test signing"
 msgstr "テスト署名"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr "FIDO登録ツールがインストールされていません。libpam-u2fパッケージをインストールしてから、もう一度お試しください。"
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO 登録ツールがインストールされていません。pamu2fcfg パッケージをインストールしてから再試行してください。"
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1203,8 +1193,8 @@ msgid ""
 msgstr "選択したレジデント資格情報の検証と完全な削除を行っています。YubiKeyを抜かないでください…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "アプリストアで表示"
+msgid "View in Software"
+msgstr "ソフトウェアで表示"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2141,3 +2131,12 @@ msgstr "SSH エージェントから鍵を削除しました"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo 認証がバイパスされています · 保護済み: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "サインイン鍵を削除しますか？"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "2 要素サインインが有効です。予備の鍵がない状態で削除すると、アカウントにサインインできなくなるおそれがあります。"
+
+msgid "Remove"
+msgstr "削除"

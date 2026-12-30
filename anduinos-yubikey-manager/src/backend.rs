@@ -252,7 +252,7 @@ pub fn register_credential(purpose: &str, username: &str, serial: &str) -> Resul
     }
     if !command_exists("pamu2fcfg") {
         return Err(
-            i18n("The FIDO enrollment tool is not installed. Install the libpam-u2f package, then try again."),
+            i18n("The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."),
         );
     }
     let connected = list_yubikeys()?;

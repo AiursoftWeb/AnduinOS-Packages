@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Ajouter une autre clé SSH"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Ajouter cette clé publique sur GitHub en tant que clé de signature."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Ajoutez cette clé publique chez votre hébergeur Git comme clé de signature."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -125,10 +125,6 @@ msgstr "Disponible via l'agent SSH"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Disponible via le gestionnaire de clés local"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Acheter un YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -680,10 +676,6 @@ msgstr "Non inspecté"
 msgid "Not inspected yet · {0}"
 msgstr "Pas encore inspecté · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Ouvrir la boutique officielle Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Installer Git"
@@ -923,12 +915,8 @@ msgid "Test signing"
 msgstr "Signature de test"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"L’outil d’enrôlement FIDO n’est pas installé. Installez le paquet "
-"libpam-u2f, puis réessayez."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "L’outil d’enregistrement FIDO n’est pas installé. Installez le paquet pamu2fcfg, puis réessayez."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1283,8 +1271,8 @@ msgstr ""
 "sélectionné. Ne débranchez pas la YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Voir dans la logithèque"
+msgid "View in Software"
+msgstr "Afficher dans Logiciels"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2298,3 +2286,12 @@ msgstr "Clé retirée de l’agent SSH"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "L’authentification sudo est contournée · Protégé : {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Supprimer la clé de connexion ?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "La connexion à deux facteurs est active. Supprimer une clé sans clé de secours fonctionnelle peut vous verrouiller hors de votre compte."
+
+msgid "Remove"
+msgstr "Supprimer"

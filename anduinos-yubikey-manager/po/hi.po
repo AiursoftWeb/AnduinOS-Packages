@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "अन्य SSH कुंजी जोड़ें"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "इस पब्लिक की को GitHub पर एक साइनिंग की के रूप में जोड़ें।"
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "इस सार्वजनिक कुंजी को अपने Git होस्टिंग प्रदाता में साइनिंग कुंजी के रूप में जोड़ें।"
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -125,10 +125,6 @@ msgstr "SSH एजेंट के माध्यम से उपलब्ध"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "स्थानीय की हैंडल के माध्यम से उपलब्ध"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "YubiKey खरीदें"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -670,10 +666,6 @@ msgstr "जाँचा नहीं गया"
 msgid "Not inspected yet · {0}"
 msgstr "अभी तक जाँचा नहीं गया · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "आधिकारिक Yubico स्टोर खोलें"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git इंस्टॉल करें"
@@ -909,12 +901,8 @@ msgid "Test signing"
 msgstr "टेस्ट साइनिंग"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"FIDO एनरोलमेंट टूल इंस्टॉल नहीं है। libpam-u2f पैकेज इंस्टॉल करें, फिर पुनः "
-"प्रयास करें।"
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO नामांकन टूल इंस्टॉल नहीं है। pamu2fcfg पैकेज इंस्टॉल करें और फिर से प्रयास करें।"
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1262,8 +1250,8 @@ msgstr ""
 "YubiKey को अनप्लग न करें…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "ऐप स्टोर में देखें"
+msgid "View in Software"
+msgstr "सॉफ़्टवेयर में देखें"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2249,3 +2237,12 @@ msgstr "SSH एजेंट से कुंजी हटाई गई"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo प्रमाणीकरण बायपास है · सुरक्षित: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "साइन-इन कुंजी हटाएँ?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "दो-कारक साइन-इन सक्रिय है। कार्यशील बैकअप के बिना कुंजी हटाने से आप अपने खाते से लॉक हो सकते हैं।"
+
+msgid "Remove"
+msgstr "हटाएँ"

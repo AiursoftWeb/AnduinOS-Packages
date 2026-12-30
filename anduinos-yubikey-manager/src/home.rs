@@ -211,28 +211,6 @@ impl HomePage {
                 .build(),
         );
 
-        if !configured {
-            let buy_content = adw::ButtonContent::builder()
-                .icon_name("adw-external-link-symbolic")
-                .label(i18n("Buy a YubiKey"))
-                .build();
-            let buy = gtk::Button::builder()
-                .child(&buy_content)
-                .tooltip_text(i18n("Open the official Yubico Store"))
-                .css_classes(["pill"])
-                .halign(gtk::Align::Start)
-                .margin_top(4)
-                .build();
-            buy.connect_clicked(move |button| {
-                let parent = button.root().and_downcast::<gtk::Window>();
-                glib::spawn_future_local(async move {
-                    let launcher = gtk::UriLauncher::new("https://www.yubico.com/store/");
-                    let _ = launcher.launch_future(parent.as_ref()).await;
-                });
-            });
-            details.append(&buy);
-        }
-
         spotlight.append(&details);
         self.content.append(&spotlight);
 

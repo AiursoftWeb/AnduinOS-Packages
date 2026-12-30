@@ -997,7 +997,7 @@ impl YubiKeyManagerWindow {
                 );
                 let store_content = adw::ButtonContent::builder()
                     .icon_name("adw-external-link-symbolic")
-                    .label(i18n("View in App Store"))
+                    .label(i18n("View in Software"))
                     .build();
                 let store = gtk::Button::builder()
                     .child(&store_content)
@@ -1666,7 +1666,7 @@ fn rebuild_git(
                 .title(i18n("Git signing is enabled"))
                 .subtitle(format!(
                     "{}\n{}",
-                    i18n("Add this public key to GitHub as a Signing Key."),
+                    i18n("Add this public key to your Git hosting provider as a Signing Key."),
                     public_key
                 ))
                 .css_classes(["success"])
@@ -1974,6 +1974,7 @@ fn rebuild_login(
                 let user = username.to_string();
                 let weak = window.downgrade();
                 let busy = Rc::new(Cell::new(false));
+                let is_two_factor = gdm_mode == GdmSignInMode::TwoFactor;
                 row.connect_active_notify(move |switch| {
                     if busy.get() {
                         return;
@@ -1988,6 +1989,29 @@ fn rebuild_login(
                     let busy = busy.clone();
                     let parent = switch.root().and_downcast::<gtk::Window>();
                     glib::spawn_future_local(async move {
+                        if !requested && is_two_factor {
+                            let dialog = adw::AlertDialog::builder()
+                                .heading(i18n("Remove sign-in key?"))
+                                .body(i18n(
+                                    "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account.",
+                                ))
+                                .build();
+                            dialog.add_response("cancel", &i18n("Cancel"));
+                            dialog.add_response("remove", &i18n("Remove"));
+                            dialog.set_response_appearance(
+                                "remove",
+                                adw::ResponseAppearance::Destructive,
+                            );
+                            dialog.set_default_response(Some("cancel"));
+                            dialog.set_close_response("cancel");
+                            let choice = dialog.choose_future(parent.as_ref()).await;
+                            if choice != "remove" {
+                                switch_clone.set_active(true);
+                                switch_clone.set_sensitive(true);
+                                busy.set(false);
+                                return;
+                            }
+                        }
                         let task = move || {
                             if requested {
                                 backend::register_credential("gdm", &user, &serial)

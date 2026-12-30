@@ -111,7 +111,7 @@ pub fn select_key(selector: &str) -> Result<(), String> {
         format: Some("ssh".into()),
         signing_key: Some(selector.into()),
         sign_commits: Some("true".into()),
-        sign_tags: Some("false".into()),
+        sign_tags: current.sign_tags.clone(),
     };
     write_with_rollback(&current, &desired)
 }
@@ -122,7 +122,7 @@ pub fn disable() -> Result<(), String> {
         format: current.format.clone(),
         signing_key: current.signing_key.clone(),
         sign_commits: Some("false".into()),
-        sign_tags: Some("false".into()),
+        sign_tags: current.sign_tags.clone(),
     };
     write_with_rollback(&current, &desired)
 }

@@ -47,8 +47,8 @@ msgid "Add another SSH key"
 msgstr "Add another SSH key"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Add this public key to GitHub as a Signing Key."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Add this public key to your Git hosting provider as a Signing Key."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -125,10 +125,6 @@ msgstr "Available through SSH agent"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Available through local key handle"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Buy a YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -666,10 +662,6 @@ msgstr "Not inspected"
 msgid "Not inspected yet · {0}"
 msgstr "Not inspected yet · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Open the official Yubico Store"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Install Git"
@@ -903,12 +895,8 @@ msgid "Test signing"
 msgstr "Test signing"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1253,8 +1241,8 @@ msgstr ""
 "unplug the YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "View in App Store"
+msgid "View in Software"
+msgstr "View in Software"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2225,3 +2213,12 @@ msgstr "Removed key from SSH agent"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo authentication is bypassed · Protected: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Remove sign-in key?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+
+msgid "Remove"
+msgstr "Remove"

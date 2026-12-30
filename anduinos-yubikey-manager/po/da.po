@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Tilføj en anden SSH-nøgle"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Tilføj denne offentlige nøgle til GitHub som en signernøgle."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Tilføj denne offentlige nøgle til din Git-udbyder som signeringsnøgle."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -125,10 +125,6 @@ msgstr "Tilgængelig via SSH-agenten"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Tilgængelig via lokal nøglehåndtering"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Køb en YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -673,10 +669,6 @@ msgstr "Ikke inspiceret"
 msgid "Not inspected yet · {0}"
 msgstr "Endnu ikke inspiceret · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Åbn den officielle Yubico-butik"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Installer Git"
@@ -911,12 +903,8 @@ msgid "Test signing"
 msgstr "Test-signering"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"FIDO-registreringsværktøjet er ikke installeret. Installer "
-"libpam-u2f-pakken, og prøv igen."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO-registreringsværktøjet er ikke installeret. Installer pakken pamu2fcfg, og prøv igen."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1272,8 +1260,8 @@ msgstr ""
 "legitimationsoplysning. Frakobl ikke YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Vis i appbutikken"
+msgid "View in Software"
+msgstr "Vis i Software"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2324,3 +2312,12 @@ msgstr "Fjernede nøgle fra SSH-agent"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo-godkendelse omgås · Beskyttet: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Fjern login-nøgle?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Tofaktor-login er aktivt. Fjernelse af en nøgle uden en fungerende sikkerhedskopi kan låse dig ude af din konto."
+
+msgid "Remove"
+msgstr "Fjern"

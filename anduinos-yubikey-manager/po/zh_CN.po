@@ -47,8 +47,8 @@ msgid "Add another SSH key"
 msgstr "添加另一个 SSH 密钥"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "将此公钥添加为 GitHub 的签名密钥。"
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "将此公钥作为签名密钥添加到你的 Git 托管平台。"
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -123,10 +123,6 @@ msgstr "可通过 SSH 代理使用"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "可通过本地密钥句柄使用"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "购买 YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -652,10 +648,6 @@ msgstr "未检查"
 msgid "Not inspected yet · {0}"
 msgstr "尚未检查 · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "打开官方 Yubico 商店"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "安装 Git"
@@ -879,10 +871,8 @@ msgid "Test signing"
 msgstr "测试签名"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr "FIDO 注册工具未安装。请安装 libpam-u2f 软件包，然后重试。"
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "未安装 FIDO 注册工具。请先安装 pamu2fcfg 软件包，然后重试。"
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1196,8 +1186,8 @@ msgid ""
 msgstr "正在验证并永久删除所选的常驻凭据。请勿拔下 YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "在应用商店中查看"
+msgid "View in Software"
+msgstr "在软件商店中查看"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2101,3 +2091,12 @@ msgstr "已从 SSH 代理移除密钥"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo 身份验证已跳过 · 已受保护：{0}"
+
+msgid "Remove sign-in key?"
+msgstr "确定移除登录密钥吗？"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "当前已启用双因素登录。在没有可用备用密钥的情况下移除密钥可能导致无法登录账户。"
+
+msgid "Remove"
+msgstr "移除"
