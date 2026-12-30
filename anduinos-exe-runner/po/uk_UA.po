@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-exe-runner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 19:09+0000\n"
+"POT-Creation-Date: 2026-12-30 04:48+0000\n"
 "PO-Revision-Date: 2026-07-14 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,20 +18,20 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: assets/anduinos-exe-runner:856
+#: assets/anduinos-exe-runner:1025
 msgid "==> Executing command: {}"
 msgstr "Виконується команда: {}"
 
-#: assets/anduinos-exe-runner:852
+#: assets/anduinos-exe-runner:1021
 msgid "About to start downloading Bottles..."
 msgstr "Починається завантаження Bottles..."
 
-#: assets/anduinos-exe-runner:686
+#: assets/anduinos-exe-runner:855
 msgid "Advanced Status and Logs"
 msgstr "Розширений статус і журнали"
 
-#: assets/anduinos-exe-runner:895 assets/anduinos-exe-runner:902
-#: assets/anduinos-exe-runner:927
+#: assets/anduinos-exe-runner:1064 assets/anduinos-exe-runner:1071
+#: assets/anduinos-exe-runner:1096
 msgid ""
 "An error occurred while initializing the bottle. Please expand advanced "
 "status to view logs."
@@ -39,7 +39,7 @@ msgstr ""
 "Під час ініціалізації пляшки сталася помилка. Розгорніть розширений стан, "
 "щоб переглянути журнали."
 
-#: assets/anduinos-exe-runner:888
+#: assets/anduinos-exe-runner:1057
 msgid ""
 "An error occurred while installing Bottles. Please expand advanced status to "
 "view logs."
@@ -47,7 +47,7 @@ msgstr ""
 "Під час встановлення Bottles сталася помилка. Розгорніть розширений стан, "
 "щоб переглянути журнали."
 
-#: assets/anduinos-exe-runner:40
+#: assets/anduinos-exe-runner:41
 #, python-brace-format
 msgid ""
 "AnduinOS already includes {app} for this task, giving you native performance "
@@ -56,69 +56,69 @@ msgstr ""
 "В AnduinOS уже є {app} для цього завдання з нативною продуктивністю та "
 "повною інтеграцією в систему."
 
-#: assets/anduinos-exe-runner:20
+#: assets/anduinos-exe-runner:21
 msgid "App"
 msgstr "Застосунок"
 
-#: assets/anduinos-exe-runner:971
+#: assets/anduinos-exe-runner:1140
 msgid "Automatically hiding launcher window, enjoy!"
 msgstr "Вікно лаунчера автоматично ховається, насолоджуйтесь!"
 
-#: assets/anduinos-exe-runner:931
+#: assets/anduinos-exe-runner:1100
 msgid "Bottle is ready, about to launch application..."
 msgstr "Пляшка готова, починається запуск програми..."
 
-#: assets/anduinos-exe-runner:866
+#: assets/anduinos-exe-runner:1035
 msgid "Bottles installation not found."
 msgstr "Встановлення Bottles не знайдено."
 
-#: assets/anduinos-exe-runner:674 assets/anduinos-exe-runner:731
-#: assets/anduinos-exe-runner:772
+#: assets/anduinos-exe-runner:843 assets/anduinos-exe-runner:900
+#: assets/anduinos-exe-runner:941
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: assets/anduinos-exe-runner:864
+#: assets/anduinos-exe-runner:1033
 msgid "Checking Bottles installation status via filesystem..."
 msgstr "Перевірка статусу встановлення Bottles через файлову систему..."
 
-#: assets/anduinos-exe-runner:870
+#: assets/anduinos-exe-runner:1039
 msgid "Checking if Default bottle exists via filesystem..."
 msgstr "Перевірка наявності типової пляшки через файлову систему..."
 
-#: assets/anduinos-exe-runner:656
+#: assets/anduinos-exe-runner:825
 msgid "Checking system compatibility layer..."
 msgstr "Перевірка сумісного шару системи..."
 
-#: assets/anduinos-exe-runner:876
+#: assets/anduinos-exe-runner:1045
 msgid "Compatibility layer is ready, preparing to start program..."
 msgstr "Сумісний шар готовий, підготовка до запуску програми..."
 
-#: assets/anduinos-exe-runner:895 assets/anduinos-exe-runner:902
-#: assets/anduinos-exe-runner:927
+#: assets/anduinos-exe-runner:1064 assets/anduinos-exe-runner:1071
+#: assets/anduinos-exe-runner:1096
 msgid "Configuration Failed"
 msgstr "Не вдалося налаштувати"
 
-#: assets/anduinos-exe-runner:891
+#: assets/anduinos-exe-runner:1060
 msgid "Configuring Bottle"
 msgstr "Налаштування пляшки"
 
-#: assets/anduinos-exe-runner:898
+#: assets/anduinos-exe-runner:1067
 msgid "Configuring Fonts"
 msgstr "Налаштування шрифтів"
 
-#: assets/anduinos-exe-runner:877
+#: assets/anduinos-exe-runner:1046
 msgid "Configuring runtime environment, please wait..."
 msgstr "Налаштування середовища часу виконання, будь ласка, зачекайте..."
 
-#: assets/anduinos-exe-runner:872
+#: assets/anduinos-exe-runner:1041
 msgid "Default bottle not found."
 msgstr "Типова пляшка не знайдена."
 
-#: assets/anduinos-exe-runner:881
+#: assets/anduinos-exe-runner:1050
 msgid "Downloading and installing Bottles via Flatpak..."
 msgstr "Завантаження та встановлення Bottles через Flatpak..."
 
-#: assets/anduinos-exe-runner:25
+#: assets/anduinos-exe-runner:26
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -127,7 +127,7 @@ msgstr ""
 "Для найкращої стабільності та системної інтеграції в AnduinOS рекомендуємо "
 "встановити нативну Linux-версію {app}."
 
-#: assets/anduinos-exe-runner:28
+#: assets/anduinos-exe-runner:29
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -136,41 +136,41 @@ msgstr ""
 "Для найкращої стабільності та системної інтеграції в AnduinOS рекомендуємо "
 "використовувати {app} як нативну Linux-альтернативу {target}."
 
-#: assets/anduinos-exe-runner:732
+#: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
 msgstr "Усе одно запустити примусово"
 
-#: assets/anduinos-exe-runner:736
+#: assets/anduinos-exe-runner:211
 msgid "Get {}"
 msgstr "Отримати {}"
 
-#: assets/anduinos-exe-runner:891
+#: assets/anduinos-exe-runner:1060
 msgid "Initializing Windows virtual bottle (Default)..."
 msgstr "Ініціалізація віртуальної пляшки Windows (Типова)..."
 
-#: assets/anduinos-exe-runner:677
+#: assets/anduinos-exe-runner:846
 msgid "Install and Configure"
 msgstr "Встановити та налаштувати"
 
-#: assets/anduinos-exe-runner:888
+#: assets/anduinos-exe-runner:1057
 msgid "Installation Failed"
 msgstr "Не вдалося встановити"
 
-#: assets/anduinos-exe-runner:930
+#: assets/anduinos-exe-runner:1099
 msgid "Installation and configuration complete!"
 msgstr "Встановлення та налаштування завершено!"
 
-#: assets/anduinos-exe-runner:881
+#: assets/anduinos-exe-runner:1050
 msgid "Installing Environment"
 msgstr "Встановлення середовища"
 
-#: assets/anduinos-exe-runner:898
+#: assets/anduinos-exe-runner:1067
 msgid "Installing core fonts to prevent text rendering issues..."
 msgstr ""
 "Встановлення основних шрифтів для запобігання проблемам із відображенням "
 "тексту..."
 
-#: assets/anduinos-exe-runner:46
+#: assets/anduinos-exe-runner:47
 #, python-brace-format
 msgid ""
 "Installing developer runtimes, servers, or container engines inside a "
@@ -181,32 +181,32 @@ msgstr ""
 "Windows ізолює їх від вашого набору інструментів Linux. Встановіть {target} "
 "нативно в AnduinOS."
 
-#: assets/anduinos-exe-runner:985
+#: assets/anduinos-exe-runner:1154
 msgid "Launch Exception"
 msgstr "Виняток запуску"
 
-#: assets/anduinos-exe-runner:950
+#: assets/anduinos-exe-runner:1119
 msgid "Launch Failed"
 msgstr "Не вдалося запустити"
 
-#: assets/anduinos-exe-runner:949
+#: assets/anduinos-exe-runner:1118
 msgid "Launch failed: {}"
 msgstr "Запуск не вдався: {}"
 
-#: assets/anduinos-exe-runner:985
+#: assets/anduinos-exe-runner:1154
 msgid "Launch or configuration failed, please check advanced logs."
 msgstr "Запуск або налаштування не вдалося, перевірте розширені журнали."
 
-#: assets/anduinos-exe-runner:970
+#: assets/anduinos-exe-runner:1139
 msgid "Launcher mission complete, program is running in the background."
 msgstr "Місія лаунчера виконана, програма працює у фоновому режимі."
 
-#: assets/anduinos-exe-runner:22
+#: assets/anduinos-exe-runner:23
 #, python-brace-format
 msgid "Looking for {target}?"
 msgstr "Шукаєте {target}?"
 
-#: assets/anduinos-exe-runner:58
+#: assets/anduinos-exe-runner:59
 msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
@@ -221,7 +221,7 @@ msgstr ""
 "Ви можете використовувати Microsoft Office/365 в Інтернеті або встановити "
 "нативні Linux-пакети, такі як ONLYOFFICE."
 
-#: assets/anduinos-exe-runner:67
+#: assets/anduinos-exe-runner:68
 #, python-brace-format
 msgid ""
 "Network and system tools like {target} cannot manage Linux network "
@@ -232,15 +232,19 @@ msgstr ""
 "керувати мережевими інтерфейсами Linux із пісочниці Windows. Рекомендуємо "
 "використовувати {app} нативно в AnduinOS."
 
-#: assets/anduinos-exe-runner:19
+#: assets/anduinos-exe-runner:20
 msgid "Notice"
 msgstr "Сповіщення"
 
-#: assets/anduinos-exe-runner:741
+#: assets/anduinos-exe-runner:212
 msgid "Open in Browser"
 msgstr "Відкрити в браузері"
 
-#: assets/anduinos-exe-runner:73
+#: assets/anduinos-exe-runner:210
+msgid "Open {}"
+msgstr "Відкрити {}"
+
+#: assets/anduinos-exe-runner:74
 #, python-brace-format
 msgid ""
 "Password managers need native clipboard, keyring, and browser integration "
@@ -251,40 +255,40 @@ msgstr ""
 "ключів і браузером, яка ізольована в пісочниці Windows. Рекомендуємо нативну "
 "Linux-версію {app}."
 
-#: assets/anduinos-exe-runner:649
+#: assets/anduinos-exe-runner:818
 msgid "Preparing environment..."
 msgstr "Підготовка середовища..."
 
-#: assets/anduinos-exe-runner:935
+#: assets/anduinos-exe-runner:1104
 msgid "Preparing to launch EXE: {}"
 msgstr "Підготовка до запуску EXE: {}"
 
-#: assets/anduinos-exe-runner:852
+#: assets/anduinos-exe-runner:1021
 msgid "Preparing..."
 msgstr "Підготовка..."
 
-#: assets/anduinos-exe-runner:987
+#: assets/anduinos-exe-runner:1156
 msgid "Process finished normally."
 msgstr "Процес завершено нормально."
 
-#: assets/anduinos-exe-runner:947
+#: assets/anduinos-exe-runner:1116
 msgid "Process successfully started in the background, listening to logs..."
 msgstr "Процес успішно запущено у фоновому режимі, прослуховування журналів..."
 
-#: assets/anduinos-exe-runner:984
+#: assets/anduinos-exe-runner:1153
 msgid "Process terminated abnormally (exit code {})."
 msgstr "Процес завершено ненормально (код виходу {})."
 
-#: assets/anduinos-exe-runner:773
+#: assets/anduinos-exe-runner:942
 msgid "Run Anyway"
 msgstr "Усе одно запустити"
 
-#: assets/anduinos-exe-runner:595
+#: assets/anduinos-exe-runner:764
 #, python-brace-format
 msgid "Run “{filename}”?"
 msgstr "Запустити «{filename}»?"
 
-#: assets/anduinos-exe-runner:70
+#: assets/anduinos-exe-runner:71
 #, python-brace-format
 msgid ""
 "Running emulators inside a Windows compatibility sandbox severely "
@@ -294,31 +298,31 @@ msgstr ""
 "Запуск емуляторів у пісочниці сумісності Windows суттєво знижує "
 "продуктивність GPU. Рекомендуємо встановити нативну Linux-збірку {app}."
 
-#: assets/anduinos-exe-runner:931
+#: assets/anduinos-exe-runner:1100
 msgid "Starting program"
 msgstr "Запуск програми"
 
-#: assets/anduinos-exe-runner:877
+#: assets/anduinos-exe-runner:1046
 msgid "Starting program..."
 msgstr "Запуск програми..."
 
-#: assets/anduinos-exe-runner:847
+#: assets/anduinos-exe-runner:1016
 msgid "The system is not configured with the Bottles compatibility layer."
 msgstr "Система не налаштована з використанням шару сумісності Bottles."
 
-#: assets/anduinos-exe-runner:596
+#: assets/anduinos-exe-runner:765
 msgid "This program can access your personal files."
 msgstr "Ця програма може отримати доступ до ваших особистих файлів."
 
-#: assets/anduinos-exe-runner:950
+#: assets/anduinos-exe-runner:1119
 msgid "Unable to start program, please check advanced logs."
 msgstr "Не вдалося запустити програму, перевірте розширені журнали."
 
-#: assets/anduinos-exe-runner:743
+#: assets/anduinos-exe-runner:213
 msgid "View Download Page"
 msgstr "Переглянути сторінку завантаження"
 
-#: assets/anduinos-exe-runner:64
+#: assets/anduinos-exe-runner:65
 #, python-brace-format
 msgid ""
 "Virtualization tools require direct hardware virtualization access (KVM) "
@@ -329,15 +333,15 @@ msgstr ""
 "віртуалізації (KVM), недоступного в пісочниці Windows. Рекомендуємо "
 "використовувати {app} в AnduinOS."
 
-#: assets/anduinos-exe-runner:625
+#: assets/anduinos-exe-runner:794
 msgid "Windows Application Runner"
 msgstr "Виконавець Windows-додатків"
 
-#: assets/anduinos-exe-runner:847
+#: assets/anduinos-exe-runner:1016
 msgid "Windows Compatibility Environment Required"
 msgstr "Потрібне середовище сумісності з Windows"
 
-#: assets/anduinos-exe-runner:52
+#: assets/anduinos-exe-runner:53
 msgid ""
 "Windows antivirus software cannot protect a Linux system and will not "
 "function properly inside a compatibility sandbox. Only run Windows programs "
@@ -347,7 +351,7 @@ msgstr ""
 "належним чином у пісочниці сумісності. Запускайте програми Windows лише з "
 "надійних джерел."
 
-#: assets/anduinos-exe-runner:49
+#: assets/anduinos-exe-runner:50
 #, python-brace-format
 msgid ""
 "Windows game launchers and titles run best on Linux through a dedicated "
@@ -357,7 +361,7 @@ msgstr ""
 "спеціалізований нативний лаунчер. Рекомендуємо використовувати {app} в "
 "AnduinOS."
 
-#: assets/anduinos-exe-runner:43
+#: assets/anduinos-exe-runner:44
 #, python-brace-format
 msgid ""
 "Windows utilities like {target} need direct hardware or native filesystem "
@@ -368,7 +372,7 @@ msgstr ""
 "або файлової системи, якого пісочниця сумісності не надає. Рекомендуємо "
 "використовувати {app} в AnduinOS."
 
-#: assets/anduinos-exe-runner:847
+#: assets/anduinos-exe-runner:1016
 msgid ""
 "Would you like to automatically download and install it? This may take a few "
 "minutes."
@@ -376,7 +380,7 @@ msgstr ""
 "Бажаєте автоматично завантажити та встановити його? Це може зайняти кілька "
 "хвилин."
 
-#: assets/anduinos-exe-runner:34
+#: assets/anduinos-exe-runner:35
 #, python-brace-format
 msgid ""
 "You can use {target} directly in your web browser on AnduinOS without "
@@ -385,14 +389,16 @@ msgstr ""
 "Ви можете користуватися {target} безпосередньо у веббраузері в AnduinOS без "
 "інсталятора Windows."
 
-#: assets/anduinos-exe-runner:31
+#: assets/anduinos-exe-runner:32
 #, python-brace-format
 msgid ""
 "{target} has no official Linux version. {app} is an unofficial community "
 "compatibility wrapper on Flathub."
-msgstr "{target} не має офіційної версії для Linux. {app} — неофіційна обгортка сумісності від спільноти на Flathub."
+msgstr ""
+"{target} не має офіційної версії для Linux. {app} — неофіційна обгортка "
+"сумісності від спільноти на Flathub."
 
-#: assets/anduinos-exe-runner:37
+#: assets/anduinos-exe-runner:38
 #, python-brace-format
 msgid ""
 "{target} offers a native Linux version. Visit the official download page to "
@@ -401,7 +407,7 @@ msgstr ""
 "{target} має нативну версію для Linux. Відвідайте офіційну сторінку "
 "завантаження, щоб встановити її в AnduinOS."
 
-#: assets/anduinos-exe-runner:55
+#: assets/anduinos-exe-runner:56
 #, python-brace-format
 msgid ""
 "{target} relies on Windows-specific DRM and frameworks that do not work "
@@ -411,7 +417,7 @@ msgstr ""
 "ненадійно працюють у шарі сумісності. Рекомендуємо використовувати {app} в "
 "AnduinOS."
 
-#: assets/anduinos-exe-runner:61
+#: assets/anduinos-exe-runner:62
 #, python-brace-format
 msgid ""
 "{target} relies on native camera, microphone, screen sharing, or GPU "
