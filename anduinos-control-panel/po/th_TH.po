@@ -964,8 +964,8 @@ msgstr "วิธีที่เกมเปิดใช้งาน GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
-msgstr "Flatpak Steam จะเชื่อมต่อผ่านพอร์ทัล GameMode ของเดสก์ท็อปโดยอัตโนมัติ สำหรับตัวเปิดเกมอื่น ให้ตั้งค่าตัวเลือกการเปิดเกมเป็น gamemoderun %command%"
+msgid "In Steam (including Flatpak) and other launchers, set a game's launch options to gamemoderun %command%. Flatpak relays requests through the desktop GameMode portal."
+msgstr "ใน Steam (รวมถึง Flatpak) และตัวเปิดเกมอื่นๆ ให้ตั้งค่าตัวเลือกการเปิดเกมเป็น gamemoderun %command% โดย Flatpak จะส่งต่อคำขอผ่านพอร์ทัล GameMode ของเดสก์ท็อป"
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1135,8 +1135,8 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "พร้อมเมื่อเรียกใช้ — ไม่มีการใช้งานเบื้องหลังเมื่อพักการทำงาน"
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
-msgstr "เปิดเกมด้วยคำสั่ง gamemoderun <command> (หรือตั้งตัวเลือกการเปิดเกมเป็น gamemoderun %command%) หรือให้แอป Flatpak เชื่อมต่อผ่าน GameMode portal ของเดสก์ท็อป"
+msgid "Launch games with gamemoderun <command> or set launcher options to gamemoderun %command%. Flatpak apps relay requests through the desktop GameMode portal."
+msgstr "เปิดเกมด้วย gamemoderun <command> หรือตั้งค่าตัวเลือกของตัวเปิดเกมเป็น gamemoderun %command% แอป Flatpak จะส่งต่อคำขอผ่านพอร์ทัล GameMode ของเดสก์ท็อป"
 
 #: src/anduinos_control_panel/gaming.py:1205
 msgid "System-level resource prioritization for active games and desktop sessions."

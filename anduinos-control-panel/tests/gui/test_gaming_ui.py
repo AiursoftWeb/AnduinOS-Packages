@@ -169,7 +169,8 @@ class GamingUiTests(unittest.TestCase):
 
         tip_sub = win.gm_tip_row.get_subtitle()
         self.assertNotIn("Steam", tip_sub)
-        self.assertIn("gamemoderun", tip_sub)
+        self.assertIn("gamemoderun %command%", tip_sub)
+        self.assertNotIn("automatically", tip_sub)
 
         tuning_desc = win.tuning_group.get_description()
         self.assertNotIn("reversible configuration files", tuning_desc)
@@ -205,7 +206,10 @@ class GamingUiTests(unittest.TestCase):
         self.assertFalse(win.split_lock_switch.get_sensitive())
         self.assertIn("32-bit", win.tools_group.get_description())
         self.assertIn("i386", win.gamemode_row.get_subtitle())
-        self.assertIn("Steam", win.gm_tip_row.get_subtitle())
+        tip_x86 = win.gm_tip_row.get_subtitle()
+        self.assertIn("Steam", tip_x86)
+        self.assertIn("gamemoderun %command%", tip_x86)
+        self.assertNotIn("automatically", tip_x86)
         self.assertIn("reversible configuration files", win.tuning_group.get_description())
 
     def test_split_lock_toggle_applies_and_reverts_on_polkit_cancel(self):

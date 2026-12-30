@@ -706,7 +706,7 @@ def create_gaming_window(owner):
                 title=_esc(_("How games activate GameMode")),
                 subtitle=_esc(
                     _(
-                        "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+                        "In Steam (including Flatpak) and other launchers, set a game's launch options to gamemoderun %command%. Flatpak relays requests through the desktop GameMode portal."
                     )
                 ),
                 activatable=False,
@@ -1201,7 +1201,7 @@ def create_gaming_window(owner):
                     self.gm_tip_row.set_subtitle(
                         _esc(
                             _(
-                                "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+                                "In Steam (including Flatpak) and other launchers, set a game's launch options to gamemoderun %command%. Flatpak relays requests through the desktop GameMode portal."
                             )
                         )
                     )
@@ -1209,7 +1209,7 @@ def create_gaming_window(owner):
                     self.gm_tip_row.set_subtitle(
                         _esc(
                             _(
-                                "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+                                "Launch games with gamemoderun <command> or set launcher options to gamemoderun %command%. Flatpak apps relay requests through the desktop GameMode portal."
                             )
                         )
                     )
