@@ -1021,6 +1021,75 @@ class HelperTests(unittest.TestCase):
                 for bad in forbidden:
                     self.assertEqual(mod.main(bad), 64, f"{script_name} should reject {bad}")
 
+    def test_helpers_honor_leading_bypass_payment_flag_for_pro_mutations(self):
+        from importlib.machinery import SourceFileLoader
+
+        root = Path(__file__).resolve().parents[1]
+        enc_loader = SourceFileLoader("encryption_helper_bp", str(root / "scripts/encryption-helper"))
+        enc_mod = types.ModuleType(enc_loader.name)
+        enc_loader.exec_module(enc_mod)
+
+        rec_loader = SourceFileLoader("recovery_helper_bp", str(root / "scripts/recovery-helper"))
+        rec_mod = types.ModuleType(rec_loader.name)
+        rec_loader.exec_module(rec_mod)
+
+        # Standalone --bypass-payment or invalid trailing extra args stay rejected (exit 64).
+        for mod in (driver_helper, enc_mod, rec_mod):
+            with patch.object(mod.os, "geteuid", return_value=0), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(mod.main(["--bypass-payment"]), 64)
+                self.assertEqual(mod.main(["--bypass-payment", "unknown-op"]), 64)
+
+        # driver-helper & encryption-helper: encryption-change and encryption-keyboard <layout>
+        for mod in (driver_helper, enc_mod):
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_driver_center.encryption_credentials.main", return_value=0) as cred_main,
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "encryption-change"]), 0)
+                cred_main.assert_called_once()
+
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_secureboot.grub.unlock_keyboard_settings", return_value={"selected": "de", "layouts": {}}) as kb,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "encryption-keyboard", "de"]), 0)
+                kb.assert_called_once_with("de")
+
+        # driver-helper & recovery-helper: recovery-prepare, recovery-install, recovery-boot
+        for mod in (driver_helper, rec_mod):
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_driver_center.recovery.require_recovery_bootloader") as boot_gate,
+                patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+                patch.object(mod.sys, "stdin", io.StringIO('{"disk": "/dev/vda"}')),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "recovery-prepare"]), 0)
+                boot_gate.assert_called_once_with()
+                prepare.assert_called_once_with({"disk": "/dev/vda"})
+
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_driver_center.recovery.install_recovery") as install_rec,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "recovery-install"]), 0)
+                install_rec.assert_called_once_with()
+
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_driver_center.recovery.repair_boot") as repair_boot,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "recovery-boot"]), 0)
+                repair_boot.assert_called_once_with()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -159,6 +159,13 @@ def create_encryption_page(window, state: EncryptionState, recovery):
     return page
 
 
+def _bypass_payment_enabled(window) -> bool:
+    if getattr(window, "_bypass_payment", False) is True:
+        return True
+    app_obj = window.get_application() if hasattr(window, "get_application") else None
+    return app_obj is not None and getattr(app_obj, "_bypass_payment", False) is True
+
+
 class BootKeyboardDialog(Adw.Window):
     def __init__(self, window):
         super().__init__(transient_for=window, modal=True, default_width=480,
@@ -207,25 +214,38 @@ class BootKeyboardDialog(Adw.Window):
         self.update_apply()
         self.message.set_label(_("Waiting for authentication…") if layout is None
                                else _("Please wait. Do not restart while this operation is running."))
-        args = ["pkexec", HELPER, "encryption-keyboard"]
+        args = ["pkexec", HELPER]
+        if layout is not None and _bypass_payment_enabled(self.window):
+            args.append("--bypass-payment")
+        args.append("encryption-keyboard")
         if layout is not None:
             args.append(layout)
 
         def worker():
+            error_code = None
             try:
                 result = subprocess.run(args, capture_output=True, text=True, check=False)
-                data = json.loads(result.stdout) if result.returncode == 0 else None
+                if result.returncode == 0:
+                    data = json.loads(result.stdout)
+                else:
+                    data = None
+                    if "Pro activation is required" in (result.stderr or ""):
+                        error_code = "pro-license-required"
             except (OSError, ValueError):
                 data = None
-            GLib.idle_add(self.done, data)
+            GLib.idle_add(self.done, data, error_code)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def done(self, data):
+    def done(self, data, error_code=None):
         self.busy = False
         self.window._operation_running = False
         if not data:
-            self.message.set_label(_("Operation Failed"))
+            self.message.set_label(
+                credential_error("pro-license-required")
+                if error_code == "pro-license-required"
+                else _("Operation Failed")
+            )
             self.combo.set_sensitive(bool(self.layouts))
             self.update_apply()
             return GLib.SOURCE_REMOVE
@@ -356,12 +376,18 @@ class CredentialDialog(Adw.Window):
 
         def worker():
             try:
+                cmd = ["pkexec", HELPER]
+                if operation == "change" and _bypass_payment_enabled(self.window):
+                    cmd.append("--bypass-payment")
+                cmd.append("encryption-" + operation)
                 result = subprocess.run(
-                    ["pkexec", HELPER, "encryption-" + operation],
+                    cmd,
                     input=data, capture_output=True, text=True, check=False,
                 )
                 if result.returncode in (126, 127):
                     response = {"error": "authentication-cancelled"}
+                elif result.returncode != 0 and "Pro activation is required" in (result.stderr or ""):
+                    response = {"error": "pro-license-required"}
                 else:
                     response = json.loads(result.stdout)
                     if not isinstance(response, dict) or (result.returncode != 0 and "error" not in response):
@@ -437,4 +463,5 @@ def credential_error(code):
         "authentication-cancelled": _("Administrator authentication was cancelled."),
         "no-free-slot": _("There is no free credential slot. Existing credentials remain available."),
         "verification-failed": _("The new credential could not be verified. Keep your existing credentials and try again."),
+        "pro-license-required": _("No valid online activation was found (if you replaced your motherboard, please activate online again). Open About AnduinOS to enter your activation code, or purchase AnduinOS 2 Pro."),
     }.get(code, _("The credential operation did not finish. Keep your old and new credentials, then try again using your disk password or emergency recovery key."))

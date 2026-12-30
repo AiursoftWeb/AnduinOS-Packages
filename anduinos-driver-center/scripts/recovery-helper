@@ -31,10 +31,15 @@ def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
         return 77
+    bypass_payment = False
+    if arguments and arguments[0] == "--bypass-payment":
+        bypass_payment = True
+        arguments = arguments[1:]
     try:
         match arguments:
             case ["recovery-prepare"]:
-                require_pro_license_exact()
+                if not bypass_payment:
+                    require_pro_license_exact()
                 from anduinos_driver_center.recovery import require_recovery_bootloader
                 require_recovery_bootloader()
                 from anduinos_driver_center.recovery_partition import prepare
@@ -43,11 +48,13 @@ def main(arguments: list[str]) -> int:
                     raise ValueError("Recovery preparation request is too large")
                 prepare(json.loads(payload))
             case ["recovery-install"]:
-                require_pro_license_exact()
+                if not bypass_payment:
+                    require_pro_license_exact()
                 from anduinos_driver_center.recovery import install_recovery
                 install_recovery()
             case ["recovery-boot"]:
-                require_pro_license_exact()
+                if not bypass_payment:
+                    require_pro_license_exact()
                 from anduinos_driver_center.recovery import repair_boot
                 repair_boot()
             case _:

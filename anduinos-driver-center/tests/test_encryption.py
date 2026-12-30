@@ -181,6 +181,24 @@ class EncryptionTests(unittest.TestCase):
         self.assertEqual(encryption_summary(unknown_swap), "Unknown")
         self.assertEqual(encryption_pill_class(unknown_swap), "installed-pill")
 
+    def test_encryption_ui_bypass_payment_and_pro_license_error(self):
+        import types
+        from anduinos_driver_center.encryption_ui import _bypass_payment_enabled, credential_error
+
+        app_plain = types.SimpleNamespace(_bypass_payment=False)
+        app_bypass = types.SimpleNamespace(_bypass_payment=True)
+        win_plain = types.SimpleNamespace(get_application=lambda: app_plain)
+        win_app_bypass = types.SimpleNamespace(get_application=lambda: app_bypass)
+        win_direct_bypass = types.SimpleNamespace(_bypass_payment=True, get_application=lambda: app_plain)
+
+        self.assertFalse(_bypass_payment_enabled(win_plain))
+        self.assertTrue(_bypass_payment_enabled(win_app_bypass))
+        self.assertTrue(_bypass_payment_enabled(win_direct_bypass))
+
+        msg = credential_error("pro-license-required")
+        self.assertIn("About AnduinOS", msg)
+        self.assertNotIn("did not finish", msg)
+
 
 if __name__ == "__main__":
     unittest.main()
