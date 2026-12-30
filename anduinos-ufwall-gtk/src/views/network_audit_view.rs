@@ -6,6 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::i18n::i18n;
+use crate::ufw::traffic_monitor::{ConnectionStat, TrafficMonitorHandle};
 
 // Distinct high-contrast colors on dark/light Glass Card surfaces:
 // Upload = Emerald Green, Download = Blue, Red = strictly blocked / destructive.
@@ -19,6 +20,9 @@ mod imp {
     pub struct NetworkAuditView {
         pub data_model: RefCell<Option<gio::ListStore>>,
         pub list_box: RefCell<Option<gtk::ListBox>>,
+        pub resolve_dns_switch: RefCell<Option<gtk::Switch>>,
+        pub pending_sender: RefCell<Option<async_channel::Sender<Result<Vec<ConnectionStat>, String>>>>,
+        pub monitor_handle: Rc<RefCell<Option<TrafficMonitorHandle>>>,
         pub on_toast: Rc<RefCell<Option<Box<dyn Fn(adw::Toast)>>>>,
         pub on_rules_changed: Rc<RefCell<Option<Box<dyn Fn()>>>>,
     }
@@ -59,6 +63,36 @@ impl NetworkAuditView {
 
     pub fn set_on_rules_changed<F: Fn() + 'static>(&self, cb: F) {
         *self.imp().on_rules_changed.borrow_mut() = Some(Box::new(cb));
+    }
+
+    /// Lazily start the background packet auditor on first entry into Live Traffic.
+    pub fn ensure_monitoring_started(&self) {
+        let imp = self.imp();
+        if imp.monitor_handle.borrow().is_some() {
+            return;
+        }
+        if let Some(sender) = imp.pending_sender.borrow_mut().take() {
+            let resolve_dns = imp
+                .resolve_dns_switch
+                .borrow()
+                .as_ref()
+                .map(|s| s.is_active())
+                .unwrap_or(false);
+            let handle = crate::ufw::traffic_monitor::TrafficMonitor::start_monitoring(
+                sender,
+                resolve_dns,
+            );
+            *imp.monitor_handle.borrow_mut() = Some(handle);
+        }
+    }
+
+    /// Stop the background packet auditor cleanly (e.g., when closing the window).
+    pub fn stop_monitoring(&self) {
+        let imp = self.imp();
+        imp.pending_sender.borrow_mut().take();
+        if let Some(handle) = imp.monitor_handle.borrow_mut().take() {
+            handle.stop();
+        }
     }
 
     fn setup_ui(&self) {
@@ -221,8 +255,16 @@ impl NetworkAuditView {
 
         let resolve_dns_switch = gtk::Switch::builder()
             .valign(gtk::Align::Center)
-            .active(true)
+            .active(false)
             .build();
+        *imp.resolve_dns_switch.borrow_mut() = Some(resolve_dns_switch.clone());
+
+        let monitor_handle_for_switch = imp.monitor_handle.clone();
+        resolve_dns_switch.connect_active_notify(move |sw| {
+            if let Some(handle) = monitor_handle_for_switch.borrow().as_ref() {
+                handle.set_resolve_dns(sw.is_active());
+            }
+        });
 
         let switch_label = gtk::Label::builder()
             .label(&i18n("Resolve Domains"))
@@ -317,9 +359,9 @@ impl NetworkAuditView {
         main_box.append(&scrolled_window);
         self.set_child(Some(&main_box));
 
-        // Start real-time monitoring
+        // Defer spawning ufwall-auditor until the user first visits Live Traffic.
         let (sender, receiver) = async_channel::unbounded();
-        crate::ufw::traffic_monitor::TrafficMonitor::start_monitoring(sender);
+        *imp.pending_sender.borrow_mut() = Some(sender);
 
         let list_box_clone = list_box.clone();
         let resolve_dns_switch_clone = resolve_dns_switch.clone();
@@ -336,7 +378,7 @@ impl NetworkAuditView {
         let on_toast = imp.on_toast.clone();
         let on_rules_changed = imp.on_rules_changed.clone();
 
-        let mut last_filter_state: Option<(bool, bool, bool, bool, String)> = None;
+        let mut last_filter_state: Option<(bool, bool, bool, bool, bool, String)> = None;
         let mut last_stats = Vec::new();
 
         glib::spawn_future_local(async move {
@@ -399,11 +441,13 @@ impl NetworkAuditView {
                 drawing_area_clone.queue_draw();
 
                 let search_text = search_entry_clone.text().to_string().to_lowercase();
+                let resolve_dns_active = resolve_dns_switch_clone.is_active();
                 let current_filter_state = (
                     btn_in_clone.is_active(),
                     btn_out_clone.is_active(),
                     proto_tcp_clone.is_active(),
                     proto_udp_clone.is_active(),
+                    resolve_dns_active,
                     search_text.clone(),
                 );
 
@@ -450,11 +494,11 @@ impl NetworkAuditView {
                         if !search_text.is_empty() {
                             let proc_match = s.process_name.to_lowercase().contains(&search_text);
                             let ip_match = s.remote_ip.to_lowercase().contains(&search_text);
-                            let domain_match = s
-                                .domain_name
-                                .as_ref()
-                                .map(|d| d.to_lowercase().contains(&search_text))
-                                .unwrap_or(false);
+                            let domain_match = resolve_dns_active
+                                && s.domain_name
+                                    .as_ref()
+                                    .map(|d| d.to_lowercase().contains(&search_text))
+                                    .unwrap_or(false);
                             let port_match = s.local_port.to_string().contains(&search_text)
                                 || s.remote_port.to_string().contains(&search_text);
                             if !proc_match && !ip_match && !domain_match && !port_match {
