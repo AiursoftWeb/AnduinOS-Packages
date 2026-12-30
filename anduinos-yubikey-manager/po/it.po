@@ -776,8 +776,8 @@ msgid "Ready to inspect"
 msgstr "Pronto per l'ispezione"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Pronto a proteggere {0}"
+msgid "Ready to configure {0}"
+msgstr "Pronto a configurare {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1877,8 +1877,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Password + YubiKey (Due fattori)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Richiedi sia la password sia una YubiKey registrata nella schermata di accesso. Il portachiavi di accesso si sblocca automaticamente."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Si applica solo all’accesso grafico e alla schermata di blocco GDM; TTY, su, Polkit e SSH mantengono l’accesso standard."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2256,8 +2256,8 @@ msgstr "Panoramica"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Accesso senza password per siti web e app"
 
-msgid "Protected: {0}"
-msgstr "Protetto: {0}"
+msgid "Enabled: {0}"
+msgstr "Attivo: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Chiave pubblica copiata negli appunti"
@@ -2268,8 +2268,8 @@ msgstr "Lettura della configurazione Git e delle chiavi di sicurezza connesse."
 msgid "Removed key from SSH agent"
 msgstr "Chiave rimossa dall’agente SSH"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "Autenticazione sudo ignorata · Protetto: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "L’autenticazione sudo è ignorata · Attivo: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Rimuovere la chiave di accesso?"

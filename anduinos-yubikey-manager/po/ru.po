@@ -778,8 +778,8 @@ msgid "Ready to inspect"
 msgstr "Готово к проверке"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Готово защитить {0}"
+msgid "Ready to configure {0}"
+msgstr "Готово к настройке {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1863,8 +1863,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Пароль + YubiKey (Двухфакторный)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Требовать и пароль, и зарегистрированный YubiKey на экране входа. Связка ключей разблокируется автоматически."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Применяется только к графическому входу и экрану блокировки GDM; TTY, su, Polkit и SSH используют стандартный вход."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2244,8 +2244,8 @@ msgstr "Обзор"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Вход без пароля на сайты и в приложения"
 
-msgid "Protected: {0}"
-msgstr "Защищено: {0}"
+msgid "Enabled: {0}"
+msgstr "Включено: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Открытый ключ скопирован в буфер обмена"
@@ -2256,8 +2256,8 @@ msgstr "Чтение конфигурации Git и подключённых к
 msgid "Removed key from SSH agent"
 msgstr "Ключ удалён из SSH-агента"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "Аутентификация sudo отключена · Защищено: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "Аутентификация sudo обходится · Включено: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Удалить ключ входа?"

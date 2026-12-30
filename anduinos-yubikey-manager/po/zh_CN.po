@@ -743,8 +743,8 @@ msgid "Ready to inspect"
 msgstr "准备就绪，等待检查"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "准备就绪，可保护 {0}"
+msgid "Ready to configure {0}"
+msgstr "可开始为 {0} 配置"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1735,8 +1735,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "密码 + YubiKey（双重验证）"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "在登录界面同时要求输入密码并轻触已注册的 YubiKey，登录密钥环会自动解锁。"
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "仅适用于图形 GDM 登录与锁屏界面；TTY、su、Polkit 与 SSH 保持标准登录。"
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2077,8 +2077,8 @@ msgstr "概览"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "网站与应用的无密码登录"
 
-msgid "Protected: {0}"
-msgstr "已受保护：{0}"
+msgid "Enabled: {0}"
+msgstr "已启用：{0}"
 
 msgid "Public key copied to clipboard"
 msgstr "已复制公钥到剪贴板"
@@ -2089,8 +2089,8 @@ msgstr "正在读取 Git 配置与已连接的安全密钥。"
 msgid "Removed key from SSH agent"
 msgstr "已从 SSH 代理移除密钥"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo 身份验证已跳过 · 已受保护：{0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "已绕过 sudo 身份验证 · 已启用：{0}"
 
 msgid "Remove sign-in key?"
 msgstr "确定移除登录密钥吗？"

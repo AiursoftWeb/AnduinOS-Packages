@@ -767,8 +767,8 @@ msgid "Ready to inspect"
 msgstr "พร้อมสำหรับการตรวจสอบ"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "พร้อมที่จะปกป้อง {0}"
+msgid "Ready to configure {0}"
+msgstr "พร้อมตั้งค่า {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1822,8 +1822,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "รหัสผ่าน + YubiKey (สองปัจจัย)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "ต้องใช้ทั้งรหัสผ่านและ YubiKey ที่ลงทะเบียนไว้บนหน้าจอเข้าสู่ระบบ พวงกุญแจเข้าสู่ระบบจะปลดล็อกโดยอัตโนมัติ"
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "ใช้เฉพาะหน้าจอลงชื่อเข้าใช้และหน้าจอล็อกแบบกราฟิกของ GDM เท่านั้น; TTY, su, Polkit และ SSH ยังคงใช้การเข้าสู่ระบบมาตรฐาน"
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2191,8 +2191,8 @@ msgstr "ภาพรวม"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "ลงชื่อเข้าใช้แบบไม่ใช้รหัสผ่านสำหรับเว็บไซต์และแอป"
 
-msgid "Protected: {0}"
-msgstr "ได้รับการปกป้อง: {0}"
+msgid "Enabled: {0}"
+msgstr "เปิดใช้งาน: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "คัดลอกกุญแจสาธารณะไปยังคลิปบอร์ดแล้ว"
@@ -2203,8 +2203,8 @@ msgstr "กำลังอ่านการตั้งค่า Git และ�
 msgid "Removed key from SSH agent"
 msgstr "ลบกุญแจออกจาก SSH agent แล้ว"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "ข้ามการยืนยันตัวตน sudo · ได้รับการปกป้อง: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "ข้ามการยืนยันตัวตน sudo · เปิดใช้งาน: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "ลบคีย์สำหรับลงชื่อเข้าใช้หรือไม่?"

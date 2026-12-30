@@ -784,8 +784,8 @@ msgid "Ready to inspect"
 msgstr "Valmis tarkistettavaksi"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Valmis suojaamaan kohdetta {0}"
+msgid "Ready to configure {0}"
+msgstr "Valmis määrittämään käyttäjän {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1880,8 +1880,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Salasana + YubiKey (Kaksivaiheinen)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Vaadi sekä salasana että rekisteröity YubiKey kirjautumisnäytöllä. Kirjautumisen avainnippu avautuu automaattisesti."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Koskee vain graafista GDM-kirjautumista ja lukitusnäyttöä; TTY, su, Polkit ja SSH käyttävät vakiokirjautumista."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2254,8 +2254,8 @@ msgstr "Yleiskatsaus"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Salasanaton kirjautuminen verkkosivustoille ja sovelluksiin"
 
-msgid "Protected: {0}"
-msgstr "Suojattu: {0}"
+msgid "Enabled: {0}"
+msgstr "Käytössä: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Julkinen avain kopioitu leikepöydälle"
@@ -2266,8 +2266,8 @@ msgstr "Luetaan Git-asetuksia ja kytkettyjä suojausavaimia."
 msgid "Removed key from SSH agent"
 msgstr "Avain poistettu SSH-agentista"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo-todennus ohitetaan · Suojattu: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo-tunnistautuminen ohitetaan · Käytössä: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Poistetaanko kirjautumisavain?"

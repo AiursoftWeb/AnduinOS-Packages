@@ -1839,7 +1839,7 @@ fn rebuild_login(
         (
             GdmSignInMode::TwoFactor,
             i18n("Password + YubiKey (Two-factor)"),
-            i18n("Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."),
+            i18n("Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."),
         ),
         (
             GdmSignInMode::Passwordless,
