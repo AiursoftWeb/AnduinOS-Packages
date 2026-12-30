@@ -41,7 +41,7 @@ pub fn sanitize(record: &Value) -> Map<String, Value> {
         ("phase", &["cold", "warm"]),
         ("kind", &["final", "partial", "benchmark"]),
         ("backend", &["cpu", "gpu", "unknown"]),
-        ("model", &["tiny", "base", "small"]),
+        ("model", &["tiny", "base", "small", "parakeet"]),
         ("status", &["success", "cancelled", "timeout", "error"]),
         ("engine", &["cli", "resident", "vad"]),
         ("fallback", &["gpu_failed"]),
