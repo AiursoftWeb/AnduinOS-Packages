@@ -2896,3 +2896,19 @@ msgstr "ソースを更新"
 
 msgid "Prepare a recovery partition manually"
 msgstr "復旧パーティションを手動で用意する"
+
+msgid "Open documentation in browser?"
+msgstr "ブラウザーでドキュメントを開きますか？"
+
+#, python-format
+msgid "AnduinOS requires a disk password at boot instead of passwordless automatic decryption to keep your encrypted data protected against pre-boot and recovery tampering.\n\nOpen the documentation page below in your web browser?\n%s"
+msgstr "暗号化データを起動前やリカバリ環境からの改ざんから守るため、AnduinOS ではパスワード不要の自動復号ではなく、起動時にディスクパスワードの入力を求めています。\n\n以下のドキュメントページを Web ブラウザーで開きますか？\n%s"
+
+msgid "Yes, Open Documentation"
+msgstr "はい、ドキュメントを開く"
+
+msgid "Why doesn't AnduinOS offer automatic decryption?"
+msgstr "なぜ AnduinOS は自動復号を提供しないのですか？"
+
+msgid "Learn why full-disk encryption requires a boot password instead of passwordless TPM unlock."
+msgstr "パスワード不要の TPM 自動解除ではなく、起動時パスワードを必要とする理由を確認します。"

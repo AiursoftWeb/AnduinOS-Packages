@@ -2837,3 +2837,19 @@ msgstr "刷新软件源"
 
 msgid "Prepare a recovery partition manually"
 msgstr "手动准备恢复分区"
+
+msgid "Open documentation in browser?"
+msgstr "在浏览器中打开说明文档？"
+
+#, python-format
+msgid "AnduinOS requires a disk password at boot instead of passwordless automatic decryption to keep your encrypted data protected against pre-boot and recovery tampering.\n\nOpen the documentation page below in your web browser?\n%s"
+msgstr "为了防止启动前和恢复环境阶段的篡改，AnduinOS 要求在开机时输入磁盘密码，而不提供无密码自动解密。\n\n是否在浏览器中打开以下说明文档？\n%s"
+
+msgid "Yes, Open Documentation"
+msgstr "是，打开文档"
+
+msgid "Why doesn't AnduinOS offer automatic decryption?"
+msgstr "为什么我们不提供自动解密？"
+
+msgid "Learn why full-disk encryption requires a boot password instead of passwordless TPM unlock."
+msgstr "了解为什么全盘加密要求开机输入密码，而不采用无密码 TPM 自动解锁。"
