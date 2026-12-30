@@ -706,7 +706,7 @@ def create_gaming_window(owner):
                 title=_esc(_("Game Mode")),
                 description=_esc(
                     _(
-                        "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+                        "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs."
                     )
                 ),
             )

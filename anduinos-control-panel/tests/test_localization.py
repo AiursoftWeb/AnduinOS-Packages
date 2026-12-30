@@ -154,7 +154,7 @@ class LocalizationTests(unittest.TestCase):
             "bootloader in Driver Center to keep your system ready for "
             "future updates.",
             "Learn why this upgrade is recommended",
-            "Fix",
+            "Upgrade",
         )
         for locale, translations in self.catalogs.items():
             if not locale.startswith("en_"):

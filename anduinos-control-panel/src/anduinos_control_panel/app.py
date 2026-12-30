@@ -2355,7 +2355,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         link.set_halign(Gtk.Align.CENTER)
         dialog.set_extra_child(link)
         dialog.add_response("cancel", _("Cancel"))
-        dialog.add_response("fix", _("Fix"))
+        dialog.add_response("fix", _("Upgrade"))
         dialog.set_close_response("cancel")
         dialog.set_default_response("fix")
         dialog.set_response_appearance(

@@ -380,7 +380,7 @@ def create_secure_boot_page(*, translate=None, icon_factory=None, reboot=None,
                 step.get("detail", "") for step in payload.get("steps", {}).values()
                 if code == 0 or step.get("status") == "failed"]]))
             if code == 0 and payload.get("reboot_required"):
-                detail = (_("A certificate is waiting for enrollment. Restart and select Enroll MOK, Continue, Yes, then enter password 123456.")
+                detail = (_("A certificate is waiting for enrollment. Restart and select Enroll MOK, Continue, Yes, then enter code 123456.")
                           + "\n\n" + _("Existing bootloader, driver signatures and old enrolled certificates are preserved."))
             show_message(_("Operation Finished") if code == 0 else _("Operation Failed"),
                          detail or _("The system will now be checked again."),
@@ -462,7 +462,7 @@ def create_secure_boot_page(*, translate=None, icon_factory=None, reboot=None,
             show_message(_("Restore a Trusted Boot Path"),
                          _("Do not restart until the installed EFI boot files are trusted. Restore a known-good EFI backup or use trusted installation media to repair them. Keep existing enrolled certificates."))
         elif action.id in {"reboot-enroll", "firmware-setup"}:
-            body = (_("Select Enroll MOK, Continue, Yes, and enter password 123456 on restart.")
+            body = (_("Select Enroll MOK, Continue, Yes, and enter code 123456 on restart.")
                     if action.id == "reboot-enroll" else _(_FIRMWARE_INSTRUCTIONS))
             confirm(_("Restart Required"), body, "reboot", _("Restart"), lambda: restart_action(action.id),
                     enrollment=action.id == "reboot-enroll")

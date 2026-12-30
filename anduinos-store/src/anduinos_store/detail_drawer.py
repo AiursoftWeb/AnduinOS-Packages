@@ -346,7 +346,8 @@ class DetailDrawerController:
             vl.set_tooltip_text(verified_text)
             pub_row.append(vl)
         else:
-            cp_text = _("Community packaged on Flathub")
+            remote_label = "Flathub" if (getattr(app, "remote_name", "") or "flathub").lower() == "flathub" else app.remote_name
+            cp_text = _("Community packaged on %s") % remote_label
             cp = ellipsize_label(cp_text, css=["badge-tag-pill"])
             cp.set_tooltip_text(cp_text)
             pub_row.append(cp)
