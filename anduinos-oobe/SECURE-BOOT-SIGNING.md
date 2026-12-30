@@ -1,9 +1,9 @@
 # AnduinOS Secure Boot Module Signing Architecture
 
 > The implementation is owned by `anduinos-secureboot-toolkit`. Its README is
-> authoritative for helper actions, dependencies, and the shared UI. OOBE embeds
-> that shared Secure Boot page during first-run setup; AnduinOS Driver Center
-> owns hardware-driver detection, installation, and repair.
+> authoritative for helper actions, dependencies, and the shared UI. AnduinOS
+> Driver Center owns hardware-driver detection, Secure Boot / MOK configuration,
+> installation, and repair; OOBE links users to Driver Center during first-run setup.
 
 ## Scope and Ownership
 
@@ -101,18 +101,10 @@ DKMS can select the correct kernel-specific signing tool after kernel upgrades.
 
 ## OOBE User Flow
 
-1. System update is offered.
-2. If Secure Boot is enabled or its state is unknown, OOBE presents the shared
-   certificate configuration page.
-3. OOBE always presents the hardware-driver entry page.
-4. “Open Driver Center” starts `/usr/bin/anduinos-driver-center` without
-   elevation and advances only after process launch succeeds.
-5. “Skip” advances without starting another process.
-6. Driver Center performs any later NVIDIA, Xbox, or other hardware-driver work.
-
-The hardware-driver entry page is independent of hardware, virtualization,
-network connectivity, and installation state. It therefore remains available
-when the user chooses the offline OOBE path.
+1. OOBE presents the hardware-driver entry page (available both online and offline).
+2. “Open Driver Center” starts `/usr/bin/anduinos-driver-center` without elevation and advances only after process launch succeeds.
+3. “Skip” advances without starting another process.
+4. Driver Center owns Secure Boot / MOK preparation as well as NVIDIA, Xbox, or other hardware-driver work.
 
 ## Files Involved
 

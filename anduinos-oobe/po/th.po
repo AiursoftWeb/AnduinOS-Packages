@@ -55,8 +55,8 @@ msgstr "  เริ่มการตั้งค่า  "
 msgid "Connect to the Internet"
 msgstr "เชื่อมต่ออินเทอร์เน็ต"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "เชื่อมต่อตอนนี้เพื่อให้ AnduinOS สามารถตรวจสอบการอัปเดต ไดร์เวอร์ และแอพได้อย่างปลอดภัย"
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "เชื่อมต่อตอนนี้เพื่อตั้งค่าแหล่งซอฟต์แวร์และติดตั้งแอปเสริม"
 
 msgid "Internet Connection"
 msgstr "การเชื่อมต่ออินเทอร์เน็ต"
@@ -82,8 +82,8 @@ msgstr "ไม่สามารถเปิดการตั้งค่าเ
 msgid "Continue Offline"
 msgstr "ดำเนินการต่อแบบออฟไลน์"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "ข้ามการอัปเดต ไดรเวอร์ออนไลน์ แอป และการตั้งค่าบัญชี"
+msgid "Skip software source setup and optional app installation."
+msgstr "ข้ามการตั้งค่าแหล่งซอฟต์แวร์และการติดตั้งแอปเสริม"
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "การเชื่อมต่ออินเทอร์เน็ตพร้อมแล้ว เลือกถัดไปเพื่อดำเนินการต่อ"
@@ -288,14 +288,14 @@ msgstr "ข้ามการคลิกที่ยุ่งยาก จั�
 msgid "Screenshot"
 msgstr "ถ่ายภาพหน้าจอ"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "เลือก anotate คัดลอก — ทั้งหมดในขั้นตอนเดียว"
+msgid "Select, capture, copy — all in one motion"
+msgstr "เลือก จับภาพ คัดลอก ครบในขั้นตอนเดียว"
 
 msgid "Screen Recording"
 msgstr "บันทึกวิดีโอหน้าจอ"
 
-msgid "Seamless start, instant capture"
-msgstr "เริ่มต้นอย่างลื่นไหล จับภาพได้ทันที"
+msgid "Open the built-in screen recorder"
+msgstr "เปิดเครื่องมือบันทึกหน้าจอในตัว"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "เปิดการตั้งค่าวิธีป้อนข้อมูลภาษาจีน"
@@ -354,8 +354,8 @@ msgstr "อิโมจิและอักขระ"
 msgid "Minimize Window"
 msgstr "ย่อหน้าต่าง"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "คุณสามารถดูและปรับแต่งทางลัดทั้งหมดได้ทุกเมื่อใน การตั้งค่า → คีย์บอร์ด"
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "คุณสามารถดูและปรับแต่งปุ่มลัดระบบส่วนใหญ่ได้ตลอดเวลาที่ การตั้งค่า → แป้นพิมพ์"
 
 msgid "Are you in mainland China?"
 msgstr "คุณอยู่ในจีนแผ่นดินใหญ่หรือไม่?"
@@ -363,11 +363,11 @@ msgstr "คุณอยู่ในจีนแผ่นดินใหญ่ห
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "ใช้ AnduinOS รุ่นสากลที่ดำเนินการโดย AIURSOFT LIMITED ต่อไป และรับซอฟต์แวร์จากเครือข่ายบริการทั่วโลก (ไม่เป็นไปตามข้อกำหนดในจีนแผ่นดินใหญ่)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "ใช้ AnduinOS รุ่นจีนแผ่นดินใหญ่ที่ดำเนินการโดย Suzhou Aiursoft Technology Co., Ltd. และรับซอฟต์แวร์จากเซิร์ฟเวอร์ซอฟต์แวร์ในจีน"
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "ใช้ AnduinOS สำหรับจีนแผ่นดินใหญ่ที่ดำเนินการโดย Suzhou Aiursoft Technology Co., Ltd. โดยเปลี่ยนแหล่ง AnduinOS และ Flathub ไปยังมิร์เรอร์ในจีน (แพ็กเกจต้นน้ำบางส่วนอาจยังใช้มิร์เรอร์เริ่มต้น)"
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "ตัวเลือกนี้จะเปลี่ยนวิธีรับซอฟต์แวร์ รุ่นจีนแผ่นดินใหญ่อาจไม่สามารถเข้าถึงซอฟต์แวร์บางส่วนได้"
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "ตัวเลือกนี้จะเปลี่ยนแหล่งซอฟต์แวร์ AnduinOS และ Flathub แพ็กเกจต้นน้ำบางส่วนอาจยังใช้มิร์เรอร์เริ่มต้น และตัวเลือกจีนแผ่นดินใหญ่อาจไม่สามารถเข้าถึงซอฟต์แวร์บางรายการได้"
 
 msgid "Apply"
 msgstr "สมัคร"
@@ -510,14 +510,14 @@ msgstr "ไม่สามารถดึงรายการแอปได้
 msgid "Fetching app list…"
 msgstr "กำลังดึงรายการแอป…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "ควบคุมคอมพิวเตอร์ของคุณด้วยภาษาธรรมชาติ"
+msgid "Optional AI Coding Assistants"
+msgstr "ผู้ช่วยเขียนโค้ด AI เสริม"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "เครื่องมือ AI เสริมสำหรับโปรเจกต์ของคุณ อาจต้องลงชื่อเข้าใช้หรือใช้คีย์ API และอาจมีค่าบริการจากผู้ให้บริการ"
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "เครื่องมือบุคคลที่สามที่ให้บริการอย่างอิสระ เครื่องหมายการค้าเป็นของเจ้าของแต่ละราย ไม่มีพันธมิตรหรือการรับรอง"
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "เครื่องมือจากบุคคลที่สามที่ให้บริการแยกอิสระ เครื่องหมายการค้าเป็นของเจ้าของแต่ละราย และไม่มีความเกี่ยวข้องกัน"
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "การติดตั้งล้มเหลว คลิกเอเจนต์เพื่อลองอีกครั้ง"
@@ -579,8 +579,8 @@ msgstr "เราไม่เก็บรวบรวมพฤติกรรม
 msgid "We do not upload your search history."
 msgstr "เราไม่อัปโหลดประวัติการค้นหาของคุณ"
 
-msgid "There are no pervasive advertisements."
-msgstr "ไม่มีโฆษณาที่รุกล้ำ"
+msgid "No built-in system advertisements."
+msgstr "ไม่มีโฆษณาที่ฝังมาในระบบ"
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "ในยุคที่ควบคุมโดยอัลกอริทึมและการสอดแนม นี่คือคำมั่นสัญญาที่หนักแน่นที่สุดของเราต่อคุณ"
@@ -654,8 +654,8 @@ msgstr "ซอร์สโค้ด"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS เป็นโอเพนซอร์ส สำรวจโค้ดและมีส่วนร่วมได้!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS รองรับระบบนิเวศทั้งหมดของ Ubuntu"
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS เข้ากันได้กับระบบนิเวศ APT และ Flatpak ของ Ubuntu"
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "คุณสามารถพึ่งพาเอกสารประกอบและองค์ความรู้อันกว้างใหญ่ของ Ubuntu ได้"

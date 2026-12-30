@@ -55,8 +55,8 @@ msgstr "  セットアップを開始  "
 msgid "Connect to the Internet"
 msgstr "インターネットに接続する"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "今すぐ接続して、AnduinOS がアップデート、ドライバー、アプリを安全に確認できるようにします。"
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "ソフトウェアソースの設定とオプションのアプリをインストールするために、今すぐ接続してください。"
 
 msgid "Internet Connection"
 msgstr "インターネット接続"
@@ -82,8 +82,8 @@ msgstr "ネットワーク設定を開けませんでした: {}"
 msgid "Continue Offline"
 msgstr "オフラインで続行"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "アップデート、オンラインドライバー、アプリ、アカウント設定をスキップします。"
+msgid "Skip software source setup and optional app installation."
+msgstr "ソフトウェアソースの設定とオプションアプリのインストールをスキップします。"
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "インターネット接続の準備ができました。 [次へ] を選択して続行します。"
@@ -288,14 +288,14 @@ msgstr "退屈なクリックをスキップ。エレガントにインスピレ
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "選択、注釈付け、コピー — すべてワンアクションで"
+msgid "Select, capture, copy — all in one motion"
+msgstr "選択、キャプチャ、コピーをひと動作で"
 
 msgid "Screen Recording"
 msgstr "画面録画"
 
-msgid "Seamless start, instant capture"
-msgstr "シームレスな開始、瞬時のキャプチャ"
+msgid "Open the built-in screen recorder"
+msgstr "内蔵の画面録画ツールを開く"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "中国語入力メソッドの設定を開く"
@@ -354,8 +354,8 @@ msgstr "絵文字と文字"
 msgid "Minimize Window"
 msgstr "ウィンドウを最小化"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "すべてのショートカットは、設定 → キーボードでいつでも表示・カスタマイズできます。"
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "ほとんどのシステムショートカットは、いつでも「設定 → キーボード」で確認・カスタマイズできます。"
 
 msgid "Are you in mainland China?"
 msgstr "中国本土にお住まいですか？"
@@ -363,11 +363,11 @@ msgstr "中国本土にお住まいですか？"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "AIURSOFT LIMITEDが運営するグローバル版AnduinOSを引き続き使用し、グローバルサービスネットワークからソフトウェアを取得する（中国本土では非準拠）"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Suzhou Aiursoft Technology Co., Ltd.が運営する中国本土版AnduinOSを使用し、中国のソフトウェアサーバーからソフトウェアを取得する。"
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Suzhou Aiursoft Technology Co., Ltd. が運営する中国本土版 AnduinOS を使用し、AnduinOS と Flathub のソースを中国ミラーに切り替えます（一部の上流パッケージは既定ミラーを使用する場合があります）。"
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "このオプションはソフトウェアの取得方法を変更します。中国本土版では一部のソフトウェアを取得できない場合があります。"
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "この設定は AnduinOS と Flathub のソフトウェアソースを変更します。一部の上流パッケージは既定ミラーを使用する場合があり、中国本土オプションでは一部のソフトウェアにアクセスできない場合があります。"
 
 msgid "Apply"
 msgstr "適用する"
@@ -510,14 +510,14 @@ msgstr "アプリ一覧の取得に失敗しました。ネットワーク接続
 msgid "Fetching app list…"
 msgstr "アプリ一覧を取得しています…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "自然言語でコンピュータをコントロール"
+msgid "Optional AI Coding Assistants"
+msgstr "オプションの AI コーディングアシスタント"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "プロジェクトで使えるオプションの AI ツールです。サインインまたは API キーが必要な場合があります。また、プロバイダーの利用料金が発生する場合があります。"
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "第三者ツールとして独立して提供されています。商標はそれぞれの権利者に帰属し、提携や推奨の関係はありません。"
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "独立して提供されるサードパーティ製ツールです。商標は各所有者に帰属し、提携関係はありません。"
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "インストールに失敗しました。エージェントをクリックして再試行してください。"
@@ -579,8 +579,8 @@ msgstr "利用習慣を収集することはありません。"
 msgid "We do not upload your search history."
 msgstr "検索履歴をアップロードすることはありません。"
 
-msgid "There are no pervasive advertisements."
-msgstr "広範囲にわたる広告はありません。"
+msgid "No built-in system advertisements."
+msgstr "システム内蔵の広告はありません。"
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "アルゴリズムと監視が支配する時代において、 これが私たちからの最も確固たる約束です。"
@@ -654,8 +654,8 @@ msgstr "ソースコード"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOSはオープンソースです。コードを探索し、貢献しましょう！"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOSはUbuntuのすべてのエコシステムと互換性があります。"
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS は Ubuntu の APT および Flatpak エコシステムと互換性があります。"
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Ubuntuの豊富なドキュメントと専門知識に頼ることができます。"

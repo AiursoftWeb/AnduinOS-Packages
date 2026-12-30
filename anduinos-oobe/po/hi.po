@@ -55,8 +55,8 @@ msgstr "  सेटअप शुरू करें  "
 msgid "Connect to the Internet"
 msgstr "इंटरनेट से कनेक्ट करें"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "अभी कनेक्ट करें ताकि AnduinOS अपडेट, ड्राइवर और ऐप्स की सुरक्षित रूप से जांच कर सके।"
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "सॉफ़्टवेयर स्रोत कॉन्फ़िगर करने और वैकल्पिक ऐप्स इंस्टॉल करने के लिए अभी कनेक्ट करें।"
 
 msgid "Internet Connection"
 msgstr "इंटरनेट कनेक्शन"
@@ -82,8 +82,8 @@ msgstr "नेटवर्क सेटिंग नहीं खोल सक�
 msgid "Continue Offline"
 msgstr "ऑफ़लाइन जारी रखें"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "अपडेट, ऑनलाइन ड्राइवर, ऐप्स और खाता सेटअप छोड़ें।"
+msgid "Skip software source setup and optional app installation."
+msgstr "सॉफ़्टवेयर स्रोत सेटअप और वैकल्पिक ऐप इंस्टॉलेशन छोड़ें।"
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "इंटरनेट कनेक्शन तैयार है. जारी रखने के लिए अगला चुनें."
@@ -288,14 +288,14 @@ msgstr "बोझिल क्लिकिंग को छोड़ें। �
 msgid "Screenshot"
 msgstr "स्क्रीनशॉट"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "चयन करें, एनोटेट करें, कॉपी करें — एक ही गति में सब कुछ"
+msgid "Select, capture, copy — all in one motion"
+msgstr "चुनें, कैप्चर करें, कॉपी करें — सब एक साथ"
 
 msgid "Screen Recording"
 msgstr "स्क्रीन रिकॉर्डिंग"
 
-msgid "Seamless start, instant capture"
-msgstr "निखरती शुरुआत, तुरंत कैप्चर"
+msgid "Open the built-in screen recorder"
+msgstr "अंतर्निहित स्क्रीन रिकॉर्डर खोलें"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "चीनी इनपुट विधि की सेटिंग खोलें"
@@ -354,8 +354,8 @@ msgstr "इमोजी और अक्षर"
 msgid "Minimize Window"
 msgstr "विंडो को न्यूनतम करें"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "आप सेटिंग्स → कीबोर्ड में कभी भी सभी शॉर्टकट्स देख और अनुकूलित कर सकते हैं।"
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "आप सेटिंग्स → कीबोर्ड में कभी भी अधिकांश सिस्टम शॉर्टकट देख और कस्टमाइज़ कर सकते हैं।"
 
 msgid "Are you in mainland China?"
 msgstr "क्या आप मुख्यभूमि चीन में हैं?"
@@ -363,11 +363,11 @@ msgstr "क्या आप मुख्यभूमि चीन में ह�
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "AIURSOFT LIMITED द्वारा संचालित वैश्विक AnduinOS का उपयोग जारी रखें और वैश्विक सेवा नेटवर्क से सॉफ़्टवेयर प्राप्त करें (मुख्यभूमि चीन में अनुपालक नहीं)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Suzhou Aiursoft Technology Co., Ltd. द्वारा संचालित मुख्यभूमि चीन के AnduinOS का उपयोग करें और चीन में स्थित सॉफ़्टवेयर सर्वर से सॉफ़्टवेयर प्राप्त करें।"
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Suzhou Aiursoft Technology Co., Ltd. द्वारा संचालित मुख्यभूमि चीन AnduinOS का उपयोग करें, जो AnduinOS और Flathub स्रोतों को चीन मिरर पर स्विच करता है (कुछ अपस्ट्रीम पैकेज डिफ़ॉल्ट मिरर का उपयोग कर सकते हैं)।"
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "यह विकल्प सॉफ़्टवेयर प्राप्त करने का तरीका बदलता है। मुख्यभूमि चीन संस्करण में कुछ सॉफ़्टवेयर उपलब्ध नहीं हो सकते हैं।"
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "यह विकल्प AnduinOS और Flathub सॉफ़्टवेयर स्रोतों को बदलता है। कुछ अपस्ट्रीम पैकेज डिफ़ॉल्ट मिरर का उपयोग कर सकते हैं, और मुख्यभूमि चीन विकल्प में कुछ सॉफ़्टवेयर उपलब्ध न हों।"
 
 msgid "Apply"
 msgstr "लागू करें"
@@ -510,14 +510,14 @@ msgstr "ऐप सूची प्राप्त नहीं हो सकी�
 msgid "Fetching app list…"
 msgstr "ऐप सूची प्राप्त की जा रही है…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "प्राकृतिक भाषा से अपने कंप्यूटर को नियंत्रित करें"
+msgid "Optional AI Coding Assistants"
+msgstr "वैकल्पिक AI कोडिंग सहायक"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "आपके प्रोजेक्ट के लिए वैकल्पिक AI टूल्स। साइन-इन या API की आवश्यकता हो सकती है; प्रदाता शुल्क लागू हो सकते हैं।"
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "तृतीय-पक्ष टूल स्वतंत्र रूप से उपलब्ध कराए जाते हैं। ट्रेडमार्क उनके स्वामियों के हैं; कोई संबद्धता या समर्थन नहीं है।"
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "स्वतंत्र रूप से प्रदान किए गए तृतीय-पक्ष उपकरण। ट्रेडमार्क उनके स्वामियों के हैं; कोई संबद्धता नहीं।"
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "इंस्टॉलेशन विफल रहा। पुनः प्रयास करने के लिए एजेंट पर क्लिक करें।"
@@ -579,8 +579,8 @@ msgstr "हम आपके उपयोग की आदतों को एक
 msgid "We do not upload your search history."
 msgstr "हम आपकी खोज इतिहास अपलोड नहीं करते हैं।"
 
-msgid "There are no pervasive advertisements."
-msgstr "कोई व्यापक विज्ञापन नहीं हैं।"
+msgid "No built-in system advertisements."
+msgstr "सिस्टम में कोई अंतर्निहित विज्ञापन नहीं।"
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "एक ऐसे युग में जो एल्गोरिदम और निगरानी द्वारा शासित है, यह आपके प्रति हमारा सबसे दृढ़ प्रतिबद्धता है।"
@@ -654,8 +654,8 @@ msgstr "सोर्स कोड"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS ओपन-सोर्स है। कोड का अन्वेषण करें और योगदान दें!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS Ubuntu के पूरा इकोसिस्टम के साथ संगत है।"
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS, Ubuntu के APT और Flatpak इकोसिस्टम के साथ संगत है।"
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "आप Ubuntu के विशाल दस्तावेज़ीकरण और विशेषज्ञता पर भरोसा कर सकते हैं।"

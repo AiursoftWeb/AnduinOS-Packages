@@ -55,8 +55,8 @@ msgstr "  开始设置  "
 msgid "Connect to the Internet"
 msgstr "连接到互联网"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "立即联网，以便 AnduinOS 安全地检查更新、驱动程序和应用。"
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "现在联网以配置软件源并安装可选应用。"
 
 msgid "Internet Connection"
 msgstr "互联网连接"
@@ -82,8 +82,8 @@ msgstr "无法打开网络设置：{}"
 msgid "Continue Offline"
 msgstr "继续离线使用"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "跳过更新、在线驱动程序、应用和账户设置。"
+msgid "Skip software source setup and optional app installation."
+msgstr "跳过软件源配置和可选应用安装。"
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "互联网连接已就绪。请选择“下一步”继续。"
@@ -288,14 +288,14 @@ msgstr "告别繁琐的点击，优雅捕捉灵感。"
 msgid "Screenshot"
 msgstr "截图"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "选择、标注、复制 — 一气呵成"
+msgid "Select, capture, copy — all in one motion"
+msgstr "框选、截图、复制，一气呵成"
 
 msgid "Screen Recording"
 msgstr "屏幕录制"
 
-msgid "Seamless start, instant capture"
-msgstr "无缝启动，即时捕获"
+msgid "Open the built-in screen recorder"
+msgstr "打开内置录屏工具"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "打开中文输入法设置"
@@ -354,8 +354,8 @@ msgstr "表情符号与字符"
 msgid "Minimize Window"
 msgstr "最小化窗口"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "您可以在“设置” → “键盘”中随时查看和自定义所有快捷键。"
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "您随时可以在「设置 → 键盘」中查看和自定义大多数系统快捷键。"
 
 msgid "Are you in mainland China?"
 msgstr "您在中国大陆吗？"
@@ -363,11 +363,11 @@ msgstr "您在中国大陆吗？"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "继续使用由AIURSOFT LIMITED运营的全球版AnduinOS，从全球服务网络获取软件。（中国大陆不合规）"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "使用由苏州艾软科技有限公司运营的中国大陆版AnduinOS，从中国的软件服务器获取软件。"
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "使用由苏州艾软科技有限公司运营的中国大陆 AnduinOS 服务，将 AnduinOS 与 Flathub 软件源切换至中国大陆镜像（部分上游软件包仍可能使用默认源）。"
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "此选项将修改软件获取的方式。中国大陆版本可能无法获取部分软件。"
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "此选项会更改 AnduinOS 与 Flathub 软件源。部分上游软件包仍可能使用默认镜像，且中国大陆选项可能无法访问部分软件。"
 
 msgid "Apply"
 msgstr "应用"
@@ -510,14 +510,14 @@ msgstr "获取应用列表失败。请检查网络连接，或在控制面板中
 msgid "Fetching app list…"
 msgstr "正在获取应用列表…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "操作您的电脑，使用自然语言。"
+msgid "Optional AI Coding Assistants"
+msgstr "可选 AI 编程助手"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "项目可选 AI 工具。可能需要登录或 API 密钥；可能会产生服务商费用。"
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "第三方工具，独立提供；商标归各权利人所有，无合作或背书关系。"
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "以上均为独立提供的第三方工具，商标归各自所有者所有，与本项目无关联关系。"
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "安装失败。点击智能体重试。"
@@ -579,8 +579,8 @@ msgstr "我们不收集您的使用习惯。"
 msgid "We do not upload your search history."
 msgstr "我们不上传您的搜索历史。"
 
-msgid "There are no pervasive advertisements."
-msgstr "没有无处不在的广告。"
+msgid "No built-in system advertisements."
+msgstr "无系统内置广告。"
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "在这个由算法和监控统治的时代， 这是我们最坚定的承诺。"
@@ -654,8 +654,8 @@ msgstr "源代码"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS 是开源的。探索代码并做出贡献！"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS 与 Ubuntu 的整个生态系统兼容。"
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS 兼容 Ubuntu 的 APT 与 Flatpak 软件生态。"
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "都可以依靠 Ubuntu 庞大的文档和专业知识。"

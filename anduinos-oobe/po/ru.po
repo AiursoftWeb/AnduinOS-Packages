@@ -55,8 +55,8 @@ msgstr "  Начать настройку  "
 msgid "Connect to the Internet"
 msgstr "Подключитесь к Интернету"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "Подключитесь сейчас, чтобы AnduinOS могла безопасно проверять наличие обновлений, драйверов и приложений."
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "Подключитесь сейчас, чтобы настроить источники ПО и установить дополнительные приложения."
 
 msgid "Internet Connection"
 msgstr "Подключение к Интернету"
@@ -82,8 +82,8 @@ msgstr "Не удалось открыть настройки сети: {}"
 msgid "Continue Offline"
 msgstr "Продолжить в автономном режиме"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "Пропустите обновления, онлайн-драйверы, приложения и настройку учетной записи."
+msgid "Skip software source setup and optional app installation."
+msgstr "Пропустить настройку источников ПО и установку дополнительных приложений."
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Интернет-соединение готово. Выберите «Далее», чтобы продолжить."
@@ -288,14 +288,14 @@ msgstr "Пропустите утомительные клики. Захваты
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Выделите, аннотируйте, скопируйте — одним движением"
+msgid "Select, capture, copy — all in one motion"
+msgstr "Выделите, снимите, скопируйте — всё одним действием"
 
 msgid "Screen Recording"
 msgstr "Запись экрана"
 
-msgid "Seamless start, instant capture"
-msgstr "Бесшовный запуск, мгновенный захват"
+msgid "Open the built-in screen recorder"
+msgstr "Открыть встроенную запись экрана"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "Открыть настройки китайского метода ввода"
@@ -354,8 +354,8 @@ msgstr "Эмодзи и символы"
 msgid "Minimize Window"
 msgstr "Свернуть окно"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "Вы можете просматривать и настраивать все сочетания клавиш в любое время в разделе Настройки → Клавиатура."
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "Большинство системных сочетаний клавиш можно в любой момент просмотреть и изменить в Настройки → Клавиатура."
 
 msgid "Are you in mainland China?"
 msgstr "Вы находитесь в материковом Китае?"
@@ -363,11 +363,11 @@ msgstr "Вы находитесь в материковом Китае?"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "Продолжить с глобальной AnduinOS под управлением AIURSOFT LIMITED и получать программы из глобальной сети сервисов (не соответствует требованиям материкового Китая)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Использовать AnduinOS для материкового Китая под управлением Suzhou Aiursoft Technology Co., Ltd. и получать программы с серверов программного обеспечения в Китае."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Использовать версию AnduinOS для материкового Китая от Suzhou Aiursoft Technology Co., Ltd., переключив источники AnduinOS и Flathub на зеркала в Китае (часть базовых пакетов может использовать зеркала по умолчанию)."
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "Этот вариант меняет способ получения программ. В версии для материкового Китая некоторые программы могут быть недоступны."
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "Этот параметр изменяет источники ПО AnduinOS и Flathub. Часть базовых пакетов может использовать зеркала по умолчанию, а вариант для материкового Китая может не предоставлять доступ к некоторым программам."
 
 msgid "Apply"
 msgstr "Применить"
@@ -510,14 +510,14 @@ msgstr "Не удалось загрузить список приложений
 msgid "Fetching app list…"
 msgstr "Загрузка списка приложений…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "Управляйте компьютером с помощью естественного языка"
+msgid "Optional AI Coding Assistants"
+msgstr "Дополнительные ИИ-ассистенты для разработки"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "Дополнительные инструменты ИИ для ваших проектов. Может потребоваться вход в аккаунт или API-ключ; поставщик услуг может взимать плату."
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "Третьесторонние инструменты предоставляются независимо. Товарные знаки принадлежат их владельцам; отсутствие аффилиации или одобрения."
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "Независимые сторонние инструменты. Товарные знаки принадлежат их владельцам; аффилированность отсутствует."
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "Не удалось установить. Нажмите на агента, чтобы повторить попытку."
@@ -579,8 +579,8 @@ msgstr "Мы не собираем ваши привычки использов�
 msgid "We do not upload your search history."
 msgstr "Мы не загружаем вашу историю поиска."
 
-msgid "There are no pervasive advertisements."
-msgstr "Здесь нет навязчивой рекламы."
+msgid "No built-in system advertisements."
+msgstr "Никакой встроенной системной рекламы."
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "В эпоху, управляемую алгоритмами и слежкой, это наше самое твердое обязательство перед вами."
@@ -654,8 +654,8 @@ msgstr "Исходный код"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS имеет открытый исходный код. Изучайте код и вносите свой вклад!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS совместима со всей экосистемой Ubuntu."
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS совместим с экосистемой APT и Flatpak в Ubuntu."
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Вы можете положиться на обширную документацию и экспертизу Ubuntu."

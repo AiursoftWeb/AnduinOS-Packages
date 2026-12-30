@@ -55,8 +55,8 @@ msgstr "  Start der Einrichtung  "
 msgid "Connect to the Internet"
 msgstr "Stellen Sie eine Verbindung zum Internet her"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "Stellen Sie jetzt eine Verbindung her, damit AnduinOS sicher nach Updates, Treibern und Apps suchen kann."
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "Verbinden Sie sich jetzt, um Softwarequellen einzurichten und optionale Apps zu installieren."
 
 msgid "Internet Connection"
 msgstr "Internetverbindung"
@@ -82,8 +82,8 @@ msgstr "Die Netzwerkeinstellungen konnten nicht geöffnet werden: {}"
 msgid "Continue Offline"
 msgstr "Offline fortfahren"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "Überspringen Sie Updates, Online-Treiber, Apps und die Kontoeinrichtung."
+msgid "Skip software source setup and optional app installation."
+msgstr "Einrichtung der Softwarequellen und Installation optionaler Apps überspringen."
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Die Internetverbindung ist bereit. Wählen Sie Weiter, um fortzufahren."
@@ -288,14 +288,14 @@ msgstr "Mit Tastenkürzeln erstellen Sie Bildschirmfotos und starten Bildschirma
 msgid "Screenshot"
 msgstr "Bildschirmfoto"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Auswählen, annotieren, kopieren – alles in einer Bewegung"
+msgid "Select, capture, copy — all in one motion"
+msgstr "Auswählen, aufnehmen, kopieren — alles in einem Schritt"
 
 msgid "Screen Recording"
 msgstr "Bildschirmaufnahme"
 
-msgid "Seamless start, instant capture"
-msgstr "Müheloser Start, sofortige Aufnahme"
+msgid "Open the built-in screen recorder"
+msgstr "Integrierten Bildschirmrekorder öffnen"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "Einstellungen für die chinesische Eingabemethode öffnen"
@@ -354,8 +354,8 @@ msgstr "Emoji & Zeichen"
 msgid "Minimize Window"
 msgstr "Fenster minimieren"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "Alle Tastenkürzel finden Sie unter Einstellungen → Tastatur → Tastenkürzel anzeigen und anpassen."
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "Die meisten Systemtastenkürzel können Sie jederzeit unter Einstellungen → Tastatur einsehen und anpassen."
 
 msgid "Are you in mainland China?"
 msgstr "Befinden Sie sich auf dem chinesischen Festland?"
@@ -363,11 +363,11 @@ msgstr "Befinden Sie sich auf dem chinesischen Festland?"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "Mit dem globalen AnduinOS von AIURSOFT LIMITED fortfahren und Software aus dem globalen Dienstnetz beziehen (auf dem chinesischen Festland nicht konform)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "AnduinOS für das chinesische Festland von Suzhou Aiursoft Technology Co., Ltd. verwenden und Software von Softwareservern in China beziehen."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Festlandchina-Version von AnduinOS (betrieben von Suzhou Aiursoft Technology Co., Ltd.) verwenden und AnduinOS- sowie Flathub-Quellen auf chinesische Spiegelserver umstellen (einige Upstream-Pakete nutzen weiterhin Standardserver)."
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "Diese Option ändert den Softwarebezug. In der Version für das chinesische Festland ist manche Software möglicherweise nicht verfügbar."
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "Diese Option ändert die AnduinOS- und Flathub-Softwarequellen. Einige Upstream-Pakete nutzen weiterhin Standardserver, und die Festlandchina-Option bietet möglicherweise keinen Zugriff auf bestimmte Software."
 
 msgid "Apply"
 msgstr "Bewerben"
@@ -510,14 +510,14 @@ msgstr "App-Liste konnte nicht abgerufen werden. Prüfen Sie Ihre Verbindung ode
 msgid "Fetching app list…"
 msgstr "App-Liste wird abgerufen…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "Steuern Sie Ihren Computer mit natürlicher Sprache"
+msgid "Optional AI Coding Assistants"
+msgstr "Optionale KI-Programmierassistenten"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "Optionale KI-Tools für Ihre Projekte. Eine Anmeldung oder ein API-Schlüssel kann erforderlich sein; es können Gebühren des Anbieters anfallen."
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "Unabhängig bereitgestellte Tools von Drittanbietern. Marken gehören ihren jeweiligen Inhabern; es besteht keine Verbindung oder Empfehlung."
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "Unabhängig bereitgestellte Drittanbieter-Tools. Marken gehören ihren jeweiligen Eigentümern; keine Zugehörigkeit."
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "Installation fehlgeschlagen. Klicken Sie auf den Agenten, um es erneut zu versuchen."
@@ -579,8 +579,8 @@ msgstr "Wir erfassen Ihre Nutzungsgewohnheiten nicht."
 msgid "We do not upload your search history."
 msgstr "Wir laden Ihren Suchverlauf nicht hoch."
 
-msgid "There are no pervasive advertisements."
-msgstr "Es gibt keine aufdringliche Werbung."
+msgid "No built-in system advertisements."
+msgstr "Keine integrierte Systemwerbung."
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "In einer Zeit, die von Algorithmen und Überwachung geprägt ist, stehen wir fest zu diesem Versprechen."
@@ -654,8 +654,8 @@ msgstr "Quellcode"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS ist Open Source. Erkunden Sie den Code und tragen Sie bei!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS ist mit dem gesamten Ökosystem von Ubuntu kompatibel."
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS ist mit dem APT- und Flatpak-Ökosystem von Ubuntu kompatibel."
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Sie können sich auf die umfangreiche Dokumentation und Expertise von Ubuntu verlassen."

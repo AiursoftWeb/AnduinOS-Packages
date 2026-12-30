@@ -55,8 +55,8 @@ msgstr "  Starta installationen  "
 msgid "Connect to the Internet"
 msgstr "Anslut till Internet"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "Anslut nu så att AnduinOS säkert kan söka efter uppdateringar, drivrutiner och appar."
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "Anslut nu för att konfigurera programvarukällor och installera valfria appar."
 
 msgid "Internet Connection"
 msgstr "Internetanslutning"
@@ -82,8 +82,8 @@ msgstr "Kunde inte öppna nätverksinställningar: {}"
 msgid "Continue Offline"
 msgstr "Fortsätt offline"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "Hoppa över uppdateringar, onlinedrivrutiner, appar och kontoinställningar."
+msgid "Skip software source setup and optional app installation."
+msgstr "Hoppa över konfigurering av programvarukällor och installation av valfria appar."
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Internetanslutningen är klar. Välj Nästa för att fortsätta."
@@ -288,14 +288,14 @@ msgstr "Slipp tråkigt klickande. Fånga inspiration med elegans."
 msgid "Screenshot"
 msgstr "Skärmdump"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Välj, annotera, kopiera — allt i en rörelse"
+msgid "Select, capture, copy — all in one motion"
+msgstr "Välj, fånga, kopiera — allt i ett steg"
 
 msgid "Screen Recording"
 msgstr "Skärmupptagning"
 
-msgid "Seamless start, instant capture"
-msgstr "Sömlös start, omedelbar fångst"
+msgid "Open the built-in screen recorder"
+msgstr "Öppna den inbyggda skärminspelaren"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "Öppna inställningar för kinesisk inmatningsmetod"
@@ -354,8 +354,8 @@ msgstr "Emoji & tecken"
 msgid "Minimize Window"
 msgstr "Minimera fönster"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "du kan visa och anpassa alla genvägar när som helst i inställningar → tangentbord."
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "Du kan visa och anpassa de flesta systemgenvägar när som helst i Inställningar → Tangentbord."
 
 msgid "Are you in mainland China?"
 msgstr "Befinner du dig på det kinesiska fastlandet?"
@@ -363,11 +363,11 @@ msgstr "Befinner du dig på det kinesiska fastlandet?"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "Fortsätt med globalt AnduinOS som drivs av AIURSOFT LIMITED och hämta programvara från det globala tjänstenätverket (uppfyller inte kraven på det kinesiska fastlandet)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Använd AnduinOS för det kinesiska fastlandet som drivs av Suzhou Aiursoft Technology Co., Ltd. och hämta programvara från programvaruservrar i Kina."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Använd Fastlandskina-versionen av AnduinOS som drivs av Suzhou Aiursoft Technology Co., Ltd., och växla AnduinOS- och Flathub-källor till kinesiska speglar (vissa uppströmspaket kan fortfarande använda standardspeglar)."
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "Det här alternativet ändrar hur programvara hämtas. Versionen för det kinesiska fastlandet kanske inte ger tillgång till viss programvara."
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "Det här alternativet ändrar programvarukällor för AnduinOS och Flathub. Vissa uppströmspaket kan fortfarande använda standardspeglar och alternativet för Fastlandskina kanske inte ger åtkomst till all programvara."
 
 msgid "Apply"
 msgstr "Ansök"
@@ -510,14 +510,14 @@ msgstr "Det gick inte att hämta applistan. Kontrollera anslutningen eller byt F
 msgid "Fetching app list…"
 msgstr "Hämtar applista…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "Kontrollera din dator med naturligt språk"
+msgid "Optional AI Coding Assistants"
+msgstr "Valfria AI-kodningsassistenter"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "Valfria AI-verktyg för dina projekt. Inloggning eller en API-nyckel kan krävas; avgifter från leverantören kan tillkomma."
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "Tredjepartstjänster som tillhandahålls oberoende. Varumärken tillhör sina respektive ägare; inget samarbete eller godkännande."
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "Oberoende tredjepartsverktyg. Varumärken tillhör sina ägare; ingen anknytning."
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "Installationen misslyckades. Klicka på agenten för att försöka igen."
@@ -579,8 +579,8 @@ msgstr "Du samlar inte in dina användningsvanor."
 msgid "We do not upload your search history."
 msgstr "Du laddar inte upp din sökhistorik."
 
-msgid "There are no pervasive advertisements."
-msgstr "Det finns inga genomgripande annonser."
+msgid "No built-in system advertisements."
+msgstr "Ingen inbyggd systemreklam."
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "I en tid styrd av algoritmer och övervakning, detta är vårt starkaste löfte till dig."
@@ -654,8 +654,8 @@ msgstr "Källkod"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS är öppen källkod. Utforska koden och bidra!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS är kompatibel med Ubuntu:s hela ekosystem."
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS är kompatibelt med Ubuntus APT- och Flatpak-ekosystem."
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Du kan lita på Ubuntus omfattande dokumentation och expertis."

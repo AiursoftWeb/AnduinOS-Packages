@@ -55,8 +55,8 @@ msgstr "  Aloita asetukset  "
 msgid "Connect to the Internet"
 msgstr "Yhdistä Internetiin"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "Yhdistä nyt, jotta AnduinOS voi tarkistaa päivitykset, ohjaimet ja sovellukset turvallisesti."
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "Yhdistä nyt määrittääksesi ohjelmalähteet ja asentaaksesi valinnaisia sovelluksia."
 
 msgid "Internet Connection"
 msgstr "Internet-yhteys"
@@ -82,8 +82,8 @@ msgstr "Verkkoasetuksia ei voitu avata: {}"
 msgid "Continue Offline"
 msgstr "Jatka offline-tilassa"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "Ohita päivitykset, online-ohjaimet, sovellukset ja tilin määritykset."
+msgid "Skip software source setup and optional app installation."
+msgstr "Ohita ohjelmalähteiden määritys ja valinnaisten sovellusten asennus."
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Internet-yhteys on valmis. Jatka valitsemalla Seuraava."
@@ -288,14 +288,14 @@ msgstr "Jätä tylsä napsuttelu. Kaappaa inspiraatiota eleganceilla."
 msgid "Screenshot"
 msgstr "Näyttökuva"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Valitse, huomioi, kopioi — kaikki yhdellä liikkeellä"
+msgid "Select, capture, copy — all in one motion"
+msgstr "Valitse, kaappaa, kopioi — kaikki yhdellä kertaa"
 
 msgid "Screen Recording"
 msgstr "Näyttönauhoitus"
 
-msgid "Seamless start, instant capture"
-msgstr "Saumaton aloitus, välitön kaappaus"
+msgid "Open the built-in screen recorder"
+msgstr "Avaa sisäänrakennettu näytön tallennin"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "Avaa kiinalaisen syöttömenetelmän asetukset"
@@ -354,8 +354,8 @@ msgstr "Emoji ja merkit"
 msgid "Minimize Window"
 msgstr "Pienennä ikkunaa"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "Kaikkia pikanäppäimiä voi tarkastella ja mukauttaa milloin tahansa asetuksista → näppäimistö."
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "Voit tarkastella ja mukauttaa useimpia järjestelmän pikanäppäimiä milloin tahansa kohdassa Asetukset → Näppäimistö."
 
 msgid "Are you in mainland China?"
 msgstr "Oletko Manner-Kiinassa?"
@@ -363,11 +363,11 @@ msgstr "Oletko Manner-Kiinassa?"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "Jatka AIURSOFT LIMITEDin ylläpitämällä maailmanlaajuisella AnduinOS:llä ja hae ohjelmistot maailmanlaajuisesta palveluverkosta (ei Manner-Kiinan vaatimusten mukainen)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Käytä Suzhou Aiursoft Technology Co., Ltd. -yhtiön ylläpitämää Manner-Kiinan AnduinOS-versiota ja hae ohjelmistot Kiinassa olevilta ohjelmistopalvelimilta."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Käytä Manner-Kiinan AnduinOS-versiota (Suzhou Aiursoft Technology Co., Ltd.), joka vaihtaa AnduinOS- ja Flathub-lähteet kiinalaisiin peilipalvelimiin (osa ylävirran paketeista voi yhä käyttää oletuspalvelimia)."
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "Tämä valinta muuttaa ohjelmistojen hakutapaa. Manner-Kiinan versiossa kaikki ohjelmistot eivät välttämättä ole saatavilla."
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "Tämä valinta muuttaa AnduinOS- ja Flathub-ohjelmalähteitä. Osa ylävirran paketeista voi käyttää oletuspalvelimia, eikä Manner-Kiinan vaihtoehto välttämättä tarjoa kaikkia ohjelmia."
 
 msgid "Apply"
 msgstr "Käytä"
@@ -510,14 +510,14 @@ msgstr "Sovellusluettelon haku epäonnistui. Tarkista verkkoyhteys tai vaihda Fl
 msgid "Fetching app list…"
 msgstr "Haetaan sovellusluetteloa…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "Hallitse tietokonettasi luonnollisella kielellä"
+msgid "Optional AI Coding Assistants"
+msgstr "Valinnaiset tekoälykoodausavustajat"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "Valinnaiset tekoälytyökalut projekteillesi. Kirjautuminen tai API-avain saattaa olla välttämätön; palveluntarjoajan maksut voivat olla sovellettavissa."
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "Kolmannen osapuolen työkalut tarjotaan itsenäisesti. Tavaramerkit kuuluvat omistajilleen; sidossuhdetta tai suositusta ei ole."
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "Itsenäisesti tarjottuja kolmannen osapuolen työkaluja. Tavaramerkit kuuluvat omistajilleen; ei sidonnaisuutta."
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "Asennus epäonnistui. Napsauta agenttia yrittääksesi uudelleen."
@@ -579,8 +579,8 @@ msgstr "Emme kerää käyttötapojasi."
 msgid "We do not upload your search history."
 msgstr "Emme lataa hakuhistoriaasi ylös."
 
-msgid "There are no pervasive advertisements."
-msgstr "Ei laajasti levinneitä mainoksia."
+msgid "No built-in system advertisements."
+msgstr "Ei järjestelmään sisäänrakennettuja mainoksia."
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "Aikakaudella, jota hallitsevat algoritmit ja valvonta, tämä on lupauksemme sinulle."
@@ -654,8 +654,8 @@ msgstr "Lähdekoodi"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS on avoimen lähdekoodin ohjelmisto. Tutustu koodiin ja osallistu!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS on yhteensopiva koko Ubuntun ekosysteemin kanssa."
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS on yhteensopiva Ubuntun APT- ja Flatpak-ekosysteemin kanssa."
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Voit luottaa Ubuntun laajaan dokumentaatioon ja asiantuntemukseen."

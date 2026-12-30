@@ -55,8 +55,8 @@ msgstr "  Pokreni postavljanje  "
 msgid "Connect to the Internet"
 msgstr "Povežite se s internetom"
 
-msgid "Connect now so AnduinOS can safely check for updates, drivers, and apps."
-msgstr "Povežite se sada kako bi AnduinOS mogao sigurno provjeriti ažuriranja, upravljačke programe i aplikacije."
+msgid "Connect now to configure software sources and install optional apps."
+msgstr "Povežite se sada za konfiguraciju izvora softvera i instalaciju neobaveznih aplikacija."
 
 msgid "Internet Connection"
 msgstr "Internetska veza"
@@ -82,8 +82,8 @@ msgstr "Nije moguće otvoriti mrežne postavke: {}"
 msgid "Continue Offline"
 msgstr "Nastavi bez interneta"
 
-msgid "Skip updates, online drivers, apps, and account setup."
-msgstr "Preskočite ažuriranja, preuzimanje upravljačkih programa i aplikacija te postavljanje računa."
+msgid "Skip software source setup and optional app installation."
+msgstr "Preskoči postavljanje izvora softvera i instalaciju neobaveznih aplikacija."
 
 msgid "Internet connection is ready. Choose Next to continue."
 msgstr "Internetska veza je spremna. Odaberite Dalje za nastavak."
@@ -288,14 +288,14 @@ msgstr "Preskočite suvišne klikove i jednostavno zabilježite inspiraciju."
 msgid "Screenshot"
 msgstr "Snimka zaslona"
 
-msgid "Select, annotate, copy — all in one motion"
-msgstr "Odaberite, označite i kopirajte u jednom potezu"
+msgid "Select, capture, copy — all in one motion"
+msgstr "Odaberi, snimi, kopiraj — sve u jednom potezu"
 
 msgid "Screen Recording"
 msgstr "Snimanje zaslona"
 
-msgid "Seamless start, instant capture"
-msgstr "Jednostavno pokretanje, trenutačno snimanje"
+msgid "Open the built-in screen recorder"
+msgstr "Otvori ugrađeni snimač zaslona"
 
 msgid "Open Chinese Input Method Settings"
 msgstr "Otvori postavke kineskog načina unosa"
@@ -354,8 +354,8 @@ msgstr "Emotikoni i znakovi"
 msgid "Minimize Window"
 msgstr "Minimiziraj prozor"
 
-msgid "You can view and customize all shortcuts anytime in Settings → Keyboard."
-msgstr "Sve prečace možete pregledati i prilagoditi u bilo kojem trenutku u Postavke → Tipkovnica."
+msgid "You can view and customize most system shortcuts anytime in Settings → Keyboard."
+msgstr "Većinu sistemskih prečaca možete pregledati i prilagoditi u bilo kojem trenutku u Postavke → Tipkovnica."
 
 msgid "Are you in mainland China?"
 msgstr "Nalazite li se u kontinentalnoj Kini?"
@@ -363,11 +363,11 @@ msgstr "Nalazite li se u kontinentalnoj Kini?"
 msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
 msgstr "Nastavite s globalnim AnduinOS-om kojim upravlja AIURSOFT LIMITED i nabavljajte softver iz globalne mreže usluga. (Nije usklađeno s propisima kontinentalne Kine.)"
 
-msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
-msgstr "Upotrijebite AnduinOS za kontinentalnu Kinu kojim upravlja Suzhou Aiursoft Technology Co., Ltd. i nabavljajte softver s poslužitelja u Kini."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors)."
+msgstr "Koristi verziju AnduinOS-a za kontinentalnu Kinu tvrtke Suzhou Aiursoft Technology Co., Ltd., prebacujući izvore AnduinOS-a i Flathuba na zrcala u Kini (neki paketi mogu i dalje koristiti zadana zrcala)."
 
-msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
-msgstr "Ova mogućnost mijenja način nabave softvera. Verzija za kontinentalnu Kinu možda ne omogućuje pristup određenom softveru."
+msgid "This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software."
+msgstr "Ova opcija mijenja izvore softvera za AnduinOS i Flathub. Neki paketi mogu i dalje koristiti zadana zrcala, a verzija za kontinentalnu Kinu možda neće omogućiti pristup nekom softveru."
 
 msgid "Apply"
 msgstr "Primijeni"
@@ -510,14 +510,14 @@ msgstr "Nije uspjelo dohvaćanje popisa aplikacija. Provjerite mrežnu vezu ili 
 msgid "Fetching app list…"
 msgstr "Dohvaćanje popisa aplikacija…"
 
-msgid "Control Your Computer with Natural Language"
-msgstr "Upravljajte računalom prirodnim jezikom"
+msgid "Optional AI Coding Assistants"
+msgstr "Neobavezni AI pomoćnici za programiranje"
 
 msgid "Optional AI tools for your projects. Sign-in or an API key may be required; provider charges may apply."
 msgstr "Neobavezni alati umjetne inteligencije za vaše projekte. Možda će biti potrebna prijava ili API ključ; pružatelj može naplaćivati usluge."
 
-msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement."
-msgstr "Neovisni alati trećih strana. Zaštitni znakovi pripadaju njihovim vlasnicima; nema povezanosti ni potvrde podrške."
+msgid "Independently provided third-party tools. Trademarks belong to their owners; no affiliation."
+msgstr "Neovisno pruženi alati trećih strana. Zaštitni znakovi pripadaju njihovim vlasnicima; bez povezanosti."
 
 msgid "Installation failed. Click the agent to retry."
 msgstr "Instalacija nije uspjela. Kliknite agenta za ponovni pokušaj."
@@ -579,8 +579,8 @@ msgstr "Ne prikupljamo vaše navike korištenja."
 msgid "We do not upload your search history."
 msgstr "Ne prenosimo vašu povijest pretraživanja."
 
-msgid "There are no pervasive advertisements."
-msgstr "Nema nametljivih oglasa."
+msgid "No built-in system advertisements."
+msgstr "Bez ugrađenih oglasa u sustavu."
 
 msgid "In an era ruled by algorithms and surveillance, this is our firmest commitment to you."
 msgstr "U doba algoritama i nadzora ovo je naše čvrsto obećanje."
@@ -654,8 +654,8 @@ msgstr "Izvorni kod"
 msgid "AnduinOS is open-source. Explore the code and contribute!"
 msgstr "AnduinOS je otvorenog koda. Istražite kod i pridonesite!"
 
-msgid "💡 AnduinOS is compatible with Ubuntu's entire ecosystem."
-msgstr "💡 AnduinOS je kompatibilan s cijelim Ubuntuovim ekosustavom."
+msgid "💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem."
+msgstr "💡 AnduinOS je kompatibilan s Ubuntuovim APT i Flatpak ekosustavom."
 
 msgid "You can rely on Ubuntu's vast documentation and expertise."
 msgstr "Možete se osloniti na opsežnu dokumentaciju i znanje zajednice Ubuntua."
