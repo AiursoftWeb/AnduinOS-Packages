@@ -52,6 +52,10 @@ class SlideshowTests(unittest.TestCase):
         self.assertNotIn("saves disk space", slides["apps"].body.lower())
         self.assertNotIn("granted root privileges", slides["root"].body.lower())
 
+        pro_slides = {s.key: s for s in load_slides("en_US", include_pro=True)}
+        self.assertIn("once activated online", pro_slides["pro_offline"].body.lower())
+        self.assertIn("online pro setup", pro_slides["pro_wallpapers"].body.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
