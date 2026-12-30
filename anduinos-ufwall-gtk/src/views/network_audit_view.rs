@@ -2,7 +2,7 @@ use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::gio;
 use gtk::glib;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use crate::i18n::i18n;
@@ -12,6 +12,33 @@ use crate::ufw::traffic_monitor::{ConnectionStat, TrafficMonitorHandle};
 // Upload = Emerald Green, Download = Blue, Red = strictly blocked / destructive.
 const UPLOAD_RGB: (f64, f64, f64) = (0.18, 0.76, 0.49);
 const DOWNLOAD_RGB: (f64, f64, f64) = (0.29, 0.60, 0.96);
+
+fn block_button_tooltip(ufw_active: bool) -> String {
+    if ufw_active {
+        i18n("Block this IP")
+    } else {
+        i18n("Enable the firewall in Overview to block IPs")
+    }
+}
+
+fn format_block_dialog_body(is_inbound: bool, process_name: &str, ip: &str) -> String {
+    let lead = if is_inbound {
+        i18n("Deny new inbound connections from")
+    } else {
+        i18n("Deny new outbound connections to")
+    };
+    format!(
+        "{}: {} ({})\n{}",
+        lead,
+        ip,
+        process_name,
+        i18n("Applies system-wide to this IP for new connections only. Existing connections and earlier allow rules are unaffected.")
+    )
+}
+
+fn format_block_toast_title(ip: &str) -> String {
+    format!("{}: {}", i18n("Deny rule added"), ip)
+}
 
 mod imp {
     use super::*;
@@ -23,6 +50,8 @@ mod imp {
         pub resolve_dns_switch: RefCell<Option<gtk::Switch>>,
         pub pending_sender: RefCell<Option<async_channel::Sender<Result<Vec<ConnectionStat>, String>>>>,
         pub monitor_handle: Rc<RefCell<Option<TrafficMonitorHandle>>>,
+        pub ufw_active: Rc<Cell<bool>>,
+        pub block_buttons: Rc<RefCell<Vec<gtk::Button>>>,
         pub on_toast: Rc<RefCell<Option<Box<dyn Fn(adw::Toast)>>>>,
         pub on_rules_changed: Rc<RefCell<Option<Box<dyn Fn()>>>>,
     }
@@ -92,6 +121,17 @@ impl NetworkAuditView {
         imp.pending_sender.borrow_mut().take();
         if let Some(handle) = imp.monitor_handle.borrow_mut().take() {
             handle.stop();
+        }
+    }
+
+    /// Sync current UFW active status so IP deny buttons stay disabled while UFW is off.
+    pub fn set_ufw_active(&self, active: bool) {
+        let imp = self.imp();
+        imp.ufw_active.set(active);
+        let tooltip = block_button_tooltip(active);
+        for btn in imp.block_buttons.borrow().iter() {
+            btn.set_sensitive(active);
+            btn.set_tooltip_text(Some(&tooltip));
         }
     }
 
@@ -375,10 +415,12 @@ impl NetworkAuditView {
         let legend_max_clone = legend_max.clone();
         let search_entry_clone = search_entry.clone();
         let pause_btn_clone = pause_btn.clone();
+        let ufw_active_state = imp.ufw_active.clone();
+        let block_buttons_store = imp.block_buttons.clone();
         let on_toast = imp.on_toast.clone();
         let on_rules_changed = imp.on_rules_changed.clone();
 
-        let mut last_filter_state: Option<(bool, bool, bool, bool, bool, String)> = None;
+        let mut last_filter_state: Option<(bool, bool, bool, bool, bool, bool, String)> = None;
         let mut last_stats = Vec::new();
 
         glib::spawn_future_local(async move {
@@ -442,12 +484,14 @@ impl NetworkAuditView {
 
                 let search_text = search_entry_clone.text().to_string().to_lowercase();
                 let resolve_dns_active = resolve_dns_switch_clone.is_active();
+                let ufw_is_active = ufw_active_state.get();
                 let current_filter_state = (
                     btn_in_clone.is_active(),
                     btn_out_clone.is_active(),
                     proto_tcp_clone.is_active(),
                     proto_udp_clone.is_active(),
                     resolve_dns_active,
+                    ufw_is_active,
                     search_text.clone(),
                 );
 
@@ -468,6 +512,7 @@ impl NetworkAuditView {
                 };
 
                 // Clear current list
+                block_buttons_store.borrow_mut().clear();
                 while let Some(child) = list_box_clone.first_child() {
                     list_box_clone.remove(&child);
                 }
@@ -652,19 +697,25 @@ impl NetworkAuditView {
 
                     let block_btn = gtk::Button::builder()
                         .icon_name("action-unavailable-symbolic")
-                        .tooltip_text(&i18n("Block this IP"))
+                        .tooltip_text(&block_button_tooltip(ufw_is_active))
                         .css_classes(["destructive-action"])
                         .valign(gtk::Align::Center)
+                        .sensitive(ufw_is_active)
                         .build();
+                    block_buttons_store.borrow_mut().push(block_btn.clone());
 
                     let remote_ip_clone = stat.remote_ip.clone();
                     let process_name_clone = stat.process_name.clone();
                     let direction_clone = stat.direction.clone();
                     let btn_clone = block_btn.clone();
+                    let ufw_active_for_click = ufw_active_state.clone();
                     let on_toast_cb = on_toast.clone();
                     let on_rules_cb = on_rules_changed.clone();
 
                     block_btn.connect_clicked(move |_| {
+                        if !ufw_active_for_click.get() {
+                            return;
+                        }
                         let ip = remote_ip_clone.clone();
                         let proc_name = process_name_clone.clone();
                         let dir = direction_clone.clone();
@@ -673,31 +724,15 @@ impl NetworkAuditView {
                         let rules_cb = on_rules_cb.clone();
 
                         let is_inbound = dir == "Inbound";
-                        let dialog_body = if is_inbound {
-                            format!(
-                                "{}: {} ({})\n{}",
-                                i18n("Block inbound traffic from"),
-                                proc_name,
-                                ip,
-                                i18n("This will prevent the remote host from sending any packets to your machine.")
-                            )
-                        } else {
-                            format!(
-                                "{}: {} ({})\n{}",
-                                i18n("Block outbound traffic to"),
-                                proc_name,
-                                ip,
-                                i18n("This will prevent your machine from sending any packets to the remote host.")
-                            )
-                        };
+                        let dialog_body = format_block_dialog_body(is_inbound, &proc_name, &ip);
 
                         let parent = btn.root().and_then(|r| r.downcast::<gtk::Window>().ok());
                         let dialog = adw::AlertDialog::builder()
-                            .heading(i18n("Block Connection?"))
+                            .heading(i18n("Add IP Deny Rule?"))
                             .body(dialog_body)
                             .build();
                         dialog.add_response("cancel", &i18n("Cancel"));
-                        dialog.add_response("block", &i18n("Block"));
+                        dialog.add_response("block", &i18n("Add Rule"));
                         dialog.set_response_appearance("block", adw::ResponseAppearance::Destructive);
                         dialog.set_default_response(Some("cancel"));
                         dialog.set_close_response("cancel");
@@ -710,7 +745,6 @@ impl NetworkAuditView {
                                     let ip_for_add = ip.clone();
                                     let ip_for_undo = ip.clone();
                                     let proc_for_comment = proc_name.clone();
-                                    let proc_for_toast = proc_name.clone();
                                     let rule_dir = if dir == "Inbound" {
                                         crate::ufw::types::Direction::In
                                     } else {
@@ -758,13 +792,9 @@ impl NetworkAuditView {
                                                 if let Some(cb) = rules_cb2.borrow().as_ref() {
                                                     cb();
                                                 }
+                                                let toast_title = format_block_toast_title(&ip_for_undo);
                                                 let toast = adw::Toast::builder()
-                                                    .title(format!(
-                                                        "{}: {} ({})",
-                                                        i18n("Blocked"),
-                                                        proc_for_toast,
-                                                        ip_for_undo
-                                                    ))
+                                                    .title(&toast_title)
                                                     .button_label(i18n("Undo"))
                                                     .timeout(8)
                                                     .build();
@@ -813,12 +843,8 @@ impl NetworkAuditView {
                                                 } else {
                                                     crate::ufw::show_info(
                                                         &btn2,
-                                                        &i18n("Blocked Successfully"),
-                                                        &format!(
-                                                            "{} {}",
-                                                            i18n("Rule added to block"),
-                                                            proc_for_toast
-                                                        ),
+                                                        &i18n("Deny Rule Added"),
+                                                        &toast_title,
                                                     );
                                                 }
                                             }
@@ -841,5 +867,41 @@ impl NetworkAuditView {
                 }
             }
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{block_button_tooltip, format_block_dialog_body, format_block_toast_title};
+
+    #[test]
+    fn block_button_tooltip_reflects_ufw_active_state() {
+        let inactive = block_button_tooltip(false);
+        assert!(inactive.contains("Enable the firewall"));
+        let active = block_button_tooltip(true);
+        assert_eq!(active, "Block this IP");
+    }
+
+    #[test]
+    fn block_dialog_copy_states_system_wide_new_connections_and_rule_order() {
+        let outbound = format_block_dialog_body(false, "firefox", "93.184.216.34");
+        assert!(outbound.contains("93.184.216.34"));
+        assert!(outbound.contains("firefox"));
+        assert!(outbound.contains("system-wide"));
+        assert!(outbound.contains("new connections"));
+        assert!(outbound.contains("Existing connections"));
+        assert!(outbound.contains("earlier allow rules"));
+        assert!(!outbound.contains("any packets"));
+
+        let inbound = format_block_dialog_body(true, "sshd", "203.0.113.10");
+        assert!(inbound.contains("inbound"));
+        assert!(inbound.contains("203.0.113.10"));
+    }
+
+    #[test]
+    fn block_toast_reports_deny_rule_added_for_ip_not_blocked_process() {
+        let toast = format_block_toast_title("93.184.216.34");
+        assert_eq!(toast, "Deny rule added: 93.184.216.34");
+        assert!(!toast.starts_with("Blocked:"));
     }
 }

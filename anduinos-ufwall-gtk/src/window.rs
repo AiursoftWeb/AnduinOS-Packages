@@ -663,6 +663,9 @@ impl UfwallWindow {
             }
 
             let active = available && status_ok.map(|s| s.active).unwrap_or(false);
+            if let Some(view) = imp.network_audit_view.borrow().as_ref() {
+                view.set_ufw_active(active);
+            }
             if let Some(row) = imp.rules_row.borrow().as_ref() {
                 row.set_visible(active);
             }
