@@ -121,4 +121,74 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/anduinos-swapcontrol/helper</annotate>
     <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
   </action>
+
+  <action id="com.anduinos.swapcontrol.read-hardware">
+    <description>Read memory hardware details</description>
+    <description xml:lang="ar">قراءة تفاصيل عتاد الذاكرة</description>
+    <description xml:lang="da">Læs hardwaredetaljer for hukommelse</description>
+    <description xml:lang="de">Details zur Arbeitsspeicher-Hardware lesen</description>
+    <description xml:lang="el">Ανάγνωση λεπτομερειών υλικού μνήμης</description>
+    <description xml:lang="en_GB">Read memory hardware details</description>
+    <description xml:lang="en_US">Read memory hardware details</description>
+    <description xml:lang="es">Leer detalles de hardware de la memoria</description>
+    <description xml:lang="fi">Lue muistilaitteiston tiedot</description>
+    <description xml:lang="fr">Lire les détails matériels de la mémoire</description>
+    <description xml:lang="hi">मेमोरी हार्डवेयर विवरण पढ़ें</description>
+    <description xml:lang="hr">Pročitaj detalje hardvera memorije</description>
+    <description xml:lang="id">Baca detail perangkat keras memori</description>
+    <description xml:lang="it">Leggi i dettagli hardware della memoria</description>
+    <description xml:lang="ja">メモリハードウェアの詳細を読み取る</description>
+    <description xml:lang="ko">메모리 하드웨어 세부 정보 읽기</description>
+    <description xml:lang="nl">Geheugenhardwaredetails lezen</description>
+    <description xml:lang="pl">Odczytaj szczegóły sprzętowe pamięci</description>
+    <description xml:lang="pt">Ler detalhes de hardware da memória</description>
+    <description xml:lang="pt_BR">Ler detalhes de hardware da memória</description>
+    <description xml:lang="ro">Citește detaliile hardware ale memoriei</description>
+    <description xml:lang="ru">Прочитать сведения об оборудовании памяти</description>
+    <description xml:lang="sv">Läs hårdvarudetaljer för minne</description>
+    <description xml:lang="th">อ่านรายละเอียดฮาร์ดแวร์หน่วยความจำ</description>
+    <description xml:lang="tr">Bellek donanım ayrıntılarını oku</description>
+    <description xml:lang="uk">Прочитати відомості про апаратне забезпечення пам'яті</description>
+    <description xml:lang="vi">Đọc chi tiết phần cứng bộ nhớ</description>
+    <description xml:lang="zh_CN">读取内存硬件信息</description>
+    <description xml:lang="zh_HK">讀取記憶體硬件資訊</description>
+    <description xml:lang="zh_TW">讀取記憶體硬體資訊</description>
+    <message>Authentication is required to read memory module hardware details (read-only)</message>
+    <message xml:lang="ar">يلزم التوثيق لقراءة تفاصيل عتاد وحدات الذاكرة (للقراءة فقط)</message>
+    <message xml:lang="da">Godkendelse kræves for at læse hardwaredetaljer for hukommelsesmoduler (skrivebeskyttet)</message>
+    <message xml:lang="de">Zum Lesen der Speichermodul-Hardwaredetails ist eine Authentifizierung erforderlich (nur lesend)</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την ανάγνωση λεπτομερειών υλικού μνήμης (μόνο για ανάγνωση)</message>
+    <message xml:lang="en_GB">Authentication is required to read memory module hardware details (read-only)</message>
+    <message xml:lang="en_US">Authentication is required to read memory module hardware details (read-only)</message>
+    <message xml:lang="es">Se requiere autenticación para leer los detalles de hardware de los módulos de memoria (solo lectura)</message>
+    <message xml:lang="fi">Muistimoduulien laitteistotietojen lukeminen vaatii todennuksen (vain luku)</message>
+    <message xml:lang="fr">L'authentification est requise pour lire les détails matériels des modules mémoire (lecture seule)</message>
+    <message xml:lang="hi">मेमोरी मॉड्यूल हार्डवेयर विवरण पढ़ने के लिए प्रमाणीकरण आवश्यक है (केवल पढ़ने के लिए)</message>
+    <message xml:lang="hr">Potrebna je autentifikacija za čitanje hardverskih detalja memorijskih modula (samo čitanje)</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk membaca detail perangkat keras modul memori (hanya baca)</message>
+    <message xml:lang="it">È richiesta l'autenticazione per leggere i dettagli hardware dei moduli di memoria (sola lettura)</message>
+    <message xml:lang="ja">メモリモジュールのハードウェア詳細を読み取るには認証が必要です（読み取り専用）</message>
+    <message xml:lang="ko">메모리 모듈 하드웨어 세부 정보를 읽으려면 인증이 필요합니다(읽기 전용)</message>
+    <message xml:lang="nl">Authenticatie is vereist om hardwaredetails van geheugenmodules te lezen (alleen-lezen)</message>
+    <message xml:lang="pl">Wymagane uwierzytelnienie, aby odczytać szczegóły sprzętowe modułów pamięci (tylko do odczytu)</message>
+    <message xml:lang="pt">É necessária autenticação para ler os detalhes de hardware dos módulos de memória (apenas leitura)</message>
+    <message xml:lang="pt_BR">É necessária autenticação para ler detalhes de hardware dos módulos de memória (somente leitura)</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a citi detaliile hardware ale modulelor de memorie (doar citire)</message>
+    <message xml:lang="ru">Требуется аутентификация для чтения сведений о модулях памяти (только чтение)</message>
+    <message xml:lang="sv">Autentisering krävs för att läsa hårdvarudetaljer för minnesmoduler (skrivskyddat)</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่ออ่านรายละเอียดฮาร์ดแวร์ของโมดูลหน่วยความจำ (อ่านอย่างเดียว)</message>
+    <message xml:lang="tr">Bellek modülü donanım ayrıntılarını okumak için kimlik doğrulaması gereklidir (salt okunur)</message>
+    <message xml:lang="uk">Потрібна автентифікація для читання відомостей про модулі пам'яті (лише читання)</message>
+    <message xml:lang="vi">Cần xác thực để đọc chi tiết phần cứng thanh nhớ (chỉ đọc)</message>
+    <message xml:lang="zh_CN">读取内存条硬件信息需要身份验证（仅只读查询）</message>
+    <message xml:lang="zh_HK">讀取記憶體模組硬件資訊需要驗證（僅唯讀查詢）</message>
+    <message xml:lang="zh_TW">讀取記憶體模組硬體資訊需要驗證（僅唯讀查詢）</message>
+    <icon_name>com.anduinos.swapcontrol</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/anduinos-swapcontrol/hardware-probe</annotate>
+  </action>
 </policyconfig>

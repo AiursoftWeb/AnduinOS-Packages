@@ -860,10 +860,7 @@ impl ZramView {
                             &[&used_mb_str, &format!("{:.0}", saved)],
                         )
                     } else {
-                        i18n_fmt(
-                            &i18n("{0} MiB used (stats reset)"),
-                            &[&used_mb_str],
-                        )
+                        i18n_fmt(&i18n("{0} MiB used"), &[&used_mb_str])
                     }
                 } else {
                     i18n_fmt(
@@ -906,15 +903,25 @@ impl ZramView {
                         if let Some(parent) = win {
                             let path = path_clone2.clone();
                             let weak_self2 = view.downgrade();
-                            utils::show_confirm(
-                                &parent,
-                                &i18n("Destroy Zram Device"),
-                                &i18n_fmt(
+                            let confirm_body = if swapfile::is_swap_active() {
+                                i18n_fmt(
                                     &i18n(
                                         "This will immediately remove {0} and flush its contents to disk swap. Continue?",
                                     ),
                                     &[&path_clone],
-                                ),
+                                )
+                            } else {
+                                i18n_fmt(
+                                    &i18n(
+                                        "This will immediately remove {0} and move its contents back to RAM. Continue?",
+                                    ),
+                                    &[&path_clone],
+                                )
+                            };
+                            utils::show_confirm(
+                                &parent,
+                                &i18n("Destroy Zram Device"),
+                                &confirm_body,
                                 move || {
                                     if let Some(v) = weak_self2.upgrade() {
                                         v.destroy_device(path.clone());

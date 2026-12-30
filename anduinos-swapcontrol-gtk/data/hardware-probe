@@ -1,0 +1,6 @@
+#!/bin/bash
+# AnduinOS Swap Control read-only hardware probe — dedicated Polkit entry point.
+set -euo pipefail
+
+[ "$#" -eq 0 ] || { echo "Usage: hardware-probe" >&2; exit 2; }
+exec /usr/sbin/dmidecode -t memory
