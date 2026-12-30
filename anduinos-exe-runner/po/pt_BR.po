@@ -120,21 +120,13 @@ msgstr "Baixando e instalando o Bottles via Flatpak..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"Para melhor estabilidade e integração ao sistema no AnduinOS, recomendamos "
-"instalar a versão nativa para Linux do {app}."
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "Recomendamos instalar a versão nativa para Linux do {app} no AnduinOS."
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"Para melhor estabilidade e integração ao sistema no AnduinOS, recomendamos "
-"usar o {app} como alternativa nativa para Linux ao {target}."
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "Recomendamos usar o {app} como alternativa nativa para Linux ao {target}."
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -165,10 +157,8 @@ msgid "Installing Environment"
 msgstr "Instalando Ambiente"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr ""
-"Instalando fontes essenciais para evitar problemas de renderização de "
-"texto..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Instalando fontes de compatibilidade do Windows e CJK..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -213,16 +203,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"O Microsoft Office usa integrações e DRM específicos do Windows que não "
-"funcionam de forma confiável em uma camada de compatibilidade. Você pode "
-"usar o Microsoft 365 na web ou instalar uma suíte nativa para Linux como "
-"LibreOffice ou ONLYOFFICE.As versões mais recentes do Microsoft Office "
-"possuem DRM profundo e integrações com o Windows que têm desempenho ruim em "
-"camadas de compatibilidade.\n"
-"\n"
-"Você pode usar o Microsoft Office/365 na web ou instalar suítes nativas para "
-"Linux, como o ONLYOFFICE."
+msgstr "O Microsoft Office usa integrações e DRM específicos do Windows que não funcionam de forma confiável em uma camada de compatibilidade. Você pode usar o Microsoft 365 na web ou instalar uma suíte nativa para Linux como LibreOffice ou ONLYOFFICE."
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -476,3 +457,6 @@ msgstr ""
 #~ "Downloads, Imagens, Músicas, Vídeos) e em sua própria pasta.\n"
 #~ "\n"
 #~ "Execute programas do Windows apenas de fontes em que você confia."
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "O Bottles está instalado, mas seu ambiente padrão precisa ser configurado."

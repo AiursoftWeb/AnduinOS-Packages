@@ -119,21 +119,13 @@ msgstr "Flatpak을 통해 Bottles 다운로드 및 설치 중..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"AnduinOS에서 최상의 안정성과 시스템 통합을 위해 {app}의 기본 Linux 버전을 설"
-"치하는 것을 권장합니다."
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "AnduinOS에서는 {app}의 기본 Linux 버전 설치를 권장합니다."
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"AnduinOS에서 최상의 안정성과 시스템 통합을 위해 {target}의 기본 Linux 대안으"
-"로 {app} 사용을 권장합니다."
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "{target}의 기본 Linux 대안으로 {app} 사용을 권장합니다."
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -164,8 +156,8 @@ msgid "Installing Environment"
 msgstr "환경 설치 중"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr "텍스트 렌더링 문제를 방지하기 위해 핵심 글꼴을 설치하는 중입니다..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Windows 및 CJK 호환 글꼴을 설치하는 중..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -207,15 +199,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office는 호환 계층에서 안정적으로 작동하지 않는 Windows 전용 통합"
-"과 DRM을 사용합니다. 웹에서 Microsoft 365를 사용하거나 LibreOffice, "
-"ONLYOFFICE 같은 기본 Linux 오피스 제품군을 설치하세요.최신 버전의 Microsoft "
-"Office는 호환 계층에서 성능이 저하되는 심층 DRM 및 Windows 통합 기능을 포함합"
-"니다.\n"
-"\n"
-"웹에서 Microsoft Office/365를 사용하거나 ONLYOFFICE와 같은 네이티브 Linux 제"
-"품군을 설치할 수 있습니다."
+msgstr "Microsoft Office는 호환 계층에서 안정적으로 작동하지 않는 Windows 전용 통합과 DRM을 사용합니다. 웹에서 Microsoft 365를 사용하거나 LibreOffice, ONLYOFFICE 같은 기본 Linux 오피스 제품군을 설치하세요."
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -460,3 +444,6 @@ msgstr ""
 #~ "폴더의 파일을 읽고 수정할 수 있습니다.\n"
 #~ "\n"
 #~ "신뢰할 수 있는 출처의 Windows 프로그램만 실행하세요."
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles가 설치되어 있지만 기본 환경을 설정해야 합니다."

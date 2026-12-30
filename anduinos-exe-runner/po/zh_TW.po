@@ -113,21 +113,13 @@ msgstr "透過 Flatpak 下載並安裝 Bottles..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"為了在 AnduinOS 上獲得最佳穩定性與系統整合體驗，建議安裝 {app} 的原生 Linux "
-"版本。"
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "建議在 AnduinOS 上安裝 {app} 的原生 Linux 版本。"
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"為了在 AnduinOS 上獲得最佳穩定性與系統整合體驗，建議使用 {app} 作為 {target} "
-"的原生 Linux 替代方案。"
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "建議使用 {app} 作為 {target} 的原生 Linux 替代方案。"
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -158,8 +150,8 @@ msgid "Installing Environment"
 msgstr "正在安裝環境"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr "正在安裝核心字型以防止文字渲染異常..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "正在安裝 Windows 與中日韓相容字型..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -201,14 +193,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office 依賴 Windows 專屬系統整合與 DRM，在相容層中無法穩定執行。您"
-"可以在網頁上使用 Microsoft 365，或安裝 LibreOffice、ONLYOFFICE 等原生 Linux "
-"辦公套件。新版 Microsoft Office 與 DRM 和 Windows 系統深度整合，在相容性層中"
-"的執行效果不佳。\n"
-"\n"
-"您可以在網路上使用 Microsoft Office/365，或安裝 ONLYOFFICE 等原生 Linux 辦公"
-"軟體套件。"
+msgstr "Microsoft Office 依賴 Windows 專屬系統整合與 DRM，在相容層中無法穩定執行。您可以在網頁上使用 Microsoft 365，或安裝 LibreOffice、ONLYOFFICE 等原生 Linux 辦公套件。"
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -441,3 +426,6 @@ msgstr ""
 #~ "檔案。\n"
 #~ "\n"
 #~ "請僅執行來自您信任來源的 Windows 程式。"
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles 已安裝，但預設環境尚需初始化設定。"
