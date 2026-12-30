@@ -3778,11 +3778,21 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         original = button.get_label() or _("Apply")
         button.set_label(_("Working…"))
         helper_path = RECOVERY_HELPER if arguments[0] in RECOVERY_ACTIONS else HELPER
+        app_obj = application
+        bypass_payment = (
+            getattr(self, "_bypass_payment", False) is True
+            or (app_obj is not None and getattr(app_obj, "_bypass_payment", False) is True)
+        )
+        helper_arguments = (
+            ["--bypass-payment", *arguments]
+            if arguments[0] in RECOVERY_ACTIONS and bypass_payment
+            else list(arguments)
+        )
         def worker() -> None:
             output = ''
             try:
                 with subprocess.Popen(
-                    ["pkexec", helper_path, *arguments], stdin=subprocess.PIPE,
+                    ["pkexec", helper_path, *helper_arguments], stdin=subprocess.PIPE,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, errors='replace', bufsize=1,
                 ) as process:
