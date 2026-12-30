@@ -1133,6 +1133,77 @@ class SystemOpsTests(unittest.TestCase):
             self.assertNotIn("newc:/anduinos-unlock.key", out2)
             self.assertNotIn("anduinos.kiosk", out2)
 
+    def test_audit_078_quiet_mode_pauses_anduinos_updater_system_and_user_units(self) -> None:
+        import os
+
+        from anduinos_kiosk.runtime import (
+            PAUSED_UPDATE_UNITS,
+            PAUSED_USER_UPDATE_UNITS,
+            _pause_update_units,
+        )
+
+        self.assertIn("anduinos-system-updater-refresh.timer", PAUSED_UPDATE_UNITS)
+        self.assertIn("anduinos-system-updater-refresh.service", PAUSED_UPDATE_UNITS)
+        self.assertIn("anduinos-system-updater-notify.timer", PAUSED_USER_UPDATE_UNITS)
+        self.assertIn("anduinos-system-updater-notify.service", PAUSED_USER_UPDATE_UNITS)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sys_dir = Path(tmp) / "sys"
+            user_dir = Path(tmp) / "user"
+            _pause_update_units(sys_run_dir=sys_dir, user_run_dir=user_dir, invoke_systemctl=False)
+            for unit in PAUSED_UPDATE_UNITS:
+                self.assertEqual(os.readlink(sys_dir / unit), "/dev/null")
+            for unit in PAUSED_USER_UPDATE_UNITS:
+                self.assertEqual(os.readlink(user_dir / unit), "/dev/null")
+
+    def test_audit_078_exit_cleanup_and_reconfigure_removed_and_shortcuts_locked(self) -> None:
+        from anduinos_kiosk.helper import cleanup_kiosk_exit_artifacts
+        from anduinos_kiosk.runtime import build_dconf_keyfile_and_locks
+        from anduinos_kiosk.web import sync_firefox_fullscreen_css
+
+        pkg_root = Path(__file__).resolve().parents[1]
+        gui_src = (pkg_root / "src" / "anduinos_kiosk" / "gui.py").read_text(encoding="utf-8")
+        helper_src = (pkg_root / "src" / "anduinos_kiosk" / "helper.py").read_text(encoding="utf-8")
+        self.assertNotIn("Exit & Reconfigure", gui_src)
+        self.assertNotIn("--reconfigure", gui_src)
+        self.assertNotIn("--reconfigure", helper_src)
+        self.assertNotIn("100% offline?", gui_src)
+
+        cfg = KioskConfig(user="kioskuser")
+        cfg.behavior.block_shortcuts = True
+        dconf_text, locks = build_dconf_keyfile_and_locks(cfg)
+        self.assertIn("terminal=@as []", dconf_text)
+        self.assertIn("/org/gnome/settings-daemon/plugins/media-keys/terminal", locks)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            snap_dir = Path(tmp) / "snaps"
+            (snap_dir / "golden-root").mkdir(parents=True)
+            (snap_dir / "golden-home").mkdir(parents=True)
+            home_dir = Path(tmp) / "home"
+            prof = home_dir / ".mozilla" / "firefox" / "kiosk.default-release"
+            prof.mkdir(parents=True)
+            (home_dir / ".mozilla" / "firefox" / "profiles.ini").write_text(
+                "[Profile0]\nName=kiosk\nIsRelative=1\nPath=kiosk.default-release\nDefault=1\n",
+                encoding="utf-8",
+            )
+            css_path = sync_firefox_fullscreen_css(prof, enabled=True)
+            self.assertIn("ANDUINOS-KIOSK-FULLSCREEN-VIDEO", css_path.read_text(encoding="utf-8"))
+
+            deleted: list[list[str]] = []
+
+            def fake_run(cmd, **kwargs):
+                deleted.append(list(cmd))
+                Path(cmd[-1]).rmdir()
+                return mock.Mock(returncode=0)
+
+            with mock.patch("anduinos_kiosk.helper.subprocess.run", side_effect=fake_run):
+                res = cleanup_kiosk_exit_artifacts(cfg, snapshot_dir=snap_dir, user_home=home_dir)
+
+            self.assertEqual(len(res["removed_snapshots"]), 2)
+            self.assertEqual(len(res["cleaned_css"]), 1)
+            self.assertFalse(snap_dir.exists())
+            self.assertNotIn("ANDUINOS-KIOSK-FULLSCREEN-VIDEO", css_path.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

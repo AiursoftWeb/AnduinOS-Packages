@@ -62,6 +62,13 @@ PAUSED_UPDATE_UNITS = (
     "fwupd-refresh.timer",
     "fwupd-refresh.service",
     "packagekit.service",
+    "anduinos-system-updater-refresh.timer",
+    "anduinos-system-updater-refresh.service",
+)
+
+PAUSED_USER_UPDATE_UNITS = (
+    "anduinos-system-updater-notify.timer",
+    "anduinos-system-updater-notify.service",
 )
 
 FIREFOX_POLICIES_DIR = Path("/etc/firefox/policies")
@@ -176,6 +183,7 @@ def build_dconf_keyfile_and_locks(cfg: KioskConfig) -> tuple[str, list[str]]:
     if cfg.behavior.block_shortcuts:
         add("org/gnome/desktop/interface", "enable-hot-corners", "false")
         add("org/gnome/mutter", "overlay-key", "''")
+        add("org/gnome/settings-daemon/plugins/media-keys", "terminal", "@as []")
 
     lines: list[str] = []
     for section, pairs in sections.items():
@@ -295,18 +303,35 @@ def run_boot_prepare() -> int:
     # 4b. Suppress Firefox first-run / Terms-of-Use modals via RAM-only enterprise policy
     prepare_runtime_firefox_policies(RUNTIME_DIR, FIREFOX_POLICIES_DIR)
 
-    # 5. Pause automatic updates in volatile /run/systemd/system if configured
+    # 5. Pause automatic updates in volatile /run/systemd/{system,user} if configured
     if cfg.behavior.updates_paused:
-        sys_run = Path("/run/systemd/system")
-        sys_run.mkdir(parents=True, exist_ok=True)
-        for unit in PAUSED_UPDATE_UNITS:
-            link = sys_run / unit
-            if not link.exists() and not link.is_symlink():
-                link.symlink_to("/dev/null")
-        subprocess.run(["systemctl", "daemon-reload"], check=False)
-        subprocess.run(["systemctl", "stop", "--no-block", *PAUSED_UPDATE_UNITS], check=False)
+        _pause_update_units()
 
     return 0
+
+
+def _pause_update_units(
+    *,
+    sys_run_dir: Path = Path("/run/systemd/system"),
+    user_run_dir: Path = Path("/run/systemd/user"),
+    invoke_systemctl: bool = True,
+) -> None:
+    """Mask system and user update timers/services in volatile /run/systemd."""
+    sys_run_dir.mkdir(parents=True, exist_ok=True)
+    for unit in PAUSED_UPDATE_UNITS:
+        link = sys_run_dir / unit
+        if not link.exists() and not link.is_symlink():
+            link.symlink_to("/dev/null")
+
+    user_run_dir.mkdir(parents=True, exist_ok=True)
+    for unit in PAUSED_USER_UPDATE_UNITS:
+        link = user_run_dir / unit
+        if not link.exists() and not link.is_symlink():
+            link.symlink_to("/dev/null")
+
+    if invoke_systemctl:
+        subprocess.run(["systemctl", "daemon-reload"], check=False)
+        subprocess.run(["systemctl", "stop", "--no-block", *PAUSED_UPDATE_UNITS], check=False)
 
 
 def _write_session_env_dump() -> None:
@@ -479,17 +504,28 @@ def _serve_control_socket() -> None:
                 raw = conn.recv(4096).decode("utf-8", "replace").strip()
                 req = json.loads(raw)
                 action = req.get("action")
-                if action in ("exit_reboot", "exit_reconfigure"):
+                if action == "exit_reboot":
                     cfg = load_config(CONFIG_PATH)
                     if cfg is None:
                         conn.sendall(json.dumps({"ok": False, "error": "Kiosk config missing"}).encode())
                         continue
                     if verify_exit_password(req.get("password", ""), cfg.exit_password_salt, cfg.exit_password_hash):
+                        from .helper import cleanup_kiosk_exit_artifacts
+
                         write_grubenv({"anduinos_kiosk": "0"})
+                        cleanup_kiosk_exit_artifacts(cfg)
                         conn.sendall(json.dumps({"ok": True}).encode())
                         threading.Timer(0.5, lambda: subprocess.run(["systemctl", "reboot"], check=False)).start()
                     else:
-                        conn.sendall(json.dumps({"ok": False, "error": "Incorrect exit password."}).encode())
+                        conn.sendall(
+                            json.dumps(
+                                {
+                                    "ok": False,
+                                    "error_code": "INVALID_PASSWORD",
+                                    "error": "Incorrect exit password.",
+                                }
+                            ).encode()
+                        )
                 else:
                     conn.sendall(json.dumps({"ok": False, "error": "Unknown action"}).encode())
             except Exception as exc:

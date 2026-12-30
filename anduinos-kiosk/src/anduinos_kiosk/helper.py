@@ -20,6 +20,7 @@ from .config import (
     verify_exit_password,
 )
 from .license_gate import LicenseError, require_pro_license_exact
+from .web import resolve_firefox_profile_dir, sync_firefox_fullscreen_css
 from .system_ops import (
     detect_browser_installed,
     detect_gnome_kiosk_installed,
@@ -37,7 +38,53 @@ from .system_ops import (
 )
 
 GOLDEN_SNAPSHOT_DIR = Path("/.snapshots/anduinos-kiosk")
-RECONFIGURE_FLAG = Path("/var/lib/anduinos-kiosk-reconfigure")
+
+
+def cleanup_kiosk_exit_artifacts(
+    cfg: KioskConfig | None = None,
+    *,
+    snapshot_dir: Path = GOLDEN_SNAPSHOT_DIR,
+    user_home: Path | None = None,
+) -> dict[str, list[str]]:
+    """Best-effort cleanup of kiosk golden snapshots and Firefox kiosk CSS on exit."""
+    removed_snapshots: list[str] = []
+    cleaned_css: list[str] = []
+
+    for snap_name in ("golden-root", "golden-home"):
+        target = snapshot_dir / snap_name
+        if target.exists():
+            res = subprocess.run(
+                ["btrfs", "subvolume", "delete", str(target)],
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            if res.returncode == 0:
+                removed_snapshots.append(str(target))
+    try:
+        if snapshot_dir.is_dir() and not any(snapshot_dir.iterdir()):
+            snapshot_dir.rmdir()
+    except OSError:
+        pass
+
+    home_dir = user_home
+    if home_dir is None and cfg and cfg.user:
+        try:
+            home_dir = Path(pwd.getpwnam(cfg.user).pw_dir)
+        except KeyError:
+            home_dir = None
+
+    if home_dir is not None and home_dir.is_dir():
+        try:
+            prof = resolve_firefox_profile_dir(home=home_dir, create=False)
+            css_path = prof / "chrome" / "userContent.css"
+            if css_path.is_file():
+                sync_firefox_fullscreen_css(prof, enabled=False)
+                cleaned_css.append(str(css_path))
+        except OSError:
+            pass
+
+    return {"removed_snapshots": removed_snapshots, "cleaned_css": cleaned_css}
 
 
 def cmd_create_user(username: str, display_name: str, avatar_path: str | None) -> dict:
@@ -231,7 +278,6 @@ def cmd_enable(raw_json: str, *, bypass_payment: bool = False, reboot: bool = Fa
         "anduinos_kiosk_rollback_home": "1" if cfg.storage.rollback_home else "0",
     }
     env_path = write_grubenv(env_values)
-    RECONFIGURE_FLAG.unlink(missing_ok=True)
 
     if reboot:
         subprocess.run(["systemctl", "reboot"], check=True)
@@ -249,24 +295,18 @@ def cmd_disable(
     password: str | None = None,
     require_password: bool = True,
     reboot: bool = False,
-    reconfigure: bool = False,
 ) -> dict:
+    cfg = load_config()
     if require_password:
-        cfg = load_config()
         if cfg and cfg.exit_password_hash:
             if not verify_exit_password(password or "", cfg.exit_password_salt, cfg.exit_password_hash):
                 raise PermissionError("Invalid Kiosk exit password.")
 
     env_path = write_grubenv({"anduinos_kiosk": "0"})
-    if reconfigure:
-        try:
-            RECONFIGURE_FLAG.parent.mkdir(parents=True, exist_ok=True)
-            RECONFIGURE_FLAG.write_text("1\n", encoding="utf-8")
-        except OSError:
-            pass
+    cleaned = cleanup_kiosk_exit_artifacts(cfg)
     if reboot:
         subprocess.run(["systemctl", "reboot"], check=True)
-    return {"ok": True, "grubenv": str(env_path), "reboot": reboot}
+    return {"ok": True, "grubenv": str(env_path), "reboot": reboot, **cleaned}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -288,7 +328,6 @@ def main(argv: list[str] | None = None) -> int:
     p_dis = sub.add_parser("disable")
     p_dis.add_argument("--no-password", action="store_true")
     p_dis.add_argument("--reboot", action="store_true")
-    p_dis.add_argument("--reconfigure", action="store_true")
 
     sub.add_parser("status")
 
@@ -307,7 +346,6 @@ def main(argv: list[str] | None = None) -> int:
                 password=pw,
                 require_password=not args.no_password,
                 reboot=args.reboot,
-                reconfigure=args.reconfigure,
             )
         elif args.command == "status":
             res = {

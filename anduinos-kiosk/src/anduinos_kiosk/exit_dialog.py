@@ -129,7 +129,10 @@ class KioskExitDialogApp(Adw.Application):
                     exit_btn.set_sensitive(False)
                     cancel_btn.set_sensitive(False)
                 else:
-                    status.set_text(resp.get("error", _("Incorrect exit password.")))
+                    if resp.get("error_code") == "INVALID_PASSWORD" or resp.get("error") == "Incorrect exit password.":
+                        status.set_text(_("Incorrect exit password."))
+                    else:
+                        status.set_text(resp.get("error") or _("Incorrect exit password."))
                     entry.set_text("")
                     entry.grab_focus()
             except Exception as exc:

@@ -732,37 +732,31 @@ class KioskWindow(Adw.ApplicationWindow):
         exit_btn.add_css_class("destructive-action")
         exit_btn.add_css_class("pill")
 
-        reconf_btn = Gtk.Button(label=_("Exit & Reconfigure"))
-        reconf_btn.add_css_class("kiosk-btn-secondary")
-        reconf_btn.add_css_class("pill")
-
-        def trigger_disable(reconfigure: bool) -> None:
+        def trigger_disable() -> None:
             pw = pw_entry.get_text()
             if not pw:
                 err_lbl.set_text(_("Please enter the Kiosk exit password."))
                 return
             exit_btn.set_sensitive(False)
-            reconf_btn.set_sensitive(False)
             err_lbl.set_text("")
             args = ["disable", "--reboot"]
-            if reconfigure:
-                args.append("--reconfigure")
 
             def done(res: dict) -> None:
                 if res.get("ok"):
                     self._toast(_("Kiosk Mode disabled. Rebooting…"))
                 else:
                     exit_btn.set_sensitive(True)
-                    reconf_btn.set_sensitive(True)
-                    err_lbl.set_text(res.get("error", _("Failed to exit Kiosk Mode.")))
+                    raw_err = res.get("error", "")
+                    if raw_err in ("Invalid Kiosk exit password.", "Incorrect exit password."):
+                        err_lbl.set_text(_("Incorrect exit password."))
+                    else:
+                        err_lbl.set_text(raw_err or _("Failed to exit Kiosk Mode."))
 
             self._run_helper(args, stdin_text=pw + "\n", on_done=done)
 
-        exit_btn.connect("clicked", lambda *_: trigger_disable(False))
-        reconf_btn.connect("clicked", lambda *_: trigger_disable(True))
-        pw_entry.connect("activate", lambda *_: trigger_disable(False))
+        exit_btn.connect("clicked", lambda *_: trigger_disable())
+        pw_entry.connect("activate", lambda *_: trigger_disable())
 
-        btn_row.append(reconf_btn)
         btn_row.append(exit_btn)
         box.append(btn_row)
 
@@ -1274,11 +1268,11 @@ class KioskWindow(Adw.ApplicationWindow):
         )
         self._adv_expander.add_row(self._pause_upd_switch)
 
-        # Row 5: Unified Window & Desktop Gesture Lock
+        # Row 5: Unified Window & Overview Lock
         self._lock_ui_switch = Adw.SwitchRow(
             use_markup=False,
-            title=_("Lock Window Buttons and Desktop Gestures"),
-            subtitle=_("Hide — □ × buttons, hot corners, and overview via RAM overlay"),
+            title=_("Lock Window Buttons and Overview"),
+            subtitle=_("Hide window buttons in Kiosk session and disable hot corners, Overview, and terminal shortcut"),
         )
         self._adv_expander.add_row(self._lock_ui_switch)
 
@@ -2001,7 +1995,7 @@ class KioskWindow(Adw.ApplicationWindow):
         dlg = Adw.AlertDialog(
             heading=_("Install Required Software?"),
             body=_(
-                "{name} is not installed on this computer yet. Download and install it now so Kiosk Mode can run 100% offline?"
+                "{name} is not installed on this computer yet. Download and install it now?"
             ).format(name=label),
         )
         dlg.add_response("no", _("No"))
