@@ -4,7 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-installer-beta\n"
-"Report-Msgid-Bugs-To: https://github.com/AiursoftWeb/AnduinOS-Packages/issues\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-01 11:01+0000\n"
 "PO-Revision-Date: 2026-11-23 04:29+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian\n"
@@ -868,10 +869,6 @@ msgstr "Kapacitet je manji od preporučenog. Prostor se može brzo popuniti. Nas
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "Za instalaciju AnduinOS-a potrebno je najmanje 6 GiB."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "Ovaj instalacijski program ne smanjuje niti čuva druge sustave."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "Vremenska zona"
@@ -1031,10 +1028,6 @@ msgstr "{size} nedodijeljeno na položaju {offset}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "Korak „{step}” nije uspio"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ Particionirat će se i formatirati samo odabrani nedodijeljeni prostor. Postojeće particije ostat će sačuvane, ali datoteke EFI/AnduinOS i stavka za pokretanje u firmveru mogu se promijeniti. Instalacijski program neće smanjiti particije sustava Windows."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1383,10 +1376,6 @@ msgstr "Za uključivanje otvorite postavke UEFI firmvera i potražite odjeljak B
 msgid "Advanced"
 msgstr "Napredno"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Zadržite Windows ili druge particije, ponovno upotrijebite ili izradite sistemsku particiju EFI te odredite točne veličine korijenske particije i zamjenskog prostora."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "Ručne promjene mogu izbrisati podatke. Početni položaji postojećih particija nikada se ne pomiču. Obične particije NTFS/ext4 mogu se smanjiti tek nakon strogih sigurnosnih provjera. Veličina šifriranih, montiranih ili nepravilno odmontiranih volumena nikada se ne mijenja."
@@ -1504,10 +1493,6 @@ msgstr "Otkriven je BitLocker. Vratite se u Windows, otvorite „Upravljanje Bit
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows je u hibernaciji ili je uključeno brzo pokretanje. U administratorskom terminalu pokrenite 'powercfg /h off', isključite brzo pokretanje pa pokrenite 'shutdown /s /t 0'. Ponovno pokrenite instalacijski program tek kad se Windows potpuno isključi."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows nije ostavio ovaj NTFS volumen u ispravnom stanju. Vratite se u Windows i pokrenite 'chkdsk C: /f'. Dopustite da se dovrše sva zatražena ponovna pokretanja, zatim potpuno isključite Windows i pokušajte ponovno."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1761,10 +1746,6 @@ msgstr ""
 "AnduinOS će na disku {disk} primijeniti samo pregledane ručne promjene.\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "Izbrisat će se ili formatirati samo izričito navedene particije. Ostale particije ostat će nepromijenjene, a EFI/BOOT neće se prepisati."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Smanjivanje ext4 može dovesti do trajnog gubitka podataka. Sigurnosno kopirajte važne datoteke. Najmanja veličina je procjena. Datotečni sustav provjerava se prije i nakon promjene veličine."
 
@@ -2015,9 +1996,6 @@ msgstr "Podaci u zamjenskom prostoru na disku pohranjivat će se bez šifriranja
 msgid "Encrypt disk swap"
 msgstr "Šifriraj zamjenski prostor na disku"
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Ostavite prazno ako disk želite ostaviti nešifriranim. Upotrijebite od 8 do 128 ASCII znakova. Pri unosu lozinke tijekom pokretanja koristi se američki raspored tipkovnice."
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Smanjite zamjenski prostor na disku da biste ostavili mjesta za šifriranje."
 
@@ -2117,9 +2095,6 @@ msgstr "Okruženje za hitni oporavak"
 msgid "Create emergency recovery environment (RE)"
 msgstr "Stvori okruženje za hitni oporavak (RE)"
 
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "Rezervira 256 MiB za provjeru i popravak sustava čak i kada se ne može pokrenuti."
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Još nema novih particija. Po potrebi dodajte ESP i jednu Root particiju."
 
@@ -2168,9 +2143,6 @@ msgstr "Upravljajte uređajima na licenses.anduinos.com"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "AnduinOS 2 Pro potvrđen za izvanmrežnu instalaciju"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "Vaš aktivacijski kôd bit će sigurno spremljen kako biste mogli dovršiti internetsku aktivaciju u O sustavu AnduinOS čim se povežete."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "AnduinOS 2 Pro potvrđen (završava na {suffix})"
 
@@ -2188,9 +2160,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Izdanje sustava AnduinOS"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro (aktivirano)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro (izvanmrežno — aktiviraj online nakon instalacije)"
@@ -2381,3 +2350,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Konfiguriraj način za igre"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (potvrđeno — aktivira se tijekom instalacije)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS će se instalirati u nedodijeljeni prostor na disku {disk}. Vaše Windows particije i datoteke bit će sačuvane.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS će smanjiti odabranu Windows particiju na disku {disk} i instalirati se u oslobođeni prostor. Vaše Windows datoteke bit će sačuvane.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "Postojeće Windows datoteke bit će sačuvane. Nove AnduinOS particije stvorit će se samo u dodijeljenom prostoru; EFI/BOOT se ne prepisuje."
+
+msgid "Install alongside Windows?"
+msgstr "Instalirati uz Windows?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Zadržite Windows ili druge particije, ponovno upotrijebite ili stvorite ESP i prilagodite veličinu Root particije."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Samo će izričito navedene particije promijeniti veličinu, biti izbrisane ili formatirane. Ostale particije ostaju nepromijenjene; EFI/BOOT se ne prepisuje."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "Rezervira 256 MiB za hitnu dijagnostiku kada se sustav ne može pokrenuti (ext4 ne podržava vraćanje snimki)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "Rezervira 256 MiB za provjeru, vraćanje snimki ili popravak sustava čak i kada se ne može pokrenuti."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "Odabrani način Brisanje diska ne čuva druge operacijske sustave."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows nije ostavio ovaj NTFS volumen u čistom stanju. Vratite se u Windows, pokrenite 'chkdsk X: /f' kao administrator (zamijenite X slovom pogona ovog volumena), dopustite da se završe sva zatražena ponovna pokretanja, zatim potpuno isključite Windows prije ponovnog pokušaja."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "Vaš aktivacijski kôd bit će spremljen lokalno kako biste mogli dovršiti mrežnu aktivaciju u prozoru O AnduinOS-u nakon povezivanja."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "automatska prijava na radnu površinu (lozinka je potrebna za otključavanje)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ Samo će odabrani nedodijeljeni prostor biti particioniran i formatiran. Postojeće particije se čuvaju i neće im se mijenjati veličina, ali se datoteke EFI/AnduinOS i unos pokretanja firmvera za AnduinOS mogu promijeniti."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Svako odabrano smanjenje Windows particije smanjit će tu particiju uz očuvanje vaših Windows datoteka, a nove AnduinOS particije bit će formatirane. Najprije napravite sigurnosnu kopiju važnih podataka; ove radnje particioniranja ne mogu se poništiti."

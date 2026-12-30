@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "Giới thiệu"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "Xem mã nguồn"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "Trang web chính thức"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "Báo cáo sự cố"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "Trình đơn chính"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "Cần kết nối Internet để cài đặt bộ gõ."
@@ -851,10 +871,6 @@ msgstr "Dưới dung lượng khuyến nghị. Có thể nhanh chóng hết ch�
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "Cần ít nhất 6 GiB để cài đặt AnduinOS."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "Trình cài đặt này không thu nhỏ hoặc bảo lưu các hệ thống khác."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "Múi giờ"
@@ -1014,10 +1030,6 @@ msgstr "{size} chưa phân bổ tại {offset}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} thất bại"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ Chỉ vùng trống chưa được phân bổ đã chọn sẽ được chia và định dạng. Các phân vùng hiện có sẽ được giữ nguyên, nhưng các tệp EFI/AnduinOS và mục khởi động firmware AnduinOS có thể thay đổi. Trình cài đặt này sẽ không thu nhỏ Windows cho bạn."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "Để bật tính năng này, hãy mở cài đặt firmware UEFI và t�
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Giữ Windows hoặc các phân vùng khác, dùng lại hoặc tạo ESP và thiết kế phân vùng Root cùng Swap với kích thước chính xác."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "Các thay đổi thủ công mang tính phá hủy. Vị trí bắt đầu của các phân vùng hiện có không bao giờ bị di chuyển. Chỉ có thể thu nhỏ phân vùng NTFS/ext4 không mã hóa sau khi vượt qua các bước kiểm tra an toàn nghiêm ngặt; các phân vùng được mã hóa, đang được gắn kết hoặc có hệ thống tệp ở trạng thái không sạch sẽ không bao giờ bị thay đổi kích thước."
@@ -1487,10 +1495,6 @@ msgstr "Đã phát hiện BitLocker. Hãy quay lại Windows, mở Quản lý Bi
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows đang ở chế độ ngủ đông hoặc Khởi động nhanh đang được bật. Trong Terminal Quản trị viên, chạy 'powercfg /h off', tắt Khởi động nhanh, sau đó chạy 'shutdown /s /t 0'. Chỉ khởi động trình cài đặt lại sau khi Windows đã tắt hoàn toàn."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows đã không đóng ổ đĩa NTFS này đúng cách. Hãy quay lại Windows, chạy 'chkdsk C: /f', chờ tất cả các lần khởi động lại được yêu cầu hoàn tất, rồi tắt Windows hoàn toàn trước khi thử lại."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOS sẽ chỉ áp dụng các thay đổi thủ công đã được xem xét cho {disk}.\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "Chỉ các phân vùng được liệt kê rõ ràng sẽ bị xóa hoặc định dạng. Các phân vùng không liên quan vẫn giữ nguyên; EFI/BOOT không bị ghi đè."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Thu nhỏ ext4 có thể gây mất dữ liệu vĩnh viễn. Hãy sao lưu các tệp quan trọng. Kích thước tối thiểu là ước tính; hệ thống tệp được kiểm tra trước và sau khi đổi kích thước."
 
@@ -1941,26 +1941,6 @@ msgstr "Tạo và định dạng ESP FAT32 mới trong vùng chưa phân bổ (�
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "Cả hai tùy chọn đều cài tệp khởi động vào EFI/AnduinOS và đặt mục khởi động UEFI AnduinOS mới lên đầu. Các hệ thống được hỗ trợ và phát hiện sẽ được thêm vào menu GRUB mới; tệp và menu của chúng không bị thay đổi."
 
-#: src/app_menu.py
-msgid "About"
-msgstr "Giới thiệu"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "Xem mã nguồn"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "Trang web chính thức"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "Báo cáo sự cố"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "Trình đơn chính"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "Thử lại"
@@ -2048,10 +2028,6 @@ msgstr "Tôi đã lưu khóa phục hồi khẩn cấp bên ngoài máy tính n�
 msgid "Emergency recovery key saved"
 msgstr "Đã lưu khóa phục hồi khẩn cấp"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "Bất kỳ ai có thể tiếp cận trực tiếp máy tính này đều có thể truy cập dữ liệu của bạn. Hãy đặt mật khẩu ổ đĩa để bảo vệ dữ liệu của bạn."
-
 msgid "Recovery environment (RE)"
 msgstr "Môi trường phục hồi (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "Chuẩn bị chế độ tương thích màn hình"
 msgid "Croatian"
 msgstr "Tiếng Croatia"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "Bất kỳ ai có thể tiếp cận trực tiếp máy tính này đều có thể truy cập dữ liệu của bạn. Hãy đặt mật khẩu ổ đĩa để bảo vệ dữ liệu của bạn."
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Để trống nếu không muốn mã hóa ổ đĩa. Dùng 8–128 ký tự ASCII in được."
 
@@ -2116,9 +2096,6 @@ msgstr "Môi trường khôi phục khẩn cấp"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "Tạo môi trường khôi phục khẩn cấp (RE)"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "Dành riêng 256 MiB để kiểm tra và sửa chữa hệ thống ngay cả khi không thể khởi động."
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Chưa có phân vùng mới nào. Thêm một phân vùng ESP nếu cần và một phân vùng Root."
@@ -2168,9 +2145,6 @@ msgstr "Quản lý thiết bị trên licenses.anduinos.com"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "Đã xác minh AnduinOS 2 Pro cho cài đặt ngoại tuyến"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "Mã kích hoạt của bạn sẽ được lưu an toàn để bạn hoàn tất kích hoạt trực tuyến trong Giới thiệu về AnduinOS khi có mạng."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "Đã xác minh AnduinOS 2 Pro (kết thúc {suffix})"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Phiên bản AnduinOS"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro (đã kích hoạt)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro (ngoại tuyến — kích hoạt trực tuyến sau khi cài đặt)"
@@ -2381,3 +2352,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Cấu hình Chế độ Trò chơi"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (đã xác minh — tự kích hoạt khi cài đặt)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS sẽ được cài đặt vào vùng chưa phân bổ trên {disk}. Các phân vùng và tệp Windows của bạn sẽ được giữ nguyên.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS sẽ thu nhỏ phân vùng Windows đã chọn trên {disk} và cài đặt vào không gian vừa giải phóng. Các tệp Windows của bạn sẽ được giữ nguyên.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "Các tệp Windows hiện có sẽ được giữ nguyên. Các phân vùng AnduinOS mới chỉ được tạo trong không gian đã cấp phát; EFI/BOOT không bị ghi đè."
+
+msgid "Install alongside Windows?"
+msgstr "Cài đặt song song với Windows?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Giữ lại Windows hoặc các phân vùng khác, dùng lại hoặc tạo mới ESP và tùy chỉnh kích thước phân vùng Root."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Chỉ các phân vùng được liệt kê rõ ràng mới bị thay đổi kích thước, xóa hoặc định dạng. Các phân vùng khác giữ nguyên; EFI/BOOT không bị ghi đè."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "Dành riêng 256 MiB cho chẩn đoán khẩn cấp khi hệ thống không thể khởi động (ext4 không hỗ trợ khôi phục snapshot)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "Dành riêng 256 MiB để kiểm tra, khôi phục snapshot hoặc sửa chữa hệ thống ngay cả khi không thể khởi động."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "Chế độ Xóa đĩa đã chọn không giữ lại các hệ điều hành khác."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows chưa đóng sạch phân vùng NTFS này. Hãy quay lại Windows, chạy 'chkdsk X: /f' với quyền quản trị viên (thay X bằng ký tự ổ đĩa của phân vùng này), để mọi lần khởi động lại được yêu cầu hoàn tất rồi tắt hẳn Windows trước khi thử lại."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "Mã kích hoạt của bạn sẽ được lưu cục bộ để bạn có thể hoàn tất kích hoạt trực tuyến trong Giới thiệu về AnduinOS khi có kết nối."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "tự động đăng nhập màn hình nền (vẫn cần mật khẩu để mở khóa)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ Chỉ vùng chưa phân bổ đã chọn mới được phân vùng và định dạng. Các phân vùng hiện có được giữ nguyên và không thay đổi kích thước, nhưng tệp EFI/AnduinOS và mục khởi động phần sụn AnduinOS có thể thay đổi."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Mọi thao tác thu nhỏ Windows đã chọn sẽ thu hẹp phân vùng đó trong khi vẫn giữ nguyên tệp Windows của bạn, và các phân vùng AnduinOS mới sẽ được định dạng. Hãy sao lưu dữ liệu quan trọng trước; các thao tác phân vùng này không thể hoàn tác."

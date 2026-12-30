@@ -125,10 +125,10 @@ class ActivateProLicenseStep:
             write_unsigned_license(code, etc_dir=etc_dir)
             context.values["pro_license_written"] = "unsigned"
             context.log(
-                "Online activation could not be completed; saved activation code securely for About AnduinOS"
+                "Online activation could not be completed; saved activation code locally for About AnduinOS"
             )
             raise StepWarning(
-                "Could not activate online during installation; your code was saved securely so you can finish activation in About AnduinOS after reboot."
+                "Could not activate online during installation; your code was saved locally so you can finish activation in About AnduinOS after reboot."
             ) from None
 
         if (
@@ -149,10 +149,10 @@ class ActivateProLicenseStep:
         write_unsigned_license(code, etc_dir=etc_dir)
         context.values["pro_license_written"] = "unsigned"
         context.log(
-            "Online activation did not finish during installation; saved activation code securely for About AnduinOS"
+            "Online activation did not finish during installation; saved activation code locally for About AnduinOS"
         )
         raise StepWarning(
-            "Online activation did not finish during installation; your code was saved securely so you can activate in About AnduinOS after reboot."
+            "Online activation did not finish during installation; your code was saved locally so you can activate in About AnduinOS after reboot."
         )
 
     def verify(self, context: InstallContext) -> None:

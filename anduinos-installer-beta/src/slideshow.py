@@ -44,20 +44,33 @@ class _SlideParser(HTMLParser):
         self.paragraphs: list[str] = []
         self.markup: list[str] = []
         self.paragraphs_markup: list[str] = []
+        self._open_link = False
 
-    def handle_starttag(self, tag, _attrs):
+    def handle_starttag(self, tag, attrs):
         if tag in {"h1", "p"}:
             self.capture = tag
             self.buffer = []
             self.markup = []
+            self._open_link = False
         elif self.capture and tag in {"strong", "em"}:
             self.markup.append("<b>" if tag == "strong" else "<i>")
+        elif self.capture and tag == "a" and not self._open_link:
+            href = dict(attrs).get("href", "").strip()
+            if href.startswith(("https://", "http://")):
+                self._open_link = True
+                self.markup.append(f'<a href="{html.escape(href, quote=True)}">')
 
     def handle_endtag(self, tag):
         if self.capture and tag in {"strong", "em"}:
             self.markup.append("</b>" if tag == "strong" else "</i>")
+        elif self.capture and tag == "a" and self._open_link:
+            self.markup.append("</a>")
+            self._open_link = False
         if tag != self.capture:
             return
+        if self._open_link:
+            self.markup.append("</a>")
+            self._open_link = False
         text = re.sub(r"\s+", " ", "".join(self.buffer)).strip()
         if tag == "h1":
             self.title = text

@@ -99,3 +99,22 @@ class NtfsRepairDialogTests(unittest.TestCase):
                     self.assertTrue(translated)
                     if language.code not in {DEFAULT_LANGUAGE, "en_GB"}:
                         self.assertNotEqual(translated, source)
+
+    def test_unclean_ntfs_message_uses_drive_placeholder_and_default_language_fallback(self):
+        # Verify calling _resize_block_message without language or module global `lang`
+        # does not raise NameError.
+        isolated = {"_": _, "NtfsResizeBlockReason": NtfsResizeBlockReason}
+        exec(self.code, isolated)
+        unclean = SimpleNamespace(
+            filesystem="ntfs",
+            block_reason=NtfsResizeBlockReason.UNCLEAN,
+            message="Volume is dirty",
+        )
+        fallback_msg = isolated["_resize_block_message"](unclean)
+        self.assertIn("chkdsk X: /f", fallback_msg)
+        self.assertNotIn("chkdsk C:", fallback_msg)
+        for language in LANGUAGES:
+            with self.subTest(language=language.code):
+                localized = isolated["_resize_block_message"](unclean, language.code)
+                self.assertIn("chkdsk X: /f", localized)
+                self.assertNotIn("chkdsk C:", localized)
