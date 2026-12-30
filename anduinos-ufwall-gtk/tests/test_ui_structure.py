@@ -44,6 +44,32 @@ class UiContainerStructureTests(unittest.TestCase):
         self.assertIn("ensure_monitoring_started", window_rs)
         self.assertIn("stop_monitoring", window_rs)
 
+    def test_live_traffic_block_guards_ufw_active_and_accurate_copy_in_all_locales(self):
+        audit_view = (ROOT / "src" / "views" / "network_audit_view.rs").read_text(encoding="utf-8")
+        window_rs = (ROOT / "src" / "window.rs").read_text(encoding="utf-8")
+
+        self.assertIn("set_ufw_active(active)", window_rs)
+        self.assertIn(".sensitive(ufw_is_active)", audit_view)
+        self.assertIn("if !ufw_active_for_click.get()", audit_view)
+        self.assertNotIn('"Block Connection?"', audit_view)
+        self.assertNotIn("sending any packets", audit_view)
+
+        expected_keys = [
+            "Enable the firewall in Overview to block IPs",
+            "Add IP Deny Rule?",
+            "Deny new inbound connections from",
+            "Deny new outbound connections to",
+            "Applies system-wide to this IP for new connections only. Existing connections and earlier allow rules are unaffected.",
+            "Deny rule added",
+            "Deny Rule Added",
+        ]
+        po_files = sorted((ROOT / "po").glob("*.po"))
+        self.assertEqual(len(po_files), 29)
+        for po_file in po_files:
+            text = po_file.read_text(encoding="utf-8")
+            for key in expected_keys:
+                self.assertIn(f'msgid "{key}"', text, f"Missing {key!r} in {po_file.name}")
+
 
 if __name__ == "__main__":
     unittest.main()
