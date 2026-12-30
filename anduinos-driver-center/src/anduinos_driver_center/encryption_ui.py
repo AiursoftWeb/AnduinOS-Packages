@@ -14,15 +14,39 @@ from .encryption import EncryptionState
 from .operation_ui import OperationWindow
 
 _ = gettext.gettext
-HELPER = "/usr/libexec/anduinos-driver-center/driver-helper"
+HELPER = "/usr/libexec/anduinos-driver-center/encryption-helper"
+
+
+def _encryption_coverage(state: EncryptionState) -> str:
+    if state.root.encrypted is True:
+        if state.home.encrypted is True and state.disk_swap in {"encrypted", "none"}:
+            return "full"
+        return "partial"
+    if state.root.encrypted is False:
+        if state.home.encrypted is True or state.disk_swap == "encrypted":
+            return "partial"
+        return "unencrypted"
+    return "unknown"
 
 
 def encryption_summary(state: EncryptionState) -> str:
-    if state.root.encrypted is True:
+    coverage = _encryption_coverage(state)
+    if coverage == "full":
         return _("Encrypted")
-    if state.root.encrypted is False:
+    if coverage == "partial":
+        return _("Partially encrypted")
+    if coverage == "unencrypted":
         return _("Not encrypted")
     return _("Unknown")
+
+
+def encryption_pill_class(state: EncryptionState) -> str:
+    coverage = _encryption_coverage(state)
+    if coverage == "full":
+        return "success-pill"
+    if coverage == "partial":
+        return "warning-pill"
+    return "installed-pill"
 
 
 def create_encryption_page(window, state: EncryptionState, recovery):

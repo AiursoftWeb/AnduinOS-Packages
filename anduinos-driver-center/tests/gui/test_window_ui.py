@@ -221,7 +221,7 @@ class WindowScanTests(unittest.TestCase):
                             run.return_value = Mock(returncode=1, stdout=json.dumps({"error": "wrong-password"}), stderr="private diagnostic")
                             dialog.apply.emit("clicked")
                             command = run.call_args.args[0]
-                            self.assertEqual(command, ["pkexec", "/usr/libexec/anduinos-driver-center/driver-helper", "encryption-change"])
+                            self.assertEqual(command, ["pkexec", "/usr/libexec/anduinos-driver-center/encryption-helper", "encryption-change"])
                             self.assertNotIn("old-password", " ".join(command))
                             self.assertEqual(json.loads(run.call_args.kwargs["input"])["current"], "old-password")
                             self.assertIn("incorrect", dialog.message.get_label())

@@ -68,8 +68,8 @@ class OperationWindow(Adw.Window):
         self.progress.set_fraction(1.0 if code == 0 else 0.0)
         self.status.set_label(message)
         self.set_title(title or (
-            _("Driver operation failed: ").rstrip(': ') if code
-            else _("Driver changes completed. Restart may be required.")
+            _("Operation Failed") if code
+            else _("Operation completed")
         ))
         if code:
             self.status.add_css_class('error')

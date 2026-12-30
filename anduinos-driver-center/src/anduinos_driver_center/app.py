@@ -21,7 +21,7 @@ from .computer_ui import ComputerPage
 from .intel_graphics_ui import IntelGraphicsPage
 from .recovery import RecoveryState, bootloader_status, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
-from .encryption_ui import create_encryption_page, encryption_summary
+from .encryption_ui import create_encryption_page, encryption_pill_class, encryption_summary
 from .displays import DisplaysState, displays_state
 from .displays_ui import (
     create_displays_page,
@@ -77,6 +77,8 @@ except ModuleNotFoundError:
 APP_ID = "com.anduinos.DriverCenter"
 PRO_URL = "https://www.anduinos.com/pro"
 HELPER = "/usr/libexec/anduinos-driver-center/driver-helper"
+RECOVERY_HELPER = "/usr/libexec/anduinos-driver-center/recovery-helper"
+RECOVERY_ACTIONS = frozenset({"recovery-prepare", "recovery-install", "recovery-boot"})
 HELPER_SUCCESS_MESSAGE = "Driver operation completed successfully."
 
 # AnduinOS Glass Card v1.3 (Tier 2: Focus — serious hardware/system management).
@@ -1013,6 +1015,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     self._dkms,
                     self._recovery,
                     self._encryption,
+                    self._fingerprint,
+                    self._displays,
                 ),
             )
 
@@ -1987,7 +1991,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 self._overview_card(
                     "changes-prevent-symbolic", _("Disk Encryption"),
                     encryption_summary(encryption), _("Encryption coverage"),
-                    "success-pill" if encryption.root.encrypted is True else "installed-pill",
+                    encryption_pill_class(encryption),
                     "encryption",
                 ), -1,
             )
@@ -2044,7 +2048,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         refresh_icon = Gtk.Image.new_from_icon_name("view-refresh-symbolic")
         refresh_icon.set_pixel_size(20)
         refresh_row.add_prefix(refresh_icon)
-        refresh_button = Gtk.Button(label=_("Scan again"), valign=Gtk.Align.CENTER)
+        refresh_button = Gtk.Button(label=_("Refresh sources"), valign=Gtk.Align.CENTER)
         refresh_button.connect(
             "clicked",
             lambda button: self._run_action(
@@ -3358,7 +3362,11 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             queue_good,
             _("Apply Changes") if queue_good is False else None,
             (
-                lambda button: self._run_action(button, ["resume-print-queues"])
+                lambda button: self._run_action(
+                    button,
+                    ["resume-print-queues"],
+                    success_message=_("Print queues resumed."),
+                )
             ) if queue_good is False else None,
         )
 
@@ -3506,6 +3514,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             "missing-tools": _("Scan again and allow the read-only inspection. If checks still fail, repair the Driver Center installation and its disk utilities."),
             "package-unknown": _("No package candidate could be verified from the local APT cache. Refresh sources in your software updater, then scan again."),
             "menu-unknown": _("Scan again and allow the read-only inspection. If checks still fail, repair the Driver Center installation and its disk utilities."),
+            "encrypted-root": _("Automatic recovery partition creation is not supported on an encrypted system disk. Use a recovery partition created during installation or prepare a 256 MiB AOS_RECOVERY ext4 partition manually, then scan again."),
             "unsupported-root": _("Recovery repair requires an installed AnduinOS Btrfs @root system. Start the installed system and scan again."),
         }
         if reason in {"unsupported-layout", "multiple-swaps", "swap-priority"}:
@@ -3764,11 +3773,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         button.set_sensitive(False)
         original = button.get_label() or _("Apply")
         button.set_label(_("Working…"))
+        helper_path = RECOVERY_HELPER if arguments[0] in RECOVERY_ACTIONS else HELPER
         def worker() -> None:
             output = ''
             try:
                 with subprocess.Popen(
-                    ["pkexec", HELPER, *arguments], stdin=subprocess.PIPE,
+                    ["pkexec", helper_path, *arguments], stdin=subprocess.PIPE,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                     text=True, errors='replace', bufsize=1,
                 ) as process:

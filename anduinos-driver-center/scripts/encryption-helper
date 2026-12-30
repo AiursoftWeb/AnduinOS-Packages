@@ -1,0 +1,58 @@
+#!/usr/bin/python3
+"""Restricted privileged encryption operations for AnduinOS Driver Center."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def require_pro_license_exact() -> None:
+    """Verify the signed offline Pro license against exact hardware fingerprint."""
+    try:
+        from anduinos_license.state import read_system_license
+    except ModuleNotFoundError:
+        _src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+        if str(_src) not in sys.path:
+            sys.path.insert(0, str(_src))
+        from anduinos_license.state import read_system_license
+
+    status = read_system_license(require_exact_hardware=True)
+    if not status.licensed:
+        raise RuntimeError(
+            "A valid AnduinOS 2 Pro activation is required on this device. Open About AnduinOS (aosver) to activate."
+        )
+
+
+def main(arguments: list[str]) -> int:
+    if os.geteuid() != 0:
+        print("This helper must be run through polkit.", file=sys.stderr)
+        return 77
+    try:
+        match arguments:
+            case ["encryption-inspect"]:
+                from anduinos_driver_center.encryption_credentials import main as credentials
+                return credentials("inspect", sys.stdin)
+            case ["encryption-change"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.encryption_credentials import main as credentials
+                return credentials("change", sys.stdin)
+            case ["encryption-keyboard"] | ["encryption-keyboard", _]:
+                if len(arguments) == 2:
+                    require_pro_license_exact()
+                from anduinos_secureboot.grub import unlock_keyboard_settings
+                print(json.dumps(unlock_keyboard_settings(arguments[1] if len(arguments) == 2 else None)))
+                return 0
+            case _:
+                print("Unknown or incomplete action.", file=sys.stderr)
+                return 64
+    except (OSError, ValueError, RuntimeError, SystemError, subprocess.SubprocessError) as error:
+        print(f"Encryption operation failed: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
