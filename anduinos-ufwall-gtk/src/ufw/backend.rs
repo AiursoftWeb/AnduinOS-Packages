@@ -152,10 +152,16 @@ fn parse_ufw_status_numbered(output: &str) -> Result<UfwStatus, UfwError> {
             //   [ 5] 1.2.3.4                DENY OUT    Anywhere                   (out)
             //   [ 8] Anywhere               DENY IN     5.6.7.8                    (out)
             //
-            // Strip trailing comment and UFW direction hint "(in)/(out)".
-            let clean_line = match line.find(" # ") {
-                Some(pos) => &line[..pos],
-                None => line,
+            // Strip trailing comment and UFW direction hint "(in)/(out)", keeping comment text.
+            let (clean_line, comment) = match line.find(" # ") {
+                Some(pos) => {
+                    let c = line[pos + 3..].trim();
+                    (
+                        &line[..pos],
+                        if c.is_empty() { None } else { Some(c.to_string()) },
+                    )
+                }
+                None => (line, None),
             };
             // Extract UFW rule number from "[ N]" prefix
             let (ufw_number, rule_line) = match clean_line.strip_prefix('[') {
@@ -178,9 +184,10 @@ fn parse_ufw_status_numbered(output: &str) -> Result<UfwStatus, UfwError> {
                 let action = Action::from_str(action_str).unwrap_or(Action::Allow);
                 let direction = Direction::from_str(direction_str).unwrap_or(Direction::In);
 
-                // Strip trailing display suffixes from first column
-                let first_col_clean = strip_ufw_suffixes(&first_col);
-                let from_clean = strip_ufw_suffixes(from_str.trim());
+                // Strip trailing display suffixes and optional `on <iface>` binding
+                let (first_col_clean, iface_to) = extract_interface(&strip_ufw_suffixes(&first_col));
+                let (from_clean, iface_from) = extract_interface(&strip_ufw_suffixes(from_str.trim()));
+                let interface = iface_to.or(iface_from);
 
                 // Detect address-based rules (vs port-based):
                 let to_is_ip = is_ip_or_cidr(&first_col_clean);
@@ -200,6 +207,8 @@ fn parse_ufw_status_numbered(output: &str) -> Result<UfwStatus, UfwError> {
                         "Anywhere".to_string()
                     },
                     v6: is_v6,
+                    interface,
+                    comment,
                 });
             }
         }
@@ -223,6 +232,17 @@ fn strip_ufw_suffixes(s: &str) -> String {
         }
     }
     s.trim().to_string()
+}
+
+/// Extract optional trailing ` on <iface>` binding from a UFW rule column.
+fn extract_interface(s: &str) -> (String, Option<String>) {
+    if let Some((left, right)) = s.rsplit_once(" on ") {
+        let iface = right.trim();
+        if !iface.is_empty() && !iface.contains(' ') {
+            return (left.trim().to_string(), Some(iface.to_string()));
+        }
+    }
+    (s.trim().to_string(), None)
 }
 
 /// Check if a string looks like an IP address or CIDR notation.
@@ -517,6 +537,40 @@ pub fn delete_rule(number: u32) -> Result<String, UfwError> {
     run_pkexec_ufw(&["--force", "delete", &number.to_string()])
 }
 
+/// Compute which rule number to delete after inserting a replacement rule.
+/// Returns `None` when UFW updated/skipped the rule in-place without inserting a new entry.
+fn plan_replace_delete_number(
+    old_number: u32,
+    insert_position: Option<u32>,
+    add_output: &str,
+) -> Option<u32> {
+    let low = add_output.to_lowercase();
+    if low.contains("skipping adding existing rule") || low.contains("rule updated") {
+        return None;
+    }
+    match insert_position {
+        Some(pos) if pos <= old_number => Some(old_number + 1),
+        _ => Some(old_number),
+    }
+}
+
+/// Safely replace an existing rule by inserting the new rule BEFORE deleting the old one.
+/// Prevents out-of-bounds `ufw insert N` errors when editing the last or only rule, and
+/// preserves the existing rule intact if adding the new rule fails.
+pub fn replace_rule(old_number: u32, params: &RuleParams) -> Result<String, UfwError> {
+    let mut insert_params = params.clone();
+    if insert_params.insert_position.is_none() {
+        insert_params.insert_position = Some(old_number);
+    }
+    let add_out = add_rule(&insert_params)?;
+    if let Some(del_num) =
+        plan_replace_delete_number(old_number, insert_params.insert_position, &add_out)
+    {
+        delete_rule(del_num)?;
+    }
+    Ok(add_out)
+}
+
 /// Delete a host block rule added from Live Traffic (used by Toast Undo).
 pub fn delete_block_rule(direction: Direction, ip: &str) -> Result<String, UfwError> {
     match direction {
@@ -526,9 +580,10 @@ pub fn delete_block_rule(direction: Direction, ip: &str) -> Result<String, UfwEr
 }
 
 /// Allow an application profile by its ports.
-/// Calls `pkexec ufw allow` per port spec; polkit caches auth after first call.
+/// Expands comma-separated port groups (e.g. `139,445/tcp`) consistently with
+/// `parse_profile_ports` and calls `pkexec ufw allow` per port spec.
 pub fn allow_app(ports: &str) -> Result<String, UfwError> {
-    let port_list: Vec<&str> = ports.split('|').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();
+    let port_list = parse_profile_ports(ports);
     if port_list.is_empty() {
         return Err(UfwError {
             message: i18n("No ports defined for this profile"),
@@ -566,7 +621,7 @@ pub fn delete_app_profile(name: &str, ports: &str, rules: &[UfwRule]) -> Result<
 /// Determine which `ufw --force delete allow <spec>` targets to remove when
 /// disabling an application profile.
 fn plan_profile_delete_specs(name: &str, ports: &str, rules: &[UfwRule]) -> Vec<String> {
-    let mut specs = Vec::new();
+    let mut specs: Vec<String> = Vec::new();
     let has_named_rule = !name.is_empty()
         && rules
             .iter()
@@ -577,11 +632,17 @@ fn plan_profile_delete_specs(name: &str, ports: &str, rules: &[UfwRule]) -> Vec<
 
     let profile_ports = parse_profile_ports(ports);
     for port_spec in &profile_ports {
-        let has_port_rule = rules
-            .iter()
-            .any(|r| r.action == Action::Allow && ports_match(&r.port, port_spec));
-        if has_port_rule {
-            specs.push(port_spec.clone());
+        for r in rules {
+            if r.action == Action::Allow && ports_match(&r.port, port_spec) {
+                let target = if r.port.contains(',') {
+                    r.port.clone()
+                } else {
+                    port_spec.clone()
+                };
+                if !specs.iter().any(|s| s.eq_ignore_ascii_case(&target)) {
+                    specs.push(target);
+                }
+            }
         }
     }
 
@@ -610,17 +671,43 @@ pub fn is_app_allowed(rules: &[UfwRule], profile: &AppProfile) -> bool {
     })
 }
 
-/// Split profile ports string by `|` or `,` into individual port specs.
+/// Expand profile ports string (e.g. `139,445/tcp|137,138/udp`) into individual
+/// canonical port specs (`["139/tcp", "445/tcp", "137/udp", "138/udp"]`).
 fn parse_profile_ports(ports: &str) -> Vec<String> {
-    ports
-        .split(&['|', ','][..])
-        .map(|s| s.trim().to_string())
-        .filter(|s| !s.is_empty())
-        .collect()
+    let mut out = Vec::new();
+    for group in ports.split('|') {
+        let group = group.trim();
+        if group.is_empty() {
+            continue;
+        }
+        let (port_part, proto_opt) = match group.rsplit_once('/') {
+            Some((left, right)) => {
+                let proto = right.trim();
+                (left.trim(), if proto.is_empty() { None } else { Some(proto) })
+            }
+            None => (group, None),
+        };
+        for item in port_part.split(',') {
+            let item = item.trim();
+            if item.is_empty() {
+                continue;
+            }
+            if let Some(proto) = proto_opt {
+                if item.contains('/') {
+                    out.push(item.to_string());
+                } else {
+                    out.push(format!("{item}/{proto}"));
+                }
+            } else {
+                out.push(item.to_string());
+            }
+        }
+    }
+    out
 }
 
-/// Compare a rule port (e.g. "22/tcp") with a profile port spec (e.g. "22/tcp" or "22").
-fn ports_match(rule_port: &str, profile_port: &str) -> bool {
+/// Compare a single rule port token with a single profile port spec.
+fn single_port_matches(rule_port: &str, profile_port: &str) -> bool {
     let rp = rule_port.to_lowercase();
     let pp = profile_port.to_lowercase();
     if rp == pp {
@@ -637,6 +724,17 @@ fn ports_match(rule_port: &str, profile_port: &str) -> bool {
         return rp == profile_port_num;
     }
     false
+}
+
+/// Compare a rule port (e.g. "22/tcp" or comma-grouped "139,445/tcp") with a
+/// profile port spec (e.g. "139/tcp" or "22").
+fn ports_match(rule_port: &str, profile_port: &str) -> bool {
+    if rule_port.contains(',') {
+        return parse_profile_ports(rule_port)
+            .iter()
+            .any(|rp| single_port_matches(rp, profile_port));
+    }
+    single_port_matches(rule_port, profile_port)
 }
 
 // ─── Internal helpers ────────────────────────────────────────────────────────
@@ -886,7 +984,7 @@ New profiles: skip
         let rule = UfwRule {
             number: 1, port: "".into(), action: Action::Deny,
             direction: Direction::Out, from: "Anywhere".into(),
-            to: "1.2.3.4".into(), v6: false,
+            to: "1.2.3.4".into(), v6: false, interface: None, comment: None,
         };
         assert_eq!(rule.title(), "1.2.3.4");
         assert_eq!(rule.subtitle(), "DENY OUT to 1.2.3.4");
@@ -895,7 +993,7 @@ New profiles: skip
         let rule = UfwRule {
             number: 2, port: "".into(), action: Action::Deny,
             direction: Direction::In, from: "5.6.7.8".into(),
-            to: "Anywhere".into(), v6: false,
+            to: "Anywhere".into(), v6: false, interface: None, comment: None,
         };
         assert_eq!(rule.title(), "5.6.7.8");
         assert_eq!(rule.subtitle(), "DENY IN from 5.6.7.8");
@@ -904,7 +1002,7 @@ New profiles: skip
         let rule = UfwRule {
             number: 3, port: "22".into(), action: Action::Allow,
             direction: Direction::In, from: "Anywhere".into(),
-            to: "Anywhere".into(), v6: false,
+            to: "Anywhere".into(), v6: false, interface: None, comment: None,
         };
         assert_eq!(rule.title(), "22");
         assert_eq!(rule.subtitle(), "ALLOW IN");
@@ -913,7 +1011,7 @@ New profiles: skip
         let rule = UfwRule {
             number: 4, port: "22".into(), action: Action::Allow,
             direction: Direction::In, from: "192.168.1.0/24".into(),
-            to: "Anywhere".into(), v6: false,
+            to: "Anywhere".into(), v6: false, interface: None, comment: None,
         };
         assert_eq!(rule.title(), "22");
         assert_eq!(rule.subtitle(), "ALLOW IN from 192.168.1.0/24");
@@ -922,7 +1020,7 @@ New profiles: skip
         let rule = UfwRule {
             number: 5, port: "".into(), action: Action::Deny,
             direction: Direction::Out, from: "Anywhere".into(),
-            to: "::1".into(), v6: true,
+            to: "::1".into(), v6: true, interface: None, comment: None,
         };
         assert_eq!(rule.title(), "::1 (v6)");
     }
@@ -1084,6 +1182,8 @@ New profiles: skip
             from: "Anywhere".into(),
             to: "Anywhere".into(),
             v6: false,
+            interface: None,
+            comment: None,
         }];
         assert!(!is_app_allowed(&mdns_only, profile));
 
@@ -1095,6 +1195,8 @@ New profiles: skip
             from: "Anywhere".into(),
             to: "Anywhere".into(),
             v6: false,
+            interface: None,
+            comment: None,
         }];
         assert!(is_app_allowed(&warpinator_rules, profile));
     }
@@ -1160,6 +1262,8 @@ Status: active
             from: "Anywhere".into(),
             to: "Anywhere".into(),
             v6: false,
+            interface: None,
+            comment: None,
         }];
         assert!(is_app_allowed(&port_rules, &openssh));
         assert_eq!(
@@ -1176,8 +1280,94 @@ Status: active
             from: "Anywhere".into(),
             to: "Anywhere".into(),
             v6: false,
+            interface: None,
+            comment: None,
         }];
         assert!(!is_app_allowed(&deny_rules, &openssh));
+    }
+
+    #[test]
+    fn test_samba_profile_comma_ports_expand_match_and_delete() {
+        // Bundled samba profile uses canonical pipe-separated ports
+        let bundled = parse_app_profiles(include_str!("../../data/app_profiles/samba"));
+        assert_eq!(bundled.len(), 1);
+        assert_eq!(
+            parse_profile_ports(&bundled[0].ports),
+            vec!["139/tcp", "445/tcp", "137/udp", "138/udp"]
+        );
+
+        // System /etc/ufw/applications.d/samba comma-grouped syntax expands identically
+        assert_eq!(
+            parse_profile_ports("139,445/tcp|137,138/udp"),
+            vec!["139/tcp", "445/tcp", "137/udp", "138/udp"]
+        );
+
+        // Individual rules added by allow_app() match both bundled and system comma profiles
+        let split_rules = vec![UfwRule {
+            number: 1,
+            port: "445/tcp".into(),
+            action: Action::Allow,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+            interface: None,
+            comment: None,
+        }];
+        let sys_samba = AppProfile {
+            name: "Samba".into(),
+            title: "Samba".into(),
+            description: "File sharing".into(),
+            ports: "137,138/udp|139,445/tcp".into(),
+        };
+        assert!(is_app_allowed(&split_rules, &bundled[0]));
+        assert!(is_app_allowed(&split_rules, &sys_samba));
+
+        // Legacy comma-grouped rule already on disk also matches and deletes by exact rule port
+        let legacy_rules = vec![UfwRule {
+            number: 1,
+            port: "139,445/tcp".into(),
+            action: Action::Allow,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+            interface: None,
+            comment: None,
+        }];
+        assert!(is_app_allowed(&legacy_rules, &bundled[0]));
+        assert_eq!(
+            plan_profile_delete_specs(&bundled[0].name, &bundled[0].ports, &legacy_rules),
+            vec!["139,445/tcp".to_string()]
+        );
+    }
+
+    #[test]
+    fn test_plan_replace_delete_number_and_parse_interface_comment() {
+        // Inserting before or at old_number shifts old rule to old_number + 1
+        assert_eq!(plan_replace_delete_number(1, Some(1), "Rule inserted\n"), Some(2));
+        assert_eq!(plan_replace_delete_number(5, Some(5), "Rule inserted\n"), Some(6));
+        assert_eq!(plan_replace_delete_number(5, Some(2), "Rule inserted\n"), Some(6));
+        // Appending or inserting after old_number leaves old rule at old_number
+        assert_eq!(plan_replace_delete_number(2, Some(4), "Rule inserted\n"), Some(2));
+        assert_eq!(plan_replace_delete_number(2, None, "Rule added\n"), Some(2));
+        // In-place update or duplicate skip must NOT delete any rule
+        assert_eq!(plan_replace_delete_number(1, Some(1), "Skipping adding existing rule\n"), None);
+        assert_eq!(plan_replace_delete_number(1, Some(1), "Rule updated\n"), None);
+
+        // Parsing preserves interface binding and trailing comment
+        let out = "\
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp on eth0             ALLOW IN    192.168.1.0/24             # Admin SSH
+";
+        let st = parse_ufw_status_numbered(out).unwrap();
+        assert_eq!(st.rules.len(), 1);
+        assert_eq!(st.rules[0].port, "22/tcp");
+        assert_eq!(st.rules[0].interface.as_deref(), Some("eth0"));
+        assert_eq!(st.rules[0].comment.as_deref(), Some("Admin SSH"));
     }
 
     #[test]

@@ -64,6 +64,9 @@ pub fn evaluate_protection_state(
         if h.needs_attention() {
             return ProtectionKind::Conflict;
         }
+        if !h.errors.is_empty() {
+            return ProtectionKind::Unconfirmed;
+        }
     }
     match status {
         None => ProtectionKind::Unconfirmed,
@@ -1164,6 +1167,17 @@ mod tests {
         let h = clean_health();
         assert_eq!(
             evaluate_protection_state(true, Some(&h), None),
+            ProtectionKind::Unconfirmed
+        );
+    }
+
+    #[test]
+    fn health_errors_degrade_protected_to_unconfirmed() {
+        let mut h = clean_health();
+        h.errors.push("nftables inspection denied".to_string());
+        let st = sample_status(true, Policy::Deny, Policy::Allow);
+        assert_eq!(
+            evaluate_protection_state(true, Some(&h), Some(&st)),
             ProtectionKind::Unconfirmed
         );
     }

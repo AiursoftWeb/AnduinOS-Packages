@@ -249,9 +249,14 @@ impl AddRuleDialog {
     pub fn set_edit_data(&self, rule: &crate::ufw::types::UfwRule) {
         let imp = self.imp();
         *imp.edit_rule_number.borrow_mut() = Some(rule.number);
+        self.set_title(&i18n("Edit Rule"));
 
+        let (base_port, proto) = split_port_and_protocol(&rule.port);
         if let Some(entry) = imp.port_entry.borrow().as_ref() {
-            entry.set_text(&rule.port);
+            entry.set_text(&base_port);
+        }
+        if let Some(combo) = imp.proto_combo.borrow().as_ref() {
+            combo.set_selected(proto.index());
         }
         if let Some(combo) = imp.action_combo.borrow().as_ref() {
             combo.set_selected(rule.action.index());
@@ -268,6 +273,16 @@ impl AddRuleDialog {
         if let Some(entry) = imp.dest_entry.borrow().as_ref() {
             if rule.to != "Anywhere" && !rule.to.is_empty() {
                 entry.set_text(&rule.to);
+            }
+        }
+        if let Some(entry) = imp.interface_entry.borrow().as_ref() {
+            if let Some(iface) = &rule.interface {
+                entry.set_text(iface);
+            }
+        }
+        if let Some(entry) = imp.comment_entry.borrow().as_ref() {
+            if let Some(comment) = &rule.comment {
+                entry.set_text(comment);
             }
         }
         if let Some(btn) = imp.add_btn.borrow().as_ref() {
@@ -331,11 +346,9 @@ impl AddRuleDialog {
         glib::spawn_future_local(async move {
             let result = tokio::task::spawn_blocking(move || {
                 if let Some(num) = edit_num {
-                    // Edit mode: delete old rule, then add new at same position
-                    backend::delete_rule(num)?;
-                    let mut edit_params = params.clone();
-                    edit_params.insert_position = Some(num);
-                    backend::add_rule(&edit_params)
+                    // Insert the updated rule before removing the old one so editing
+                    // the last/only rule never hits an out-of-bounds UFW insert error.
+                    backend::replace_rule(num, &params)
                 } else {
                     backend::add_rule(&params)
                 }
@@ -363,6 +376,18 @@ impl Default for AddRuleDialog {
     fn default() -> Self {
         Self::new()
     }
+}
+
+fn split_port_and_protocol(port: &str) -> (String, Protocol) {
+    let trimmed = port.trim();
+    if let Some((base, proto)) = trimmed.rsplit_once('/') {
+        match proto.to_lowercase().as_str() {
+            "tcp" => return (base.to_string(), Protocol::Tcp),
+            "udp" => return (base.to_string(), Protocol::Udp),
+            _ => {}
+        }
+    }
+    (trimmed.to_string(), Protocol::Both)
 }
 
 fn action_subtitle(selected: u32) -> String {
