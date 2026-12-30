@@ -1,8 +1,9 @@
 //! Memory stress-test backend.
 //!
-//! Allocates chunks of zeroed memory on a background thread to simulate
-//! memory pressure.  Every page is touched during initialisation so the
-//! kernel is forced to back it with physical RAM (or swap).
+//! Allocates chunks filled with deterministic realistic-entropy pages on a
+//! background thread to simulate memory pressure. Every 4 KiB page receives
+//! mixed pseudo-random and low-entropy data (~2:1 compressibility) so physical
+//! RAM and ZRAM/swap are exercised without zero-page or KSM deduplication.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -31,6 +32,39 @@ pub struct StressTestResult {
 /// Chunk size for each allocation step — small enough that UI updates
 /// are smooth, large enough that overhead is negligible.
 const CHUNK_SIZE: usize = 16 * 1024 * 1024; // 16 MiB
+const PAGE_SIZE: usize = 4096;
+
+#[inline]
+fn splitmix64(state: &mut u64) -> u64 {
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+/// Fill each 4 KiB page with 2 KiB of deterministic pseudo-random data and
+/// 2 KiB of zeros so every page is distinct (~2:1 realistic compressibility),
+/// defeating zero-page dedup, KSM same-page merging, and ZRAM 100:1 collapse.
+pub(crate) fn fill_realistic_chunk(chunk: &mut [u8], chunk_index: u64) {
+    let mut state = chunk_index
+        .wrapping_mul(0xD1B5_4A32_D192_ED03)
+        .wrapping_add(0x9E37_79B9_7F4A_7C15);
+    for page in chunk.chunks_mut(PAGE_SIZE) {
+        let random_len = page.len().min(PAGE_SIZE / 2);
+        let (high_entropy, low_entropy) = page.split_at_mut(random_len);
+        for word in high_entropy.chunks_exact_mut(8) {
+            word.copy_from_slice(&splitmix64(&mut state).to_le_bytes());
+        }
+        let rem = high_entropy.len() % 8;
+        if rem > 0 {
+            let tail = splitmix64(&mut state).to_le_bytes();
+            let start = high_entropy.len() - rem;
+            high_entropy[start..].copy_from_slice(&tail[..rem]);
+        }
+        low_entropy.fill(0);
+    }
+}
 
 /// Run a memory stress test on the **calling thread**.
 ///
@@ -95,17 +129,11 @@ pub fn run_stress_test(
 
         let size = (CHUNK_SIZE as u64).min(target_bytes - total) as usize;
 
-        // Allocate zeroed memory, then write a unique byte to the start
-        // of every 4 KiB page.  This forces the kernel to allocate a
-        // distinct physical page for each virtual page, defeating both
-        // zero-page dedup and KSM same-page merging.
+        // Fill every 4 KiB page with deterministic ~2:1 realistic-entropy data
+        // so physical RAM and ZRAM/swap are genuinely pressured without
+        // zero-page dedup, KSM same-page merging, or ZRAM collapse.
         let mut chunk: Vec<u8> = vec![0u8; size];
-        let page_size = 4096;
-        let base = total as usize; // unique per chunk
-        for offset in (0..size).step_by(page_size) {
-            // Mix chunk base and page offset so every page is unique
-            chunk[offset] = ((base + offset) & 0xFF) as u8;
-        }
+        fill_realistic_chunk(&mut chunk, chunks.len() as u64);
         total += size as u64;
         chunks.push(chunk);
 
@@ -155,4 +183,36 @@ pub fn run_stress_test(
         cancelled: false,
         error: None,
     }));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fill_realistic_chunk_produces_distinct_half_entropy_pages() {
+        let mut c0 = vec![0u8; PAGE_SIZE * 4];
+        let mut c1 = vec![0u8; PAGE_SIZE * 4];
+        fill_realistic_chunk(&mut c0, 0);
+        fill_realistic_chunk(&mut c1, 1);
+
+        // Adjacent pages and chunks must be non-zero and distinct
+        let p0 = &c0[0..PAGE_SIZE];
+        let p1 = &c0[PAGE_SIZE..PAGE_SIZE * 2];
+        let p_other = &c1[0..PAGE_SIZE];
+        assert_ne!(p0, p1);
+        assert_ne!(p0, p_other);
+
+        // First half is high-entropy non-zero; second half is zero (~2:1 compressibility)
+        assert!(p0[..PAGE_SIZE / 2].iter().any(|&b| b != 0));
+        assert!(p0[PAGE_SIZE / 2..].iter().all(|&b| b == 0));
+
+        // Verify distinct byte values in high-entropy half (well above degenerate 1-byte pattern)
+        let mut seen = [false; 256];
+        for &b in &p0[..PAGE_SIZE / 2] {
+            seen[b as usize] = true;
+        }
+        let unique_bytes = seen.iter().filter(|&&v| v).count();
+        assert!(unique_bytes > 240, "expected high entropy, got {unique_bytes} unique bytes");
+    }
 }
