@@ -244,14 +244,8 @@ msgstr ""
 "dahili sesi ölçer; mikrofonunuzu kullanmaz ve modelinizi değiştirmez."
 
 #: src/anduinos_whisper_gtk/app.py:217
-msgid ""
-"First use takes at most 10 seconds and results are cached. Wait for "
-"Listening before speaking; press the microphone button again to cancel "
-"preparation."
-msgstr ""
-"İlk kullanım en fazla 10 saniye sürer ve sonuçlar önbelleğe alınır. "
-"Konuşmadan önce Dinleme durumunu bekleyin; hazırlığı iptal etmek için "
-"mikrofon düğmesine tekrar basın."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgstr "İlk kullanım genellikle birkaç saniye sürer ve sonuçlar önbelleğe alınır. Konuşmadan önce «Dinleniyor» durumunu bekleyin; hazırlığı iptal etmek için mikrofon düğmesine tekrar basın."
 
 #: src/anduinos_whisper_gtk/app.py:223
 msgid "Recognition backend"
@@ -295,8 +289,8 @@ msgid "Restore automatic backend and thread selection"
 msgstr "Otomatik arka uç ve iş parçacığı seçimini geri yükle"
 
 #: src/anduinos_whisper_gtk/app.py:250
-msgid "Restore defaults"
-msgstr "Varsayılanları geri yükle"
+msgid "Reset performance"
+msgstr "Performansı sıfırla"
 
 #: src/anduinos_whisper_gtk/app.py:273
 msgid "Performance will be measured next time listening starts"
@@ -354,8 +348,8 @@ msgid "Remove %s"
 msgstr "%s kaldır"
 
 #: src/anduinos_whisper_gtk/app.py:354
-msgid "Microphone Training"
-msgstr "Mikrofon Kalibrasyonu"
+msgid "Microphone Test"
+msgstr "Mikrofon Testi"
 
 #: src/anduinos_whisper_gtk/app.py:358
 msgid "Check your speaking setup"
@@ -701,9 +695,16 @@ msgstr "25 Avrupa dili · CPU · yaklaşık 1,5 GiB RAM"
 msgid "%(download)s download · %(installed)s installed"
 msgstr "%(download)s indirme · kurulu %(installed)s"
 
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
-msgstr "Bu isteğe bağlı model GitHub üzerinden indirilir. GitHub genel IP adresinizi alır."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
+msgstr "Bu isteğe bağlı model üçüncü taraf GitHub deposu Kieirra/murmure-model üzerinden indirilir. GitHub genel IP adresinizi alır."
 
 #, python-format
 msgid "Download %s from GitHub?"
 msgstr "%s GitHub'ten indirilsin mi?"
+
+#, python-format
+msgid "Download size: %s"
+msgstr "İndirme boyutu: %s"
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
+msgstr "GNU GPL-3.0 (Sesle Yazma arayüzü ve çatısı); GNU AGPL-3.0 (Parakeet konuşma çalışanı)."

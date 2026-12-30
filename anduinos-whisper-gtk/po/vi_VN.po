@@ -242,14 +242,8 @@ msgstr ""
 "đi kèm mà không dùng micro của bạn hay thay đổi mô hình."
 
 #: src/anduinos_whisper_gtk/app.py:217
-msgid ""
-"First use takes at most 10 seconds and results are cached. Wait for "
-"Listening before speaking; press the microphone button again to cancel "
-"preparation."
-msgstr ""
-"Lần sử dụng đầu tiên mất tối đa 10 giây và kết quả sẽ được lưu bộ nhớ đệm. "
-"Hãy chờ cho đến khi hiển thị Đang nghe trước khi nói; nhấn nút micro một lần "
-"nữa để hủy chuẩn bị."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgstr "Lần sử dụng đầu tiên thường mất vài giây và kết quả sẽ được lưu đệm. Hãy đợi «Đang nghe» trước khi nói; nhấn nút micrô lần nữa để hủy quá trình chuẩn bị."
 
 #: src/anduinos_whisper_gtk/app.py:223
 msgid "Recognition backend"
@@ -293,8 +287,8 @@ msgid "Restore automatic backend and thread selection"
 msgstr "Khôi phục lựa chọn backend và luồng tự động"
 
 #: src/anduinos_whisper_gtk/app.py:250
-msgid "Restore defaults"
-msgstr "Khôi phục mặc định"
+msgid "Reset performance"
+msgstr "Đặt lại hiệu năng"
 
 #: src/anduinos_whisper_gtk/app.py:273
 msgid "Performance will be measured next time listening starts"
@@ -350,8 +344,8 @@ msgid "Remove %s"
 msgstr "Xóa %s"
 
 #: src/anduinos_whisper_gtk/app.py:354
-msgid "Microphone Training"
-msgstr "Hiệu chỉnh micro"
+msgid "Microphone Test"
+msgstr "Kiểm tra micrô"
 
 #: src/anduinos_whisper_gtk/app.py:358
 msgid "Check your speaking setup"
@@ -693,9 +687,16 @@ msgstr "25 ngôn ngữ châu Âu · CPU · khoảng 1,5 GiB RAM"
 msgid "%(download)s download · %(installed)s installed"
 msgstr "Tải xuống %(download)s · sau cài đặt %(installed)s"
 
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
-msgstr "Mô hình tùy chọn này được tải từ GitHub. GitHub nhận được địa chỉ IP công khai của bạn."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
+msgstr "Mô hình tùy chọn này được tải xuống từ kho GitHub bên thứ ba Kieirra/murmure-model. GitHub sẽ nhận địa chỉ IP công khai của bạn."
 
 #, python-format
 msgid "Download %s from GitHub?"
 msgstr "Tải xuống %s từ GitHub?"
+
+#, python-format
+msgid "Download size: %s"
+msgstr "Dung lượng tải xuống: %s"
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
+msgstr "GNU GPL-3.0 (giao diện và nền tảng Nhập liệu bằng giọng nói); GNU AGPL-3.0 (tiến trình giọng nói Parakeet)."

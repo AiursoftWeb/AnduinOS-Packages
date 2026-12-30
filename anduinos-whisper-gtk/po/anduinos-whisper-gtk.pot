@@ -232,7 +232,7 @@ msgid "Changes apply next time listening starts. Automatic selection measures bu
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:228
-msgid "First use takes at most 10 seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
+msgid "First use usually takes a few seconds and results are cached. Wait for Listening before speaking; press the microphone button again to cancel preparation."
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:234
@@ -276,7 +276,7 @@ msgid "Restore automatic backend and thread selection"
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:261
-msgid "Restore defaults"
+msgid "Reset performance"
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:282 src/anduinos_whisper_gtk/app.py:347
@@ -336,7 +336,7 @@ msgid "Remove %s"
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:374
-msgid "Microphone Training"
+msgid "Microphone Test"
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:378
@@ -469,7 +469,7 @@ msgid "Download %s from GitHub?"
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:647
-msgid "This optional model is downloaded from GitHub. GitHub receives your public IP address."
+msgid "This optional model is downloaded from the third-party GitHub repository Kieirra/murmure-model. GitHub receives your public IP address."
 msgstr ""
 
 #: src/anduinos_whisper_gtk/app.py:656 src/anduinos_whisper_gtk/app.py:675
@@ -586,4 +586,11 @@ msgstr ""
 
 #: data/voice-typing@anduinos.com/extension.js:607
 msgid "Select a text field before dictating"
+msgstr ""
+
+#, python-format
+msgid "Download size: %s"
+msgstr ""
+
+msgid "GNU GPL-3.0 (Voice Typing UI and framework); GNU AGPL-3.0 (Parakeet speech worker)."
 msgstr ""
