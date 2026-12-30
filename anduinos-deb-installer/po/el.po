@@ -314,8 +314,8 @@ msgid "Saving system snapshot…"
 msgstr "Αποθήκευση στιγμιότυπου συστήματος…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "Επαλήθευση πακέτου…"
+msgid "Preparing package…"
+msgstr "Προετοιμασία πακέτου…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -392,3 +392,8 @@ msgstr "Δοκιμή ξανά"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "Κλείσιμο"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "Η απεγκατάσταση του %s θα αφαιρέσει επίσης %d ακόμη πακέτο(α): %s"

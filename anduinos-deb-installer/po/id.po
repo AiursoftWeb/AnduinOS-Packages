@@ -314,8 +314,8 @@ msgid "Saving system snapshot…"
 msgstr "Menyimpan cuplikan sistem…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "Memverifikasi paket…"
+msgid "Preparing package…"
+msgstr "Menyiapkan paket…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -392,3 +392,8 @@ msgstr "Coba Lagi"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "Tutup"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "Mencopot %s juga akan menghapus %d paket lainnya: %s"

@@ -313,8 +313,8 @@ msgid "Saving system snapshot…"
 msgstr "Đang lưu ảnh chụp hệ thống…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "Đang xác minh gói…"
+msgid "Preparing package…"
+msgstr "Đang chuẩn bị gói…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -391,3 +391,8 @@ msgstr "Thử lại"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "Đóng"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "Gỡ cài đặt %s cũng sẽ gỡ bỏ %d gói khác: %s"
