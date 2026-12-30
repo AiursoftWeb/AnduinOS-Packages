@@ -307,10 +307,6 @@ msgstr "空闲"
 msgid "Growth speed"
 msgstr "增长速度"
 
-#: src/i18n.rs:24
-msgid "Hello {0}, you have {1} messages"
-msgstr "你好 {0}，你有 {1} 条消息"
-
 #: src/views/dashboard_view.rs:291
 msgid "Hibernation"
 msgstr "休眠"
@@ -485,7 +481,7 @@ msgstr ""
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
-msgstr "随机存取存储器"
+msgstr "内存"
 
 #: src/views/stress_test_view.rs:681
 msgid ""
@@ -640,7 +636,7 @@ msgstr "目标压力"
 
 #: src/progress_dialog.rs:58
 msgid "Task panicked: {0}"
-msgstr "任务发生 panic：{0}"
+msgstr "任务异常中止：{0}"
 
 #: src/views/stress_test_view.rs:350
 msgid "Test Complete"
