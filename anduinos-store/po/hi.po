@@ -297,8 +297,8 @@ msgid "Create & Media →"
 msgstr "रचना और मीडिया →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "आपके क्षेत्र में लोकप्रिय"
+msgid "Recommended Essentials"
+msgstr "अनुशंसित आवश्यक ऐप्स"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -432,8 +432,8 @@ msgid "NEW ARRIVALS"
 msgstr "नई प्रविष्टियां"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "इस सप्ताह जांचे गए बिल्कुल नए ऐप"
+msgid "Recently added on Flathub"
+msgstr "Flathub पर हाल ही में जोड़े गए"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -464,8 +464,8 @@ msgid "Explore by Category"
 msgstr "श्रेणी के अनुसार खोजें"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "Flathub की लाइव लोकप्रियता के अनुसार क्रमबद्ध"
+msgid "Browse by category"
+msgstr "श्रेणी के अनुसार ब्राउज़ करें"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -995,12 +995,8 @@ msgid "%d apps"
 msgstr "%d ऐप्स"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr ""
-"APT द्वारा प्रबंधित पहले से इंस्टॉल डेस्कटॉप ऐप्स। जाँच करने या सुरक्षित रूप से अनइंस्टॉल करने "
-"के लिए किसी भी ऐप पर क्लिक करें।"
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "APT द्वारा प्रबंधित डेस्कटॉप ऐप्स। किसी भी ऐप को जांचने या अनइंस्टॉल करने के लिए क्लिक करें।"
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1816,3 +1812,16 @@ msgstr "Debugging & tracing"
 
 msgid "Allows low-level process inspection"
 msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "क्या इस स्थानीय फ़ाइल से %s इंस्टॉल करें? केवल उन्हीं स्रोतों से फ़ाइलें इंस्टॉल करें जिन पर आप भरोसा करते हैं।"
+
+msgid "Try a different search term or browse categories."
+msgstr "कोई अन्य खोज शब्द आज़माएं या श्रेणियाँ ब्राउज़ करें।"
+
+#, python-format
+msgid "Verified · %s"
+msgstr "सत्यापित · %s"
+
+msgid "Verified Publisher"
+msgstr "सत्यापित प्रकाशक"

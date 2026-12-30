@@ -297,8 +297,8 @@ msgid "Create & Media →"
 msgstr "สร้างสรรค์และสื่อ →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "ยอดนิยมในภูมิภาคของคุณ"
+msgid "Recommended Essentials"
+msgstr "แอปพื้นฐานที่แนะนำ"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -432,8 +432,8 @@ msgid "NEW ARRIVALS"
 msgstr "มาใหม่"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "แอปใหม่แกะกล่องที่ผ่านการตรวจสอบสัปดาห์นี้"
+msgid "Recently added on Flathub"
+msgstr "เพิ่มล่าสุดบน Flathub"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -464,8 +464,8 @@ msgid "Explore by Category"
 msgstr "สำรวจตามหมวดหมู่"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "จัดอันดับตามความนิยมสดบน Flathub"
+msgid "Browse by category"
+msgstr "เลือกดูตามหมวดหมู่"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -991,12 +991,8 @@ msgid "%d apps"
 msgstr "%d แอป"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr ""
-"แอปเดสก์ท็อปที่ติดตั้งมาล่วงหน้าซึ่งจัดการโดย APT "
-"คลิกที่แอปใดก็ได้เพื่อดูข้อมูลหรือถอนการติดตั้งอย่างปลอดภัย"
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "แอปเดสก์ท็อปที่จัดการโดย APT คลิกแอปใดก็ได้เพื่อดูรายละเอียดหรือถอนการติดตั้ง"
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1808,3 +1804,16 @@ msgstr "Debugging & tracing"
 
 msgid "Allows low-level process inspection"
 msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "ติดตั้ง %s จากไฟล์ในเครื่องนี้หรือไม่? ติดตั้งเฉพาะไฟล์จากแหล่งที่คุณเชื่อถือเท่านั้น"
+
+msgid "Try a different search term or browse categories."
+msgstr "ลองใช้คำค้นหาอื่นหรือเลือกดูตามหมวดหมู่"
+
+#, python-format
+msgid "Verified · %s"
+msgstr "ยืนยันแล้ว · %s"
+
+msgid "Verified Publisher"
+msgstr "ผู้เผยแพร่ที่ยืนยันแล้ว"

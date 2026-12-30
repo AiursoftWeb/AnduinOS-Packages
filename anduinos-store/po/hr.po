@@ -299,8 +299,8 @@ msgid "Create & Media →"
 msgstr "Stvaranje i mediji →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "Popularno u vašoj regiji"
+msgid "Recommended Essentials"
+msgstr "Preporučene osnovne aplikacije"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -434,8 +434,8 @@ msgid "NEW ARRIVALS"
 msgstr "NOVO"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "Potpuno nove aplikacije provjerene ovog tjedna"
+msgid "Recently added on Flathub"
+msgstr "Nedavno dodano na Flathub"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -466,8 +466,8 @@ msgid "Explore by Category"
 msgstr "Istraži po kategorijama"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "Poredano prema trenutačnoj popularnosti na Flathubu"
+msgid "Browse by category"
+msgstr "Pregledaj po kategoriji"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -1011,12 +1011,8 @@ msgid "%d apps"
 msgstr "Aplikacije: %d"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr ""
-"Predinstalirane aplikacije za radnu površinu kojima upravlja APT. Kliknite "
-"bilo koju aplikaciju kako biste je pregledali ili sigurno deinstalirali."
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "Desktop aplikacije kojima upravlja APT. Kliknite bilo koju aplikaciju da je pregledate ili deinstalirate."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1851,3 +1847,16 @@ msgstr "Debugging & tracing"
 
 msgid "Allows low-level process inspection"
 msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "Instalirati %s iz ove lokalne datoteke? Instalirajte samo datoteke iz izvora kojima vjerujete."
+
+msgid "Try a different search term or browse categories."
+msgstr "Pokušajte s drugim pojmom za pretraživanje ili pregledajte kategorije."
+
+#, python-format
+msgid "Verified · %s"
+msgstr "Potvrđeno · %s"
+
+msgid "Verified Publisher"
+msgstr "Potvrđeni izdavač"

@@ -297,8 +297,8 @@ msgid "Create & Media →"
 msgstr "创作与媒体 →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "本地区热门"
+msgid "Recommended Essentials"
+msgstr "推荐装机必备"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -432,8 +432,8 @@ msgid "NEW ARRIVALS"
 msgstr "新品上架"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "本周通过审核的全新应用"
+msgid "Recently added on Flathub"
+msgstr "Flathub 近期新增"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -464,8 +464,8 @@ msgid "Explore by Category"
 msgstr "按分类探索"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "按 Flathub 实时热度排序"
+msgid "Browse by category"
+msgstr "按分类浏览"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -991,10 +991,8 @@ msgid "%d apps"
 msgstr "%d 款应用"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr "由 APT 管理的预装桌面应用。点击任意应用即可查看详情或安全卸载。"
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "由 APT 管理的桌面应用。点击任意应用即可查看详情或卸载。"
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1804,3 +1802,16 @@ msgstr "调试与追踪权限"
 
 msgid "Allows low-level process inspection"
 msgstr "允许底层进程调试与追踪"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "确定从此本地文件安装 %s 吗？请仅安装来自可信来源的文件。"
+
+msgid "Try a different search term or browse categories."
+msgstr "请尝试其他搜索词或浏览应用分类。"
+
+#, python-format
+msgid "Verified · %s"
+msgstr "已验证 · %s"
+
+msgid "Verified Publisher"
+msgstr "已验证发布者"

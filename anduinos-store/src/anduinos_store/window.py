@@ -932,13 +932,18 @@ class StoreWindow(Adw.ApplicationWindow):
         if self.companions.exe_runner and exe_matches:
             self.content_box.append(self._build_exe_banner(q, exe_matches))
         if not apps and not (self.companions.exe_runner and exe_matches):
+            empty_desc = (
+                _(
+                    "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+                )
+                if self.companions.exe_runner
+                else _("Try a different search term or browse categories.")
+            )
             self.content_box.append(
                 Adw.StatusPage(
                     icon_name="edit-find-symbolic",
                     title=_("No matching Flathub apps"),
-                    description=_(
-                        "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-                    ),
+                    description=empty_desc,
                 )
             )
         elif apps:
@@ -1825,12 +1830,11 @@ class StoreWindow(Adw.ApplicationWindow):
     def _confirm_install_file(self, src: str, title: str, app_id: str) -> Adw.AlertDialog:
         dlg = Adw.AlertDialog.new(
             _("Install %s?") % title,
-            _("Install this Flatpak package from %s into the system Flatpak installation?") % src,
+            _("Install %s from this local file? Only install files from sources you trust.") % src,
         )
         dlg.add_response("cancel", _("Cancel"))
         dlg.add_response("install", _("Install"))
-        dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
-        dlg.set_default_response("install")
+        dlg.set_default_response("cancel")
         dlg.set_close_response("cancel")
 
         def _on_response(_d: Adw.AlertDialog, response: str) -> None:

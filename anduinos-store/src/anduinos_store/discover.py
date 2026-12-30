@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-import datetime
 import os
 import pathlib
 from typing import Any
@@ -28,6 +27,7 @@ from .widgets import (
     CATEGORIES,
     attach_card_activation,
     ellipsize_label,
+    format_verified_publisher,
     make_app_card,
     make_app_icon,
     make_async_media_frame,
@@ -163,7 +163,7 @@ class DiscoverFeedBuilder:
             )
             self.rendered_sections.append("apps_of_week")
 
-        # 3. [S] Popular in Your Region (Calm 3×2 Breathing Contrast Beat)
+        # 3. [S] Recommended Essentials (Calm 3×2 Breathing Contrast Beat)
         regional_ids = CURATED_REGIONAL_ZH if is_china_region(self.engine) else CURATED_GLOBAL_ESSENTIALS
         regional = self.engine.get_by_ids(regional_ids)[:6]
         if not regional:
@@ -171,21 +171,15 @@ class DiscoverFeedBuilder:
         if regional:
             container.append(
                 self.build_3col_section(
-                    _("Popular in Your Region"),
+                    _("Recommended Essentials"),
                     regional,
                     see_all_cat="chat",
                 )
             )
             self.rendered_sections.append("regional")
 
-        # 4. [XL + S] Trending Now — Dual 50/50 Giant Rising Cinema Posters + #3–#6 Strip
-        trending_all = (
-            self.engine.get_by_ids(feeds.trending_ids)
-            if feeds.trending_ids
-            else self.engine.get_by_ids(CURATED_GLOBAL_ESSENTIALS[6:14])
-        )
-        if not trending_all:
-            trending_all = list(self.engine.apps.values())[:6]
+        # 4. [XL + S] Trending Now — Dual 50/50 Giant Rising Cinema Posters + #3–#6 Strip (auto-hides offline!)
+        trending_all = self.engine.get_by_ids(feeds.trending_ids) if feeds.trending_ids else []
         if trending_all:
             tr_sec = self._build_trending_dual_posters(trending_all)
             self.section_anchors["trending"] = tr_sec
@@ -205,14 +199,8 @@ class DiscoverFeedBuilder:
             container.append(col_sec)
             self.rendered_sections.append("collections")
 
-        # 7. [L + S ASYMMETRIC SPLIT] Community Favorites w/ Live 60-Day Sparkline
-        favorites = (
-            self.engine.get_by_ids(feeds.favorites_ids)
-            if feeds.favorites_ids
-            else self.engine.get_by_ids(CURATED_GLOBAL_ESSENTIALS[:6])
-        )
-        if not favorites:
-            favorites = list(self.engine.apps.values())[:5]
+        # 7. [L + S ASYMMETRIC SPLIT] Community Favorites w/ Live 60-Day Sparkline (auto-hides offline!)
+        favorites = self.engine.get_by_ids(feeds.favorites_ids) if feeds.favorites_ids else []
         if favorites:
             fav_sec = self._build_favorites_sparkline_split(favorites, feeds)
             self.section_anchors["favorites"] = fav_sec
@@ -366,8 +354,7 @@ class DiscoverFeedBuilder:
 
         pill_row = Gtk.Box(spacing=6)
         if idx_cur == 0 and is_aotd_first:
-            today_str = datetime.date.today().strftime("%b %d").upper()
-            ep = Gtk.Label(label=f"★ {_('APP OF THE DAY')} · {today_str}")
+            ep = Gtk.Label(label=f"★ {_('APP OF THE DAY')}")
             ep.add_css_class("badge-aotd-pill")
         else:
             ep = Gtk.Label(label=_("APP OF THE WEEK"))
@@ -375,8 +362,7 @@ class DiscoverFeedBuilder:
         pill_row.append(ep)
         if app.verified:
             vp_box = Gtk.Box(spacing=4)
-            pub = app.verified_by or app.developer or _("Official Publisher")
-            vp_box.append(make_verified_medal(15, _("Verified by %s") % pub))
+            vp_box.append(make_verified_medal(15, format_verified_publisher(app)))
             vl = Gtk.Label(label=_("Verified"))
             vl.add_css_class("badge-verified")
             vp_box.append(vl)
@@ -523,8 +509,7 @@ class DiscoverFeedBuilder:
             nr = Gtk.Box(spacing=5)
             nr.append(ellipsize_label(app.name, css=["store-card-title"]))
             if app.verified:
-                pub = app.verified_by or app.developer or _("Official Publisher")
-                nr.append(make_verified_medal(14, _("Verified by %s") % pub))
+                nr.append(make_verified_medal(14, format_verified_publisher(app)))
             tc.append(nr)
             tc.append(ellipsize_label(app.summary or app.app_id, lines=1, css=["store-card-summary"]))
             info_click.append(tc)
@@ -820,8 +805,7 @@ class DiscoverFeedBuilder:
         anr = Gtk.Box(spacing=5)
         anr.append(ellipsize_label(lead.name, css=["store-card-title"]))
         if lead.verified:
-            pub = lead.verified_by or lead.developer or _("Official Publisher")
-            anr.append(make_verified_medal(15, _("Verified by %s") % pub))
+            anr.append(make_verified_medal(15, format_verified_publisher(lead)))
         at.append(anr)
         at.append(ellipsize_label(lead.summary or lead.app_id, lines=2, css=["store-card-summary"]))
         app_row.append(at)
@@ -890,7 +874,7 @@ class DiscoverFeedBuilder:
         pb.set_valign(Gtk.Align.CENTER)
         hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
-        hdr.append(ellipsize_label(_("Brand-new apps vetted this week"), css=["store-subtle"]))
+        hdr.append(ellipsize_label(_("Recently added on Flathub"), css=["store-subtle"]))
         inner.append(hdr)
 
         grid = Gtk.Grid(column_homogeneous=True, column_spacing=14)
@@ -943,8 +927,7 @@ class DiscoverFeedBuilder:
             nr = Gtk.Box(spacing=6)
             nr.append(ellipsize_label(app.name, css=["store-card-title"]))
             if app.verified:
-                pub = app.verified_by or app.developer or _("Official Publisher")
-                nr.append(make_verified_medal(14, _("Verified by %s") % pub))
+                nr.append(make_verified_medal(14, format_verified_publisher(app)))
             clean_ver = app.version.lstrip("vV") if app.version else ""
             ver_txt = f"⟳ v{clean_ver[:12]}" if clean_ver else f"⟳ {_('Updated')}"
             vp = Gtk.Label(label=ver_txt)
@@ -1023,7 +1006,7 @@ class DiscoverFeedBuilder:
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Explore by Category"), css=["store-section-title"]))
         hdr.append(Gtk.Box(hexpand=True))
-        hdr.append(ellipsize_label(_("Ranked by live Flathub popularity"), css=["store-subtle"]))
+        hdr.append(ellipsize_label(_("Browse by category"), css=["store-subtle"]))
         sec.append(hdr)
 
         grid = Gtk.Grid(column_homogeneous=True, column_spacing=12, row_spacing=12)

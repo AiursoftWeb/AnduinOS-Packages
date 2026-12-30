@@ -370,8 +370,34 @@ class AppCenterGuiTests(unittest.TestCase):
             self.assertIn("top_charts", sections)
             self.assertIn("category_portals", sections)
             # Online-only feeds auto-hide cleanly when offline
+            self.assertNotIn("trending", sections)
+            self.assertNotIn("favorites", sections)
             self.assertNotIn("new_on_flathub", sections)
             self.assertNotIn("fresh_releases", sections)
+
+            # Local file install confirmation defaults safely to cancel
+            dlg = win._confirm_install_file("/tmp/demo.flatpakref", "Demo App", "org.example.Demo")
+            self.assertEqual(dlg.get_default_response(), "cancel")
+            self.assertIn("Only install files from sources you trust.", dlg.get_body())
+            dlg.close()
+
+            # Empty search without exe-runner must not suggest Photoshop
+            win_no_exe = StoreWindow(
+                self.app,
+                engine=_StubEngine(self.tmp_path / "no_exe", with_live_feeds=False, with_exe_runner=False),
+                auto_load=False,
+            )
+            try:
+                _pump()
+                win_no_exe.search_entry.set_text("nonexistent-xyz-app")
+                win_no_exe.run_search_now()
+                _pump()
+                first = win_no_exe.content_box.get_first_child()
+                self.assertIsInstance(first, Adw.StatusPage)
+                self.assertEqual(first.get_description(), "Try a different search term or browse categories.")
+            finally:
+                win_no_exe.close()
+                _pump()
         finally:
             win.close()
             _pump()

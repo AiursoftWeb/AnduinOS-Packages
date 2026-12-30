@@ -299,8 +299,8 @@ msgid "Create & Media →"
 msgstr "Luovuus & Media →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "Suosittua alueellasi"
+msgid "Recommended Essentials"
+msgstr "Suositellut perussovellukset"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -434,8 +434,8 @@ msgid "NEW ARRIVALS"
 msgstr "UUTUUDET"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "Tällä viikolla tarkistetut uudet sovellukset"
+msgid "Recently added on Flathub"
+msgstr "Hiljattain lisätty Flathubiin"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -466,8 +466,8 @@ msgid "Explore by Category"
 msgstr "Selaa luokittain"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "Järjestetty Flathubin reaaliaikaisen suosion mukaan"
+msgid "Browse by category"
+msgstr "Selaa luokittain"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -1006,13 +1006,8 @@ msgid "%d apps"
 msgstr "%d sovellusta"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr ""
-"Esiasennetut APT:n hallinnoimat työpöytäsovellukset. Napsauta mitä tahansa "
-"sovellusta tarkastellaksesi sitä tai poistaaksesi sen asennuksen "
-"turvallisesti."
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "APT:n hallinnoimat työpöytäsovellukset. Napsauta sovellusta tarkastellaksesi tai poistaaksesi sen."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1850,3 +1845,16 @@ msgstr "Debugging & tracing"
 
 msgid "Allows low-level process inspection"
 msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "Asennetaanko %s tästä paikallisesta tiedostosta? Asenna tiedostoja vain luotetuista lähteistä."
+
+msgid "Try a different search term or browse categories."
+msgstr "Kokeile toista hakusanaa tai selaa luokkia."
+
+#, python-format
+msgid "Verified · %s"
+msgstr "Vahvistettu · %s"
+
+msgid "Verified Publisher"
+msgstr "Vahvistettu julkaisija"
