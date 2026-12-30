@@ -59,6 +59,7 @@ PINNED_PUBLIC_KEYS: dict[str, str] = {
 
 HARDWARE_PROBE_HELPER = "/usr/libexec/anduinos-license/hardware-probe"
 LICENSE_INSTALL_HELPER = "/usr/libexec/anduinos-license/license-helper"
+PRO_PACKAGE_INSTALL_HELPER = "/usr/libexec/anduinos-license/pro-package-helper"
 
 # Error codes that represent an explicit, authoritative server rejection.
 # Installer flows MUST NEVER fall back to offline approval on these errors.

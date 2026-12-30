@@ -91,7 +91,7 @@ _ERROR_MESSAGES: dict[str, str] = {
         "This activation code was refunded and is no longer active."
     ),
     "ACTIVE_LIMIT_REACHED": N_(
-        "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+        "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
     ),
     "LIFETIME_LIMIT_REACHED": N_(
         "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -111,14 +111,17 @@ _ERROR_MESSAGES: dict[str, str] = {
     "NOT_IN_ARCHIVE": N_(
         "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
     ),
+    "LOCAL_ERROR": N_(
+        "Activation could not be completed due to a local error. Please try again."
+    ),
 }
 
 _FALLBACK_ERROR_MESSAGE = N_(
-    "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
+    "Activation could not be completed. Please try again or visit licenses.anduinos.com."
 )
 
 PRIVACY_DISCLOSURE_TEXT = N_(
-    "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+    "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
 )
 
 PRIVACY_CONSENT_LABEL = N_(
@@ -240,6 +243,50 @@ def format_masked_code(suffix: str) -> str:
             last_group = "•" * (GROUP_SIZE - len(tail)) + tail
         return f"•••••-•••••-•••••-{last_group}"
     return "•••••-•••••-•••••-•••••"
+
+
+def format_install_failure_message(feature_name: str, error: str) -> str:
+    """Return an accurate consumer-facing error message for a failed Pro package install."""
+    err = (error or "").strip()
+    err_low = err.lower()
+    if err == "NOT_ACTIVATED":
+        return _(
+            "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+        ).format(feature=feature_name)
+    if any(tok in err_low for tok in ("no space left", "not enough free space", "enospc")):
+        return _(
+            "Could not install {feature}. Not enough free disk space."
+        ).format(feature=feature_name)
+    if any(
+        tok in err_low
+        for tok in (
+            "could not get lock",
+            "unable to acquire the dpkg",
+            "unable to lock",
+            "dpkg was interrupted",
+        )
+    ):
+        return _(
+            "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+        ).format(feature=feature_name)
+    if any(
+        tok in err_low
+        for tok in (
+            "failed to fetch",
+            "temporary failure resolving",
+            "could not resolve",
+            "unable to fetch",
+            "connection timed out",
+            "network is unreachable",
+            "could not connect",
+        )
+    ):
+        return _(
+            "Could not install {feature}. Please check your internet connection."
+        ).format(feature=feature_name)
+    return _(
+        "Could not install {feature}. Open details to see the error."
+    ).format(feature=feature_name)
 
 
 def aosver_error_message(result: ActivationResult) -> str:
@@ -1000,10 +1047,19 @@ def _build_gtk_app():
                     else:
                         result = self._activate_code_fn(format_code(normalized))
                 except Exception as exc:
+                    import urllib.error
+
+                    is_network = isinstance(
+                        exc, (TimeoutError, ConnectionError, urllib.error.URLError)
+                    )
                     result = ActivationResult(
-                        outcome=ActivationOutcome.NETWORK_ERROR,
+                        outcome=(
+                            ActivationOutcome.NETWORK_ERROR
+                            if is_network
+                            else ActivationOutcome.SERVER_REJECTED
+                        ),
                         granted=False,
-                        error_code="NETWORK_UNREACHABLE",
+                        error_code="NETWORK_UNREACHABLE" if is_network else "LOCAL_ERROR",
                         server_message=str(exc),
                     )
                 GLib.idle_add(self._finish_activation, result)
@@ -1519,9 +1575,7 @@ def _build_gtk_app():
                 self.toast_overlay.add_toast(Adw.Toast(title=msg))
                 return False
 
-            msg = _(
-                "Could not install {feature}. Please check your internet connection."
-            ).format(feature=feature_name)
+            msg = format_install_failure_message(feature_name, result.error)
             if dialog is not None:
                 dialog.mark_failed(msg, result.error)
             else:
@@ -1559,6 +1613,7 @@ def _build_gtk_app():
                 action_label: str | None = None,
                 install_package: str | None = None,
                 tooltip: str | None = None,
+                width: int = 1,
             ) -> None:
                 row_box = Gtk.Box(
                     orientation=Gtk.Orientation.HORIZONTAL,
@@ -1660,7 +1715,7 @@ def _build_gtk_app():
                     if install_package is not None and spinner is not None:
                         self._install_buttons[install_package] = (btn, spinner, label)
 
-                grid.attach(tile, col, row_idx, 1, 1)
+                grid.attach(tile, col, row_idx, width, 1)
 
             wp_name = _("Exclusive Wallpapers")
             if entitlements.wallpapers_ready:
@@ -1783,6 +1838,40 @@ def _build_gtk_app():
                     label=enc_name,
                     subtitle=_("Requires a fresh installation to configure"),
                     status_kind="warning",
+                )
+
+            kiosk_name = _("Kiosk Mode")
+            if entitlements.kiosk_installed:
+                _add_card(
+                    0,
+                    2,
+                    "kiosk",
+                    feature_icon="video-display-symbolic",
+                    badge_class="is-ready",
+                    label=kiosk_name,
+                    subtitle=_("Installed"),
+                    status_kind="ready",
+                    tooltip=_("Open"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["anduinos-kiosk"], kiosk_name
+                    ),
+                    width=2,
+                )
+            else:
+                _add_card(
+                    0,
+                    2,
+                    "kiosk",
+                    feature_icon="video-display-symbolic",
+                    badge_class="is-pro-gold",
+                    label=kiosk_name,
+                    subtitle=_("Not installed"),
+                    action_label=_("Install…"),
+                    on_click=lambda: self._start_package_install(
+                        "anduinos-kiosk", kiosk_name
+                    ),
+                    install_package="anduinos-kiosk",
+                    width=2,
                 )
 
             section.append(grid)
@@ -2044,7 +2133,7 @@ def _build_gtk_app():
                     notice.add_css_class("is-warning")
                     body_paragraphs = [
                         _(
-                            "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+                            "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
                         )
                     ]
                 elif status.hardware_mismatch:
@@ -2058,7 +2147,7 @@ def _build_gtk_app():
                     notice.add_css_class("is-warning")
                     body_paragraphs = [
                         _(
-                            "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+                            "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
                         )
                     ]
 

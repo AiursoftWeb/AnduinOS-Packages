@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "このアクティベーションコードは返金済みのため無効です。"
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "このアクティベーションコードはすでに 7 台のアクティブなデバイスで使用されています。licenses.anduinos.com で古いデバイスを削除してから再試行してください（アカウントなしで購入した場合は、先にコードを引き換えてください）。"
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "このライセンス認証コードはアクティブデバイスの上限に達しています。licenses.anduinos.com で古いデバイスを削除してから再試行してください（アカウントなしで購入した場合は、先にコードを引き換えてください）。"
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "licenses.anduinos.com に接続できず、このコードはオフラインアーカイブに見つかりませんでした。インターネット接続を確認して再試行してください（プレビューコードにはインターネット接続が必要です）。"
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "認証を完了できませんでした。インターネット接続を確認するか、licenses.anduinos.com をご確認ください。"
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "ライセンス認証を完了できませんでした。もう一度お試しいただくか、licenses.anduinos.com をご確認ください。"
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "AnduinOS 2 Pro をオンライン認証する際、AIURSOFT LIMITED はアクティベーションコード、接続元 IP アドレス、マザーボードの型番、コンピューター名、およびローカルで一方向ハッシュ化されたハードウェア識別子を受け取ります。これらの情報はライセンス検証、紐付けデバイスの管理、不正利用防止のみに使用され、販売・共有されることはなく、バックグラウンドのテレメトリも含まれません。AnduinOS コミュニティ版はこれらの情報を一切収集しません。"
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro をオンライン認証する際、AIURSOFT LIMITED は認証コード、接続 IP アドレス、マザーボードのモデル、コンピューター名、およびローカルで一方向ハッシュ化されたハードウェア識別子を受信します。これらの情報はライセンス検証、紐付けデバイスの管理、不正利用防止のみに使用され、販売されることは一切なく、バックグラウンドテレメトリも含まれません。AnduinOS Community はこれらを一切収集しません。"
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -326,16 +326,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "完全なセキュリティ更新、システム性能、スナップショット機能をご利用いただけます。"
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "このデバイスには AnduinOS 2 Pro がインストールされており、アクティベーションコードは保存済みです。インターネットに接続してオンライン認証を完了すると、ディスク暗号化とリカバリ環境が利用可能になります。"
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "このデバイスには AnduinOS 2 Pro がインストールされており、認証コードは保存されています。インターネットに接続してオンライン認証を完了してください。"
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "このデバイスで主要なハードウェア変更が検出されました。licenses.anduinos.com でライセンスを移行するか、アクティベーションコードを使って再度オンライン認証を行ってください。"
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "このデバイスには AnduinOS 2 Pro がインストールされていますが、オンライン認証がまだ完了していません。オンライン認証を行うと、ディスク暗号化とリカバリ環境が利用可能になります。"
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "このデバイスには AnduinOS 2 Pro がインストールされていますが、オンライン認証はまだ完了していません。Pro 機能を有効にするにはオンライン認証を完了してください。"
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -369,3 +369,25 @@ msgstr "オープンソース (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "OK"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "ローカルエラーのためライセンス認証を完了できませんでした。もう一度お試しください。"
+
+msgid "Kiosk Mode"
+msgstr "Kiosk モード"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "{feature} をインストールできませんでした。このデバイスの Pro ライセンスを確認できませんでした。認証状態を確認するか再認証してください。"
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "{feature} をインストールできませんでした。ディスクの空き容量が不足しています。"
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "{feature} をインストールできませんでした。別のパッケージマネージャーが使用中か、dpkg の修復が必要です。"
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "{feature} をインストールできませんでした。詳細を開いてエラーを確認してください。"

@@ -10,18 +10,20 @@ import subprocess
 import threading
 from typing import Callable, Sequence
 
-from .protocol import LICENSE_INSTALL_HELPER, SYSTEM_ETC_DIR
+from .protocol import PRO_PACKAGE_INSTALL_HELPER, SYSTEM_ETC_DIR
 from .state import read_system_license
 
 PRO_INSTALLABLE_PACKAGES: frozenset[str] = frozenset({
     "anduinos-wallpapers-pro",
     "anduinos-offline-updater",
+    "anduinos-kiosk",
 })
 
 WALLPAPER_SYNC_HELPER = Path("/usr/libexec/anduinos-wallpapers-pro/sync-wallpapers")
 WALLPAPERS_XML_PATH = Path("/usr/share/gnome-background-properties/anduinos-pro.xml")
 WALLPAPERS_DIR = Path("/usr/share/backgrounds/anduinos-pro")
 OFFLINE_UPDATER_BIN = Path("/usr/bin/anduinos-offline-updater")
+KIOSK_BIN = Path("/usr/bin/anduinos-kiosk")
 
 # Generous timeouts so slow international connections downloading the ~40 MB
 # Pro wallpaper package are never killed prematurely mid-transfer.
@@ -50,12 +52,13 @@ def _default_run(argv: Sequence[str], timeout: int = 10) -> subprocess.Completed
 
 @dataclass(frozen=True)
 class ProEntitlements:
-    """Local read-only status of the 4 user-facing AnduinOS 2 Pro capabilities."""
+    """Local read-only status of the user-facing AnduinOS 2 Pro capabilities."""
 
     wallpapers_ready: bool = False
     offline_updater_installed: bool = False
     recovery_ready: bool = False
     disk_encrypted: bool = False
+    kiosk_installed: bool = False
 
 
 @dataclass(frozen=True)
@@ -311,6 +314,7 @@ def detect_pro_entitlements(
     wallpapers_xml: Path = WALLPAPERS_XML_PATH,
     wallpapers_dir: Path = WALLPAPERS_DIR,
     offline_updater_bin: Path = OFFLINE_UPDATER_BIN,
+    kiosk_bin: Path = KIOSK_BIN,
 ) -> ProEntitlements:
     """Detect local Pro feature availability with zero network or Polkit calls."""
     run = runner or _default_run
@@ -318,6 +322,10 @@ def detect_pro_entitlements(
     offline_updater_installed = (
         offline_updater_bin.is_file()
         or _dpkg_installed("anduinos-offline-updater", run)
+    )
+    kiosk_installed = (
+        kiosk_bin.is_file()
+        or _dpkg_installed("anduinos-kiosk", run)
     )
     blocks = _load_lsblk_blocks(run)
     recovery_ready = (
@@ -330,6 +338,7 @@ def detect_pro_entitlements(
         offline_updater_installed=offline_updater_installed,
         recovery_ready=recovery_ready,
         disk_encrypted=disk_encrypted,
+        kiosk_installed=kiosk_installed,
     )
 
 
@@ -432,11 +441,11 @@ def install_pro_package_as_root(
 def install_pro_package_privileged(
     package: str,
     *,
-    helper_path: str = LICENSE_INSTALL_HELPER,
+    helper_path: str = PRO_PACKAGE_INSTALL_HELPER,
     etc_dir: Path = SYSTEM_ETC_DIR,
     on_progress: ProgressCallback | None = None,
 ) -> PackageInstallResult:
-    """Install an allowlisted Pro package via Polkit ``license-helper``."""
+    """Install an allowlisted Pro package via dedicated Polkit ``pro-package-helper``."""
     if package not in PRO_INSTALLABLE_PACKAGES:
         return PackageInstallResult(
             ok=False,
@@ -460,7 +469,7 @@ def install_pro_package_privileged(
 
     try:
         proc = subprocess.Popen(
-            ["pkexec", helper_path, "install-pro-package", package],
+            ["pkexec", helper_path, package],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,

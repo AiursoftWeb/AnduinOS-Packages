@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "Για αυτόν τον κωδικό ενεργοποίησης έγινε επιστροφή χρημάτων και δεν είναι πλέον ενεργός."
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "Αυτός ο κωδικός χρησιμοποιείται ήδη σε 7 ενεργές συσκευές. Επισκεφθείτε το licenses.anduinos.com για να αφαιρέσετε μια παλαιότερη συσκευή και δοκιμάστε ξανά (αν αγοράσατε χωρίς λογαριασμό, εξαργυρώστε πρώτα τον κωδικό)."
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Αυτός ο κωδικός ενεργοποίησης έχει φτάσει το όριο ενεργών συσκευών του. Επισκεφτείτε το licenses.anduinos.com για να αφαιρέσετε μια παλαιότερη συσκευή και δοκιμάστε ξανά (αν αγοράσατε χωρίς λογαριασμό, εξαργυρώστε πρώτα τον κωδικό σας)."
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "Δεν ήταν δυνατή η σύνδεση με το licenses.anduinos.com και αυτός ο κωδικός δεν βρέθηκε στο αρχείο εκτός σύνδεσης. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά (οι κωδικοί προεπισκόπησης απαιτούν πρόσβαση στο διαδίκτυο)."
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "Η ενεργοποίηση δεν ολοκληρώθηκε. Ελέγξτε τη σύνδεσή σας ή επισκεφθείτε το licenses.anduinos.com."
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της ενεργοποίησης. Δοκιμάστε ξανά ή επισκεφτείτε το licenses.anduinos.com."
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "Για την ηλεκτρονική ενεργοποίηση του AnduinOS 2 Pro, η AIURSOFT LIMITED λαμβάνει τον κωδικό ενεργοποίησης, τη διεύθυνση IP σύνδεσης, το μοντέλο μητρικής, το όνομα υπολογιστή και ένα τοπικά κρυπτογραφημένο αναγνωριστικό υλικού μονής κατεύθυνσης. Αυτά τα στοιχεία χρησιμοποιούνται αποκλειστικά για επαλήθευση άδειας, διαχείριση συσκευών και αποτροπή κατάχρησης, δεν πωλούνται ούτε κοινοποιούνται ποτέ και δεν περιλαμβάνουν τηλεμετρία παρασκηνίου. Το AnduinOS Community δεν συλλέγει κανένα από αυτά τα στοιχεία."
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Για την ηλεκτρονική ενεργοποίηση του AnduinOS 2 Pro, η AIURSOFT LIMITED λαμβάνει τον κωδικό ενεργοποίησής σας, τη διεύθυνση IP σύνδεσης, το μοντέλο της μητρικής, το όνομα του υπολογιστή και ένα τοπικά κατακερματισμένο αναγνωριστικό υλικού μονής κατεύθυνσης. Αυτές οι πληροφορίες χρησιμοποιούνται αποκλειστικά για την επαλήθευση της άδειας, τη διαχείριση συνδεδεμένων συσκευών και την αποτροπή κατάχρησης. Δεν πωλούνται ποτέ και δεν περιλαμβάνουν τηλεμετρία παρασκηνίου. Το AnduinOS Community δεν συλλέγει καμία από αυτές τις πληροφορίες."
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -327,16 +327,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "Απολαύστε πλήρεις ενημερώσεις ασφαλείας, πλήρη απόδοση και στιγμιότυπα."
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "Το AnduinOS 2 Pro είναι εγκατεστημένο σε αυτήν τη συσκευή και ο κωδικός ενεργοποίησης έχει αποθηκευτεί. Συνδεθείτε στο διαδίκτυο και ενεργοποιήστε online για να ξεκλειδώσετε την κρυπτογράφηση δίσκου και το περιβάλλον αποκατάστασης."
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "Το AnduinOS 2 Pro είναι εγκατεστημένο σε αυτή τη συσκευή και ο κωδικός ενεργοποίησής σας έχει αποθηκευτεί. Συνδεθείτε στο διαδίκτυο για να ολοκληρώσετε την ηλεκτρονική ενεργοποίηση."
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "Εντοπίστηκαν σημαντικές αλλαγές υλικού σε αυτήν τη συσκευή. Επισκεφθείτε το licenses.anduinos.com για να μεταφέρετε την άδειά σας ή ενεργοποιήστε ξανά online με τον κωδικό σας."
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "Το AnduinOS 2 Pro είναι εγκατεστημένο σε αυτήν τη συσκευή, αλλά η διαδικτυακή ενεργοποίηση δεν έχει ολοκληρωθεί ακόμη. Ενεργοποιήστε online για να ξεκλειδώσετε την κρυπτογράφηση δίσκου και το περιβάλλον αποκατάστασης."
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "Το AnduinOS 2 Pro είναι εγκατεστημένο σε αυτή τη συσκευή, αλλά η ηλεκτρονική ενεργοποίηση δεν έχει ολοκληρωθεί ακόμη. Ενεργοποιήστε online για να ενεργοποιήσετε τις λειτουργίες Pro."
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -370,3 +370,25 @@ msgstr "Ανοιχτός κώδικας (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "OK"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της ενεργοποίησης λόγω τοπικού σφάλματος. Δοκιμάστε ξανά."
+
+msgid "Kiosk Mode"
+msgstr "Λειτουργία Kiosk"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση του {feature}. Δεν επαληθεύτηκε η άδεια Pro αυτής της συσκευής — ελέγξτε την κατάσταση ενεργοποίησης ή ενεργοποιήστε ξανά."
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση του {feature}. Δεν υπάρχει επαρκής ελεύθερος χώρος στον δίσκο."
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση του {feature}. Ένας άλλος διαχειριστής πακέτων είναι απασχολημένος ή το dpkg χρειάζεται επιδιόρθωση."
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση του {feature}. Ανοίξτε τις λεπτομέρειες για να δείτε το σφάλμα."

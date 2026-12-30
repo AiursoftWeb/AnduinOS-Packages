@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-about</PackageName>
-    <PackageVersion>2.1.2-4+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-5+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS version viewer (aosver) and shared Pro offline verification, activation client, and hardware probe toolkit</PackageDescription>
     <Section>admin</Section>
@@ -47,6 +47,7 @@
     <IncludeScript Include="scripts/anduinos-license" Target="/usr/bin/anduinos-license" />
     <IncludeScript Include="scripts/hardware-probe" Target="/usr/libexec/anduinos-license/hardware-probe" />
     <IncludeScript Include="scripts/license-helper" Target="/usr/libexec/anduinos-license/license-helper" />
+    <IncludeScript Include="scripts/pro-package-helper" Target="/usr/libexec/anduinos-license/pro-package-helper" />
     <IncludeFile Include="data/pro-public.key" Target="/usr/share/anduinos/pro-public.key" />
     <IncludeFile Include="data/com.anduinos.LicenseClient.policy" Target="/usr/share/polkit-1/actions/com.anduinos.LicenseClient.policy" />
     <IncludeFile Include="resources/anduinos-logo.svg" Target="/usr/share/anduinos-license/icons/anduinos-logo.svg" />

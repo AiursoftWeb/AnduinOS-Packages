@@ -1136,6 +1136,7 @@ class ProEntitlementsTests(unittest.TestCase):
                 wallpapers_xml=xml_path,
                 wallpapers_dir=wp_dir,
                 offline_updater_bin=upd_bin,
+                kiosk_bin=tmp / "anduinos-kiosk",
             )
             self.assertEqual(
                 ready,
@@ -1144,6 +1145,7 @@ class ProEntitlementsTests(unittest.TestCase):
                     offline_updater_installed=True,
                     recovery_ready=True,
                     disk_encrypted=True,
+                    kiosk_installed=True,
                 ),
             )
 
@@ -1191,6 +1193,50 @@ class ProEntitlementsTests(unittest.TestCase):
             self.assertTrue(ok.ok)
             self.assertTrue(any("apt-get" in c and "anduinos-wallpapers-pro" in c for c in calls))
             self.assertIn([str(sync_helper)], calls)
+
+    def test_audit_080_copy_error_classification_and_split_polkit_action(self):
+        from anduinos_license.aosver_app import (
+            PRIVACY_DISCLOSURE_TEXT,
+            _ERROR_MESSAGES,
+            format_install_failure_message,
+        )
+
+        # Redline 2: concise "It is never sold" without "or shared" or defensive clauses
+        self.assertIn("It is never sold,", PRIVACY_DISCLOSURE_TEXT)
+        self.assertNotIn("never sold or shared", PRIVACY_DISCLOSURE_TEXT)
+        # Hardcoded "7" removed from ACTIVE_LIMIT_REACHED
+        self.assertNotIn("7 active devices", _ERROR_MESSAGES["ACTIVE_LIMIT_REACHED"])
+        # Install errors distinguish local / license / disk / lock vs network
+        self.assertNotIn(
+            "internet connection",
+            format_install_failure_message("Exclusive Wallpapers", "NOT_ACTIVATED").lower(),
+        )
+        self.assertIn(
+            "disk space",
+            format_install_failure_message("Exclusive Wallpapers", "No space left on device").lower(),
+        )
+        self.assertIn(
+            "dpkg",
+            format_install_failure_message("Exclusive Wallpapers", "Could not get lock /var/lib/dpkg/lock").lower(),
+        )
+        self.assertIn(
+            "internet connection",
+            format_install_failure_message("Exclusive Wallpapers", "Failed to fetch http://mirror").lower(),
+        )
+        self.assertNotIn(
+            "internet connection",
+            format_install_failure_message("Exclusive Wallpapers", "Unknown exit code 1").lower(),
+        )
+        # Split Polkit policy includes dedicated pro-package action
+        pkg_root = Path(__file__).resolve().parents[1]
+        policy = (pkg_root / "data" / "com.anduinos.LicenseClient.policy").read_text(encoding="utf-8")
+        self.assertIn('id="com.anduinos.license.install-pro-package"', policy)
+        self.assertIn("/usr/libexec/anduinos-license/pro-package-helper", policy)
+        # zh_CN / zh_TW / zh_HK no longer say "匿名购买"
+        for loc in ("zh_CN.po", "zh_TW.po", "zh_HK.po"):
+            po_txt = (pkg_root / "po" / loc).read_text(encoding="utf-8")
+            self.assertNotIn("匿名购买", po_txt)
+            self.assertNotIn("匿名購買", po_txt)
 
     def test_parse_install_stream_line_handles_apt_dlstatus_pmstatus_and_logs(self):
         from anduinos_license.entitlements import (

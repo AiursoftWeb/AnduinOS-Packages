@@ -30,8 +30,8 @@ msgid "This activation code was refunded and is no longer active."
 msgstr "Este código de activación fue reembolsado y ya no está activo."
 
 #: src/anduinos_license/aosver_app.py:94
-msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-msgstr "Este código ya está en uso en 7 dispositivos activos. Visita licenses.anduinos.com para quitar un dispositivo antiguo e inténtalo de nuevo (si compraste sin cuenta, canjea tu código primero)."
+msgid "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Este código de activación alcanzó el límite de dispositivos activos. Visite licenses.anduinos.com para quitar un dispositivo anterior e inténtelo de nuevo (si compró sin cuenta, canjee primero su código)."
 
 #: src/anduinos_license/aosver_app.py:97
 msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
@@ -58,12 +58,12 @@ msgid "Could not reach licenses.anduinos.com, and this code was not found in the
 msgstr "No se pudo conectar con licenses.anduinos.com y este código no se encontró en el archivo sin conexión. Comprueba tu conexión a Internet e inténtalo de nuevo (los códigos de vista previa requieren acceso a Internet)."
 
 #: src/anduinos_license/aosver_app.py:117
-msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-msgstr "No se pudo completar la activación. Comprueba tu conexión a internet o visita licenses.anduinos.com."
+msgid "Activation could not be completed. Please try again or visit licenses.anduinos.com."
+msgstr "No se pudo completar la activación. Inténtelo de nuevo o visite licenses.anduinos.com."
 
 #: src/anduinos_license/aosver_app.py:121
-msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-msgstr "Para activar AnduinOS 2 Pro en línea, AIURSOFT LIMITED recibe tu código de activación, dirección IP de conexión, modelo de placa base, nombre del equipo y un identificador de hardware con hash unidireccional calculado localmente. Esta información se usa únicamente para verificar la licencia, gestionar los dispositivos vinculados y prevenir abusos; nunca se vende ni comparte y no incluye telemetría en segundo plano. AnduinOS Community no recopila ninguno de estos datos."
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Para activar AnduinOS 2 Pro en línea, AIURSOFT LIMITED recibe su código de activación, dirección IP de conexión, modelo de placa base, nombre del equipo y un identificador de hardware con hash unidireccional local. Esta información se utiliza únicamente para verificar su licencia, gestionar dispositivos vinculados y evitar abusos. Nunca se vende y no incluye telemetría en segundo plano. AnduinOS Community no recopila ninguno de estos datos."
 
 #: src/anduinos_license/aosver_app.py:125
 msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
@@ -327,16 +327,16 @@ msgid "Enjoy complete security updates, full system performance, and snapshot ca
 msgstr "Disfruta de actualizaciones de seguridad completas, rendimiento total e instantáneas."
 
 #: src/anduinos_license/aosver_app.py:2037
-msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro está instalado en este dispositivo y tu código de activación está guardado. Conéctate a internet y activa en línea para desbloquear el cifrado de disco y el entorno de recuperación."
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet to complete online activation."
+msgstr "AnduinOS 2 Pro está instalado en este equipo y su código de activación se ha guardado. Conéctese a internet para completar la activación en línea."
 
 #: src/anduinos_license/aosver_app.py:2042
 msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
 msgstr "Se detectaron cambios importantes de hardware en este dispositivo. Visita licenses.anduinos.com para transferir tu licencia o vuelve a activar en línea con tu código de activación."
 
 #: src/anduinos_license/aosver_app.py:2047
-msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-msgstr "AnduinOS 2 Pro está instalado en este dispositivo, pero la activación en línea aún no se ha completado. Activa en línea para desbloquear el cifrado de disco y el entorno de recuperación."
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to enable Pro features."
+msgstr "AnduinOS 2 Pro está instalado en este equipo, pero la activación en línea aún no se ha completado. Active en línea para habilitar las funciones Pro."
 
 #: src/anduinos_license/aosver_app.py:2075
 msgid "Switch to Pro…"
@@ -370,3 +370,25 @@ msgstr "Código abierto (GPL)"
 #: src/anduinos_license/aosver_app.py:2138
 msgid "OK"
 msgstr "Aceptar"
+
+msgid "Activation could not be completed due to a local error. Please try again."
+msgstr "No se pudo completar la activación debido a un error local. Inténtelo de nuevo."
+
+msgid "Kiosk Mode"
+msgstr "Modo Quiosco"
+
+#, python-brace-format
+msgid "Could not install {feature}. This device's Pro license could not be verified — check your activation status or reactivate."
+msgstr "No se pudo instalar {feature}. No se pudo verificar la licencia Pro de este equipo; compruebe el estado de activación o vuelva a activar."
+
+#, python-brace-format
+msgid "Could not install {feature}. Not enough free disk space."
+msgstr "No se pudo instalar {feature}. No hay suficiente espacio libre en disco."
+
+#, python-brace-format
+msgid "Could not install {feature}. Another package manager is busy or dpkg needs repair."
+msgstr "No se pudo instalar {feature}. Otro gestor de paquetes está ocupado o dpkg necesita reparación."
+
+#, python-brace-format
+msgid "Could not install {feature}. Open details to see the error."
+msgstr "No se pudo instalar {feature}. Abra los detalles para ver el error."
