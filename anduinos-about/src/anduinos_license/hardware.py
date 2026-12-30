@@ -4,7 +4,7 @@ Dual-layer design matching ``architecture-blueprint-v1.md``:
 - Layer 1 (unprivileged, mode ``0444``): ``collect_board_model_identity`` reads
   non-unique motherboard/product model fields without Polkit or root.
 - Layer 2 (privileged root only): ``collect_hardware_identity_privileged``
-  computes the exact salted ``hw_fingerprint_hash`` using a strict stability
+  computes the exact domain-separated SHA-256 ``hw_fingerprint_hash`` using a strict stability
   fallback chain that NEVER uses ``/etc/machine-id`` or root partition UUIDs.
 
 Raw serials, UUIDs, and MACs are hashed immediately and never transmitted.
