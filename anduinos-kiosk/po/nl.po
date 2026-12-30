@@ -929,10 +929,12 @@ msgstr "Stel hieronder het afsluitwachtwoord in"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Gebruiker: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1062,3 +1064,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Activering van AnduinOS 2 Pro is vereist om de Kioskmodus te configureren. Open Over AnduinOS (aosver) om te activeren."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Vereist Btrfs om gebruikersgegevens bij herstart te wissen"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Vereist Btrfs of een aparte /home-partitie"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Gebruikersgegevens: Gewist bij elke herstart"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Gebruikersgegevens: Behouden na herstart"

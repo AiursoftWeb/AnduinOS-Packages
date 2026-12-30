@@ -929,10 +929,12 @@ msgstr "Beendigungspasswort unten festlegen"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Benutzer: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1063,3 +1065,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Für die Konfiguration des Kiosk-Modus ist eine aktivierte AnduinOS 2 Pro-Lizenz erforderlich. Öffnen Sie „Über AnduinOS“ (aosver) zum Aktivieren."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Erfordert Btrfs, um Benutzerdaten beim Neustart zu löschen"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Erfordert Btrfs oder eine separate /home-Partition"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Benutzerdaten: Bei jedem Neustart gelöscht"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Benutzerdaten: Über Neustarts hinweg erhalten"

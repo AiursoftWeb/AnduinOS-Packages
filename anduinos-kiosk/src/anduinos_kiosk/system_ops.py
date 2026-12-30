@@ -130,6 +130,22 @@ def is_btrfs_root(mountinfo_path: Path = Path("/proc/self/mountinfo")) -> bool:
     return False
 
 
+def has_separate_home_mount(mountinfo_path: Path = Path("/proc/self/mountinfo")) -> bool:
+    """Return True if /home is mounted on its own mountpoint (separate partition or subvolume)."""
+    try:
+        text = mountinfo_path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    for line in text.splitlines():
+        parts = line.split(" - ")
+        if len(parts) != 2:
+            continue
+        left = parts[0].split()
+        if len(left) >= 5 and left[4] == "/home":
+            return True
+    return False
+
+
 def _privileged_usernames() -> set[str]:
     priv: set[str] = {"root"}
     for gname in PRIVILEGED_GROUPS:

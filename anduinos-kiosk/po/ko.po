@@ -928,10 +928,12 @@ msgstr "아래에서 종료 비밀번호 설정"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "사용자: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1059,3 +1061,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "키오스크 모드를 구성하려면 AnduinOS 2 Pro 정품 인증이 필요합니다. AnduinOS 정보(aosver)를 열어 인증하세요."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "재부팅 시 사용자 데이터를 삭제하려면 Btrfs가 필요합니다"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Btrfs 또는 별도의 /home 파티션이 필요합니다"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "사용자 데이터: 재부팅할 때마다 삭제됨"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "사용자 데이터: 재부팅 후에도 유지됨"

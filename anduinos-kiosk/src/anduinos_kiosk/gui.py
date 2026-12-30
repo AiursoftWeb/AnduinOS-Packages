@@ -32,6 +32,7 @@ from .system_ops import (  # noqa: E402
     detect_libreoffice_installed,
     detect_mpv_installed,
     has_battery,
+    has_separate_home_mount,
     is_btrfs_root,
     is_kiosk_active,
     is_kiosk_boot,
@@ -505,10 +506,13 @@ class KioskWindow(Adw.ApplicationWindow):
         self._bypass_payment = bypass_payment
         self._pro_ok = is_pro_activated(bypass_payment=bypass_payment)
         self._btrfs_ok = is_btrfs_root()
+        self._separate_home_ok = has_separate_home_mount()
+        self._overlayfs_ok = self._btrfs_ok or self._separate_home_ok
         self._has_battery = has_battery()
         self._active = is_kiosk_active() if force_active_view is None else force_active_view
 
-        self.cfg = apply_preset(KioskConfig(), "digital_signage")
+        default_preset = "digital_signage" if self._overlayfs_ok else "gaming_console"
+        self.cfg = apply_preset(KioskConfig(), default_preset)
         self._selected_avatar: str = ""
         self._selected_browser_guard = False
         self._mode_sync_guard = False
@@ -1059,6 +1063,15 @@ class KioskWindow(Adw.ApplicationWindow):
             btn.add_css_class("flat")
             btn.add_css_class("kiosk-choice-card")
 
+            unavailable_reason: str | None = None
+            if preset.id == "public_terminal" and not self._btrfs_ok:
+                unavailable_reason = _("Requires Btrfs to wipe user data on reboot")
+            elif preset.id == "digital_signage" and not self._overlayfs_ok:
+                unavailable_reason = _("Requires Btrfs or a separate /home partition")
+            if unavailable_reason:
+                btn.set_sensitive(False)
+                btn.set_tooltip_text(unavailable_reason)
+
             if compact:
                 vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, vexpand=True)
                 top = Gtk.Box(
@@ -1078,6 +1091,11 @@ class KioskWindow(Adw.ApplicationWindow):
                 t2.add_css_class("dim-label")
                 tbox.append(t1)
                 tbox.append(t2)
+                if unavailable_reason:
+                    req_lbl = Gtk.Label(label=unavailable_reason, xalign=0)
+                    req_lbl.set_wrap(True)
+                    req_lbl.add_css_class("caption")
+                    tbox.append(req_lbl)
                 top.append(tbox)
                 check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
                 check_badge.set_valign(Gtk.Align.START)
@@ -1156,25 +1174,33 @@ class KioskWindow(Adw.ApplicationWindow):
             use_markup=False,
         )
 
-        # Row 1: System Disk Policy (3-way or 2-way on non-Btrfs)
-        self._sys_prot_keys = ["none", "btrfs_rollback", "overlayfs"] if self._btrfs_ok else ["none", "overlayfs"]
-        sys_prot_labels = (
-            [
+        # Row 1: System Disk Policy (3-way on Btrfs, 2-way with separate /home, writable-only on single-partition ext4)
+        if self._btrfs_ok:
+            self._sys_prot_keys = ["none", "btrfs_rollback", "overlayfs"]
+            sys_prot_labels = [
                 _("Writable (Normal)"),
                 _("Reset on reboot (Saves RAM)"),
                 _("Read-only RAM (Safe to unplug)"),
             ]
-            if self._btrfs_ok
-            else [
+        elif self._separate_home_ok:
+            self._sys_prot_keys = ["none", "overlayfs"]
+            sys_prot_labels = [
                 _("Writable (Normal)"),
                 _("Read-only RAM (Safe to unplug)"),
             ]
-        )
+        else:
+            self._sys_prot_keys = ["none"]
+            sys_prot_labels = [
+                _("Writable (Normal)"),
+            ]
         self._sys_prot_combo = Adw.ComboRow(
             use_markup=False,
             title=_("System Disk Policy"),
         )
         self._sys_prot_combo.set_model(Gtk.StringList.new(sys_prot_labels))
+        if not self._overlayfs_ok:
+            self._sys_prot_combo.set_sensitive(False)
+            self._sys_prot_combo.set_subtitle(_("Requires Btrfs or a separate /home partition"))
         self._sys_prot_combo.add_suffix(
             _make_info_button(
                 _("System Disk Protection Modes"),
@@ -1774,6 +1800,10 @@ class KioskWindow(Adw.ApplicationWindow):
                 check_img.set_opacity(0.0)
 
     def _on_select_preset(self, _btn: Gtk.Button, preset_id: str) -> None:
+        if preset_id == "public_terminal" and not self._btrfs_ok:
+            return
+        if preset_id == "digital_signage" and not self._overlayfs_ok:
+            return
         apply_preset(self.cfg, preset_id)
         self._manual_primitives = False
         self._highlight_preset(preset_id)
@@ -2107,9 +2137,11 @@ class KioskWindow(Adw.ApplicationWindow):
             sp = self.cfg.storage.system_protection
             if sp not in self._sys_prot_keys:
                 sp = "overlayfs" if "overlayfs" in self._sys_prot_keys else self._sys_prot_keys[0]
+                self.cfg.storage.system_protection = sp
             self._sys_prot_combo.set_selected(self._sys_prot_keys.index(sp))
 
             home_key = "wipe" if (self.cfg.storage.rollback_home and self._btrfs_ok) else "keep"
+            self.cfg.storage.rollback_home = home_key == "wipe"
             self._home_data_combo.set_selected(self._home_data_keys.index(home_key))
 
             if not self.cfg.power.inhibit_idle_ac:
@@ -2242,6 +2274,11 @@ class KioskWindow(Adw.ApplicationWindow):
         }
         prot_txt = prot_labels.get(self.cfg.storage.system_protection, self.cfg.storage.system_protection)
 
+        user_data_txt = (
+            _("User Data: Wiped on every reboot")
+            if self.cfg.storage.rollback_home
+            else _("User Data: Kept across reboots")
+        )
         snaps = self.cfg.planned_snapshots(btrfs_available=self._btrfs_ok)
         snap_note = (
             _("Snapshots on enable: {s}").format(s=", ".join(snaps))
@@ -2254,10 +2291,11 @@ class KioskWindow(Adw.ApplicationWindow):
         pw_note = _("Exit password ready") if pw_ok else _("Set exit password below")
         exec_note = self._format_primitives_summary(self.cfg)
         self._summary_body.set_text(
-            _("{e}\nUser: {u} · {p}\n{s} · {pw}").format(
+            _("{e}\nUser: {u} · {p}\n{ud}\n{s} · {pw}").format(
                 e=exec_note,
                 u=self.cfg.user or _("Not selected"),
                 p=prot_txt,
+                ud=user_data_txt,
                 s=snap_note,
                 pw=pw_note,
             )

@@ -928,10 +928,12 @@ msgstr "नीचे निकास पासवर्ड सेट करे�
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "उपयोगकर्ता: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1059,3 +1061,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "कियोस्क मोड कॉन्फ़िगर करने के लिए AnduinOS 2 Pro सक्रियण आवश्यक है। सक्रिय करने के लिए About AnduinOS (aosver) खोलें।"
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "रीबूट पर उपयोगकर्ता डेटा मिटाने के लिए Btrfs आवश्यक है"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Btrfs या एक अलग /home विभाजन आवश्यक है"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "उपयोगकर्ता डेटा: हर रीबूट पर मिटाया जाएगा"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "उपयोगकर्ता डेटा: रीबूट के बाद भी सुरक्षित रहेगा"

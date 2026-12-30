@@ -928,10 +928,12 @@ msgstr "Postavite lozinku za izlaz ispod"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Korisnik: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1060,3 +1062,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Aktivacija sustava AnduinOS 2 Pro potrebna je za konfiguriranje Kiosk načina. Otvorite O sustavu AnduinOS (aosver) za aktivaciju."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Zahtijeva Btrfs za brisanje korisničkih podataka pri ponovnom pokretanju"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Zahtijeva Btrfs ili zasebnu /home particiju"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Korisnički podaci: Brišu se pri svakom ponovnom pokretanju"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Korisnički podaci: Čuvaju se između ponovnih pokretanja"

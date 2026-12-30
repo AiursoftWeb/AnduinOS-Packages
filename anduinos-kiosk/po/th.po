@@ -928,10 +928,12 @@ msgstr "ตั้งรหัสผ่านสำหรับออกด้า
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "ผู้ใช้: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1059,3 +1061,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "จำเป็นต้องเปิดใช้งาน AnduinOS 2 Pro เพื่อตั้งค่าโหมด Kiosk เปิด เกี่ยวกับ AnduinOS (aosver) เพื่อเปิดใช้งาน"
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "ต้องใช้ Btrfs เพื่อล้างข้อมูลผู้ใช้เมื่อรีบูต"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "ต้องใช้ Btrfs หรือพาร์ติชัน /home แยกต่างหาก"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "ข้อมูลผู้ใช้: ล้างทุกครั้งที่รีบูต"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "ข้อมูลผู้ใช้: เก็บรักษาไว้หลังรีบูต"
