@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if synced:
         print(
-            f"anduinos-wallpapers-pro: Installed {count} exclusive Pro wallpapers into Appearance Settings.",
+            f"anduinos-wallpapers-pro: Installed {count} exclusive Pro wallpapers into Settings -> Appearance.",
             file=sys.stderr,
         )
     elif args.xml_target.is_file():
@@ -251,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(
             "anduinos-wallpapers-pro: AnduinOS 2 Pro is not activated on this device, "
-            "so the exclusive wallpapers were not installed into Appearance Settings.\n"
+            "so the exclusive wallpapers were not installed into Settings -> Appearance.\n"
             "anduinos-wallpapers-pro: Please activate AnduinOS 2 Pro in About AnduinOS (aosver) "
             "or visit https://www.anduinos.com/pro, then reinstall this package to use these wallpapers:\n"
             "anduinos-wallpapers-pro:   sudo apt install --reinstall anduinos-wallpapers-pro",

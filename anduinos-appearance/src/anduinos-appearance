@@ -1691,8 +1691,9 @@ class AdvancedPage(Adw.PreferencesPage):
             self.win,
             _('Reset desktop settings?'),
             _(
-                'This will restore extensions, panel layout, search preferences, app folders, '
-                'wallpaper, interface, and privacy preferences to factory defaults.'
+                'This will reset all extensions, pinned apps, panel layout, GNOME Shell shortcuts, '
+                'search preferences, app folders, desktop wallpaper, interface, and privacy '
+                'preferences to factory defaults. Login screen wallpaper is not changed.'
             ),
         )
         dlg.add_response('cancel', _('Cancel'))

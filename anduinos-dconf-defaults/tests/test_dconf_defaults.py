@@ -104,6 +104,32 @@ class DconfDefaultsTests(unittest.TestCase):
             self.assertEqual(click_method, "'areas'")
             self.assertEqual(two_finger, "true")
 
+    def test_custom_keybindings_names_and_system_monitor_fallback(self):
+        kb_path = ROOT / "assets" / "01-custom-keybindings.conf"
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.read(kb_path, encoding="utf-8")
+
+        custom2 = parser["org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2"]
+        self.assertIn("resources", custom2["command"])
+        self.assertIn("gnome-system-monitor", custom2["command"])
+
+        custom3 = parser["org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3"]
+        self.assertEqual(custom3["name"], "'Toggle Network Speed Display'")
+
+        if shutil.which("dconf"):
+            with tempfile.TemporaryDirectory(prefix="anduinos-dconf-compile-") as tmpdir:
+                db_src = Path(tmpdir) / "db.d"
+                db_src.mkdir()
+                shutil.copy2(kb_path, db_src / kb_path.name)
+                db_out = Path(tmpdir) / "anduinos"
+                subprocess.run(
+                    ["dconf", "compile", str(db_out), str(db_src)],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertTrue(db_out.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

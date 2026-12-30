@@ -76,6 +76,24 @@ class DesktopResetTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_reset_dialog_and_desktop_copy_are_accurate(self):
+        root = Path(__file__).resolve().parents[1]
+        app_src = (root / "src" / "anduinos-appearance").read_text(encoding="utf-8")
+        self.assertIn("pinned apps", app_src)
+        self.assertIn("GNOME Shell shortcuts", app_src)
+        self.assertIn("Login screen wallpaper is not changed.", app_src)
+
+        desktop = (root / "data" / "anduinos-appearance.desktop").read_text(encoding="utf-8")
+        self.assertIn("GenericName=Desktop Appearance", desktop)
+        self.assertNotIn("GenericName=Taskbar Style", desktop)
+        self.assertNotIn("Centered and Classic", desktop)
+
+        zh_cn = (root / "po" / "zh_CN.po").read_text(encoding="utf-8")
+        self.assertNotIn("护眼", zh_cn)
+        self.assertNotIn("任务栏高度", zh_cn)
+        self.assertNotIn("Activities 按钮", zh_cn)
+        self.assertNotIn('msgstr "完整还原"', zh_cn)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -95,7 +95,7 @@ msgstr "外观主题"
 
 #: src/anduinos-appearance:252
 msgid "Choose between a crisp light desktop or a calm dark workspace."
-msgstr "在清爽明亮的浅色桌面与沉静护眼的深色工作区之间切换。"
+msgstr "在清爽明亮的浅色桌面与沉静舒适的深色工作区之间切换。"
 
 #: src/anduinos-appearance:260
 msgid "Light"
@@ -253,7 +253,7 @@ msgstr "尺寸与显示器"
 
 #: src/anduinos-appearance:726
 msgid "Taskbar Size"
-msgstr "任务栏高度"
+msgstr "任务栏大小"
 
 #: src/anduinos-appearance:727
 msgid "Choose how compact or spacious the taskbar appears"
@@ -317,11 +317,11 @@ msgstr "显示或隐藏任务栏按钮与实时状态组件。"
 
 #: src/anduinos-appearance:803
 msgid "Show Activities Button"
-msgstr "显示 Activities 按钮"
+msgstr "显示“活动”按钮"
 
 #: src/anduinos-appearance:804
 msgid "Display the Activities button on the taskbar"
-msgstr "在任务栏上显示 Activities 按钮"
+msgstr "在任务栏上显示“活动”按钮"
 
 #: src/anduinos-appearance:822
 msgid "Update approximate weather location"
@@ -329,23 +329,23 @@ msgstr "更新天气的大致位置"
 
 #: src/anduinos-appearance:880
 msgid "✓ Taskbar size updated"
-msgstr "✓ 任务栏高度已更新"
+msgstr "✓ 任务栏大小已更新"
 
 #: src/anduinos-appearance:882
 msgid "✗ Failed to update taskbar size"
-msgstr "✗ 更新任务栏高度失败"
+msgstr "✗ 更新任务栏大小失败"
 
 #: src/anduinos-appearance:925
 msgid "✓ Activities button shown"
-msgstr "✓ 已显示 Activities 按钮"
+msgstr "✓ 已显示“活动”按钮"
 
 #: src/anduinos-appearance:927
 msgid "✓ Activities button hidden"
-msgstr "✓ 已隐藏 Activities 按钮"
+msgstr "✓ 已隐藏“活动”按钮"
 
 #: src/anduinos-appearance:930
 msgid "✗ Failed to toggle activities button"
-msgstr "✗ 切换 Activities 按钮失败"
+msgstr "✗ 切换“活动”按钮失败"
 
 #: src/anduinos-appearance:955 src/anduinos-appearance:1309
 #, python-brace-format
@@ -658,7 +658,7 @@ msgid ""
 msgstr ""
 "合并导入会保留文件中未包含的当前值。\n"
 "\n"
-"完整还原会先重置所有 /org/gnome/ 设置；文件中未包含的值将恢复为默认值。在执行"
+"清空并还原会先重置所有 /org/gnome/ 设置；文件中未包含的值将恢复为默认值。在执行"
 "任一操作之前，都会保存安全备份。"
 
 #: src/anduinos-appearance:1516 src/anduinos-appearance:1576
@@ -671,7 +671,7 @@ msgstr "合并导入"
 
 #: src/anduinos-appearance:1518
 msgid "Strict Restore"
-msgstr "完整还原"
+msgstr "清空并还原"
 
 #: src/anduinos-appearance:1538
 msgid "✗ The selected file is not a valid dconf INI file"
@@ -706,12 +706,8 @@ msgid "Reset desktop settings?"
 msgstr "重置桌面设置？"
 
 #: src/anduinos-appearance:1572
-msgid ""
-"This will restore extensions, panel layout, search preferences, app folders, "
-"wallpaper, interface, and privacy preferences to factory defaults."
-msgstr ""
-"这将把扩展、面板布局、搜索偏好、应用文件夹、壁纸、界面和隐私偏好恢复为出厂默"
-"认值。"
+msgid "This will reset all extensions, pinned apps, panel layout, GNOME Shell shortcuts, search preferences, app folders, desktop wallpaper, interface, and privacy preferences to factory defaults. Login screen wallpaper is not changed."
+msgstr "此操作会将所有扩展、已固定的应用、任务栏布局、GNOME Shell 快捷键、搜索偏好、应用文件夹、桌面壁纸、界面与隐私设置恢复为出厂默认。登录界面壁纸不会被更改。"
 
 #: src/anduinos-appearance:1602 src/anduinos-appearance:1698
 #: src/anduinos-appearance:1792

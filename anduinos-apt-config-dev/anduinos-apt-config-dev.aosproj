@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-apt-config-dev</PackageName>
-    <PackageVersion>2.1.2-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>APT pinning: AnduinOS packages always take precedence over Ubuntu</PackageDescription>
+    <PackageDescription>Development APT repository and pinning configuration for AnduinOS (routes apt upgrades to development/testing packages — for testing only)</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>

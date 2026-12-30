@@ -71,54 +71,54 @@ image/x-sr2=org.gnome.Loupe.desktop;
 image/x-srf=org.gnome.Loupe.desktop;
 image/x-x3f=org.gnome.Loupe.desktop;
 
-# Videos with Celluloid (mpv)
-video/x-ogm+ogg=io.github.celluloid_player.Celluloid.desktop;
-video/3gp=io.github.celluloid_player.Celluloid.desktop;
-video/3gpp=io.github.celluloid_player.Celluloid.desktop;
-video/3gpp2=io.github.celluloid_player.Celluloid.desktop;
-video/dv=io.github.celluloid_player.Celluloid.desktop;
-video/divx=io.github.celluloid_player.Celluloid.desktop;
-video/fli=io.github.celluloid_player.Celluloid.desktop;
-video/flv=io.github.celluloid_player.Celluloid.desktop;
-video/mp2t=io.github.celluloid_player.Celluloid.desktop;
-video/mp4=io.github.celluloid_player.Celluloid.desktop;
-video/mp4v-es=io.github.celluloid_player.Celluloid.desktop;
-video/mpeg=io.github.celluloid_player.Celluloid.desktop;
-video/mpeg-system=io.github.celluloid_player.Celluloid.desktop;
-video/msvideo=io.github.celluloid_player.Celluloid.desktop;
-video/ogg=io.github.celluloid_player.Celluloid.desktop;
-video/quicktime=io.github.celluloid_player.Celluloid.desktop;
-video/vivo=io.github.celluloid_player.Celluloid.desktop;
-video/vnd.divx=io.github.celluloid_player.Celluloid.desktop;
-video/vnd.mpegurl=io.github.celluloid_player.Celluloid.desktop;
-video/vnd.rn-realvideo=io.github.celluloid_player.Celluloid.desktop;
-video/vnd.vivo=io.github.celluloid_player.Celluloid.desktop;
-video/webm=io.github.celluloid_player.Celluloid.desktop;
-video/x-anim=io.github.celluloid_player.Celluloid.desktop;
-video/x-avi=io.github.celluloid_player.Celluloid.desktop;
-video/x-flc=io.github.celluloid_player.Celluloid.desktop;
-video/x-fli=io.github.celluloid_player.Celluloid.desktop;
-video/x-flic=io.github.celluloid_player.Celluloid.desktop;
-video/x-flv=io.github.celluloid_player.Celluloid.desktop;
-video/x-m4v=io.github.celluloid_player.Celluloid.desktop;
-video/x-matroska=io.github.celluloid_player.Celluloid.desktop;
-video/x-mjpeg=io.github.celluloid_player.Celluloid.desktop;
-video/x-mpeg=io.github.celluloid_player.Celluloid.desktop;
-video/x-mpeg2=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-asf=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-asf-plugin=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-asx=io.github.celluloid_player.Celluloid.desktop;
-video/x-msvideo=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-wm=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-wmv=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-wmx=io.github.celluloid_player.Celluloid.desktop;
-video/x-ms-wvx=io.github.celluloid_player.Celluloid.desktop;
-video/x-nsv=io.github.celluloid_player.Celluloid.desktop;
-video/x-theora=io.github.celluloid_player.Celluloid.desktop;
-video/x-theora+ogg=io.github.celluloid_player.Celluloid.desktop;
-video/x-totem-stream=io.github.celluloid_player.Celluloid.desktop;
+# Videos with Celluloid (mpv), falling back to GNOME Videos (Totem) on Noble
+video/x-ogm+ogg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/3gp=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/3gpp=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/3gpp2=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/dv=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/divx=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/fli=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/flv=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/mp2t=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/mp4=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/mp4v-es=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/mpeg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/mpeg-system=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/msvideo=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/ogg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/quicktime=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/vivo=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/vnd.divx=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/vnd.mpegurl=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/vnd.rn-realvideo=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/vnd.vivo=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/webm=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-anim=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-avi=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-flc=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-fli=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-flic=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-flv=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-m4v=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-matroska=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-mjpeg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-mpeg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-mpeg2=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-asf=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-asf-plugin=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-asx=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-msvideo=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-wm=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-wmv=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-wmx=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-ms-wvx=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-nsv=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-theora=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-theora+ogg=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
+video/x-totem-stream=io.github.celluloid_player.Celluloid.desktop;org.gnome.Totem.desktop;
 
-# Audio with GNOME Music
+# Audio with Amberol
 audio/x-vorbis+ogg=io.bassi.Amberol.desktop;
 audio/vorbis=io.bassi.Amberol.desktop;
 audio/x-vorbis=io.bassi.Amberol.desktop;
@@ -135,9 +135,9 @@ audio/x-s3m=io.bassi.Amberol.desktop;
 audio/x-stm=io.bassi.Amberol.desktop;
 audio/x-xm=io.bassi.Amberol.desktop;
 
-# Books with Papers
-application/pdf=org.gnome.Papers.desktop;
-application/epub+zip=org.gnome.Papers.desktop;
+# Books with Papers, falling back to Evince on Noble
+application/pdf=org.gnome.Papers.desktop;org.gnome.Evince.desktop;
+application/epub+zip=org.gnome.Papers.desktop;org.gnome.Evince.desktop;
 
 # Archives with File-Roller
 application/zip=org.gnome.FileRoller.desktop;
