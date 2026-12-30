@@ -130,6 +130,25 @@ class PackageTests(unittest.TestCase):
                 f"{rel} is missing from anduinos-driver-center.aosproj",
             )
 
+    def test_desktop_and_po_do_not_mistranslate_hardware_driver_as_vehicle_driver(self):
+        forbidden = {
+            "ar": ("مركز السائق", "حالة السائق", "بدون سائق", "توقيع السائق"),
+            "es": ("Centro del conductor", "Estado del conductor", "confianza del conductor", "los conductores actuales"),
+            "id": ("Pusat Pengemudi", "Status pengemudi", "kepercayaan pengemudi", "Kepercayaan pengemudi"),
+            "ro": ("Centru de șoferi", "Starea șoferului", "Încrederea șoferului", "încredere în șofer", "șoferii actuali", "Semnătura șoferului"),
+            "vi": ("Trung tâm tài xế", "Trung tâm Lái xe"),
+        }
+        desktop = (ROOT / "data/com.anduinos.DriverCenter.desktop").read_text(encoding="utf-8")
+        for locale, bad_terms in forbidden.items():
+            po_lines = [
+                line for line in (ROOT / "po" / f"{locale}.po").read_text(encoding="utf-8").splitlines()
+                if not line.startswith("#~")
+            ]
+            po_active = "\n".join(po_lines)
+            for term in bad_terms:
+                self.assertNotIn(term, desktop, f"Vehicle-driver mistranslation {term!r} in .desktop")
+                self.assertNotIn(term, po_active, f"Vehicle-driver mistranslation {term!r} in po/{locale}.po")
+
 
 if __name__ == "__main__":
     unittest.main()
