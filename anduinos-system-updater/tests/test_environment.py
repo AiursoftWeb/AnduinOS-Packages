@@ -159,24 +159,93 @@ class EnvironmentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             hook = root / "apt-hook"
+            apt_conf = root / "90-anduinos-btrfs-snapshots-manager"
+            policy = root / "apt-snapshots.toml"
             mounts = root / "mounts"
-            mounts.write_text("/dev/nvme0n1p2 / btrfs rw,relatime,subvol=/@ 0 0\n", encoding="utf-8")
+            mounts.write_text(
+                "rootfs / rootfs rw 0 0\n"
+                "/dev/nvme0n1p2 / btrfs rw,relatime,subvol=/@ 0 0\n",
+                encoding="utf-8",
+            )
+            apt_conf.write_text(
+                'DPkg::Pre-Invoke { "if [ -x /usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook ]; then /usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook pre; fi || true"; };\n',
+                encoding="utf-8",
+            )
 
             # Missing hook => False
-            self.assertFalse(is_btrfs_snapshots_active(hook_path=hook, proc_mounts_path=mounts))
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
 
             # Non-executable hook => False
             hook.write_text("#!/bin/sh\n", encoding="utf-8")
             hook.chmod(0o644)
-            self.assertFalse(is_btrfs_snapshots_active(hook_path=hook, proc_mounts_path=mounts))
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
 
-            # Executable hook + btrfs root => True
+            # Executable hook + APT conf + last `/` mount is btrfs (even after rootfs) => True
             hook.chmod(0o755)
-            self.assertTrue(is_btrfs_snapshots_active(hook_path=hook, proc_mounts_path=mounts))
+            self.assertTrue(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
 
-            # Executable hook + ext4 root => False
+            # User disabled snapshot_before in apt-snapshots.toml => False
+            policy.write_text("[apt]\nsnapshot_before = false\nsnapshot_after = true\n", encoding="utf-8")
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
+
+            # User re-enabled snapshot_before => True
+            policy.write_text("[apt]\nsnapshot_before = true\n", encoding="utf-8")
+            self.assertTrue(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
+
+            # Malformed apt-snapshots.toml => False
+            policy.write_text("not valid toml ===\n", encoding="utf-8")
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
+            policy.write_text("[apt]\nsnapshot_before = true\n", encoding="utf-8")
+
+            # Missing or commented-out APT hook config => False
+            apt_conf.write_text("// DPkg::Pre-Invoke { \"/usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook pre\"; };\n", encoding="utf-8")
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
+            apt_conf.unlink()
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
+
+            # Executable hook + APT conf + ext4 root => False
+            apt_conf.write_text(
+                'DPkg::Pre-Invoke { "/usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook pre"; };\n',
+                encoding="utf-8",
+            )
             mounts.write_text("/dev/sda1 / ext4 rw,relatime 0 0\n", encoding="utf-8")
-            self.assertFalse(is_btrfs_snapshots_active(hook_path=hook, proc_mounts_path=mounts))
+            self.assertFalse(
+                is_btrfs_snapshots_active(
+                    hook_path=hook, apt_conf_path=apt_conf, policy_path=policy, proc_mounts_path=mounts
+                )
+            )
 
     def test_unattended_upgrades_config_override_priority(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -235,6 +304,12 @@ class EnvironmentTests(unittest.TestCase):
             (conf_dir / "20auto-upgrades").write_text(
                 'APT::Periodic::Unattended-Upgrade "1";\n', encoding="utf-8"
             )
+            (conf_dir / "90-anduinos-btrfs-snapshots-manager").write_text(
+                'DPkg::Pre-Invoke { "/usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook pre"; };\n',
+                encoding="utf-8",
+            )
+            policy = root / "apt-snapshots.toml"
+            policy.write_text("[apt]\nsnapshot_before = true\n", encoding="utf-8")
             hook = root / "hook"
             hook.write_text("#!/bin/sh\n", encoding="utf-8")
             hook.chmod(stat.S_IRWXU)
@@ -251,6 +326,7 @@ class EnvironmentTests(unittest.TestCase):
                 reboot_flag_path=root / "no_reboot",
                 reboot_pkgs_path=root / "no_reboot_pkgs",
                 btrfs_hook_path=hook,
+                btrfs_policy_path=policy,
                 proc_mounts_path=mounts,
                 apt_conf_dir=conf_dir,
                 stamp_path=root / "no_stamp",
