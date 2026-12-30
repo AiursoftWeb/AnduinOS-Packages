@@ -230,8 +230,8 @@ msgid "Permissions & Safety"
 msgstr "Дозволи та безпека"
 
 #: src/anduinos_store/detail_drawer.py:608
-msgid "Verified Manifest"
-msgstr "Перевірений маніфест"
+msgid "Permissions from Flathub"
+msgstr "Дозволи з Flathub"
 
 #: src/anduinos_store/detail_drawer.py:612
 msgid "Installed Manifest"
@@ -475,12 +475,12 @@ msgid "Installed Flatpak (%s)"
 msgstr "Встановлений Flatpak (%s)"
 
 #: src/anduinos_store/engine.py:346
-msgid "Flatpak sandbox"
-msgstr "Пісочниця Flatpak"
+msgid "Permissions unavailable"
+msgstr "Дозволи недоступні"
 
 #: src/anduinos_store/engine.py:347
-msgid "Isolated via Flathub; never modifies system libraries"
-msgstr "Ізольовано через Flathub; не змінює системні бібліотеки"
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "Підключіться до мережі або встановіть, щоб переглянути дозволи"
 
 #: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
@@ -1813,3 +1813,30 @@ msgstr "Встановити %s?"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "Встановити цей пакунок Flatpak із %s у системне сховище Flatpak?"
+
+msgid "%s (+%d more)"
+msgstr "%s (+%d more)"
+
+msgid "Sensitive folder access"
+msgstr "Sensitive folder access"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "Can access sensitive folders (%s)"
+
+msgid "Host & bus access"
+msgstr "Host & bus access"
+
+msgid "Can talk to host services (%s)"
+msgstr "Can talk to host services (%s)"
+
+msgid "Credential agent access"
+msgstr "Credential agent access"
+
+msgid "Can access SSH or GPG agents"
+msgstr "Can access SSH or GPG agents"
+
+msgid "Debugging & tracing"
+msgstr "Debugging & tracing"
+
+msgid "Allows low-level process inspection"
+msgstr "Allows low-level process inspection"

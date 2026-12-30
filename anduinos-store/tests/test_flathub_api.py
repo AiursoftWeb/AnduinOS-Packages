@@ -306,6 +306,28 @@ class FlathubApiClientTests(unittest.TestCase):
         self.assertEqual(levels2["Offline sandbox"], "safe")
         self.assertEqual(levels2["GPU acceleration"], "safe")
 
+        risky = parse_flathub_summary_permissions(
+            {
+                "permissions": {
+                    "filesystems": ["~/.gnupg:ro", "~/.config", "xdg-data"],
+                    "shared": ["network"],
+                    "sockets": ["wayland", "x11", "gpg-agent"],
+                    "devices": [],
+                    "features": ["devel"],
+                    "session-bus": {"talk": ["org.freedesktop.Flatpak"]},
+                    "system-bus": {"talk": ["org.freedesktop.login1"]},
+                }
+            }
+        )
+        levels3 = {b.title: b.level for b in risky}
+        self.assertEqual(levels3["Sensitive folder access"], "broad")
+        self.assertEqual(levels3["Host & bus access"], "broad")
+        self.assertEqual(levels3["Credential agent access"], "broad")
+        self.assertEqual(levels3["Debugging & tracing"], "broad")
+        self.assertEqual(levels3["Legacy X11 windowing"], "standard")
+        host_badge = next(b for b in risky if b.title == "Host & bus access")
+        self.assertIn("org.freedesktop.login1", host_badge.detail)
+
     def test_inflight_screenshot_callbacks_are_coalesced_to_single_download(self):
         import threading
 

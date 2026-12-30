@@ -316,20 +316,30 @@ def parse_flatpak_keyfile_permissions(keyfile_text: str) -> list[PermissionBadge
         return []
 
     context: dict[str, list[str]] = {}
-    in_context = False
+    session_bus_talk: list[str] = []
+    system_bus_talk: list[str] = []
+    section = ""
     for line in keyfile_text.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
         if stripped.startswith("[") and stripped.endswith("]"):
-            in_context = stripped == "[Context]"
+            section = stripped
             continue
-        if in_context and "=" in stripped:
-            k, v = stripped.split("=", 1)
+        if "=" not in stripped:
+            continue
+        k, v = stripped.split("=", 1)
+        k = k.strip()
+        v = v.strip()
+        if section == "[Context]":
             values = [item.strip() for item in v.split(";") if item.strip()]
-            context[k.strip()] = values
+            context[k] = values
+        elif section == "[Session Bus Policy]" and v in ("talk", "own"):
+            session_bus_talk.append(k)
+        elif section == "[System Bus Policy]" and v in ("talk", "own"):
+            system_bus_talk.append(k)
 
-    if not context:
+    if not context and not session_bus_talk and not system_bus_talk:
         # Fallback if simplified output without [Context] header was passed
         text = keyfile_text
         badges: list[PermissionBadge] = []
@@ -395,7 +405,65 @@ def parse_flatpak_keyfile_permissions(keyfile_text: str) -> list[PermissionBadge
         shared=context.get("shared", []),
         sockets=context.get("sockets", []),
         devices=context.get("devices", []),
+        features=context.get("features", []),
+        session_bus_talk=session_bus_talk,
+        system_bus_talk=system_bus_talk,
     )
+
+
+_SENSITIVE_FS_EXACT = frozenset(
+    {
+        "xdg-config",
+        "xdg-data",
+        "~/.config",
+        "~/.local/share",
+    }
+)
+
+_SENSITIVE_FS_PREFIXES = (
+    "~/.ssh",
+    "~/.gnupg",
+    "~/.local/share/flatpak",
+    "xdg-config/autostart",
+    "xdg-data/flatpak",
+    "/etc",
+    "/boot",
+    "/root",
+    "/usr",
+    "/var",
+)
+
+
+def _fs_base_path(entry: str) -> str:
+    base = entry.split(":", 1)[0].strip()
+    if len(base) > 1:
+        base = base.rstrip("/")
+    return base
+
+
+def _is_full_system_fs(entry: str) -> bool:
+    base = _fs_base_path(entry)
+    return base in ("host", "host-os", "host-etc", "host-reset", "/")
+
+
+def _is_home_fs(entry: str) -> bool:
+    base = _fs_base_path(entry)
+    return base in ("home", "~")
+
+
+def _is_sensitive_fs(entry: str) -> bool:
+    base = _fs_base_path(entry)
+    if base in _SENSITIVE_FS_EXACT:
+        return True
+    return any(base == p or base.startswith(f"{p}/") for p in _SENSITIVE_FS_PREFIXES)
+
+
+def _format_path_list(items: list[str], limit: int = 2) -> str:
+    shown = ", ".join(items[:limit])
+    extra = len(items) - limit
+    if extra > 0:
+        return _("%s (+%d more)") % (shown, extra)
+    return shown
 
 
 def build_permission_badges(
@@ -404,6 +472,9 @@ def build_permission_badges(
     shared: list[str],
     sockets: list[str],
     devices: list[str],
+    features: list[str] = (),
+    session_bus_talk: list[str] = (),
+    system_bus_talk: list[str] = (),
 ) -> list[PermissionBadge]:
     """Shared 3-tier plain-language sandbox permission classifier."""
     badges: list[PermissionBadge] = []
@@ -412,8 +483,18 @@ def build_permission_badges(
     shared_active = [x for x in shared if not x.startswith("!")]
     sockets_active = [x for x in sockets if not x.startswith("!")]
     devices_active = [x for x in devices if not x.startswith("!")]
+    features_active = [x for x in features if not x.startswith("!")]
 
-    if any(x == "host" or x.startswith("host:") or x.startswith("host-os") for x in fs_active):
+    full_fs = [x for x in fs_active if _is_full_system_fs(x)]
+    sensitive_fs = [_fs_base_path(x) for x in fs_active if not _is_full_system_fs(x) and _is_sensitive_fs(x)]
+    home_fs = [x for x in fs_active if _is_home_fs(x)]
+    scoped_fs = [
+        _fs_base_path(x)
+        for x in fs_active
+        if not _is_full_system_fs(x) and not _is_sensitive_fs(x) and not _is_home_fs(x)
+    ]
+
+    if full_fs:
         badges.append(
             PermissionBadge(
                 "broad",
@@ -422,32 +503,81 @@ def build_permission_badges(
                 "drive-harddisk-symbolic",
             )
         )
-    elif any(x == "home" or x.startswith("home:") for x in fs_active):
-        badges.append(
-            PermissionBadge(
-                "standard",
-                _("Home folder access"),
-                _("Can access files inside your personal home directory"),
-                "user-home-symbolic",
-            )
-        )
-    elif fs_active:
-        scoped = ", ".join(x.split(":", 1)[0] for x in fs_active[:2])
-        badges.append(
-            PermissionBadge(
-                "safe",
-                _("Scoped folder access"),
-                _("Limited to specific folders (%s)") % scoped,
-                "folder-symbolic",
-            )
-        )
     else:
+        if sensitive_fs:
+            badges.append(
+                PermissionBadge(
+                    "broad",
+                    _("Sensitive folder access"),
+                    _("Can access sensitive folders (%s)") % _format_path_list(sensitive_fs),
+                    "dialog-warning-symbolic",
+                )
+            )
+        if home_fs:
+            badges.append(
+                PermissionBadge(
+                    "standard",
+                    _("Home folder access"),
+                    _("Can access files inside your personal home directory"),
+                    "user-home-symbolic",
+                )
+            )
+        elif scoped_fs:
+            badges.append(
+                PermissionBadge(
+                    "safe",
+                    _("Scoped folder access"),
+                    _("Limited to specific folders (%s)") % _format_path_list(scoped_fs),
+                    "folder-symbolic",
+                )
+            )
+        elif not sensitive_fs:
+            badges.append(
+                PermissionBadge(
+                    "safe",
+                    _("Sandboxed storage"),
+                    _("Only sees files you explicitly open via file picker"),
+                    "security-high-symbolic",
+                )
+            )
+
+    host_bus_hits: list[str] = []
+    for name in session_bus_talk:
+        if name == "org.freedesktop.Flatpak" or name.startswith("org.freedesktop.Flatpak.") or name == "*":
+            host_bus_hits.append(name)
+    for name in system_bus_talk:
+        if name and name not in host_bus_hits:
+            host_bus_hits.append(name)
+    for sock in ("session-bus", "system-bus"):
+        if sock in sockets_active and sock not in host_bus_hits:
+            host_bus_hits.append(sock)
+    if host_bus_hits:
         badges.append(
             PermissionBadge(
-                "safe",
-                _("Sandboxed storage"),
-                _("Only sees files you explicitly open via file picker"),
-                "security-high-symbolic",
+                "broad",
+                _("Host & bus access"),
+                _("Can talk to host services (%s)") % _format_path_list(host_bus_hits),
+                "dialog-warning-symbolic",
+            )
+        )
+
+    if "ssh-auth" in sockets_active or "gpg-agent" in sockets_active:
+        badges.append(
+            PermissionBadge(
+                "broad",
+                _("Credential agent access"),
+                _("Can access SSH or GPG agents"),
+                "dialog-password-symbolic",
+            )
+        )
+
+    if "devel" in features_active:
+        badges.append(
+            PermissionBadge(
+                "broad",
+                _("Debugging & tracing"),
+                _("Allows low-level process inspection"),
+                "utilities-terminal-symbolic",
             )
         )
 
@@ -498,7 +628,7 @@ def build_permission_badges(
                 "preferences-desktop-display-symbolic",
             )
         )
-    elif "x11" in sockets_active:
+    if "x11" in sockets_active:
         badges.append(
             PermissionBadge(
                 "standard",

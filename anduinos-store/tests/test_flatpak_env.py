@@ -111,6 +111,47 @@ filesystems=home;xdg-download;
         self.assertEqual(titles["Network access"], "standard")
         self.assertEqual(titles["GPU acceleration"], "safe")
         self.assertEqual(titles["Wayland display"], "safe")
+        self.assertEqual(titles["Legacy X11 windowing"], "standard")
+
+    def test_high_risk_paths_bus_sockets_and_truncation_visibility(self):
+        sample = """[Context]
+shared=network;
+sockets=wayland;x11;session-bus;ssh-auth;
+features=devel;
+filesystems=~/.ssh;xdg-config/autostart;xdg-download;xdg-pictures;xdg-music;
+
+[Session Bus Policy]
+org.freedesktop.Flatpak=talk
+"""
+        badges = parse_flatpak_keyfile_permissions(sample)
+        by_title = {b.title: b for b in badges}
+        self.assertEqual(by_title["Sensitive folder access"].level, "broad")
+        self.assertIn("~/.ssh", by_title["Sensitive folder access"].detail)
+        self.assertEqual(by_title["Host & bus access"].level, "broad")
+        self.assertIn("org.freedesktop.Flatpak", by_title["Host & bus access"].detail)
+        self.assertEqual(by_title["Credential agent access"].level, "broad")
+        self.assertEqual(by_title["Debugging & tracing"].level, "broad")
+        self.assertEqual(by_title["Wayland display"].level, "safe")
+        self.assertEqual(by_title["Legacy X11 windowing"].level, "standard")
+        self.assertIn("+1 more", by_title["Scoped folder access"].detail)
+
+        root_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=/;\n")
+        self.assertEqual({b.title: b.level for b in root_badges}["Full system files"], "broad")
+
+        reset_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=host-reset;\n")
+        self.assertEqual({b.title: b.level for b in reset_badges}["Full system files"], "broad")
+
+        tilde_badges = parse_flatpak_keyfile_permissions("[Context]\nfilesystems=~;\n")
+        self.assertEqual({b.title: b.level for b in tilde_badges}["Home folder access"], "standard")
+
+        parent_cfg = parse_flatpak_keyfile_permissions(
+            "[Context]\nfilesystems=xdg-config;~/.local/share;\n\n[System Bus Policy]\norg.freedesktop.systemd1=talk\norg.freedesktop.UDisks2=talk\n"
+        )
+        parent_map = {b.title: b for b in parent_cfg}
+        self.assertEqual(parent_map["Sensitive folder access"].level, "broad")
+        self.assertIn("xdg-config", parent_map["Sensitive folder access"].detail)
+        self.assertEqual(parent_map["Host & bus access"].level, "broad")
+        self.assertIn("org.freedesktop.systemd1", parent_map["Host & bus access"].detail)
 
     def test_permission_badges_use_translatable_templates_without_fstring_baking(self):
         from unittest import mock

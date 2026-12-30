@@ -228,8 +228,8 @@ msgid "Permissions & Safety"
 msgstr "权限与安全"
 
 #: src/anduinos_store/detail_drawer.py:608
-msgid "Verified Manifest"
-msgstr "已验证清单"
+msgid "Permissions from Flathub"
+msgstr "Flathub 权限清单"
 
 #: src/anduinos_store/detail_drawer.py:612
 msgid "Installed Manifest"
@@ -473,12 +473,12 @@ msgid "Installed Flatpak (%s)"
 msgstr "已安装的 Flatpak (%s)"
 
 #: src/anduinos_store/engine.py:346
-msgid "Flatpak sandbox"
-msgstr "Flatpak 沙盒"
+msgid "Permissions unavailable"
+msgstr "暂无法读取权限"
 
 #: src/anduinos_store/engine.py:347
-msgid "Isolated via Flathub; never modifies system libraries"
-msgstr "通过 Flathub 隔离运行，绝不修改系统库"
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "联网或安装后可查看完整权限明细"
 
 #: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
@@ -1777,3 +1777,30 @@ msgstr "确定安装 %s 吗？"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "是否将来自 %s 的此 Flatpak 软件包安装到系统 Flatpak 环境中？"
+
+msgid "%s (+%d more)"
+msgstr "%s（另 %d 项）"
+
+msgid "Sensitive folder access"
+msgstr "敏感目录访问"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "可访问敏感目录（%s）"
+
+msgid "Host & bus access"
+msgstr "宿主与总线访问"
+
+msgid "Can talk to host services (%s)"
+msgstr "可与宿主服务通信（%s）"
+
+msgid "Credential agent access"
+msgstr "凭据代理访问"
+
+msgid "Can access SSH or GPG agents"
+msgstr "可访问 SSH 或 GPG 代理"
+
+msgid "Debugging & tracing"
+msgstr "调试与追踪权限"
+
+msgid "Allows low-level process inspection"
+msgstr "允许底层进程调试与追踪"

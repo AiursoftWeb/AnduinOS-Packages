@@ -230,8 +230,8 @@ msgid "Permissions & Safety"
 msgstr "Behörigheter och säkerhet"
 
 #: src/anduinos_store/detail_drawer.py:608
-msgid "Verified Manifest"
-msgstr "Verifierat manifest"
+msgid "Permissions from Flathub"
+msgstr "Behörigheter från Flathub"
 
 #: src/anduinos_store/detail_drawer.py:612
 msgid "Installed Manifest"
@@ -475,12 +475,12 @@ msgid "Installed Flatpak (%s)"
 msgstr "Installerad Flatpak (%s)"
 
 #: src/anduinos_store/engine.py:346
-msgid "Flatpak sandbox"
-msgstr "Flatpak-sandlåda"
+msgid "Permissions unavailable"
+msgstr "Behörigheter otillgängliga"
 
 #: src/anduinos_store/engine.py:347
-msgid "Isolated via Flathub; never modifies system libraries"
-msgstr "Isolerad via Flathub; ändrar aldrig systembibliotek"
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "Anslut till internet eller installera för att granska behörigheter"
 
 #: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
@@ -1814,3 +1814,30 @@ msgid ""
 msgstr ""
 "Vill du installera det här Flatpak-paketet från %s i systemets Flatpak-"
 "installation?"
+
+msgid "%s (+%d more)"
+msgstr "%s (+%d more)"
+
+msgid "Sensitive folder access"
+msgstr "Sensitive folder access"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "Can access sensitive folders (%s)"
+
+msgid "Host & bus access"
+msgstr "Host & bus access"
+
+msgid "Can talk to host services (%s)"
+msgstr "Can talk to host services (%s)"
+
+msgid "Credential agent access"
+msgstr "Credential agent access"
+
+msgid "Can access SSH or GPG agents"
+msgstr "Can access SSH or GPG agents"
+
+msgid "Debugging & tracing"
+msgstr "Debugging & tracing"
+
+msgid "Allows low-level process inspection"
+msgstr "Allows low-level process inspection"
