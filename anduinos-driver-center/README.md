@@ -14,8 +14,8 @@ the single most severe actionable issue across graphics, Secure Boot trust,
 audio, printing, Xbox controller support, device firmware, Intel acceleration
 packages, and (on Pro) Recovery Environment repair, with clickable jump chips
 for any secondary pending items — and turns into a calm emerald-green **All
-Systems Ready** banner when no actionable issue remains. Optional plaintext disk
-encryption, Community-edition Pro features, BIOS-disabled Secure Boot (when
+Systems Ready** banner when no actionable issue remains. Unencrypted
+installations, Community-edition Pro features, BIOS-disabled Secure Boot (when
 trust is healthy), paused print queues, and uninstalled Xbox drivers never block
 the all-green state.
 
