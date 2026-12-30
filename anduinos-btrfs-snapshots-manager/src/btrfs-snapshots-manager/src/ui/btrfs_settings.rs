@@ -42,8 +42,8 @@ impl DiskInfoPage {
         header_box.append(&tab_bar);
 
         let header_clamp = adw::Clamp::new();
-        header_clamp.set_maximum_size(960);
-        header_clamp.set_tightening_threshold(960);
+        header_clamp.set_maximum_size(1000);
+        header_clamp.set_tightening_threshold(1000);
         header_clamp.set_child(Some(&header_box));
         root.append(&header_clamp);
 
@@ -121,8 +121,8 @@ fn build_tab_scroll_container() -> (gtk::ScrolledWindow, gtk::Box) {
     container.set_margin_end(24);
 
     let clamp = adw::Clamp::new();
-    clamp.set_maximum_size(960);
-    clamp.set_tightening_threshold(960);
+    clamp.set_maximum_size(1000);
+    clamp.set_tightening_threshold(1000);
     clamp.set_child(Some(&container));
     scrolled.set_child(Some(&clamp));
     (scrolled, container)

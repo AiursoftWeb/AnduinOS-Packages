@@ -23,7 +23,7 @@ use super::snapshot_model::{
 };
 
 const ROLLBACK_RESTART_COUNTDOWN_SECONDS: u32 = 60;
-const PAGE_CLAMP_MAX_WIDTH: i32 = 960;
+const PAGE_CLAMP_MAX_WIDTH: i32 = 1000;
 
 fn page_clamp(child: &impl IsA<gtk::Widget>) -> adw::Clamp {
     let clamp = adw::Clamp::new();

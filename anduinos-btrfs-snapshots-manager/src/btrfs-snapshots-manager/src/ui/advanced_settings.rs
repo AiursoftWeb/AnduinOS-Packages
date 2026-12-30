@@ -76,8 +76,8 @@ impl SettingsPage {
         container.append(&save);
 
         let clamp = adw::Clamp::new();
-        clamp.set_maximum_size(960);
-        clamp.set_tightening_threshold(960);
+        clamp.set_maximum_size(1000);
+        clamp.set_tightening_threshold(1000);
         clamp.set_child(Some(&container));
         scrolled.set_child(Some(&clamp));
 
