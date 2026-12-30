@@ -791,7 +791,7 @@ def _create_runner_app(exe_path):
         def do_activate(self):
             if not self.window:
                 self.window = Adw.ApplicationWindow(application=self)
-                self.window.set_title(_("Windows Application Runner"))
+                self.window.set_title(_("Windows App Runner"))
                 self.window.set_default_size(500, 210)
 
                 # Use a box for main layout
