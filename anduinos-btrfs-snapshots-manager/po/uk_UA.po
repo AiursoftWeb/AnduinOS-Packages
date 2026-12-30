@@ -1668,7 +1668,7 @@ msgstr "Очікування запуску Btrfs…"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Waiting for scrub status…"
-msgstr "Очікування стану scrub..."
+msgstr "Очікування стану scrub…"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Waiting for the new scrub to start…"
@@ -2042,11 +2042,11 @@ msgstr "Відновити файли та налаштування всіх к�
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Перед відкатом створюються захисні знімки, щоб відновлення можна було скасувати у разі збою. Після успішного відновлення їх буде видалено разом з усіма незаводськими знімками. Перезавантаження відбудеться протягом 60 секунд."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Усі дані буде стерто без можливості відновлення."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} змінено · {1} сховано"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Авторизацію адміністратора скасовано або відхилено. Знімки системи залишаються заблокованими."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Відновлення…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Показати ще (залишилось {0})"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Показано: {0} · вибрано: {1} ({2})"

@@ -1120,7 +1120,7 @@ msgstr "수정할 수 없는 오류가 보고되었습니다."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Requesting restart…"
-msgstr "다시 시작 요청 중..."
+msgstr "다시 시작 요청 중…"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restart"
@@ -2042,11 +2042,11 @@ msgstr "모든 사용자의 파일과 설정을 초기 상태로 복원합니다
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "복구에 실패할 경우 되돌릴 수 있도록 롤백 전에 안전 스냅샷이 생성됩니다. 복구가 완료되면 공장 초기화 스냅샷을 제외한 모든 스냅샷과 함께 삭제됩니다. 60초 이내에 다시 시작됩니다."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "모든 데이터가 지워지며 복구할 수 없습니다."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0}개 변경됨 · {1}개 숨김"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "관리자 인증이 취소되었거나 거부되었습니다. 시스템 스냅샷은 잠긴 상태로 유지됩니다."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "복원 중…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "더 보기 ({0}개 남음)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "{0}개 항목 · {1}개 선택됨 ({2})"

@@ -2042,11 +2042,11 @@ msgstr "Gendan alle brugeres filer og indstillinger til deres oprindelige tilsta
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Sikkerhedsøjebliksbilleder oprettes før tilbageførelse, så gendannelsen kan fortrydes, hvis den mislykkes. Når gendannelsen lykkes, slettes de sammen med alle ikke-fabriksøjebliksbilleder. Genstart følger inden for 60 sekunder."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Alle data bliver slettet og kan ikke gendannes."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -2593,7 +2593,7 @@ msgid "Your Home directory could not be located."
 msgstr "Din hjemmemappe kunne ikke findes."
 
 msgid "{0} snapshots"
-msgstr "{0} snapshots"
+msgstr "{0} øjebliksbilleder"
 
 msgid "{0} · {1} · {2}"
 msgstr "{0} · {1} · {2}"
@@ -3087,3 +3087,15 @@ msgstr "{0} ændret · {1} skjult"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Administratorgodkendelse blev annulleret eller afvist. System-snapshots forbliver låst."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Gendanner…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Vis flere ({0} tilbage)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Viser {0} elementer · {1} valgt ({2})"

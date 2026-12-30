@@ -164,19 +164,13 @@ pub fn annotate_and_sort_entries(
 }
 
 pub fn sort_annotated_entries(entries: &mut [AnnotatedEntry]) {
-    entries.sort_by(|left, right| {
-        let left_is_dir = left.entry.kind == "directory";
-        let right_is_dir = right.entry.kind == "directory";
-        right_is_dir
-            .cmp(&left_is_dir)
-            .then_with(|| left.status.sort_rank().cmp(&right.status.sort_rank()))
-            .then_with(|| {
-                left.entry
-                    .name
-                    .to_lowercase()
-                    .cmp(&right.entry.name.to_lowercase())
-            })
-            .then_with(|| left.entry.name.cmp(&right.entry.name))
+    entries.sort_by_cached_key(|item| {
+        (
+            item.entry.kind != "directory",
+            item.status.sort_rank(),
+            item.entry.name.to_lowercase(),
+            item.entry.name.clone(),
+        )
     });
 }
 
@@ -305,12 +299,12 @@ pub fn aggregate_deleted_across_snapshots(
 
     let mut result: Vec<DeletedAcrossSnapshotEntry> =
         by_name.into_values().map(|acc| acc.entry).collect();
-    result.sort_by(|left, right| {
-        right
-            .last_seen_created_at
-            .cmp(&left.last_seen_created_at)
-            .then_with(|| left.name.to_lowercase().cmp(&right.name.to_lowercase()))
-            .then_with(|| left.name.cmp(&right.name))
+    result.sort_by_cached_key(|item| {
+        (
+            std::cmp::Reverse(item.last_seen_created_at),
+            item.name.to_lowercase(),
+            item.name.clone(),
+        )
     });
     result
 }
@@ -538,5 +532,76 @@ mod tests {
         assert_eq!(format_signed_size_delta(0), "\u{2066}0 B\u{2069}");
         assert_eq!(format_signed_size_delta(512), "\u{2066}+512 B\u{2069}");
         assert_eq!(format_signed_size_delta(-2048), "\u{2066}-2.00 KiB\u{2069}");
+    }
+
+    #[test]
+    fn large_directory_5000_entries_annotates_sorts_and_filters_accurately() {
+        let dir = std::env::temp_dir().join(format!(
+            "anduinos-compare-stress5000-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+
+        let mut entries = Vec::with_capacity(5_000);
+        for i in 0..5_000usize {
+            let name = match i % 5 {
+                0 => format!("photo-{i:04}.png"),
+                1 => format!("notes-{i:04}.md"),
+                2 => format!("report-{i:04}.pdf"),
+                3 => format!("code-{i:04}.rs"),
+                _ => format!("archive-{i:04}.tar.gz"),
+            };
+            entries.push(mk_file(&name, 1024 + (i as u64), 1_700_000_000));
+        }
+        // Keep 10 files on disk (5 unchanged-size, 5 modified) and treat the rest as deleted.
+        for entry in entries.iter().take(10) {
+            let p = dir.join(&entry.name);
+            std::fs::write(&p, vec![b'x'; 2048]).unwrap();
+        }
+
+        let annotated = annotate_and_sort_entries(entries, Some(&dir));
+        assert_eq!(annotated.len(), 5_000);
+        let deleted = filter_annotated_entries(&annotated, "", FileCategory::All, StatusFilter::Deleted);
+        let changed = filter_annotated_entries(&annotated, "", FileCategory::All, StatusFilter::Changed);
+        assert_eq!(deleted.len(), 4_990);
+        assert_eq!(changed.len(), 10);
+
+        let photos = filter_annotated_entries(&annotated, "photo-01", FileCategory::Images, StatusFilter::All);
+        assert_eq!(photos.len(), 20);
+        assert!(photos.iter().all(|item| item.entry.name.starts_with("photo-01")));
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn cross_snapshot_deleted_aggregation_handles_24_snapshots_by_1000_entries() {
+        let mut snapshots = Vec::with_capacity(MAX_CROSS_SNAPSHOT_SCAN);
+        for s in 0..MAX_CROSS_SNAPSHOT_SCAN {
+            let ts = chrono::DateTime::from_timestamp(1_767_000_000 - (s as i64) * 3600, 0).unwrap();
+            let snap = PersonalSnapshot {
+                id: format!("snap-{s:02}"),
+                kind: "automatic".into(),
+                state: "ready".into(),
+                created_at: ts,
+                title: format!("Hourly #{s}"),
+                reason: String::new(),
+                pinned: false,
+            };
+            let mut items = Vec::with_capacity(1_000);
+            for f in 0..1_000usize {
+                items.push(mk_file(
+                    &format!("item-{f:04}.txt"),
+                    512 + ((s + f) as u64 % 3),
+                    1_700_000_000 + (s as i64),
+                ));
+            }
+            snapshots.push((snap, items));
+        }
+        let local: HashSet<String> = (0..500).map(|f| format!("item-{f:04}.txt")).collect();
+        let deleted = aggregate_deleted_across_snapshots(&snapshots, &local);
+        assert_eq!(deleted.len(), 500);
+        assert_eq!(deleted[0].last_seen_snapshot_id, "snap-00");
+        assert_eq!(deleted[0].snapshot_count, MAX_CROSS_SNAPSHOT_SCAN);
     }
 }

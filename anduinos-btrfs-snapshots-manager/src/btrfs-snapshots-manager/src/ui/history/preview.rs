@@ -311,4 +311,34 @@ mod tests {
         };
         assert!(!path.exists());
     }
+
+    #[test]
+    fn streaming_oversized_image_with_small_reported_size_respects_memory_cap() {
+        // Even if metadata reports a tiny size, reader.take(MAX_IMAGE_PREVIEW_BYTES + 1)
+        // must stop reading and return TooLarge instead of buffering unbounded RAM.
+        let mut infinite_png = std::io::repeat(0x41u8);
+        let result = load_preview_from_reader("lying.png", 128, &mut infinite_png).unwrap();
+        assert_eq!(
+            result,
+            PreviewContent::TooLarge {
+                limit_bytes: MAX_IMAGE_PREVIEW_BYTES
+            }
+        );
+    }
+
+    #[test]
+    fn streaming_massive_text_file_caps_bytes_and_lines() {
+        let massive = "log entry line for stress test\n".repeat(10_000);
+        let mut cursor = std::io::Cursor::new(massive.as_bytes());
+        let result =
+            load_preview_from_reader("huge.log", massive.len() as u64, &mut cursor).unwrap();
+        match result {
+            PreviewContent::Text { text, truncated } => {
+                assert!(truncated);
+                assert_eq!(text.lines().count(), MAX_TEXT_PREVIEW_LINES);
+                assert!(text.len() <= MAX_TEXT_PREVIEW_BYTES);
+            }
+            other => panic!("expected capped text preview, got {other:?}"),
+        }
+    }
 }

@@ -1080,7 +1080,7 @@ msgstr "กำลังกู้คืนไฟล์"
 
 #: src/btrfs-snapshots-manager/src/ui/personal_history.rs
 msgid "Recovering files…"
-msgstr "กำลังกู้คืนไฟล์..."
+msgstr "กำลังกู้คืนไฟล์…"
 
 #: src/btrfs-snapshots-manager/src/ui/personal_history.rs
 msgid "Recovery Failed"
@@ -1672,7 +1672,7 @@ msgstr "กำลังรอสถานะการตรวจสอบคว
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Waiting for the new scrub to start…"
-msgstr "กำลังรอให้การตรวจสอบความสมบูรณ์เริ่มต้นใหม่..."
+msgstr "กำลังรอให้การตรวจสอบความสมบูรณ์เริ่มต้นใหม่…"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Warnings"
@@ -2042,11 +2042,11 @@ msgstr "คืนค่าไฟล์และการตั้งค่าข
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "ระบบจะสร้างสแนปชอตความปลอดภัยก่อนการย้อนกลับ เพื่อให้สามารถยกเลิกการกู้คืนได้หากเกิดความล้มเหลว เมื่อการกู้คืนสำเร็จ สแนปชอตเหล่านี้จะถูกลบพร้อมกับสแนปชอตที่ไม่ใช่ค่าเริ่มต้นจากโรงงานทั้งหมด และระบบจะรีสตาร์ตภายใน 60 วินาที"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "ข้อมูลทั้งหมดจะถูกลบและไม่สามารถกู้คืนได้"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "เปลี่ยน {0} · ซ่อน {1}"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "การยืนยันสิทธิ์ผู้ดูแลระบบถูกยกเลิกหรือถูกปฏิเสธ สแนปช็อตระบบยังคงถูกล็อกไว้"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "กำลังกู้คืน…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "แสดงเพิ่มเติม (เหลืออีก {0})"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "แสดง {0} รายการ · เลือกแล้ว {1} ({2})"

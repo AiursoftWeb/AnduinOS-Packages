@@ -2042,11 +2042,11 @@ msgstr "Herstel de bestanden en instellingen van alle gebruikers naar hun oorspr
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Voor het terugdraaien worden veiligheidsmomentopnamen gemaakt, zodat het herstel ongedaan kan worden gemaakt als het mislukt. Nadat het herstel is geslaagd, worden ze samen met alle niet-fabrieksmomentopnamen verwijderd. Binnen 60 seconden wordt opnieuw opgestart."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Alle gegevens worden gewist en kunnen niet worden hersteld."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -2593,7 +2593,7 @@ msgid "Your Home directory could not be located."
 msgstr "Uw persoonlijke map kon niet worden gevonden."
 
 msgid "{0} snapshots"
-msgstr "{0} snapshots"
+msgstr "{0} momentopnamen"
 
 msgid "{0} · {1} · {2}"
 msgstr "{0} · {1} · {2}"
@@ -3087,3 +3087,15 @@ msgstr "{0} gewijzigd · {1} verborgen"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Beheerdersautorisatie is geannuleerd of geweigerd. Systeemmomentopnamen blijven vergrendeld."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Herstellen…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Meer tonen ({0} over)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "{0} items · {1} geselecteerd ({2})"

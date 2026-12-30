@@ -45,6 +45,29 @@ const BROWSER_DEFAULT_WIDTH: i32 = 1180;
 const BROWSER_DEFAULT_HEIGHT: i32 = 750;
 const INSPECTOR_MIN_WIDTH: i32 = 376;
 const FILENAME_SHORTEN_MAX_CHARS: usize = 40;
+const INITIAL_RENDER_BATCH: usize = 250;
+const RENDER_BATCH_STEP: usize = 250;
+const SEARCH_DEBOUNCE_THRESHOLD: usize = 300;
+const SEARCH_DEBOUNCE_MS: u64 = 120;
+
+fn format_percent(pct: u32) -> String {
+    format!("\u{2066}{pct}%\u{2069}")
+}
+
+fn compute_render_window(
+    total: usize,
+    current_limit: usize,
+    preferred_index: Option<usize>,
+) -> usize {
+    if total == 0 {
+        return 0;
+    }
+    let min_for_preferred = preferred_index.map_or(0, |idx| idx.saturating_add(1));
+    current_limit
+        .max(INITIAL_RENDER_BATCH)
+        .max(min_for_preferred)
+        .min(total)
+}
 const SMOKE_SNAPSHOT_PREFIX: &str = "00000000-0000-0000-0000-";
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -129,6 +152,7 @@ struct InspectorWidgets {
 struct FooterWidgets {
     left_stack: gtk::Stack,
     progress_label: gtk::Label,
+    progress_percent: gtk::Label,
     progress_bar: gtk::ProgressBar,
     done_label: gtk::Label,
     done_open_btn: gtk::Button,
@@ -213,6 +237,10 @@ struct BrowserState {
     syncing_mode_toggles: Rc<Cell<bool>>,
     syncing_status_toggles: Rc<Cell<bool>>,
     load_generation: Rc<Cell<u64>>,
+    search_debounce_gen: Rc<Cell<u64>>,
+    render_limit: Rc<Cell<usize>>,
+    rendered_count: Rc<Cell<usize>>,
+    load_more_row: Rc<RefCell<Option<gtk::ListBoxRow>>>,
     last_destination: Rc<RefCell<Option<PathBuf>>>,
     last_restored_paths: Rc<RefCell<Vec<PathBuf>>>,
     active_cancel: Rc<RefCell<Option<Arc<AtomicBool>>>>,
@@ -233,6 +261,7 @@ struct BrowserState {
     deleted_info_pill: gtk::Label,
     select_all_check: gtk::CheckButton,
     summary_label: gtk::Label,
+    restoring_pill: gtk::Label,
     list_stack: gtk::Stack,
     missing_parent_btn: gtk::Button,
     list: gtk::ListBox,
@@ -795,8 +824,14 @@ fn build_browser_window(
     summary_label.set_halign(gtk::Align::End);
     summary_label.set_hexpand(true);
     summary_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    let restoring_pill = gtk::Label::new(Some(&tr("Restoring…")));
+    restoring_pill.add_css_class("bsm-pill");
+    restoring_pill.add_css_class("bsm-badge-changed");
+    restoring_pill.set_valign(gtk::Align::Center);
+    restoring_pill.set_visible(false);
     list_header.append(&select_all_check);
     list_header.append(&summary_label);
+    list_header.append(&restoring_pill);
     list_card.append(&list_header);
 
     let list_sep = gtk::Separator::new(gtk::Orientation::Horizontal);
@@ -916,6 +951,10 @@ fn build_browser_window(
         syncing_mode_toggles: Rc::new(Cell::new(false)),
         syncing_status_toggles: Rc::new(Cell::new(false)),
         load_generation: Rc::new(Cell::new(0)),
+        search_debounce_gen: Rc::new(Cell::new(0)),
+        render_limit: Rc::new(Cell::new(INITIAL_RENDER_BATCH)),
+        rendered_count: Rc::new(Cell::new(0)),
+        load_more_row: Rc::new(RefCell::new(None)),
         last_destination: Rc::new(RefCell::new(None)),
         last_restored_paths: Rc::new(RefCell::new(Vec::new())),
         active_cancel: Rc::new(RefCell::new(None)),
@@ -936,6 +975,7 @@ fn build_browser_window(
         deleted_info_pill,
         select_all_check,
         summary_label,
+        restoring_pill,
         list_stack,
         missing_parent_btn,
         list,
@@ -1068,11 +1108,13 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
 
     let preview_well = gtk::Box::new(gtk::Orientation::Vertical, 0);
     preview_well.add_css_class("bsm-preview-well");
-    preview_well.set_size_request(-1, 210);
+    preview_well.set_size_request(-1, 204);
+    preview_well.set_vexpand(false);
 
     let preview_stack = gtk::Stack::new();
     preview_stack.set_vexpand(true);
     preview_stack.set_hexpand(true);
+    preview_stack.set_vhomogeneous(false);
     preview_stack.set_transition_type(gtk::StackTransitionType::Crossfade);
 
     // 1. Empty state
@@ -1223,8 +1265,23 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     preview_stack.add_named(&unsupported_box, Some("unsupported"));
 
     preview_stack.set_visible_child_name("empty");
-    preview_well.append(&preview_stack);
-    inner.append(&preview_well);
+    let preview_clamp = adw::Clamp::new();
+    preview_clamp.set_orientation(gtk::Orientation::Vertical);
+    preview_clamp.set_maximum_size(204);
+    preview_clamp.set_tightening_threshold(204);
+    preview_clamp.set_vexpand(true);
+    preview_clamp.set_hexpand(true);
+    preview_clamp.set_child(Some(&preview_stack));
+    preview_well.append(&preview_clamp);
+
+    let body_scroll = gtk::ScrolledWindow::new();
+    body_scroll.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
+    body_scroll.set_propagate_natural_height(false);
+    body_scroll.set_vexpand(true);
+    body_scroll.set_hexpand(true);
+
+    let body_box = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    body_box.append(&preview_well);
 
     let name_label = gtk::Label::new(None);
     name_label.add_css_class("heading");
@@ -1233,9 +1290,9 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     name_label.set_wrap(true);
     name_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
     name_label.set_selectable(true);
-    inner.append(&name_label);
+    body_box.append(&name_label);
 
-    let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 6);
     meta_box.set_visible(false);
     let (status_row, _, status_value) = meta_kv_row(&tr("Status"), false);
     status_row.set_visible(false);
@@ -1257,11 +1314,10 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     meta_box.append(&path_row);
     meta_box.append(&snapshot_row);
     meta_box.append(&history_row);
-    inner.append(&meta_box);
+    body_box.append(&meta_box);
 
-    let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    spacer.set_vexpand(true);
-    inner.append(&spacer);
+    body_scroll.set_child(Some(&body_box));
+    inner.append(&body_scroll);
 
     let action_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let open_button = gtk::Button::with_label(&tr("Open Temporary Copy"));
@@ -1359,28 +1415,44 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     let shield_icon = gtk::Image::from_icon_name("security-high-symbolic");
     shield_icon.set_pixel_size(16);
     shield_icon.add_css_class("bsm-status-ok");
-    let hint_label = gtk::Label::new(Some(&if scope.is_home() {
+    let hint_text = if scope.is_home() {
         tr("Read-only snapshot — existing files are never overwritten automatically.")
     } else {
         tr("Administrator read-only system snapshot — exported files are saved as copies.")
-    }));
+    };
+    let hint_label = gtk::Label::new(Some(&hint_text));
     hint_label.add_css_class("caption");
     hint_label.add_css_class("dim-label");
     hint_label.set_halign(gtk::Align::Start);
+    hint_label.set_xalign(0.0);
+    hint_label.set_wrap(true);
+    hint_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+    hint_label.set_lines(2);
     hint_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    hint_label.set_tooltip_text(Some(&hint_text));
     hint_box.append(&shield_icon);
     hint_box.append(&hint_label);
     left_stack.add_named(&hint_box, Some("hint"));
 
     let progress_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
     progress_box.set_hexpand(true);
+    let progress_head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let progress_label = gtk::Label::new(Some(&tr("Recovering files…")));
     progress_label.add_css_class("caption");
     progress_label.set_halign(gtk::Align::Start);
+    progress_label.set_hexpand(true);
     progress_label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+    let progress_percent = gtk::Label::new(None);
+    progress_percent.set_text(&format_percent(0));
+    progress_percent.add_css_class("caption");
+    progress_percent.add_css_class("bsm-mono");
+    progress_percent.add_css_class("accent");
+    progress_percent.set_halign(gtk::Align::End);
+    progress_head.append(&progress_label);
+    progress_head.append(&progress_percent);
     let progress_bar = gtk::ProgressBar::new();
     progress_bar.set_hexpand(true);
-    progress_box.append(&progress_label);
+    progress_box.append(&progress_head);
     progress_box.append(&progress_bar);
     left_stack.add_named(&progress_box, Some("progress"));
 
@@ -1445,6 +1517,7 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     let widgets = FooterWidgets {
         left_stack,
         progress_label,
+        progress_percent,
         progress_bar,
         done_label,
         done_open_btn,
@@ -1547,11 +1620,26 @@ fn wire_browser_events(
         }
     });
 
-    // Search changed
+    // Search changed (debounced automatically for large directories)
     let st = state.clone();
     state.search_entry.connect_search_changed(move |entry| {
         *st.query.borrow_mut() = entry.text().to_string();
-        render_current_list(&st, None);
+        let debounce_gen = st.search_debounce_gen.get().wrapping_add(1);
+        st.search_debounce_gen.set(debounce_gen);
+        let large_dir = st.all_entries.borrow().len() > SEARCH_DEBOUNCE_THRESHOLD
+            || st.deleted_entries.borrow().len() > SEARCH_DEBOUNCE_THRESHOLD;
+        if !large_dir {
+            render_current_list(&st, None);
+            return;
+        }
+        let st_delayed = st.clone();
+        glib::timeout_add_local_once(Duration::from_millis(SEARCH_DEBOUNCE_MS), move || {
+            if st_delayed.search_debounce_gen.get() == debounce_gen
+                && st_delayed.window().is_some()
+            {
+                render_current_list(&st_delayed, None);
+            }
+        });
     });
 
     // Category filter changed
@@ -2397,9 +2485,75 @@ fn is_search_focused(state: &BrowserState) -> bool {
 }
 
 fn render_current_list(state: &BrowserState, preferred_name: Option<&str>) {
+    state.render_limit.set(INITIAL_RENDER_BATCH);
     match state.mode.get() {
         BrowserMode::SingleSnapshot => render_single_snapshot_list(state, preferred_name),
         BrowserMode::DeletedAcrossHistory => render_deleted_across_list(state, preferred_name),
+    }
+}
+
+fn build_load_more_row(state: &BrowserState, remaining: usize) -> gtk::ListBoxRow {
+    let row = gtk::ListBoxRow::new();
+    row.set_selectable(false);
+    row.set_activatable(false);
+    let btn = gtk::Button::with_label(&trf(
+        "Show more ({0} remaining)",
+        &[&remaining.to_string()],
+    ));
+    btn.add_css_class("bsm-btn-secondary");
+    btn.add_css_class("bsm-pill-btn");
+    btn.set_halign(gtk::Align::Center);
+    btn.set_margin_top(8);
+    btn.set_margin_bottom(10);
+    let st = state.clone();
+    btn.connect_clicked(move |_| append_next_page(&st));
+    row.set_child(Some(&btn));
+    row
+}
+
+fn append_next_page(state: &BrowserState) {
+    if let Some(old_row) = state.load_more_row.borrow_mut().take() {
+        state.list.remove(&old_row);
+    }
+    let start = state.rendered_count.get();
+    let next_limit = state.render_limit.get().saturating_add(RENDER_BATCH_STEP);
+    state.render_limit.set(next_limit);
+
+    match state.mode.get() {
+        BrowserMode::SingleSnapshot => {
+            let visible = state.visible_entries.borrow().clone();
+            let total = visible.len();
+            let end = next_limit.min(total);
+            let highlighted = state.highlighted_name.borrow().clone();
+            for item in visible.iter().take(end).skip(start) {
+                let row = build_file_row(state, item);
+                if highlighted.as_deref() == Some(item.entry.name.as_str()) {
+                    row.add_css_class("file-history-target");
+                }
+                state.list.append(&row);
+            }
+            state.rendered_count.set(end);
+            if end < total {
+                let more = build_load_more_row(state, total - end);
+                state.list.append(&more);
+                *state.load_more_row.borrow_mut() = Some(more);
+            }
+        }
+        BrowserMode::DeletedAcrossHistory => {
+            let visible = state.visible_deleted_entries.borrow().clone();
+            let total = visible.len();
+            let end = next_limit.min(total);
+            for item in visible.iter().take(end).skip(start) {
+                let row = build_deleted_across_row(state, item);
+                state.list.append(&row);
+            }
+            state.rendered_count.set(end);
+            if end < total {
+                let more = build_load_more_row(state, total - end);
+                state.list.append(&more);
+                *state.load_more_row.borrow_mut() = Some(more);
+            }
+        }
     }
 }
 
@@ -2415,6 +2569,8 @@ fn render_single_snapshot_list(state: &BrowserState, preferred_name: Option<&str
     *state.visible_entries.borrow_mut() = filtered.clone();
     state.syncing_row_selection.set(true);
     state.row_checks.borrow_mut().clear();
+    *state.load_more_row.borrow_mut() = None;
+    state.rendered_count.set(0);
     clear_list(&state.list);
 
     if total_all == 0 {
@@ -2434,21 +2590,33 @@ fn render_single_snapshot_list(state: &BrowserState, preferred_name: Option<&str
         return;
     }
 
+    let preferred_index = preferred_name.and_then(|name| {
+        filtered
+            .iter()
+            .position(|item| item.entry.name.as_str() == name)
+    });
+    let window_end = compute_render_window(filtered.len(), state.render_limit.get(), preferred_index);
+    state.render_limit.set(window_end);
+
     let highlighted = state.highlighted_name.borrow().clone();
-    let mut select_index: Option<i32> = None;
-    for (idx, item) in filtered.iter().enumerate() {
+    for item in filtered.iter().take(window_end) {
         let row = build_file_row(state, item);
         if highlighted.as_deref() == Some(item.entry.name.as_str()) {
             row.add_css_class("file-history-target");
         }
-        if preferred_name == Some(item.entry.name.as_str()) {
-            select_index = i32::try_from(idx).ok();
-        }
         state.list.append(&row);
+    }
+    state.rendered_count.set(window_end);
+    if window_end < filtered.len() {
+        let more = build_load_more_row(state, filtered.len() - window_end);
+        state.list.append(&more);
+        *state.load_more_row.borrow_mut() = Some(more);
     }
     state.list_stack.set_visible_child_name("list");
 
-    let target_idx = select_index.unwrap_or(0);
+    let target_idx = preferred_index
+        .and_then(|idx| i32::try_from(idx).ok())
+        .unwrap_or(0);
     if let Some(row) = state.list.row_at_index(target_idx) {
         state.list.select_row(Some(&row));
         let chosen = usize::try_from(target_idx)
@@ -2476,6 +2644,8 @@ fn render_deleted_across_list(state: &BrowserState, preferred_name: Option<&str>
     *state.visible_deleted_entries.borrow_mut() = filtered.clone();
     state.syncing_row_selection.set(true);
     state.row_checks.borrow_mut().clear();
+    *state.load_more_row.borrow_mut() = None;
+    state.rendered_count.set(0);
     clear_list(&state.list);
 
     if total_all == 0 {
@@ -2495,17 +2665,29 @@ fn render_deleted_across_list(state: &BrowserState, preferred_name: Option<&str>
         return;
     }
 
-    let mut select_index: Option<i32> = None;
-    for (idx, item) in filtered.iter().enumerate() {
+    let preferred_index = preferred_name.and_then(|name| {
+        filtered
+            .iter()
+            .position(|item| item.name.as_str() == name)
+    });
+    let window_end = compute_render_window(filtered.len(), state.render_limit.get(), preferred_index);
+    state.render_limit.set(window_end);
+
+    for item in filtered.iter().take(window_end) {
         let row = build_deleted_across_row(state, item);
-        if preferred_name == Some(item.name.as_str()) {
-            select_index = i32::try_from(idx).ok();
-        }
         state.list.append(&row);
+    }
+    state.rendered_count.set(window_end);
+    if window_end < filtered.len() {
+        let more = build_load_more_row(state, filtered.len() - window_end);
+        state.list.append(&more);
+        *state.load_more_row.borrow_mut() = Some(more);
     }
     state.list_stack.set_visible_child_name("list");
 
-    let target_idx = select_index.unwrap_or(0);
+    let target_idx = preferred_index
+        .and_then(|idx| i32::try_from(idx).ok())
+        .unwrap_or(0);
     if let Some(row) = state.list.row_at_index(target_idx) {
         state.list.select_row(Some(&row));
         let chosen = usize::try_from(target_idx)
@@ -2730,6 +2912,9 @@ fn build_status_pill(status: EntryDiskStatus) -> Option<gtk::Label> {
 }
 
 fn visible_selection_at(state: &BrowserState, idx: usize) -> Option<InspectedSelection> {
+    if idx >= state.rendered_count.get() {
+        return None;
+    }
     match state.mode.get() {
         BrowserMode::SingleSnapshot => state.visible_entries.borrow().get(idx).map(|item| {
             InspectedSelection {
@@ -2816,8 +3001,32 @@ fn update_selection_summary(state: &BrowserState) {
         .set_active(visible_count > 0 && selected_visible == visible_count);
     state.syncing_select_all.set(false);
 
+    let selected_bytes: u64 = match state.mode.get() {
+        BrowserMode::SingleSnapshot => state
+            .all_entries
+            .borrow()
+            .iter()
+            .filter(|e| e.entry.kind != "directory" && selected.contains(&e.entry.name))
+            .fold(0u64, |acc, e| acc.saturating_add(e.entry.size)),
+        BrowserMode::DeletedAcrossHistory => state
+            .deleted_entries
+            .borrow()
+            .iter()
+            .filter(|e| e.kind != "directory" && selected.contains(&e.name))
+            .fold(0u64, |acc, e| acc.saturating_add(e.size)),
+    };
+
     let summary = if total_selected == 0 {
         trf("Showing {0} items", &[&visible_count.to_string()])
+    } else if selected_bytes > 0 {
+        trf(
+            "Showing {0} items · {1} selected ({2})",
+            &[
+                &visible_count.to_string(),
+                &total_selected.to_string(),
+                &format_human_size(selected_bytes),
+            ],
+        )
     } else {
         trf(
             "Showing {0} items · {1} selected",
@@ -2833,6 +3042,7 @@ fn update_footer_buttons(state: &BrowserState) {
     let has_focused = state.inspected.borrow().is_some();
     let deleted_mode = state.mode.get() == BrowserMode::DeletedAcrossHistory;
 
+    state.restoring_pill.set_visible(restoring);
     state.footer.stop_btn.set_visible(restoring);
     state.footer.secondary_btn.set_visible(!restoring);
     state.footer.primary_btn.set_visible(!restoring);
@@ -3354,6 +3564,7 @@ fn start_batch_restore(state: &BrowserState, items: Vec<RestoreItem>, target: Re
     state.last_restored_paths.borrow_mut().clear();
 
     state.footer.progress_bar.set_fraction(0.0);
+    state.footer.progress_percent.set_text(&format_percent(0));
     state.footer.progress_label.set_text(&trf(
         "Restoring 0 of {0}…",
         &[&total.to_string()],
@@ -3396,6 +3607,8 @@ fn start_batch_restore(state: &BrowserState, items: Vec<RestoreItem>, target: Re
                         0.0
                     };
                     st.footer.progress_bar.set_fraction(frac);
+                    let pct = (frac * 100.0).round() as u32;
+                    st.footer.progress_percent.set_text(&format_percent(pct));
                     let display_completed = (progress.completed + 1).min(progress.total);
                     if progress.current_name.is_empty() {
                         st.footer.progress_label.set_text(&tr("Finishing recovery…"));
@@ -3464,4 +3677,27 @@ fn start_batch_restore(state: &BrowserState, items: Vec<RestoreItem>, target: Re
             }
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compute_render_window_bounds_large_directories_and_includes_preferred_target() {
+        assert_eq!(compute_render_window(0, INITIAL_RENDER_BATCH, None), 0);
+        assert_eq!(compute_render_window(42, INITIAL_RENDER_BATCH, None), 42);
+        assert_eq!(
+            compute_render_window(5_000, INITIAL_RENDER_BATCH, None),
+            INITIAL_RENDER_BATCH
+        );
+        // Preferred target past the initial batch expands just enough to focus it.
+        assert_eq!(
+            compute_render_window(5_000, INITIAL_RENDER_BATCH, Some(412)),
+            413
+        );
+        // Explicit pagination expands up to total cleanly.
+        assert_eq!(compute_render_window(5_000, 750, None), 750);
+        assert_eq!(compute_render_window(5_000, 9_999, None), 5_000);
+    }
 }

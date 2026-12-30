@@ -2042,11 +2042,11 @@ msgstr "Restaurează fișierele și setările tuturor utilizatorilor la starea i
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Înainte de revenire sunt create instantanee de siguranță, astfel încât recuperarea să poată fi anulată dacă eșuează. După reușita recuperării, acestea sunt șterse împreună cu toate instantaneele care nu sunt din fabrică. Repornirea are loc în 60 de secunde."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Toate datele vor fi șterse și nu vor putea fi recuperate."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} modificate · {1} ascunse"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Autorizarea de administrator a fost anulată sau respinsă. Instantaneele de sistem rămân blocate."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Se restaurează…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Arată mai multe ({0} rămase)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Se afișează {0} elemente · {1} selectate ({2})"

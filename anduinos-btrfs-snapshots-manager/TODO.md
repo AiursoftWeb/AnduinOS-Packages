@@ -28,6 +28,18 @@ only home of removed product interfaces; no second UI is maintained.
   restart, and pending-state banner.
 - Keep system and Home browsing descriptor-confined and recover ordinary
   files/directories from the unprivileged process.
+- Provide the File Time Machine browser for `@home` and administrator-authorized
+  `@root` browsing with a chronological snapshot timeline, status filters,
+  cross-snapshot Deleted Files discovery, live inline previews (text/code with
+  unified diff, image side-by-side compare, PDF, media), cancellable batch
+  recovery with conflict handling, bounded preview memory caps, and incremental
+  paginated rendering for large directories.
+- Integrate with Nautilus 4 for local `@home` (`Previous Versions…`, `Restore
+  Earlier or Deleted Files…`) and administrator-only `@root` (`View System File
+  History…`, `Browse System Folder in Snapshots…`) without helper IPC from the
+  extension.
+- Maintain complete 29-locale catalog parity (English source plus 28 `.po`
+  catalogs) verified for placeholders, Unicode ellipses, and critical warnings.
 
 ## Automation and settings
 

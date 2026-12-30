@@ -2042,11 +2042,11 @@ msgstr "Khôi phục tệp và cài đặt của tất cả người dùng về 
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Các ảnh chụp nhanh an toàn được tạo trước khi quay lại để có thể hoàn tác nếu quá trình khôi phục thất bại. Sau khi khôi phục thành công, chúng sẽ bị xóa cùng với tất cả các ảnh chụp nhanh không phải mặc định ban đầu. Hệ thống sẽ khởi động lại trong vòng 60 giây."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Mọi dữ liệu sẽ bị xóa và không thể khôi phục."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} đã đổi · {1} đã ẩn"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Xác thực quản trị viên đã bị hủy hoặc từ chối. Ảnh chụp hệ thống vẫn được khóa."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Đang khôi phục…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Hiện thêm (còn {0})"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Hiển thị {0} mục · đã chọn {1} ({2})"
