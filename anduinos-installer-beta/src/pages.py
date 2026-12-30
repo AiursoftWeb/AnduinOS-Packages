@@ -9318,7 +9318,21 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
     output_box.append(output_notice)
     output_box.append(log_scroll)
 
-    slides = load_slides(lang, include_pro=bool(shared.get("has_pro_entitlement")))
+    _plan_encrypted = (
+        getattr(getattr(plan, "storage", None), "encryption", None)
+        is EncryptionMode.LUKS2
+    )
+    _plan_recovery = bool(
+        plan.recovery_enabled()
+        if hasattr(plan, "recovery_enabled")
+        else False
+    )
+    slides = load_slides(
+        lang,
+        include_pro=bool(shared.get("has_pro_entitlement")),
+        include_encryption=_plan_encrypted,
+        include_recovery=_plan_recovery,
+    )
     slide_stack = Gtk.Stack(
         transition_type=Gtk.StackTransitionType.CROSSFADE,
         transition_duration=500,
