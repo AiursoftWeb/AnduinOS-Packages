@@ -569,13 +569,19 @@ def inspect_deb(
         except Exception:
             extra_disk = 0
 
-        warning = ""
+        warnings: list[str] = []
         if to_remove:
-            warning = _(
-                "Installing this package will remove %d existing package(s). Review the package changes before continuing."
-            ) % len(to_remove)
-        elif base_status == "downgrade":
-            warning = _("Installing an older version than the one currently installed may cause compatibility issues.")
+            warnings.append(
+                _(
+                    "Installing this package will remove %d existing package(s). Review the package changes before continuing."
+                )
+                % len(to_remove)
+            )
+        if base_status == "downgrade":
+            warnings.append(
+                _("Installing an older version than the one currently installed may cause compatibility issues.")
+            )
+        warning = "\n".join(warnings)
 
         return DebReport(
             file_path=str(path),
@@ -628,3 +634,41 @@ def inspect_deb(
     finally:
         if owns_cache and apt_cache is not None:
             apt_cache.close()
+
+
+def simulate_remove_dependents(package_name: str) -> list[str]:
+    """Run `apt-get -s remove` to find extra packages removed alongside `package_name`."""
+    if not package_name:
+        return []
+    target_base = package_name.split(":", 1)[0]
+    env = dict(os.environ)
+    env["LC_ALL"] = "C"
+    env["DEBIAN_FRONTEND"] = "noninteractive"
+    try:
+        res = subprocess.run(
+            ["apt-get", "-s", "remove", "--", package_name],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if res.returncode != 0:
+        return []
+    removed: list[str] = []
+    seen: set[str] = set()
+    for line in res.stdout.splitlines():
+        if not line.startswith("Remv "):
+            continue
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        pkg = parts[1].split(":", 1)[0]
+        if pkg == target_base or pkg in seen:
+            continue
+        seen.add(pkg)
+        removed.append(pkg)
+    return removed

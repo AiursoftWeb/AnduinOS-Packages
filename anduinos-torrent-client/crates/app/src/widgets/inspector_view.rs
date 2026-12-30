@@ -960,7 +960,6 @@ impl InspectorView {
         if details.trackers.is_empty() {
             let row = adw::ActionRow::builder()
                 .title(i18n("No trackers"))
-                .subtitle(i18n("Using DHT / PEX / Local Service Discovery."))
                 .build();
             imp.trackers_list.append(&row);
             return;

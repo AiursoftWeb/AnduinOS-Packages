@@ -315,8 +315,8 @@ msgid "Saving system snapshot…"
 msgstr "システムスナップショットを保存中…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "パッケージを検証中…"
+msgid "Preparing package…"
+msgstr "パッケージを準備しています…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -393,3 +393,8 @@ msgstr "再試行"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "閉じる"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "%s をアンインストールすると、他の %d 個のパッケージも削除されます: %s"

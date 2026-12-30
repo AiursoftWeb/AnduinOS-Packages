@@ -315,8 +315,8 @@ msgid "Saving system snapshot…"
 msgstr "Tallennetaan järjestelmän tilannevedosta…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "Varmistetaan pakettia…"
+msgid "Preparing package…"
+msgstr "Valmistellaan pakettia…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -393,3 +393,8 @@ msgstr "Yritä uudelleen"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "Sulje"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "Paketin %s poistaminen poistaa myös %d muuta pakettia: %s"

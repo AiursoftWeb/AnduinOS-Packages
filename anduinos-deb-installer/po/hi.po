@@ -311,8 +311,8 @@ msgid "Saving system snapshot…"
 msgstr "सिस्टम स्नैपशॉट सहेजा जा रहा है…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "पैकेज सत्यापित हो रहा है…"
+msgid "Preparing package…"
+msgstr "पैकेज तैयार किया जा रहा है…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -389,3 +389,8 @@ msgstr "पुनः प्रयास करें"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "बंद करें"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "%s को अनइंस्टॉल करने से %d अन्य पैकेज भी हट जाएंगे: %s"

@@ -14,7 +14,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 from . import APP_ID
 from .i18n import _
-from .inspector import format_bytes, format_maintainer_name, inspect_deb
+from .inspector import format_bytes, format_maintainer_name, inspect_deb, simulate_remove_dependents
 from .models import DebReport, PackageChange
 from .runner import DebTransactionRunner, TransactionEvent, TransactionResult, is_helper_available
 from .theme import GLASS_FOCUS_CSS
@@ -945,9 +945,19 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         report = self.current_report
         if report is None or not report.package_name or report.is_protected:
             return
+        extra_removed = simulate_remove_dependents(report.package_name)
+        if extra_removed:
+            preview = ", ".join(extra_removed[:5]) + ("…" if len(extra_removed) > 5 else "")
+            body = _("Uninstalling %s will also remove %d other package(s): %s") % (
+                report.package_name,
+                len(extra_removed),
+                preview,
+            )
+        else:
+            body = _("This package will be removed from this computer.")
         dialog = Adw.AlertDialog(
             heading=_("Uninstall %s?") % report.package_name,
-            body=_("This package will be removed from this computer."),
+            body=body,
         )
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("remove", _("Uninstall"))
@@ -1111,7 +1121,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             return False
 
         if ev.phase == "verifying":
-            status_text = _("Verifying package…")
+            status_text = _("Preparing package…")
             frac: float | None = None
         elif ev.phase == "downloading":
             status_text = _("Downloading dependencies…")

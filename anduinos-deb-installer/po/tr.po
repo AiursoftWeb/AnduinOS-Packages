@@ -314,8 +314,8 @@ msgid "Saving system snapshot…"
 msgstr "Sistem anlık görüntüsü kaydediliyor…"
 
 #: src/anduinos_deb_installer/window.py:1114
-msgid "Verifying package…"
-msgstr "Paket doğrulanıyor…"
+msgid "Preparing package…"
+msgstr "Paket hazırlanıyor…"
 
 #: src/anduinos_deb_installer/window.py:1117
 msgid "Downloading dependencies…"
@@ -392,3 +392,8 @@ msgstr "Yeniden Dene"
 #: src/anduinos_deb_installer/window.py:1320
 msgid "Close"
 msgstr "Kapat"
+
+#: src/anduinos_deb_installer/window.py:989
+#, python-format
+msgid "Uninstalling %s will also remove %d other package(s): %s"
+msgstr "%s paketini kaldırmak %d diğer paketi de kaldıracaktır: %s"
