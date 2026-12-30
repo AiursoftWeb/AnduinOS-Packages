@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -248,6 +248,76 @@ class GamingHelperTests(unittest.TestCase):
         )
         run_checked.assert_called_once_with(
             ["/usr/sbin/usermod", "-aG", "gamemode", "anduin"], timeout=30
+        )
+
+    def test_inspect_gaming_checks_uresourced_service_active_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_inactive = gaming.inspect_gaming(
+                package_installed_fn=lambda p: p == "anduinos-uresourced",
+                flatpak_installed_fn=lambda _: False,
+                arch="x86_64",
+                ntsync_path=Path(tmp) / "missing-ntsync",
+                max_map_path=Path(tmp) / "missing-max-map",
+                split_lock_proc_path=Path(tmp) / "missing-sl",
+                split_lock_dropin_path=Path(tmp) / "missing-dropin",
+                pci_dir=Path(tmp),
+                switcherooctl_output="",
+                uresourced_active_probe=lambda: False,
+            )
+            self.assertTrue(state_inactive.uresourced_installed)
+            self.assertFalse(state_inactive.uresourced_active)
+
+            state_active = gaming.inspect_gaming(
+                package_installed_fn=lambda p: p == "anduinos-uresourced",
+                flatpak_installed_fn=lambda _: False,
+                arch="x86_64",
+                ntsync_path=Path(tmp) / "missing-ntsync",
+                max_map_path=Path(tmp) / "missing-max-map",
+                split_lock_proc_path=Path(tmp) / "missing-sl",
+                split_lock_dropin_path=Path(tmp) / "missing-dropin",
+                pci_dir=Path(tmp),
+                switcherooctl_output="",
+                uresourced_active_probe=lambda: True,
+            )
+            self.assertTrue(state_active.uresourced_installed)
+            self.assertTrue(state_active.uresourced_active)
+
+    def test_gaming_helper_start_uresourced_uses_uresourced_helper_when_available(self):
+        with (
+            patch.object(self.helper.os, "geteuid", return_value=0),
+            patch.object(self.helper.shutil, "which", return_value="/usr/bin/systemctl"),
+            patch.object(self.helper.os.path, "isfile", return_value=True),
+            patch.object(self.helper.os, "access", return_value=True),
+            patch.object(self.helper, "_run_checked") as run_checked,
+        ):
+            self.assertEqual(self.helper.main(["start-uresourced"]), 0)
+        self.assertEqual(
+            run_checked.call_args_list,
+            [
+                call(["/usr/bin/systemctl", "unmask", "uresourced.service"], timeout=30),
+                call(["/usr/bin/systemctl", "enable", "uresourced.service"], timeout=30),
+                call(
+                    ["/usr/lib/anduinos-uresourced/helper", "set", '{"enabled": true}'],
+                    timeout=60,
+                ),
+            ],
+        )
+
+    def test_gaming_helper_start_uresourced_falls_back_to_systemctl_start(self):
+        with (
+            patch.object(self.helper.os, "geteuid", return_value=0),
+            patch.object(self.helper.shutil, "which", return_value="/usr/bin/systemctl"),
+            patch.object(self.helper.os.path, "isfile", return_value=False),
+            patch.object(self.helper, "_run_checked") as run_checked,
+        ):
+            self.assertEqual(self.helper.main(["start-uresourced"]), 0)
+        self.assertEqual(
+            run_checked.call_args_list,
+            [
+                call(["/usr/bin/systemctl", "unmask", "uresourced.service"], timeout=30),
+                call(["/usr/bin/systemctl", "enable", "uresourced.service"], timeout=30),
+                call(["/usr/bin/systemctl", "start", "uresourced.service"], timeout=30),
+            ],
         )
 
 

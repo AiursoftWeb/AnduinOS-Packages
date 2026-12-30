@@ -26,6 +26,7 @@ from .model import (
     BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
     DEJA_DUP_APP_ID,
+    FLATSEAL_APP_ID,
     GRUB_DISPLAY_LARGE_TEXT,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
@@ -40,6 +41,7 @@ from .model import (
     command_available,
     flatpak_installed,
     inspect_boot_policy,
+    is_btrfs_root,
     is_x86_64_host,
     legacy_bootloader_upgrade_recommended,
     package_installed,
@@ -772,7 +774,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         network_tweaks_installed = package_installed("anduinos-network-tweaks")
         bottles_installed = flatpak_installed(BOTTLES_APP_ID)
         bottles_available = is_x86_64_host() or bottles_installed
-        flatseal_installed = package_installed("flatseal")
+        flatseal_installed = package_installed("flatseal") or flatpak_installed(
+            FLATSEAL_APP_ID
+        )
         deja_dup_installed = command_available("deja-dup") or flatpak_installed(
             DEJA_DUP_APP_ID
         )
@@ -899,7 +903,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             action(
                 "accessibility.voice-typing",
                 (
-                    _("Configure microphone, language, shortcut, and training")
+                    _("Configure microphone, language, shortcut, and microphone test")
                     if voice_typing_installed
                     else _("Install private, offline speech-to-text")
                 ),
@@ -2646,6 +2650,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 ["anduinos-btrfs-snapshots-manager", "--factory-reset"]
             )
             return
+        if is_btrfs_root():
+            self._show_error(
+                _("Factory Reset Is Not Available"),
+                _(
+                    "This system uses Btrfs, but anduinos-btrfs-snapshots-manager is not installed. Install or repair it to enable factory reset."
+                ),
+            )
+            return
         self._show_error(
             _("Factory Reset Is Not Available"),
             _(
@@ -2654,6 +2666,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
 
     def _open_flatseal(self) -> None:
+        if flatpak_installed(FLATSEAL_APP_ID):
+            self._launch(["flatpak", "run", FLATSEAL_APP_ID])
+            return
         if package_installed("flatseal"):
             self._launch(["com.github.tchx84.Flatseal"])
             return
@@ -2914,7 +2929,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         privacy.add_prefix(Gtk.Image.new_from_icon_name("security-high-symbolic"))
         group.add(privacy)
         download = Adw.ActionRow(
-            title=_("About 140 MB to download"),
+            title=_("About 180 MB to download"),
             subtitle=_(
                 "Includes the multilingual Base model; optional models are available later"
             ),
@@ -3121,13 +3136,13 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         group = Adw.PreferencesGroup(
             title=_("Why AI"),
             description=_(
-                "Run the Why AI assistant locally. The model and runtime are "
-                "installed only when this option is enabled."
+                "Run the Why AI assistant locally. Enabling downloads about 3.1 GB; "
+                "turning it off removes the local Why AI package."
             ),
         )
         toggle = Adw.SwitchRow(
             title=_("Install on-device AI"),
-            subtitle=_("Enable the local Why AI stack on this computer"),
+            subtitle=_("Install or remove the local Why AI package (about 3.1 GB)"),
         )
         toggle.set_active(installed)
         group.add(toggle)
@@ -3223,9 +3238,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         window.set_deletable(False)
         apply.set_label(_("Applying…"))
         status_label.set_label(
-            _("Downloading and installing Why AI… This may take about 10 minutes.")
+            _("Downloading and installing Why AI (about 3.1 GB)… This may take about 10 minutes.")
             if enabled
-            else _("Disabling the local Why AI stack…")
+            else _("Removing the local Why AI package…")
         )
         progress.set_visible(True)
         progress.pulse()
@@ -3248,7 +3263,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             status_label.set_label(
                 _("✓ On-device AI is ready.")
                 if enabled
-                else _("✓ On-device AI is disabled.")
+                else _("✓ Local Why AI package removed.")
             )
             self._append_package_output(
                 buffer,
@@ -3265,7 +3280,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 Adw.Toast.new(
                     _("On-device AI enabled")
                     if enabled
-                    else _("On-device AI disabled")
+                    else _("Local Why AI removed")
                 )
             )
 

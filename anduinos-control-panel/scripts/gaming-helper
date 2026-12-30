@@ -18,6 +18,7 @@ from anduinos_control_panel.gaming import (
     GAMEMODE_PACKAGE,
     SPLIT_LOCK_PROC_PATH,
     SPLIT_LOCK_SYSCTL_PATH,
+    URESOURCED_SERVICE,
 )
 
 
@@ -263,6 +264,20 @@ def set_split_lock(
     return target_value
 
 
+URESOURCED_HELPER = "/usr/lib/anduinos-uresourced/helper"
+
+
+def start_uresourced(*, helper_path: str = URESOURCED_HELPER) -> None:
+    """Unmask, enable, and start uresourced.service (re-enabling policy if disabled)."""
+    systemctl = shutil.which("systemctl") or "/usr/bin/systemctl"
+    _run_checked([systemctl, "unmask", URESOURCED_SERVICE], timeout=30)
+    _run_checked([systemctl, "enable", URESOURCED_SERVICE], timeout=30)
+    if os.path.isfile(helper_path) and os.access(helper_path, os.X_OK):
+        _run_checked([helper_path, "set", '{"enabled": true}'], timeout=60)
+    else:
+        _run_checked([systemctl, "start", URESOURCED_SERVICE], timeout=30)
+
+
 def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
@@ -285,6 +300,9 @@ def main(arguments: list[str]) -> int:
             case ["set-split-lock", mode] if mode in ("on", "off"):
                 val = set_split_lock(mode)
                 print(f"kernel.split_lock_mitigate={val}")
+            case ["start-uresourced"]:
+                start_uresourced()
+                print("uresourced.service started.")
             case _:
                 print("Unknown or incomplete action.", file=sys.stderr)
                 return 64
