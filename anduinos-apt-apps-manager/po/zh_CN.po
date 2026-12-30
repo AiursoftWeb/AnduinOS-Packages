@@ -140,7 +140,7 @@ msgstr "受保护的系统组件"
 #: src/anduinos_apt_apps_manager/window.py:778
 #, python-format
 msgid "Uninstalling this application will also remove %d dependent package(s)."
-msgstr "卸载此应用还将同时移除 %d 个依赖软件包。"
+msgstr "卸载此应用还将同时移除 %d 个依赖它的软件包。"
 
 #: src/anduinos_apt_apps_manager/window.py:789
 msgid "Package"
@@ -192,7 +192,7 @@ msgid ""
 "Uninstalling %(app)s will also remove %(count)d dependent package(s). A "
 "system snapshot will be saved automatically beforehand."
 msgstr ""
-"卸载 %(app)s 还将同时移除 %(count)d 个依赖软件包。操作前会自动保存系统快照。"
+"卸载 %(app)s 还将同时移除 %(count)d 个依赖它的软件包。操作前会自动保存系统快照。"
 
 #: src/anduinos_apt_apps_manager/window.py:907
 #, python-format

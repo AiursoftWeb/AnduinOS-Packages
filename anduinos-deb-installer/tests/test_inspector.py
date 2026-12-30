@@ -544,6 +544,33 @@ class DebInspectorTests(unittest.TestCase):
             finally:
                 cache.close()
 
+    def test_simulate_remove_dependents_parses_remv_lines_and_handles_failures(self) -> None:
+        from unittest import mock
+
+        from anduinos_deb_installer.inspector import simulate_remove_dependents
+
+        fake_ok = subprocess.CompletedProcess(
+            args=["apt-get", "-s", "remove", "--", "demo-lib"],
+            returncode=0,
+            stdout=(
+                "Reading package lists...\n"
+                "Remv app-a [1.0]\n"
+                "Remv app-b:amd64 [2.0]\n"
+                "Remv demo-lib [1.0]\n"
+                "Remv app-a [1.0]\n"
+            ),
+            stderr="",
+        )
+        with mock.patch("anduinos_deb_installer.inspector.subprocess.run", return_value=fake_ok):
+            self.assertEqual(simulate_remove_dependents("demo-lib"), ["app-a", "app-b"])
+
+        fake_fail = subprocess.CompletedProcess(args=[], returncode=100, stdout="Remv foo [1.0]\n", stderr="err")
+        with mock.patch("anduinos_deb_installer.inspector.subprocess.run", return_value=fake_fail):
+            self.assertEqual(simulate_remove_dependents("demo-lib"), [])
+
+        with mock.patch("anduinos_deb_installer.inspector.subprocess.run", side_effect=OSError("no apt")):
+            self.assertEqual(simulate_remove_dependents("demo-lib"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
