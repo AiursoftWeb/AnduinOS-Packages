@@ -1142,7 +1142,7 @@ def _create_runner_app(exe_path):
                 if ret != 0:
                     self.log("=========================================")
                     self.log(_("Process terminated abnormally (exit code {}).").format(ret))
-                    self.set_status(_("Launch Exception"), _("Launch or configuration failed, please check advanced logs."), show_progress=False)
+                    self.set_status(_("Launch Failed"), _("Launch or configuration failed, please check advanced logs."), show_progress=False)
                 else:
                     self.log(_("Process finished normally."))
                     time.sleep(2)
