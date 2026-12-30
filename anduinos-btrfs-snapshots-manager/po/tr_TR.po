@@ -1960,7 +1960,8 @@ msgstr "En az boş alan"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Hem Sistem hem de Ev dizininin otomatik anlık görüntüleri için geçerlidir. Devre dışı bırakmak için 0 olarak ayarlayın."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Otomatik anlık görüntüler duraklatıldı"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Tüm kullanıcıların Ev dizini dosyalarını ve anlık görüntü geçmişini silin. Bu işlem geri alınamaz."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Sistemi New OS durumuna geri yükleyin. Kişisel dosyalar varsayılan olarak korunur."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Kullanıcı verilerini geri al"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Tüm kullanıcıların dosya ve ayarlarını ilk durumuna döndürür. Anlık görüntü geçmişi korunur."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Geri almadan önce güvenlik anlık görüntüleri oluşturulur. Hazırlıktan sonra 60 saniye içinde yeniden başlatılır."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "New OS silinirse bu anlık görüntü kategorisi için fabrika durumuna dönüş devre dışı kalır. Mevcut dosyalar ve diğer anlık görüntüler korunur."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Tüm kullanıcıların dosya ve ayarları"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Önce bir güvenlik anlık görüntüsü oluşturulur. Anlık görüntü geçmişi korunur."
 
@@ -2027,10 +2030,6 @@ msgstr "Geri alma hazır. Çalışmanızı kaydedin; bilgisayar 60 saniye içind
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Geri alma onayı başarısız oldu. Önceki durum geri yükleniyor."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Kullanıcı verilerini de geri yükle. Başarılı kurtarmadan sonra fabrika dışı anlık görüntüleri sil; her iki New OS kurtarma noktasını koru."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Daha fazla göster ({0} kaldı)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0} öge · {1} seçili ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Kullanıcı verilerini de geri yükle. Kurtarma başarılı olduktan sonra fabrika dışı tüm anlık görüntüleri (Sonsuza Kadar Sakla olarak işaretlenenler dahil) sil; her iki New OS kurtarma noktasını koru."
+
+msgid "Automatic (async)"
+msgstr "Otomatik (eşzamansız)"
+
+msgid "Automatic (sync)"
+msgstr "Otomatik (eşzamanlı)"
+
+msgid "Cancel Balance"
+msgstr "Dengelemeyi İptal Et"
+
+msgid "Cancel Defragmentation"
+msgstr "Birleştirmeyi İptal Et"
+
+msgid "Defragmenting Home Files"
+msgstr "Home Dosyaları Birleştiriliyor"
+
+msgid "File system is mounted read-only"
+msgstr "Dosya sistemi salt okunur bağlandı"
+
+msgid "I/O speed limit is unavailable"
+msgstr "G/Ç hız sınırı kullanılamıyor"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "On battery power"
+msgstr "Pil gücünde"
+
+msgid "Optimizing Space Allocation"
+msgstr "Alan Ayırma İyileştiriliyor"
+
+msgid "Relocating underused block groups…"
+msgstr "Az kullanılan blok grupları taşınıyor…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Sistemi (/etc ayarları ve hesap parolaları dahil) New OS durumuna geri yükler. Kişisel dosyalar varsayılan olarak korunur."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Seçili anlık görüntüye dön (/etc ayarları ve hesap parolaları dahil)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Home dosya uzantıları yeniden yazılıyor…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "İlk “New OS” fabrika kurtarma noktası bulunamadı (silinmiş olabilir), bu nedenle bu kurulumda fabrika ayarlarına sıfırlama kullanılamıyor."

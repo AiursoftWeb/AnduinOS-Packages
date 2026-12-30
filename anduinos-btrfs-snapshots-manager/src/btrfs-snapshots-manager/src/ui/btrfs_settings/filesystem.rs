@@ -262,9 +262,19 @@ fn apply_filesystem_status(
         .set_subtitle(&storage_profile_description(&status.data_profile));
     rows.metadata
         .set_subtitle(&storage_profile_description(&status.metadata_profile));
-    rows.compression
-        .set_subtitle(&trf("{0} · new writes", &[&status.compression]));
-    rows.discard.set_subtitle(&status.discard);
+    let compression_text = if status.compression.eq_ignore_ascii_case("off") {
+        tr("Off")
+    } else {
+        trf("{0} · new writes", &[&status.compression])
+    };
+    rows.compression.set_subtitle(&compression_text);
+    let discard_text = match status.discard.to_ascii_lowercase().as_str() {
+        "off" | "disabled" => tr("Off"),
+        "async" => tr("Automatic (async)"),
+        "sync" => tr("Automatic (sync)"),
+        _ => status.discard.clone(),
+    };
+    rows.discard.set_subtitle(&discard_text);
     *quota_state.borrow_mut() = status.quota.clone();
     let (subtitle, label) = match status.quota.as_str() {
         "enabled" => (tr("Enabled"), tr("Disable…")),

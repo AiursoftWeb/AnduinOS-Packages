@@ -759,6 +759,15 @@ fn error_count_display(
     }
 }
 
+fn localized_integrity_reason(reason: &str) -> String {
+    match reason {
+        "on_battery" => tr("On battery power"),
+        "speed_limit_unavailable" => tr("I/O speed limit is unavailable"),
+        "read_only_filesystem" => tr("File system is mounted read-only"),
+        other => other.to_string(),
+    }
+}
+
 fn integrity_diagnostics_body(status: &BtrfsFilesystemStatus) -> String {
     let integrity = &status.integrity;
     let scrub = &status.scrub_details;
@@ -784,10 +793,12 @@ fn integrity_diagnostics_body(status: &BtrfsFilesystemStatus) -> String {
         &[&integrity.per_device_speed_limit_mib_per_sec.to_string()],
     ));
     if let Some(reason) = integrity.last_deferred_reason.as_deref() {
-        lines.push(trf("Last deferral reason: {0}", &[reason]));
+        let localized = localized_integrity_reason(reason);
+        lines.push(trf("Last deferral reason: {0}", &[&localized]));
     }
     if let Some(reason) = integrity.last_interrupted_reason.as_deref() {
-        lines.push(trf("Last interruption: {0}", &[reason]));
+        let localized = localized_integrity_reason(reason);
+        lines.push(trf("Last interruption: {0}", &[&localized]));
     }
     if integrity.consecutive_failures > 0 {
         lines.push(trf(
@@ -1540,5 +1551,23 @@ mod tests {
         let details = integrity_diagnostics_body(&status);
         assert!(details.contains(&tr("File system integrity status is unavailable")));
         assert!(details.contains("Could not parse integrity state JSON"));
+    }
+
+    #[test]
+    fn integrity_diagnostics_localizes_deferral_and_interruption_reasons() {
+        let status = BtrfsFilesystemStatus {
+            available: true,
+            integrity: BtrfsIntegrityStatus {
+                last_deferred_reason: Some("on_battery".into()),
+                last_interrupted_reason: Some("read_only_filesystem".into()),
+                ..BtrfsIntegrityStatus::default()
+            },
+            ..BtrfsFilesystemStatus::default()
+        };
+        let details = integrity_diagnostics_body(&status);
+        assert!(!details.contains("on_battery"));
+        assert!(!details.contains("read_only_filesystem"));
+        assert!(details.contains(&tr("On battery power")));
+        assert!(details.contains(&tr("File system is mounted read-only")));
     }
 }

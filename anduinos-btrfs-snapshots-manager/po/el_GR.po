@@ -1960,7 +1960,8 @@ msgstr "Ελάχιστος ελεύθερος χώρος"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Ισχύει για τα αυτόματα στιγμιότυπα του συστήματος και του προσωπικού φακέλου. Ορίστε 0 για απενεργοποίηση."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Τα αυτόματα στιγμιότυπα έχουν τεθεί σε παύση"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Διαγραφή αρχείων προσωπικών φακέλων και ιστορικού στιγμιοτύπων όλων των χρηστών. Δεν αναιρείται."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Επαναφορά του συστήματος στην κατάσταση New OS. Τα προσωπικά αρχεία διατηρούνται από προεπιλογή."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Επαναφορά δεδομένων χρηστών"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Επαναφορά των αρχείων και ρυθμίσεων όλων των χρηστών στην αρχική τους κατάσταση. Το ιστορικό στιγμιοτύπων διατηρείται."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Δημιουργούνται στιγμιότυπα ασφαλείας πριν από την επαναφορά. Η επανεκκίνηση θα γίνει εντός 60 δευτερολέπτων από την προετοιμασία."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Η διαγραφή του New OS απενεργοποιεί την εργοστασιακή επαναφορά για αυτή την κατηγορία στιγμιοτύπων. Τα τρέχοντα αρχεία και τα άλλα στιγμιότυπα διατηρούνται."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Αρχεία και ρυθμίσεις όλων των χρηστών"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Δημιουργείται πρώτα ένα στιγμιότυπο ασφαλείας. Το ιστορικό στιγμιοτύπων διατηρείται."
 
@@ -2027,10 +2030,6 @@ msgstr "Η επαναφορά είναι έτοιμη. Αποθηκεύστε τ
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Η επιβεβαίωση της επαναφοράς απέτυχε. Επαναφορά της προηγούμενης κατάστασης."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Επαναφορά και των δεδομένων χρηστών. Μετά την επιτυχή ανάκτηση, διαγραφή των μη εργοστασιακών στιγμιοτύπων· διατήρηση και των δύο σημείων New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Εμφάνιση περισσότερων ({0} απομένουν)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Εμφάνιση {0} στοιχείων · {1} επιλεγμένα ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Επαναφορά και των δεδομένων χρήστη. Διαγραφή όλων των μη εργοστασιακών στιγμιοτύπων (συμπεριλαμβανομένων όσων έχουν επισημανθεί για μόνιμη διατήρηση) μετά την επιτυχή επαναφορά· διατήρηση και των δύο σημείων επαναφοράς New OS."
+
+msgid "Automatic (async)"
+msgstr "Αυτόματο (ασύγχρονο)"
+
+msgid "Automatic (sync)"
+msgstr "Αυτόματο (σύγχρονο)"
+
+msgid "Cancel Balance"
+msgstr "Ακύρωση εξισορρόπησης"
+
+msgid "Cancel Defragmentation"
+msgstr "Ακύρωση ανασυγκρότησης"
+
+msgid "Defragmenting Home Files"
+msgstr "Ανασυγκρότηση αρχείων Home"
+
+msgid "File system is mounted read-only"
+msgstr "Το σύστημα αρχείων έχει προσαρτηθεί μόνο για ανάγνωση"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Το όριο ταχύτητας I/O δεν είναι διαθέσιμο"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "On battery power"
+msgstr "Σε λειτουργία μπαταρίας"
+
+msgid "Optimizing Space Allocation"
+msgstr "Βελτιστοποίηση κατανομής χώρου"
+
+msgid "Relocating underused block groups…"
+msgstr "Μετακίνηση υποχρησιμοποιούμενων ομάδων μπλοκ…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Επαναφορά του συστήματος (συμπεριλαμβανομένων των ρυθμίσεων /etc και των κωδικών πρόσβασης λογαριασμών) στο New OS. Τα προσωπικά αρχεία διατηρούνται από προεπιλογή."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Επιστροφή στο επιλεγμένο στιγμιότυπο (συμπεριλαμβανομένων των ρυθμίσεων /etc και των κωδικών πρόσβασης λογαριασμών)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Επανεγγραφή τμημάτων αρχείων Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Το αρχικό εργοστασιακό σημείο επαναφοράς «New OS» δεν βρέθηκε (ενδέχεται να έχει διαγραφεί), επομένως η επαναφορά εργοστασιακών ρυθμίσεων δεν είναι διαθέσιμη σε αυτήν την εγκατάσταση."

@@ -1960,7 +1960,8 @@ msgstr "최소 여유 공간"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "시스템 및 홈 자동 스냅샷 모두에 적용됩니다. 비활성화하려면 0으로 설정하세요."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "자동 스냅샷 일시 중지됨"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "모든 사용자의 홈 파일과 스냅샷 기록을 삭제합니다. 되돌릴 수 없습니다."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "시스템을 New OS 상태로 복원합니다. 개인 파일은 기본적으로 유지됩니다."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "사용자 데이터 되돌리기"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "모든 사용자의 파일과 설정을 초기 상태로 복원합니다. 스냅샷 기록은 유지됩니다."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "되돌리기 전에 안전 스냅샷을 만듭니다. 준비가 완료되면 60초 이내에 다시 시작합니다."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "New OS를 삭제하면 이 스냅샷 유형의 초기 상태 복원 기능이 비활성화됩니다. 현재 파일과 다른 스냅샷은 유지됩니다."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "모든 사용자의 파일 및 설정"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "먼저 안전 스냅샷을 만듭니다. 스냅샷 기록은 유지됩니다."
 
@@ -2027,10 +2030,6 @@ msgstr "되돌릴 준비가 되었습니다. 작업을 저장하세요. 60초 �
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "되돌리기 확인에 실패했습니다. 이전 상태를 복원하는 중입니다."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "사용자 데이터도 복원합니다. 복구 성공 후 초기 스냅샷을 제외한 모든 스냅샷을 삭제하고 두 New OS 복구 지점은 유지합니다."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "더 보기 ({0}개 남음)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "{0}개 항목 · {1}개 선택됨 ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "사용자 데이터도 함께 복원합니다. 복구가 완료되면 공장 초기화용이 아닌 모든 스냅샷(‘영구 보관’으로 표시된 항목 포함)을 삭제하고 두 개의 New OS 복구 지점만 유지합니다."
+
+msgid "Automatic (async)"
+msgstr "자동(비동기)"
+
+msgid "Automatic (sync)"
+msgstr "자동(동기)"
+
+msgid "Cancel Balance"
+msgstr "밸런스 취소"
+
+msgid "Cancel Defragmentation"
+msgstr "조각 모음 취소"
+
+msgid "Defragmenting Home Files"
+msgstr "홈 파일 조각 모음 중"
+
+msgid "File system is mounted read-only"
+msgstr "파일 시스템이 읽기 전용으로 마운트되었습니다"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O 속도 제한을 사용할 수 없습니다"
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "On battery power"
+msgstr "배터리 전원 사용 중"
+
+msgid "Optimizing Space Allocation"
+msgstr "공간 할당 최적화 중"
+
+msgid "Relocating underused block groups…"
+msgstr "사용률이 낮은 블록 그룹을 재배치하는 중…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "시스템(/etc 설정 및 계정 비밀번호 포함)을 New OS 상태로 복원합니다. 개인 파일은 기본적으로 유지됩니다."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "선택한 스냅샷으로 되돌리기(/etc 설정 및 계정 비밀번호 포함)"
+
+msgid "Rewriting Home file extents…"
+msgstr "홈 파일 익스텐트를 다시 쓰는 중…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "초기 “New OS” 공장 복구 지점을 찾을 수 없어(삭제되었을 수 있음) 이 설치에서는 공장 초기화를 사용할 수 없습니다."

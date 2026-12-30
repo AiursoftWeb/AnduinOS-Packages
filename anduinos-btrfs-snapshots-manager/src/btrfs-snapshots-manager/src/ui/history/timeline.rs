@@ -1469,10 +1469,14 @@ fn wire_timeline_events(state: &TimelineState, refresh: &gtk::Button) {
                 let st_save = st.clone();
                 let snapshot_id = version.snapshot.id;
                 let rel = st.target.relative_path.clone();
+                let fallback = match &st.scope {
+                    TimelineScope::Home => "Recovered Personal Files",
+                    TimelineScope::System(_) => "Recovered System Files",
+                };
                 let leaf = std::path::Path::new(&rel)
                     .file_name()
                     .and_then(|v| v.to_str())
-                    .unwrap_or("Recovered Personal Files")
+                    .unwrap_or(fallback)
                     .to_string();
                 dialog.select_folder(
                     Some(&window),

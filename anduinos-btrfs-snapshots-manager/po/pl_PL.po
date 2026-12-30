@@ -1960,7 +1960,8 @@ msgstr "Minimalna ilość wolnego miejsca"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Dotyczy automatycznych migawek systemu i katalogu domowego. Ustaw 0, aby wyłączyć."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automatyczne migawki wstrzymane"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Usuń pliki z katalogów domowych wszystkich użytkowników i historię migawek. Tej operacji nie można cofnąć."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Przywróć system do stanu New OS. Pliki osobiste są domyślnie zachowywane."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Przywróć dane użytkowników"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Przywróć pliki i ustawienia wszystkich użytkowników do stanu początkowego. Historia migawek zostanie zachowana."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Przed przywróceniem zostaną utworzone migawki bezpieczeństwa. Ponowne uruchomienie nastąpi w ciągu 60 sekund od zakończenia przygotowań."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Usunięcie New OS wyłącza przywracanie stanu fabrycznego dla tej kategorii migawek. Bieżące pliki i pozostałe migawki zostaną zachowane."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Pliki i ustawienia wszystkich użytkowników"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Najpierw zostanie utworzona migawka bezpieczeństwa. Historia migawek zostanie zachowana."
 
@@ -2027,10 +2030,6 @@ msgstr "Przywracanie jest gotowe. Zapisz swoją pracę; komputer uruchomi się p
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Potwierdzenie przywracania nie powiodło się. Przywracanie poprzedniego stanu."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Przywróć również dane użytkowników. Po udanym odzyskiwaniu usuń migawki inne niż fabryczne; zachowaj oba punkty New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Pokaż więcej (pozostało {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Wyświetlono {0} elementów · zaznaczono {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Przywróć również dane użytkowników. Po udanym odzyskiwaniu usuń wszystkie migawki inne niż fabryczne (w tym oznaczone jako Zachowaj na zawsze); zachowaj oba punkty odzyskiwania New OS."
+
+msgid "Automatic (async)"
+msgstr "Automatycznie (asynchronicznie)"
+
+msgid "Automatic (sync)"
+msgstr "Automatycznie (synchronicznie)"
+
+msgid "Cancel Balance"
+msgstr "Anuluj równoważenie"
+
+msgid "Cancel Defragmentation"
+msgstr "Anuluj defragmentację"
+
+msgid "Defragmenting Home Files"
+msgstr "Defragmentowanie plików katalogu domowego"
+
+msgid "File system is mounted read-only"
+msgstr "System plików jest zamontowany tylko do odczytu"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Limit prędkości I/O jest niedostępny"
+
+msgid "Off"
+msgstr "Wyłączone"
+
+msgid "On battery power"
+msgstr "Zasilanie bateryjne"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optymalizowanie przydziału miejsca"
+
+msgid "Relocating underused block groups…"
+msgstr "Przenoszenie słabo wykorzystanych grup bloków…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Przywróć system (w tym ustawienia /etc i hasła kont) do stanu New OS. Pliki osobiste są domyślnie zachowywane."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Powrót do wybranej migawki (w tym ustawień /etc i haseł kont)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Przepisywanie fragmentów plików katalogu domowego…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Nie znaleziono początkowego fabrycznego punktu odzyskiwania „New OS” (mógł zostać usunięty), więc przywracanie ustawień fabrycznych jest niedostępne w tej instalacji."

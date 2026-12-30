@@ -1960,7 +1960,8 @@ msgstr "พื้นที่ว่างขั้นต่ำ"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "ใช้กับสแนปช็อตอัตโนมัติของทั้งระบบและโฟลเดอร์ส่วนตัว ตั้งค่าเป็น 0 เพื่อปิดใช้งาน"
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "หยุดสแนปช็อตอัตโนมัติชั่วคราวแล้ว"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "ลบไฟล์ในโฟลเดอร์ส่วนตัวของผู้ใช้ทุกคนและประวัติสแนปช็อต การดำเนินการนี้ไม่สามารถย้อนกลับได้"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "คืนค่าระบบเป็นสถานะ New OS โดยเก็บไฟล์ส่วนตัวไว้ตามค่าเริ่มต้น"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "ย้อนคืนข้อมูลผู้ใช้"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "คืนค่าไฟล์และการตั้งค่าของผู้ใช้ทุกคนเป็นสถานะเริ่มต้น โดยเก็บประวัติสแนปช็อตไว้"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "จะสร้างสแนปช็อตเพื่อความปลอดภัยก่อนย้อนคืน และเริ่มระบบใหม่ภายใน 60 วินาทีหลังเตรียมพร้อม"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "การลบ New OS จะปิดใช้งานการคืนค่าโรงงานสำหรับสแนปช็อตประเภทนี้ โดยเก็บไฟล์ปัจจุบันและสแนปช็อตอื่นไว้"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "ไฟล์และการตั้งค่าของผู้ใช้ทุกคน"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "จะสร้างสแนปช็อตเพื่อความปลอดภัยก่อน โดยเก็บประวัติสแนปช็อตไว้"
 
@@ -2027,10 +2030,6 @@ msgstr "พร้อมย้อนคืนแล้ว โปรดบัน�
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "ยืนยันการย้อนคืนไม่สำเร็จ กำลังคืนค่าสถานะก่อนหน้า"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "คืนค่าข้อมูลผู้ใช้ด้วย หลังจากกู้คืนสำเร็จ ให้ลบสแนปช็อตที่ไม่ใช่จากโรงงาน และเก็บจุดกู้คืน New OS ทั้งสองไว้"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "แสดงเพิ่มเติม (เหลืออีก {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "แสดง {0} รายการ · เลือกแล้ว {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "กู้คืนข้อมูลผู้ใช้ด้วย ลบสแนปช็อตทั้งหมดที่ไม่ใช่ค่าเริ่มต้นจากโรงงาน (รวมถึงรายการที่ทำเครื่องหมายเก็บไว้ตลอดไป) หลังจากกู้คืนสำเร็จ โดยเก็บจุดกู้คืน New OS ทั้งสองจุดไว้"
+
+msgid "Automatic (async)"
+msgstr "อัตโนมัติ (อะซิงโครนัส)"
+
+msgid "Automatic (sync)"
+msgstr "อัตโนมัติ (ซิงโครนัส)"
+
+msgid "Cancel Balance"
+msgstr "ยกเลิกการปรับสมดุล"
+
+msgid "Cancel Defragmentation"
+msgstr "ยกเลิกการจัดเรียงข้อมูล"
+
+msgid "Defragmenting Home Files"
+msgstr "กำลังจัดเรียงข้อมูลไฟล์ในโฟลเดอร์ Home"
+
+msgid "File system is mounted read-only"
+msgstr "ระบบไฟล์ถูกเมานต์แบบอ่านอย่างเดียว"
+
+msgid "I/O speed limit is unavailable"
+msgstr "ไม่สามารถใช้งานการจำกัดความเร็ว I/O ได้"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "On battery power"
+msgstr "ใช้พลังงานจากแบตเตอรี่"
+
+msgid "Optimizing Space Allocation"
+msgstr "กำลังปรับปรุงการจัดสรรพื้นที่"
+
+msgid "Relocating underused block groups…"
+msgstr "กำลังย้ายกลุ่มบล็อกที่ใช้งานน้อย…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "กู้คืนระบบ (รวมถึงการตั้งค่า /etc และรหัสผ่านบัญชี) กลับไปยังสถานะ New OS ไฟล์ส่วนตัวจะถูกเก็บไว้ตามค่าเริ่มต้น"
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "ย้อนกลับไปยังสแนปช็อตที่เลือก (รวมถึงการตั้งค่า /etc และรหัสผ่านบัญชี)"
+
+msgid "Rewriting Home file extents…"
+msgstr "กำลังเขียนส่วนขยายของไฟล์ในโฟลเดอร์ Home ใหม่…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "ไม่พบจุดกู้คืนจากโรงงานเริ่มต้น “New OS” (อาจถูกลบไปแล้ว) จึงไม่สามารถรีเซ็ตเป็นค่าเริ่มต้นบนการติดตั้งนี้ได้"

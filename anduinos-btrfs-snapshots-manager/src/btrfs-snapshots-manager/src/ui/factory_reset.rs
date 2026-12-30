@@ -12,7 +12,7 @@ pub(crate) fn confirmation(
         Some(parent),
         Some(&tr("Reset AnduinOS to Its Initial State?")),
         Some(&tr(
-            "Restore the system to New OS. Personal files are kept by default.",
+            "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default.",
         )),
     );
     // Prefer a short, wide dialog, while leaving room around a small parent.
@@ -40,7 +40,7 @@ pub(crate) fn confirmation(
     list.append(&row);
     let history_row = adw::ActionRow::new();
     history_row.set_title(&tr("Delete all snapshot history"));
-    history_row.set_subtitle(&tr("Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."));
+    history_row.set_subtitle(&tr("Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."));
     let purge_history = gtk::CheckButton::new();
     purge_history.set_valign(gtk::Align::Center);
     purge_history.set_sensitive(home_available);

@@ -1960,7 +1960,8 @@ msgstr "Минимум свободного места"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Применяется к автоматическим снимкам системы и домашнего каталога. Установите 0 для отключения."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Автоматические снимки приостановлены"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Удалить файлы домашних каталогов всех пользователей и историю снимков. Это действие необратимо."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Восстановить систему до состояния New OS. Личные файлы по умолчанию сохраняются."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Откатить данные пользователей"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Вернуть файлы и настройки всех пользователей в исходное состояние. История снимков сохраняется."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Перед откатом создаются страховочные снимки. Перезагрузка начнётся в течение 60 секунд после подготовки."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Удаление New OS отключает восстановление исходного состояния для этой категории снимков. Текущие файлы и остальные снимки сохраняются."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Файлы и настройки всех пользователей"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Сначала создаётся страховочный снимок. История снимков сохраняется."
 
@@ -2027,10 +2030,6 @@ msgstr "Откат подготовлен. Сохраните работу: ко
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Не удалось подтвердить откат. Восстанавливается предыдущее состояние."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Также восстановить данные пользователей. После успешного восстановления удалить все незаводские снимки; сохранить обе точки New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Показать ещё (осталось {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Показано: {0} · выбрано: {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Также восстановить данные пользователей. После успешного восстановления удалить все незаводские снимки (включая отмеченные как «Хранить всегда»); сохранить обе точки восстановления New OS."
+
+msgid "Automatic (async)"
+msgstr "Автоматически (асинхронно)"
+
+msgid "Automatic (sync)"
+msgstr "Автоматически (синхронно)"
+
+msgid "Cancel Balance"
+msgstr "Отменить балансировку"
+
+msgid "Cancel Defragmentation"
+msgstr "Отменить дефрагментацию"
+
+msgid "Defragmenting Home Files"
+msgstr "Дефрагментация файлов домашнего каталога"
+
+msgid "File system is mounted read-only"
+msgstr "Файловая система смонтирована только для чтения"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Ограничение скорости ввода-вывода недоступно"
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "On battery power"
+msgstr "От батареи"
+
+msgid "Optimizing Space Allocation"
+msgstr "Оптимизация распределения пространства"
+
+msgid "Relocating underused block groups…"
+msgstr "Перемещение малозанятых групп блоков…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Восстановить систему (включая настройки /etc и пароли учётных записей) до состояния New OS. Личные файлы по умолчанию сохраняются."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Вернуться к выбранному снимку (включая настройки /etc и пароли учётных записей)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Перезапись фрагментов файлов домашнего каталога…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Исходная заводская точка восстановления «New OS» не найдена (возможно, она была удалена), поэтому сброс к заводским настройкам недоступен в этой установке."

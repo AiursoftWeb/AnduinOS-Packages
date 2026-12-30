@@ -1960,7 +1960,8 @@ msgstr "Minimum free space"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automatic snapshots paused"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Erase all users’ Home files and snapshot history. This cannot be undone."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Restore the system to New OS. Personal files are kept by default."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Roll back user data"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "All users’ files and settings"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "A safety snapshot is created first. Snapshot history is kept."
 
@@ -2027,10 +2030,6 @@ msgstr "Rollback is ready. Save your work; this computer will restart within 60 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Rollback confirmation failed. Restoring the previous state."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Show more ({0} remaining)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Showing {0} items · {1} selected ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+
+msgid "Automatic (async)"
+msgstr "Automatic (async)"
+
+msgid "Automatic (sync)"
+msgstr "Automatic (sync)"
+
+msgid "Cancel Balance"
+msgstr "Cancel Balance"
+
+msgid "Cancel Defragmentation"
+msgstr "Cancel Defragmentation"
+
+msgid "Defragmenting Home Files"
+msgstr "Defragmenting Home Files"
+
+msgid "File system is mounted read-only"
+msgstr "File system is mounted read-only"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O speed limit is unavailable"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "On battery power"
+msgstr "On battery power"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optimising Space Allocation"
+
+msgid "Relocating underused block groups…"
+msgstr "Relocating underused block groups…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Return to the selected snapshot (including /etc settings and account passwords)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Rewriting Home file extents…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."

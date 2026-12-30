@@ -1960,7 +1960,8 @@ msgstr "Mindste ledige plads"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Gælder for automatiske øjebliksbilleder af både systemet og hjemmemappen. Sæt til 0 for at deaktivere."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Automatiske øjebliksbilleder er sat på pause"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Slet alle brugeres filer i hjemmemapperne og historikken over øjebliksbilleder. Dette kan ikke fortrydes."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Gendan systemet til New OS. Personlige filer bevares som standard."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Gendan brugerdata"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Gendan alle brugeres filer og indstillinger til den oprindelige tilstand. Øjebliksbilledhistorikken bevares."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Der oprettes sikkerhedsøjebliksbilleder før gendannelsen. Computeren genstarter inden for 60 sekunder efter klargøringen."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Sletning af New OS deaktiverer fabriksgendannelse for denne kategori af øjebliksbilleder. Nuværende filer og andre øjebliksbilleder bevares."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Alle brugeres filer og indstillinger"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Der oprettes først et sikkerhedsøjebliksbillede. Øjebliksbilledhistorikken bevares."
 
@@ -2027,10 +2030,6 @@ msgstr "Gendannelsen er klar. Gem dit arbejde; computeren genstarter inden for 6
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Bekræftelse af gendannelsen mislykkedes. Den tidligere tilstand gendannes."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Gendan også brugerdata. Slet alle ikke-fabrikssnapshots efter vellykket gendannelse; behold begge New OS-gendannelsespunkter."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Vis flere ({0} tilbage)"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Viser {0} elementer · {1} valgt ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Gendan også brugerdata. Slet alle ikke-fabriksøjebliksbilleder (inklusive dem markeret som Behold for altid), når gendannelsen lykkes; behold begge New OS-gendannelsespunkter."
+
+msgid "Automatic (async)"
+msgstr "Automatisk (asynkron)"
+
+msgid "Automatic (sync)"
+msgstr "Automatisk (synkron)"
+
+msgid "Cancel Balance"
+msgstr "Annuller balance"
+
+msgid "Cancel Defragmentation"
+msgstr "Annuller defragmentering"
+
+msgid "Defragmenting Home Files"
+msgstr "Defragmenterer hjemmemappefiler"
+
+msgid "File system is mounted read-only"
+msgstr "Filsystemet er monteret skrivebeskyttet"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O-hastighedsgrænse er utilgængelig"
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "On battery power"
+msgstr "På batteristrøm"
+
+msgid "Optimizing Space Allocation"
+msgstr "Optimerer pladsallokering"
+
+msgid "Relocating underused block groups…"
+msgstr "Flytter underudnyttede blokgrupper…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Gendan systemet (inklusive /etc-indstillinger og kontoadgangskoder) til New OS. Personlige filer bevares som standard."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Vend tilbage til det valgte øjebliksbillede (inklusive /etc-indstillinger og kontoadgangskoder)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Omskriver filområder i hjemmemappen…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Det oprindelige “New OS”-fabriksgendannelsespunkt blev ikke fundet (det kan være slettet), så fabriksnulstilling er ikke tilgængelig på denne installation."

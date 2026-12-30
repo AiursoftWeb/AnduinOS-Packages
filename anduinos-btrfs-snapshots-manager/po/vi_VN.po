@@ -1960,7 +1960,8 @@ msgstr "Dung lượng trống tối thiểu"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Áp dụng cho ảnh chụp tự động của cả hệ thống và thư mục cá nhân. Đặt thành 0 để tắt."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Đã tạm dừng ảnh chụp tự động"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Xóa tệp trong thư mục cá nhân của mọi người dùng và lịch sử ảnh chụp. Không thể hoàn tác."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Khôi phục hệ thống về trạng thái New OS. Mặc định giữ lại tệp cá nhân."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Khôi phục dữ liệu người dùng"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Khôi phục tệp và cài đặt của tất cả người dùng về trạng thái ban đầu. Lịch sử ảnh chụp nhanh được giữ lại."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Ảnh chụp nhanh an toàn được tạo trước khi khôi phục. Máy tính sẽ khởi động lại trong vòng 60 giây sau khi chuẩn bị xong."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Xóa New OS sẽ vô hiệu hóa khôi phục cài đặt gốc cho loại ảnh chụp nhanh này. Các tệp hiện tại và ảnh chụp nhanh khác được giữ lại."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Tệp và cài đặt của tất cả người dùng"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Một ảnh chụp nhanh an toàn được tạo trước. Lịch sử ảnh chụp nhanh được giữ lại."
 
@@ -2027,10 +2030,6 @@ msgstr "Đã sẵn sàng khôi phục. Hãy lưu công việc; máy tính sẽ k
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Xác nhận khôi phục thất bại. Đang khôi phục trạng thái trước đó."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Đồng thời khôi phục dữ liệu người dùng. Sau khi khôi phục thành công, xóa các ảnh không phải ảnh xuất xưởng; giữ cả hai điểm khôi phục New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Hiện thêm (còn {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Hiển thị {0} mục · đã chọn {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Đồng thời khôi phục dữ liệu người dùng. Xóa tất cả snapshot không phải bản gốc (bao gồm cả các snapshot được đánh dấu Giữ mãi mãi) sau khi khôi phục thành công; giữ lại cả hai điểm khôi phục New OS."
+
+msgid "Automatic (async)"
+msgstr "Tự động (bất đồng bộ)"
+
+msgid "Automatic (sync)"
+msgstr "Tự động (đồng bộ)"
+
+msgid "Cancel Balance"
+msgstr "Hủy cân bằng"
+
+msgid "Cancel Defragmentation"
+msgstr "Hủy chống phân mảnh"
+
+msgid "Defragmenting Home Files"
+msgstr "Đang chống phân mảnh tệp Home"
+
+msgid "File system is mounted read-only"
+msgstr "Hệ thống tệp đang được gắn ở chế độ chỉ đọc"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Giới hạn tốc độ I/O không khả dụng"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "On battery power"
+msgstr "Đang dùng pin"
+
+msgid "Optimizing Space Allocation"
+msgstr "Đang tối ưu phân bổ không gian"
+
+msgid "Relocating underused block groups…"
+msgstr "Đang di chuyển các nhóm khối ít dùng…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Khôi phục hệ thống (bao gồm cấu hình /etc và mật khẩu tài khoản) về trạng thái New OS. Tệp cá nhân được giữ lại theo mặc định."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Quay về snapshot đã chọn (bao gồm cấu hình /etc và mật khẩu tài khoản)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Đang ghi lại các đoạn tệp trong Home…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Không tìm thấy điểm khôi phục gốc “New OS” ban đầu (có thể đã bị xóa), nên không thể đặt lại về trạng thái xuất xưởng trên bản cài đặt này."

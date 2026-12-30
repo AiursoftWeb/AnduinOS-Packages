@@ -1960,7 +1960,8 @@ msgstr "最低可用空间"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "同时适用于系统和用户目录自动快照。设为 0 可关闭此保护。"
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "自动快照已暂停"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "清除所有用户的主目录文件和快照历史，无法撤销。"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "将系统恢复到 New OS，默认保留个人文件。"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "回滚用户数据"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "将所有用户的文件和设置恢复到初始状态，保留历史快照。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "回滚前会创建安全快照，准备完成后将在 60 秒内重启。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "删除 New OS 将禁用此类快照的出厂恢复功能。当前文件和其他快照会保留。"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "所有用户的文件和设置"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "先创建安全快照，保留历史快照。"
 
@@ -2027,10 +2030,6 @@ msgstr "回滚已准备就绪。请保存工作，计算机将在 60 秒内重�
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "回滚确认失败，正在恢复之前的状态。"
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "同时恢复用户数据。恢复成功后删除所有非出厂快照；保留两个 New OS 出厂恢复点。"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "显示更多（剩余 {0} 项）"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "共 {0} 项 · 已选 {1} 项 ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "同时恢复用户数据。恢复成功后删除所有非出厂快照（包括标记为“永久保留”的快照），仅保留两个 New OS 恢复点。"
+
+msgid "Automatic (async)"
+msgstr "自动（异步）"
+
+msgid "Automatic (sync)"
+msgstr "自动（同步）"
+
+msgid "Cancel Balance"
+msgstr "取消平衡"
+
+msgid "Cancel Defragmentation"
+msgstr "取消碎片整理"
+
+msgid "Defragmenting Home Files"
+msgstr "正在整理主目录文件碎片"
+
+msgid "File system is mounted read-only"
+msgstr "文件系统当前为只读挂载"
+
+msgid "I/O speed limit is unavailable"
+msgstr "I/O 速率限制不可用"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "On battery power"
+msgstr "使用电池供电"
+
+msgid "Optimizing Space Allocation"
+msgstr "正在优化空间分配"
+
+msgid "Relocating underused block groups…"
+msgstr "正在重新整理低利用率块组…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "将系统（含 /etc 系统设置与账户密码）恢复到 New OS 状态。个人文件默认保留。"
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "回退到所选快照（含 /etc 系统设置与账户密码）"
+
+msgid "Rewriting Home file extents…"
+msgstr "正在重写主目录文件区段…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "未找到初始的“New OS”出厂恢复点（可能已被删除），当前安装无法执行出厂重置。"

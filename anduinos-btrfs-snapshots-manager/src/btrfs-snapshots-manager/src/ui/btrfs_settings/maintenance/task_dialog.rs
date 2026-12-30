@@ -88,24 +88,24 @@ impl TaskKind {
         }
     }
 
-    fn title(self) -> &'static str {
+    fn title(self) -> String {
         match self {
-            Self::Balance => "Optimizing Space Allocation",
-            Self::Defrag => "Defragmenting Home Files",
+            Self::Balance => tr("Optimizing Space Allocation"),
+            Self::Defrag => tr("Defragmenting Home Files"),
         }
     }
 
-    fn heading(self) -> &'static str {
+    fn heading(self) -> String {
         match self {
-            Self::Balance => "Relocating underused block groups…",
-            Self::Defrag => "Rewriting Home file extents…",
+            Self::Balance => tr("Relocating underused block groups…"),
+            Self::Defrag => tr("Rewriting Home file extents…"),
         }
     }
 
-    fn cancel_label(self) -> &'static str {
+    fn cancel_label(self) -> String {
         match self {
-            Self::Balance => "Cancel Balance",
-            Self::Defrag => "Cancel Defragmentation",
+            Self::Balance => tr("Cancel Balance"),
+            Self::Defrag => tr("Cancel Defragmentation"),
         }
     }
 }
@@ -130,10 +130,11 @@ pub(super) fn update_control(control: &MaintenanceControl, status: &str, operati
     if running {
         control.button.set_label(&tr("View Progress"));
     } else {
-        control.button.set_label(&tr(match operation {
-            TaskKind::Balance => "Start Balance",
-            TaskKind::Defrag => "Defragment…",
-        }));
+        let label = match operation {
+            TaskKind::Balance => tr("Start Balance"),
+            TaskKind::Defrag => tr("Defragment…"),
+        };
+        control.button.set_label(&label);
     }
     control.button.set_widget_name(match (operation, running) {
         (TaskKind::Balance, true) => "balance-monitor",
@@ -207,7 +208,7 @@ pub(super) fn show(
         .resizable(false)
         .default_width(440)
         .default_height(220)
-        .title(tr(operation.title()))
+        .title(operation.title())
         .build();
     let content = gtk::Box::new(gtk::Orientation::Vertical, 14);
     content.set_margin_top(24);
@@ -215,7 +216,7 @@ pub(super) fn show(
     content.set_margin_start(28);
     content.set_margin_end(28);
 
-    let heading = gtk::Label::new(Some(&tr(operation.heading())));
+    let heading = gtk::Label::new(Some(&operation.heading()));
     heading.add_css_class("heading");
     heading.set_wrap(true);
     let progress = gtk::ProgressBar::new();
@@ -227,7 +228,7 @@ pub(super) fn show(
     details.set_wrap(true);
     details.set_justify(gtk::Justification::Center);
     details.add_css_class("dim-label");
-    let cancel = gtk::Button::with_label(&tr(operation.cancel_label()));
+    let cancel = gtk::Button::with_label(&operation.cancel_label());
     cancel.set_halign(gtk::Align::Center);
 
     content.append(&heading);
@@ -279,7 +280,7 @@ fn connect_cancel(
             if let Err(error) = result
                 && weak_window.upgrade().is_some()
             {
-                button.set_label(&tr(operation.cancel_label()));
+                button.set_label(&operation.cancel_label());
                 button.set_sensitive(true);
                 if let Some(parent) = weak_parent.upgrade() {
                     show_result(&parent, Err(error));

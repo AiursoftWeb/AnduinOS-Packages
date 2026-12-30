@@ -1960,7 +1960,8 @@ msgstr "Мінімум вільного місця"
 msgid "Applies to both System and Home automatic snapshots. Set to 0 to disable."
 msgstr "Застосовується до автоматичних знімків системи та домашнього каталогу. Установіть 0, щоб вимкнути."
 
-#: src/btrfs-snapshots-manager-notifier/src/main.rs src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+#: src/btrfs-snapshots-manager/src/ui/automation_dialog.rs
 msgid "Automatic snapshots paused"
 msgstr "Автоматичні знімки призупинено"
 
@@ -1993,30 +1994,32 @@ msgid "Erase all users’ Home files and snapshot history. This cannot be undone
 msgstr "Видалити файли домашніх каталогів усіх користувачів та історію знімків. Цю дію неможливо скасувати."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Restore the system to New OS. Personal files are kept by default."
-msgstr "Відновити систему до стану New OS. Особисті файли типово зберігаються."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Roll back user data"
 msgstr "Відкотити дані користувачів"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore all users’ files and settings to their initial state. Snapshot history is kept."
 msgstr "Відновити файли та налаштування всіх користувачів до початкового стану. Історія знімків зберігається."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Safety snapshots are created before rollback. Restart follows within 60 seconds."
 msgstr "Перед відкатом створюються страхувальні знімки. Перезавантаження почнеться протягом 60 секунд після підготовки."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting New OS disables factory recovery for this snapshot category. Current files and other snapshots are kept."
 msgstr "Видалення New OS вимикає відновлення початкового стану для цієї категорії знімків. Поточні файли та інші знімки зберігаються."
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "All users’ files and settings"
 msgstr "Файли та налаштування всіх користувачів"
 
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "A safety snapshot is created first. Snapshot history is kept."
 msgstr "Спочатку створюється страхувальний знімок. Історія знімків зберігається."
 
@@ -2027,10 +2030,6 @@ msgstr "Відкат готовий. Збережіть роботу: комп�
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Rollback confirmation failed. Restoring the previous state."
 msgstr "Не вдалося підтвердити відкат. Відновлюється попередній стан."
-
-#: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "Also restore user data. Delete non-factory snapshots after recovery succeeds; keep both New OS recovery points."
-msgstr "Також відновити дані користувачів. Після успішного відновлення видалити всі незаводські знімки; зберегти обидві точки New OS."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Delete all snapshot history"
@@ -3099,3 +3098,51 @@ msgstr "Показати ще (залишилось {0})"
 #: src/btrfs-snapshots-manager/src/ui/history/browser.rs
 msgid "Showing {0} items · {1} selected ({2})"
 msgstr "Показано: {0} · вибрано: {1} ({2})"
+
+msgid "Also restore user data. Delete all non-factory snapshots (including those marked Keep Forever) after recovery succeeds; keep both New OS recovery points."
+msgstr "Також відновити дані користувачів. Після успішного відновлення видалити всі незаводські знімки (зокрема позначені як «Зберігати завжди»); зберегти обидві точки відновлення New OS."
+
+msgid "Automatic (async)"
+msgstr "Автоматично (асинхронно)"
+
+msgid "Automatic (sync)"
+msgstr "Автоматично (синхронно)"
+
+msgid "Cancel Balance"
+msgstr "Скасувати балансування"
+
+msgid "Cancel Defragmentation"
+msgstr "Скасувати дефрагментацію"
+
+msgid "Defragmenting Home Files"
+msgstr "Дефрагментація файлів домашнього каталогу"
+
+msgid "File system is mounted read-only"
+msgstr "Файлову систему змонтовано лише для читання"
+
+msgid "I/O speed limit is unavailable"
+msgstr "Обмеження швидкості введення-виведення недоступне"
+
+msgid "Off"
+msgstr "Вимк."
+
+msgid "On battery power"
+msgstr "Живлення від батареї"
+
+msgid "Optimizing Space Allocation"
+msgstr "Оптимізація розподілу простору"
+
+msgid "Relocating underused block groups…"
+msgstr "Переміщення маловикористовуваних груп блоків…"
+
+msgid "Restore the system (including /etc settings and account passwords) to New OS. Personal files are kept by default."
+msgstr "Відновити систему (включно з налаштуваннями /etc та паролями облікових записів) до стану New OS. Особисті файли типово зберігаються."
+
+msgid "Return to the selected snapshot (including /etc settings and account passwords)"
+msgstr "Повернутися до вибраного знімка (включно з налаштуваннями /etc та паролями облікових записів)"
+
+msgid "Rewriting Home file extents…"
+msgstr "Перезаписування екстентів файлів домашнього каталогу…"
+
+msgid "The initial “New OS” factory recovery point was not found (it may have been deleted), so factory reset is unavailable on this installation."
+msgstr "Початкову заводську точку відновлення «New OS» не знайдено (можливо, її було видалено), тому скидання до заводських налаштувань недоступне в цій інсталяції."
