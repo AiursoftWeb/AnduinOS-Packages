@@ -2045,8 +2045,8 @@ msgid "Safety snapshots are created before rollback so recovery can be reversed 
 msgstr "Các ảnh chụp nhanh an toàn được tạo trước khi quay lại để có thể hoàn tác nếu quá trình khôi phục thất bại. Sau khi khôi phục thành công, chúng sẽ bị xóa cùng với tất cả các ảnh chụp nhanh không phải mặc định ban đầu. Hệ thống sẽ khởi động lại trong vòng 60 giây."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "All data will be erased and cannot be recovered."
-msgstr "Mọi dữ liệu sẽ bị xóa và không thể khôi phục."
+msgid "Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds."
+msgstr "Lịch sử ảnh chụp sẽ bị xóa sau khi khôi phục, vì vậy không thể hoàn tác việc đặt lại này. Hệ thống sẽ khởi động lại trong vòng 60 giây."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
