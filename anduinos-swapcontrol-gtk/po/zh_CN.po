@@ -164,7 +164,7 @@ msgstr ""
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
-msgstr "压缩 RAM 块设备——快速内存虚拟化"
+msgstr "压缩内存块设备——高速内存交换"
 
 #: src/views/swap_view.rs:271
 msgid "Compression algorithm"
@@ -383,7 +383,7 @@ msgstr "内存概览"
 
 #: src/views/memory_protection_view.rs:102 src/window.rs:135
 msgid "Memory Protection"
-msgstr "内存保留"
+msgstr "内存保护"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
@@ -571,7 +571,7 @@ msgstr "运行压力测试"
 
 #: src/views/swap_view.rs:312
 msgid "Shrinker"
-msgstr "内存压缩器"
+msgstr "自动回收器"
 
 #: src/views/stress_test_view.rs:112
 msgid "Simulate memory pressure to test swap and OOM behavior"
@@ -1118,7 +1118,7 @@ msgid "Close"
 msgstr "关闭"
 
 msgid "Install Memory Protection"
-msgstr "安装内存保留组件"
+msgstr "安装内存保护组件"
 
 msgid "Installation failed"
 msgstr "安装失败"
@@ -1127,13 +1127,13 @@ msgid "Installer exited with status {0}"
 msgstr "安装程序退出，状态码：{0}"
 
 msgid "Installing Memory Protection…"
-msgstr "正在安装内存保留组件…"
+msgstr "正在安装内存保护组件…"
 
 msgid "Memory Protection installed."
-msgstr "内存保留组件已安装。"
+msgstr "内存保护组件已安装。"
 
 msgid "Memory Protection is not installed"
-msgstr "未安装内存保留组件"
+msgstr "未安装内存保护组件"
 
 msgid "The recommended anduinos-uresourced component is not installed on this system. Install it to enable desktop cgroup memory reclaim protection and foreground application priority."
 msgstr "此系统尚未安装推荐的 anduinos-uresourced 组件。安装后即可启用桌面 cgroup 内存回收保护与前台应用优先级调度。"
