@@ -375,7 +375,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.report = None
         self.back.set_visible(False)
         self.page(_("Update from a file"),
-                  _("Choose an AnduinOS update package.\nNo internet connection needed to check the file."),
+                  _("Choose an AnduinOS update package."),
                   "folder-download-symbolic")
         choose = Gtk.Button(label=_("Choose Update File"), halign=Gtk.Align.CENTER)
         choose.add_css_class("suggested-action")
@@ -389,7 +389,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         benefit_card.add_css_class("ou-benefit-card")
         notice = text(_("Official .atgz update packages are a paid AnduinOS 2 Pro benefit."), "caption", "dim-label")
         benefit_card.append(notice)
-        self.package_link = Gtk.LinkButton.new_with_label(PRO_PACKAGES_URL, _("Get updates from your Pro benefits center"))
+        self.package_link = Gtk.LinkButton.new_with_label(PRO_PACKAGES_URL, _("Download official update packages"))
         self.package_link.set_halign(Gtk.Align.CENTER)
         self.package_link.get_child().set_wrap(True)
         self.package_link.get_child().set_justify(Gtk.Justification.CENTER)

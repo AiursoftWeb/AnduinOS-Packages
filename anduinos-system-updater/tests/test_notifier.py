@@ -175,19 +175,21 @@ class NotifierTests(unittest.TestCase):
             self.assertFalse(load_notify_state(state_path)["active"])
 
             # 4. If org.gtk.Notifications fails, falls back gracefully to org.freedesktop.Notifications
-            fdo_calls: list[str] = []
+            #    and omits the misleading "Click to review in App Center." tail since FDO toast has no actions.
+            fdo_calls: list[tuple[str, str]] = []
             r4 = dispatch_update_notification(
                 status,
                 force=True,
                 state_path=state_path,
                 which_fn=lambda name: "/usr/bin/anduinos-store",
                 gtk_sender=lambda t, b, u: False,
-                fdo_sender=lambda t, b, u: fdo_calls.append(t) or True,
+                fdo_sender=lambda t, b, u: fdo_calls.append((t, b)) or True,
                 now_fn=lambda: 60_000,
             )
             self.assertEqual(r4["route"], "fdo_fallback")
             self.assertTrue(r4["delivered"])
             self.assertEqual(len(fdo_calls), 1)
+            self.assertNotIn("Click to review", fdo_calls[0][1])
 
     def test_localized_zh_cn_and_de_notifications(self) -> None:
         po_dir = REPO_PKG_ROOT / "po"

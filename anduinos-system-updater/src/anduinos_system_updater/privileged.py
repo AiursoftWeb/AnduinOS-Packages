@@ -450,7 +450,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ref = sub.add_parser("refresh", help="Run `apt-get update` and refresh cached status.")
     p_ref.add_argument("--lock-timeout", type=int, default=600)
 
-    p_un = sub.add_parser("set-unattended", help="Toggle automatic security updates override file.")
+    p_un = sub.add_parser("set-unattended", help="Toggle automatic system updates override file.")
     p_un.add_argument("state", choices=("on", "off"))
     return parser
 

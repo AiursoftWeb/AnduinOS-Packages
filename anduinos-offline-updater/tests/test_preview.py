@@ -368,6 +368,29 @@ class PreviewTests(unittest.TestCase):
         self.assertIn("suite", result["compatibility_issues"])
         self.assertEqual(result["current_system"]["suite"], "wrong")
         self.assertEqual(result["bundle"]["suite"], "resolute")
+
+    def test_audit_081_dynamic_version_policy_and_copy(self):
+        import xml.etree.ElementTree as ET
+
+        pkg_root = Path(__file__).resolve().parents[1]
+        aos_ver = (ET.parse(pkg_root / "anduinos-offline-updater.aosproj").findtext(".//PackageVersion") or "").split("+", 1)[0]
+        self.assertNotEqual(VERSION, "2.1.0-19")
+        self.assertEqual(VERSION, aos_ver)
+
+        policy = (pkg_root / "data" / "com.anduinos.OfflineUpdater.policy").read_text(encoding="utf-8")
+        self.assertIn('xml:lang="it">Installa un aggiornamento offline firmato di AnduinOS<', policy)
+        self.assertIn('xml:lang="el">Εγκατάσταση υπογεγραμμένης ενημέρωσης εκτός σύνδεσης του AnduinOS<', policy)
+        self.assertIn('xml:lang="pl">Zainstaluj podpisaną aktualizację offline systemu AnduinOS<', policy)
+
+        desktop = (pkg_root / "data" / "com.anduinos.offlineupdater.desktop").read_text(encoding="utf-8")
+        self.assertNotIn("Poissaolo", desktop)
+        fi_po = (pkg_root / "po" / "fi.po").read_text(encoding="utf-8")
+        self.assertNotIn("Poissaolo", fi_po)
+
+        gui_src = (pkg_root / "src" / "anduinos_offline_updater" / "gui.py").read_text(encoding="utf-8")
+        self.assertIn('"Choose an AnduinOS update package."', gui_src)
+        self.assertIn('"Download official update packages"', gui_src)
+        self.assertNotIn("Pro benefits center", gui_src)
         with tempfile.TemporaryDirectory(dir=self.work) as out:
             with patch("anduinos_offline_updater.bundle.shutil.disk_usage", return_value=shutil._ntuple_diskusage(1, 1, 0)):
                 with self.assertRaisesRegex(BundleError, "Insufficient space"): verify(self.bundle, self.keyring, out)
