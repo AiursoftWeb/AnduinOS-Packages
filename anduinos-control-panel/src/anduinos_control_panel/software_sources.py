@@ -659,7 +659,7 @@ class SoftwareSourceWindow(Adw.Window):
         self.mirror_dropdown.set_selected(0 if custom_current else 1)
         advanced_buttons = Gtk.Box(spacing=12)
         advanced_buttons.set_halign(Gtk.Align.END)
-        self.test_button = Gtk.Button(label=_("Test mirror speeds"))
+        self.test_button = Gtk.Button(label=_("Test selected mirror"))
         self.test_button.connect("clicked", self._test_mirrors)
         advanced_buttons.append(self.test_button)
         self.apply_button = Gtk.Button(label=_("Apply selected mirror"))
@@ -695,7 +695,7 @@ class SoftwareSourceWindow(Adw.Window):
         flatpak_advanced.append(self.flathub_custom)
         self.flathub_dropdown.set_selected(1)
         flathub_buttons = Gtk.Box(spacing=12, halign=Gtk.Align.END)
-        self.flathub_test = Gtk.Button(label=_("Test mirror speeds"))
+        self.flathub_test = Gtk.Button(label=_("Test selected mirror"))
         self.flathub_test.connect("clicked", lambda _button: self._measure_flathub(automatic=False))
         flathub_buttons.append(self.flathub_test)
         self.flathub_apply = Gtk.Button(label=_("Apply selected mirror"))
@@ -1161,7 +1161,7 @@ class SoftwareSourceWindow(Adw.Window):
                 return
             GLib.idle_add(self._set_mirror_measurements, measurements)
             if automatic:
-                GLib.idle_add(self._confirm_mirror, measurements[0])
+                GLib.idle_add(self._confirm_mirror, measurements[0], True)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -1172,7 +1172,7 @@ class SoftwareSourceWindow(Adw.Window):
             self._finish(_("Enter a valid HTTP or HTTPS mirror address."))
             return
         if self.mirror_dropdown.get_selected() != 0:
-            self._confirm_mirror(self._measurements.get(mirror, mirror))
+            self._confirm_mirror(self._measurements.get(mirror, mirror), False)
             return
         self._set_busy(True)
         self.status.set_label(_("Testing mirrors…"))
@@ -1186,11 +1186,13 @@ class SoftwareSourceWindow(Adw.Window):
                     _("Could not validate this mirror for the current system."),
                 )
                 return
-            GLib.idle_add(self._confirm_mirror, mirror)
+            GLib.idle_add(self._confirm_mirror, mirror, False)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _confirm_mirror(self, measurement: MirrorMeasurement | str) -> bool:
+    def _confirm_mirror(
+        self, measurement: MirrorMeasurement | str, automatic: bool = False
+    ) -> bool:
         mirror = measurement.uri if isinstance(measurement, MirrorMeasurement) else measurement
         current = current_mirror()
         details = (
@@ -1205,7 +1207,7 @@ class SoftwareSourceWindow(Adw.Window):
 
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading=_("Fastest Mirror Found") if details else _("Apply selected mirror"),
+            heading=_("Fastest Mirror Found") if (automatic and details) else _("Apply selected mirror"),
             body=(
                 f"{mirror}\n{details}\n\n"
                 + _("Switch to this mirror and run apt update?")

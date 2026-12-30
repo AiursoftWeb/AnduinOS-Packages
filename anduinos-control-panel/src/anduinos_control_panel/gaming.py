@@ -41,6 +41,7 @@ GAMEMODE_DAEMON_PACKAGE = "gamemode-daemon"
 CONTROLLER_PACKAGES = ("steam-devices", "steam-launcher")
 XBOX_DRIVER_PACKAGE = "anduinos-xbox-controller-driver"
 URESOURCED_PACKAGE = "anduinos-uresourced"
+URESOURCED_SERVICE = "uresourced.service"
 
 RECOMMENDED_MAX_MAP_COUNT = 1048576
 FLATHUB_REMOTE = "flathub"
@@ -80,6 +81,7 @@ class GamingState:
     split_lock_live_mitigate: int | None
     split_lock_override_disabled: bool
     uresourced_installed: bool
+    uresourced_active: bool = True
 
     @property
     def is_x86_64(self) -> bool:
@@ -290,6 +292,25 @@ def probe_gamemode_daemon_state() -> str:
     return "inactive" if proc.returncode == 0 else "unavailable"
 
 
+def probe_uresourced_active() -> bool:
+    """Return True when systemd reports uresourced.service as active."""
+    systemctl = shutil.which("systemctl")
+    if not systemctl:
+        return False
+    try:
+        proc = subprocess.run(
+            [systemctl, "is-active", URESOURCED_SERVICE],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0 and proc.stdout.strip() == "active"
+
+
 def inspect_gaming(
     *,
     package_installed_fn=None,
@@ -303,6 +324,7 @@ def inspect_gaming(
     switcherooctl_output: str | None = None,
     gamemode_group_probe=None,
     gamemode_daemon_probe=None,
+    uresourced_active_probe=None,
 ) -> GamingState:
     """Collect side-effect-free live gaming readiness and Game Mode state."""
     if package_installed_fn is None:
@@ -362,6 +384,11 @@ def inspect_gaming(
     split_lock_override_disabled = split_lock_override == 0
 
     uresourced_installed = bool(package_installed_fn(URESOURCED_PACKAGE))
+    if uresourced_installed:
+        uresourced_fn = uresourced_active_probe or probe_uresourced_active
+        uresourced_active = bool(uresourced_fn())
+    else:
+        uresourced_active = False
 
     return GamingState(
         arch=resolved_arch,
@@ -384,6 +411,7 @@ def inspect_gaming(
         split_lock_live_mitigate=split_lock_live,
         split_lock_override_disabled=split_lock_override_disabled,
         uresourced_installed=uresourced_installed,
+        uresourced_active=uresourced_active,
     )
 
 
@@ -1254,7 +1282,7 @@ def create_gaming_window(owner):
                     )
                     self.split_lock_switch.set_active(False)
 
-                if state.uresourced_installed:
+                if state.uresourced_installed and state.uresourced_active:
                     self.uresourced_row.set_subtitle(
                         _esc(
                             _(
@@ -1267,6 +1295,17 @@ def create_gaming_window(owner):
                     )
                     self.uresourced_icon.set_visible(True)
                     self.uresourced_pill.set_visible(False)
+                elif state.uresourced_installed:
+                    self.uresourced_row.set_subtitle(
+                        _esc(
+                            _(
+                                "anduinos-uresourced is installed, but uresourced.service is not running."
+                            )
+                        )
+                    )
+                    self.uresourced_icon.set_visible(False)
+                    self._set_pill(self.uresourced_pill, _("Inactive"), "warning")
+                    self.uresourced_pill.set_visible(True)
                 else:
                     self.uresourced_row.set_subtitle(
                         _esc(_("anduinos-uresourced is not installed."))

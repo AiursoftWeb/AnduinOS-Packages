@@ -269,6 +269,18 @@ class GamingUiTests(unittest.TestCase):
         win_signout.gamemode_primary_button.emit("clicked")
         self.owner._launch.assert_called_once_with(["gnome-session-quit", "--logout"])
 
+    def test_uresourced_installed_but_inactive_does_not_show_green_check(self):
+        win = self._open(
+            self._make_state(
+                uresourced_installed=True,
+                uresourced_active=False,
+            )
+        )
+        self.assertFalse(win.uresourced_icon.get_visible())
+        self.assertTrue(win.uresourced_pill.get_visible())
+        self.assertEqual(win.uresourced_pill.get_label(), "Inactive")
+        self.assertIn("not running", win.uresourced_row.get_subtitle())
+
 
 if __name__ == "__main__":
     unittest.main()

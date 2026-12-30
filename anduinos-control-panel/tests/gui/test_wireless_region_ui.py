@@ -155,6 +155,27 @@ class WirelessRegionUiTests(unittest.TestCase):
             self.app.Gtk.StringFilterMatchMode.SUBSTRING,
         )
 
+    def test_apply_auto_reports_accurate_status_on_utc_or_missing_package(self):
+        win_utc = self._open(
+            self._make_state(timezone_name="Etc/UTC", timezone_country=None)
+        )
+        with patch.object(
+            self.wr,
+            "inspect_wireless_region",
+            return_value=self._make_state(timezone_name="Etc/UTC", timezone_country=None),
+        ):
+            win_utc._apply_finished("", requested_auto=True)
+        self.assertIn("no country mapping", win_utc.status_label.get_label())
+
+        win_missing = self._open(self._make_state(package_installed=False))
+        with patch.object(
+            self.wr,
+            "inspect_wireless_region",
+            return_value=self._make_state(package_installed=False),
+        ):
+            win_missing._apply_finished("", requested_auto=True)
+        self.assertIn("anduinos-network-tweaks", win_missing.status_label.get_label())
+
 
 if __name__ == "__main__":
     unittest.main()

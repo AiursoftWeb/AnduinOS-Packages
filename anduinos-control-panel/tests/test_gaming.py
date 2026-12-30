@@ -250,6 +250,38 @@ class GamingHelperTests(unittest.TestCase):
             ["/usr/sbin/usermod", "-aG", "gamemode", "anduin"], timeout=30
         )
 
+    def test_inspect_gaming_checks_uresourced_service_active_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_inactive = gaming.inspect_gaming(
+                package_installed_fn=lambda p: p == "anduinos-uresourced",
+                flatpak_installed_fn=lambda _: False,
+                arch="x86_64",
+                ntsync_path=Path(tmp) / "missing-ntsync",
+                max_map_path=Path(tmp) / "missing-max-map",
+                split_lock_proc_path=Path(tmp) / "missing-sl",
+                split_lock_dropin_path=Path(tmp) / "missing-dropin",
+                pci_dir=Path(tmp),
+                switcherooctl_output="",
+                uresourced_active_probe=lambda: False,
+            )
+            self.assertTrue(state_inactive.uresourced_installed)
+            self.assertFalse(state_inactive.uresourced_active)
+
+            state_active = gaming.inspect_gaming(
+                package_installed_fn=lambda p: p == "anduinos-uresourced",
+                flatpak_installed_fn=lambda _: False,
+                arch="x86_64",
+                ntsync_path=Path(tmp) / "missing-ntsync",
+                max_map_path=Path(tmp) / "missing-max-map",
+                split_lock_proc_path=Path(tmp) / "missing-sl",
+                split_lock_dropin_path=Path(tmp) / "missing-dropin",
+                pci_dir=Path(tmp),
+                switcherooctl_output="",
+                uresourced_active_probe=lambda: True,
+            )
+            self.assertTrue(state_active.uresourced_installed)
+            self.assertTrue(state_active.uresourced_active)
+
 
 if __name__ == "__main__":
     unittest.main()
