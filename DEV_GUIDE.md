@@ -187,7 +187,7 @@ package updates must not silently change them.
 
 The OS version comes from suite-specific `base-files` identity files:
 `os-release`, `lsb-release`, `issue`, and `issue.net`. Resolute reports 2.0.x;
-Stonking reports 2.1.x. Users should check System Settings or fastfetch for
+Stonking reports 2.1.x. Users should check Settings (About) or fastfetch for
 their OS version, rather than infer it from an individual package. Update OS
 identity when releasing that OS, independently of shared package versions.
 Application About/version strings describe the application; update them with
@@ -446,7 +446,7 @@ across future GNOME / Libadwaita upgrades.
 5. **No fleet-wide copy-paste churn**: Existing shipped apps remain frozen
    unless modified for a real feature or bugfix. Before any future fleet-wide
    baseline change (e.g., v2.0), extract a single read-only shared stylesheet
-   rather than hand-editing copies across 8 repositories.
+   rather than hand-editing copies across the packages in this repository.
 
 ### Shared surface tokens
 
