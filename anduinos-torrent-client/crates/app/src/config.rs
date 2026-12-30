@@ -79,13 +79,169 @@ pub fn effective_download_dir(settings: &gio::Settings) -> PathBuf {
     }
 }
 
+pub fn read_proxy_password(settings: &gio::Settings) -> String {
+    // Migrate any legacy plaintext password out of dconf into Secret Service.
+    let legacy = settings.string("proxy-password").to_string();
+    if !legacy.is_empty() {
+        store_proxy_password(settings, &legacy);
+        return legacy;
+    }
+    if let Some(secret) = load_secret_proxy_password() {
+        return secret;
+    }
+    SESSION_PROXY_PASSWORD
+        .get_or_init(|| std::sync::Mutex::new(String::new()))
+        .lock()
+        .map(|g| g.clone())
+        .unwrap_or_default()
+}
+
+pub fn store_proxy_password(settings: &gio::Settings, password: &str) {
+    // Never persist plaintext proxy password in dconf/GSettings.
+    if !settings.string("proxy-password").is_empty() {
+        let _ = settings.set_string("proxy-password", "");
+    }
+    if let Ok(mut guard) = SESSION_PROXY_PASSWORD
+        .get_or_init(|| std::sync::Mutex::new(String::new()))
+        .lock()
+    {
+        *guard = password.to_string();
+    }
+    let _ = save_secret_proxy_password(password);
+}
+
+static SESSION_PROXY_PASSWORD: std::sync::OnceLock<std::sync::Mutex<String>> =
+    std::sync::OnceLock::new();
+
+fn secret_attributes() -> std::collections::HashMap<String, String> {
+    let mut attrs = std::collections::HashMap::new();
+    attrs.insert("application".to_string(), APP_ID.to_string());
+    attrs.insert("key".to_string(), "proxy-password".to_string());
+    attrs
+}
+
+fn load_secret_proxy_password() -> Option<String> {
+    futures::executor::block_on(async {
+        let conn = zbus::Connection::session().await.ok()?;
+        let service = zbus::Proxy::new(
+            &conn,
+            "org.freedesktop.secrets",
+            "/org/freedesktop/secrets",
+            "org.freedesktop.Secret.Service",
+        )
+        .await
+        .ok()?;
+        let empty = zbus::zvariant::Value::from("");
+        let (_out, session_path): (zbus::zvariant::OwnedValue, zbus::zvariant::OwnedObjectPath) =
+            service.call("OpenSession", &("plain", &empty)).await.ok()?;
+        let attrs = secret_attributes();
+        let (mut unlocked, locked): (
+            Vec<zbus::zvariant::OwnedObjectPath>,
+            Vec<zbus::zvariant::OwnedObjectPath>,
+        ) = service.call("SearchItems", &(&attrs,)).await.ok()?;
+        if unlocked.is_empty() && !locked.is_empty() {
+            let (now_unlocked, _prompt): (
+                Vec<zbus::zvariant::OwnedObjectPath>,
+                zbus::zvariant::OwnedObjectPath,
+            ) = service.call("Unlock", &(&locked,)).await.ok()?;
+            unlocked = now_unlocked;
+        }
+        let item_path = unlocked.first()?;
+        let item = zbus::Proxy::new(
+            &conn,
+            "org.freedesktop.secrets",
+            item_path.as_str(),
+            "org.freedesktop.Secret.Item",
+        )
+        .await
+        .ok()?;
+        let (_sess, _params, value, _content_type): (
+            zbus::zvariant::OwnedObjectPath,
+            Vec<u8>,
+            Vec<u8>,
+            String,
+        ) = item.call("GetSecret", &(&session_path,)).await.ok()?;
+        String::from_utf8(value).ok()
+    })
+}
+
+fn save_secret_proxy_password(password: &str) -> Result<(), zbus::Error> {
+    futures::executor::block_on(async {
+        let conn = zbus::Connection::session().await?;
+        let service = zbus::Proxy::new(
+            &conn,
+            "org.freedesktop.secrets",
+            "/org/freedesktop/secrets",
+            "org.freedesktop.Secret.Service",
+        )
+        .await?;
+        let attrs = secret_attributes();
+        if password.is_empty() {
+            let (unlocked, locked): (
+                Vec<zbus::zvariant::OwnedObjectPath>,
+                Vec<zbus::zvariant::OwnedObjectPath>,
+            ) = service.call("SearchItems", &(&attrs,)).await?;
+            for path in unlocked.into_iter().chain(locked.into_iter()) {
+                if let Ok(item) = zbus::Proxy::new(
+                    &conn,
+                    "org.freedesktop.secrets",
+                    path.as_str(),
+                    "org.freedesktop.Secret.Item",
+                )
+                .await
+                {
+                    let _: Result<zbus::zvariant::OwnedObjectPath, _> =
+                        item.call("Delete", &()).await;
+                }
+            }
+            return Ok(());
+        }
+
+        let empty = zbus::zvariant::Value::from("");
+        let (_out, session_path): (zbus::zvariant::OwnedValue, zbus::zvariant::OwnedObjectPath) =
+            service.call("OpenSession", &("plain", &empty)).await?;
+
+        let collection = zbus::Proxy::new(
+            &conn,
+            "org.freedesktop.secrets",
+            "/org/freedesktop/secrets/aliases/default",
+            "org.freedesktop.Secret.Collection",
+        )
+        .await?;
+
+        let mut props: std::collections::HashMap<&str, zbus::zvariant::Value<'_>> =
+            std::collections::HashMap::new();
+        props.insert(
+            "org.freedesktop.Secret.Item.Label",
+            zbus::zvariant::Value::from("AnduinOS Torrent Client Proxy Password"),
+        );
+        props.insert(
+            "org.freedesktop.Secret.Item.Attributes",
+            zbus::zvariant::Value::from(attrs),
+        );
+        let secret = (
+            session_path,
+            Vec::<u8>::new(),
+            password.as_bytes().to_vec(),
+            "text/plain",
+        );
+        let _: (
+            zbus::zvariant::OwnedObjectPath,
+            zbus::zvariant::OwnedObjectPath,
+        ) = collection
+            .call("CreateItem", &(props, secret, true))
+            .await?;
+        Ok(())
+    })
+}
+
 pub fn read_proxy_settings(settings: &gio::Settings) -> ProxySettings {
     ProxySettings {
         proxy_type: ProxyType::from_str_key(settings.string("proxy-type").as_str()),
         host: settings.string("proxy-host").to_string(),
         port: settings.int("proxy-port"),
         username: settings.string("proxy-username").to_string(),
-        password: settings.string("proxy-password").to_string(),
+        password: read_proxy_password(settings),
         proxy_peer_connections: settings.boolean("proxy-peer-connections"),
         proxy_hostnames: settings.boolean("proxy-hostnames"),
     }

@@ -88,7 +88,7 @@ template $AtcPreferencesDialog: Adw.PreferencesDialog {
     title: _("Network & Privacy");
     icon-name: "network-workgroup-symbolic";
 
-    Adw.PreferencesGroup {
+    Adw.PreferencesGroup proxy_server_group {
       title: _("Proxy Server");
       description: _("Route BitTorrent traffic through a SOCKS5 or HTTP proxy.");
 
@@ -141,7 +141,7 @@ template $AtcPreferencesDialog: Adw.PreferencesDialog {
 
       Adw.SwitchRow proxy_hostnames_row {
         title: _("Proxy Hostname Lookups");
-        subtitle: _("Prevent DNS leaks by resolving tracker hostnames via the proxy");
+        subtitle: _("Resolve tracker hostnames through the proxy");
       }
     }
   }
