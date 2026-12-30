@@ -201,7 +201,9 @@ def ensure_pam(purpose, enabled, gdm_mode=DEFAULT_GDM_MODE):
         with open(pam_file, encoding="utf-8") as source:
             lines = source.read().splitlines()
     except FileNotFoundError:
-        fail("GDM PAM configuration was not found.")
+        if purpose == "sudo":
+            fail("sudo PAM configuration (/etc/pam.d/sudo) was not found.")
+        fail("GDM PAM configuration (/etc/pam.d/gdm-password) was not found.")
     filtered = strip_managed_pam(lines, purpose)
     if enabled:
         common_auth = next(

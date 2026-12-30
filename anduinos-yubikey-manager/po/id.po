@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Tambahkan kunci SSH lainnya"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Tambahkan kunci publik ini ke GitHub sebagai Kunci Penandatanganan."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Tambahkan kunci publik ini ke penyedia hosting Git Anda sebagai Kunci Penandatanganan."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -124,10 +124,6 @@ msgstr "Tersedia melalui agen SSH"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Tersedia melalui handle kunci lokal"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Beli YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -674,10 +670,6 @@ msgstr "Belum diperiksa"
 msgid "Not inspected yet · {0}"
 msgstr "Belum diperiksa · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Buka Toko Resmi Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Instal Git"
@@ -913,12 +905,8 @@ msgid "Test signing"
 msgstr "Penandatanganan uji coba"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Alat pendaftaran FIDO belum diinstal. Instal paket libpam-u2f, lalu coba "
-"lagi."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Alat pendaftaran FIDO belum terpasang. Pasang paket pamu2fcfg, lalu coba lagi."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1260,8 +1248,8 @@ msgstr ""
 " Jangan cabut YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Lihat di Toko Aplikasi"
+msgid "View in Software"
+msgstr "Lihat di Perangkat Lunak"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2246,3 +2234,12 @@ msgstr "Kunci dihapus dari agen SSH"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "Autentikasi sudo dilewati · Dilindungi: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Hapus kunci masuk?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Masuk dua faktor sedang aktif. Menghapus kunci tanpa cadangan yang berfungsi dapat mengunci Anda dari akun."
+
+msgid "Remove"
+msgstr "Hapus"

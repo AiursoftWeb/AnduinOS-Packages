@@ -48,8 +48,8 @@ msgid "Add another SSH key"
 msgstr "Lisää toinen SSH-avain"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Lisää tämä julkinen avain GitHubiin allekirjoitusavaimena."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Lisää tämä julkinen avain Git-palveluntarjoajallesi allekirjoitusavaimeksi."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -128,10 +128,6 @@ msgstr "Saatavilla SSH-agentin kautta"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Saatavilla paikallisen avaimenkäsittimen kautta"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Osta YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -685,10 +681,6 @@ msgstr "Ei tarkastettu"
 msgid "Not inspected yet · {0}"
 msgstr "Ei vielä tarkastettu · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Avaa virallinen Yubico Store"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Asenna Git"
@@ -926,12 +918,8 @@ msgid "Test signing"
 msgstr "Testaustila allekirjoitus"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"FIDO-rekisteröintityökalua ei ole asennettu. Asenna libpam-u2f-paketti ja "
-"yritä uudelleen."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO-rekisteröintityökalua ei ole asennettu. Asenna paketti pamu2fcfg ja yritä uudelleen."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1293,8 +1281,8 @@ msgstr ""
 "pysyvästi. Älä irrota YubiKeytä…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Näytä sovelluskaupassa"
+msgid "View in Software"
+msgstr "Näytä Ohjelmistoissa"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2280,3 +2268,12 @@ msgstr "Avain poistettu SSH-agentista"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo-todennus ohitetaan · Suojattu: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Poistetaanko kirjautumisavain?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Kaksivaiheinen kirjautuminen on käytössä. Avaimen poistaminen ilman toimivaa vara-avainta voi estää kirjautumisen tilillesi."
+
+msgid "Remove"
+msgstr "Poista"

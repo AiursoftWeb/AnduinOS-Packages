@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Añadir otra clave SSH"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Agregue esta clave pública a GitHub como una Clave de Firma."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Añade esta clave pública a tu proveedor de alojamiento Git como clave de firma."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -125,10 +125,6 @@ msgstr "Disponible a través del agente SSH"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Disponible a través del identificador de clave local"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Comprar un YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -676,10 +672,6 @@ msgstr "No inspeccionado"
 msgid "Not inspected yet · {0}"
 msgstr "Aún no inspeccionado · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Abrir la tienda oficial de Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Instalar Git"
@@ -915,12 +907,8 @@ msgid "Test signing"
 msgstr "Firma de prueba"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"La herramienta de inscripción FIDO no está instalada. Instale el paquete "
-"libpam-u2f y vuelva a intentarlo."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "La herramienta de registro FIDO no está instalada. Instala el paquete pamu2fcfg e inténtalo de nuevo."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1277,8 +1265,8 @@ msgstr ""
 "seleccionada. No desconecte la YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Ver en la tienda de aplicaciones"
+msgid "View in Software"
+msgstr "Ver en Software"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2287,3 +2275,12 @@ msgstr "Clave eliminada del agente SSH"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "La autenticación de sudo se omite · Protegido: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "¿Quitar la clave de inicio de sesión?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "El inicio de sesión en dos factores está activo. Quitar una clave sin un respaldo funcional puede bloquearte el acceso a tu cuenta."
+
+msgid "Remove"
+msgstr "Quitar"

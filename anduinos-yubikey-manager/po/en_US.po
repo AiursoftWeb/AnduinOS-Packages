@@ -38,8 +38,8 @@ msgstr "Account password"
 msgid "Add another SSH key"
 msgstr "Add another SSH key"
 
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Add this public key to GitHub as a Signing Key."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Add this public key to your Git hosting provider as a Signing Key."
 
 msgid "Administrator access"
 msgstr "Administrator access"
@@ -98,9 +98,6 @@ msgstr "Available through SSH agent"
 
 msgid "Available through local key handle"
 msgstr "Available through local key handle"
-
-msgid "Buy a YubiKey"
-msgstr "Buy a YubiKey"
 
 msgid "Cancel"
 msgstr "Cancel"
@@ -511,9 +508,6 @@ msgstr "Not inspected"
 msgid "Not inspected yet · {0}"
 msgstr "Not inspected yet · {0}"
 
-msgid "Open the official Yubico Store"
-msgstr "Open the official Yubico Store"
-
 msgid "Install Git"
 msgstr "Install Git"
 
@@ -700,12 +694,8 @@ msgstr "Test Git signing"
 msgid "Test signing"
 msgstr "Test signing"
 
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
 
 msgid "The PIN is sent directly to ssh-add and is never stored."
 msgstr "The PIN is sent directly to ssh-add and is never stored."
@@ -993,8 +983,8 @@ msgstr ""
 "Verifying and permanently deleting the selected resident credential. Do not "
 "unplug the YubiKey…"
 
-msgid "View in App Store"
-msgstr "View in App Store"
+msgid "View in Software"
+msgstr "View in Software"
 
 msgid "Waiting"
 msgstr "Waiting"
@@ -1838,3 +1828,12 @@ msgstr "sudo authentication is bypassed · Protected: {0}"
 
 msgid "YubiKey Security Center"
 msgstr "YubiKey Security Center"
+
+msgid "Remove sign-in key?"
+msgstr "Remove sign-in key?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+
+msgid "Remove"
+msgstr "Remove"

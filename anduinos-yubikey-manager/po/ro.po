@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Adaugă o altă cheie SSH"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Adăugați această cheie publică pe GitHub ca Cheie de Semnare."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Adăugați această cheie publică la furnizorul dvs. de găzduire Git ca cheie de semnare."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -124,10 +124,6 @@ msgstr "Disponibilă prin agentul SSH"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Disponibilă prin identificatorul local al cheii"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Cumpără un YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -678,10 +674,6 @@ msgstr "Neinspectat"
 msgid "Not inspected yet · {0}"
 msgstr "Încă neinspectat · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Deschide Magazinul Oficial Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Instalați Git"
@@ -918,12 +910,8 @@ msgid "Test signing"
 msgstr "Semnare test"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Utilitarul de înregistrare FIDO nu este instalat. Instalați pachetul "
-"libpam-u2f, apoi încercați din nou."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Instrumentul de înregistrare FIDO nu este instalat. Instalați pachetul pamu2fcfg, apoi încercați din nou."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1279,8 +1267,8 @@ msgstr ""
 "deconectați YubiKey-ul…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Vezi în magazinul de aplicații"
+msgid "View in Software"
+msgstr "Vizualizare în Software"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2281,3 +2269,12 @@ msgstr "Cheia a fost eliminată din agentul SSH"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "Autentificarea sudo este ocolită · Protejat: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Eliminați cheia de autentificare?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Autentificarea în doi factori este activă. Eliminarea unei chei fără o cheie de rezervă funcțională vă poate bloca accesul la cont."
+
+msgid "Remove"
+msgstr "Elimină"

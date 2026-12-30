@@ -48,8 +48,8 @@ msgid "Add another SSH key"
 msgstr "Dodaj drugi SSH ključ"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Dodajte ovaj javni ključ na GitHub kao ključ za potpisivanje."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Dodajte ovaj javni ključ svom pružatelju Git usluge kao ključ za potpisivanje."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -126,10 +126,6 @@ msgstr "Dostupno putem SSH agenta"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Dostupno putem lokalne datoteke ključa"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Kupite YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -674,10 +670,6 @@ msgstr "Nije pregledano"
 msgid "Not inspected yet · {0}"
 msgstr "Još nije pregledano · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Otvori službenu trgovinu Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Instaliraj Git"
@@ -919,12 +911,8 @@ msgid "Test signing"
 msgstr "Testiraj potpisivanje"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Alat za registraciju FIDO uređaja nije instaliran. Instalirajte paket libpam-"
-"u2f i pokušajte ponovno."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Alat za FIDO registraciju nije instaliran. Instalirajte paket pamu2fcfg i pokušajte ponovno."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1277,8 +1265,8 @@ msgstr ""
 "odspojiti YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Prikaži u trgovini aplikacija"
+msgid "View in Software"
+msgstr "Prikaži u Softveru"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -1940,3 +1928,12 @@ msgstr "Ključ uklonjen iz SSH agenta"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo autentifikacija se zaobilazi · Zaštićeno: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Ukloniti ključ za prijavu?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Dvofaktorska prijava je aktivna. Uklanjanje ključa bez ispravnog pričuvnog ključa može vam zaključati pristup računu."
+
+msgid "Remove"
+msgstr "Ukloni"

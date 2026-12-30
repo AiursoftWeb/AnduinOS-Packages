@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Başka bir SSH anahtarı ekle"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Bu genel anahtarı GitHub'a İmzalama Anahtarı olarak ekleyin."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Bu genel anahtarı Git barındırma sağlayıcınıza İmzalama Anahtarı olarak ekleyin."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -124,10 +124,6 @@ msgstr "SSH aracısı üzerinden kullanılabilir"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Yerel anahtar tutacağı aracılığıyla kullanılabilir"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Bir YubiKey satın alın"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -672,10 +668,6 @@ msgstr "İncelenmedi"
 msgid "Not inspected yet · {0}"
 msgstr "Henüz incelenmedi · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Resmi Yubico Mağazasını açın"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git'i Yükle"
@@ -911,12 +903,8 @@ msgid "Test signing"
 msgstr "İmza test etme"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"FIDO kayıt aracı yüklü değil. libpam-u2f paketini yükleyin ve tekrar "
-"deneyin."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO kayıt aracı yüklü değil. pamu2fcfg paketini yükleyin ve tekrar deneyin."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1257,8 +1245,8 @@ msgstr ""
 "YubiKey'i çıkarmayın…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Uygulama Mağazasında görüntüle"
+msgid "View in Software"
+msgstr "Yazılımlar'da Görüntüle"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2254,3 +2242,12 @@ msgstr "Anahtar SSH aracısından kaldırıldı"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo kimlik doğrulaması atlanıyor · Korunuyor: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Oturum açma anahtarı kaldırılsın mı?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "İki faktörlü oturum açma etkin. Çalışan bir yedek anahtar olmadan anahtar kaldırmak hesabınıza erişiminizi kilitleyebilir."
+
+msgid "Remove"
+msgstr "Kaldır"

@@ -47,9 +47,8 @@ msgid "Add another SSH key"
 msgstr "Een andere SSH-sleutel toevoegen"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr ""
-"Voeg deze openbare sleutel toe aan GitHub als een ondertekeningssleutel."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Voeg deze publieke sleutel als ondertekeningssleutel toe bij uw Git-hostingprovider."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -127,10 +126,6 @@ msgstr "Beschikbaar via SSH-agent"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Beschikbaar via lokaal sleutelhandvat"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Een YubiKey kopen"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -680,10 +675,6 @@ msgstr "Niet geïnspecteerd"
 msgid "Not inspected yet · {0}"
 msgstr "Nog niet geïnspecteerd · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "De officiële Yubico-winkel openen"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git installeren"
@@ -920,12 +911,8 @@ msgid "Test signing"
 msgstr "Testtekenen"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Het FIDO-registratietool is niet geïnstalleerd. Installeer het "
-"libpam-u2f-pakket en probeer het opnieuw."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Het FIDO-registratiehulpmiddel is niet geïnstalleerd. Installeer het pakket pamu2fcfg en probeer het opnieuw."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1287,8 +1274,8 @@ msgstr ""
 "gegevens. De YubiKey niet loskoppelen…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Bekijken in de appwinkel"
+msgid "View in Software"
+msgstr "Bekijken in Software"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2292,3 +2279,12 @@ msgstr "Sleutel verwijderd uit SSH-agent"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo-verificatie wordt omzeild · Beveiligd: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Aanmeldsleutel verwijderen?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Tweefactoraanmelding is actief. Een sleutel verwijderen zonder werkende reservesleutel kan u buiten uw account sluiten."
+
+msgid "Remove"
+msgstr "Verwijderen"

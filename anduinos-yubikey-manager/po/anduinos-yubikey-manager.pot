@@ -43,7 +43,7 @@ msgid "Add another SSH key"
 msgstr ""
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
 msgstr ""
 
 #: src/home.rs:338 src/home.rs:391
@@ -118,10 +118,6 @@ msgstr ""
 
 #: src/window.rs:1255
 msgid "Available through local key handle"
-msgstr ""
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
 msgstr ""
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
@@ -646,10 +642,6 @@ msgstr ""
 msgid "Not inspected yet · {0}"
 msgstr ""
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr ""
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr ""
@@ -867,9 +859,7 @@ msgid "Test signing"
 msgstr ""
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
 msgstr ""
 
 #: src/window.rs:1881
@@ -1168,7 +1158,7 @@ msgid ""
 msgstr ""
 
 #: src/window.rs:695
-msgid "View in App Store"
+msgid "View in Software"
 msgstr ""
 
 #: src/window.rs:2269
@@ -1773,4 +1763,13 @@ msgid "Removed key from SSH agent"
 msgstr ""
 
 msgid "sudo authentication is bypassed · Protected: {0}"
+msgstr ""
+
+msgid "Remove sign-in key?"
+msgstr ""
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr ""
+
+msgid "Remove"
 msgstr ""

@@ -250,8 +250,9 @@ already be queued even when a module rebuild fails.
 
 ## Dependency ownership
 
-The toolkit directly depends on `mokutil`, `openssl`, `shim-signed`, `kmod`,
-`efibootmgr`, `util-linux`, `sbsigntool`, and `pkexec`. DKMS is suggested rather than required: MOK enrollment and the
+The toolkit directly depends on `mokutil`, `openssl`, `kmod`, `efibootmgr`,
+`util-linux`, `sbsigntool`, and `pkexec` (the boot stack such as `shim-signed`
+is selected by the core system to avoid circular dependencies). DKMS is suggested rather than required: MOK enrollment and the
 persistent signing configuration remain useful before any third-party module
 is installed. Applications depend on the toolkit instead of invoking those
 tools themselves. Hardware-facing applications retain their own direct

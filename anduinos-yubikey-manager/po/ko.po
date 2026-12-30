@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "다른 SSH 키 추가"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "이 공개 키를 GitHub에 서명 키로 추가하세요."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "이 공개 키를 Git 호스팅 서비스에 서명 키로 추가하세요."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -122,10 +122,6 @@ msgstr "SSH 에이전트를 통해 사용 가능"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "로컬 키 핸들을 통해 사용 가능"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "YubiKey 구매하기"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -653,10 +649,6 @@ msgstr "검사 안 됨"
 msgid "Not inspected yet · {0}"
 msgstr "아직 검사 안 됨 · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "공식 Yubico 스토어 열기"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git 설치"
@@ -882,10 +874,8 @@ msgid "Test signing"
 msgstr "테스트 서명"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr "FIDO 등록 도구가 설치되어 있지 않습니다. libpam-u2f 패키지를 설치한 후 다시 시도하십시오."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "FIDO 등록 도구가 설치되어 있지 않습니다. pamu2fcfg 패키지를 설치한 후 다시 시도하세요."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1203,8 +1193,8 @@ msgid ""
 msgstr "선택한 상주 자격 증명을 확인하고 영구적으로 삭제하는 중입니다. YubiKey를 분리하지 마십시오…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "앱 스토어에서 보기"
+msgid "View in Software"
+msgstr "소프트웨어에서 보기"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2141,3 +2131,12 @@ msgstr "SSH 에이전트에서 키를 제거했습니다"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo 인증이 우회됨 · 보호됨: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "로그인 키를 제거할까요?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "2단계 로그인이 활성화되어 있습니다. 작동하는 백업 키 없이 제거하면 계정이 잠길 수 있습니다."
+
+msgid "Remove"
+msgstr "제거"

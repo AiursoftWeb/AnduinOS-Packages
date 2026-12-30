@@ -46,8 +46,8 @@ msgid "Add another SSH key"
 msgstr "Добавить другой SSH-ключ"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "Добавьте этот публичный ключ в GitHub как Ключ подписи."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Добавьте этот открытый ключ у вашего Git-провайдера в качестве ключа подписи."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -127,10 +127,6 @@ msgstr "Доступно через SSH-агент"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Доступно через локальный идентификатор ключа"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Купить YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -679,10 +675,6 @@ msgstr "Не проверено"
 msgid "Not inspected yet · {0}"
 msgstr "Еще не проверено · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Открыть официальный магазин Yubico"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Установить Git"
@@ -920,12 +912,8 @@ msgid "Test signing"
 msgstr "Тестирование подписи"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Инструмент регистрации FIDO не установлен. Установите пакет libpam-u2f и "
-"повторите попытку."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Инструмент регистрации FIDO не установлен. Установите пакет pamu2fcfg и повторите попытку."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1273,8 +1261,8 @@ msgstr ""
 "отключайте YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Открыть в магазине приложений"
+msgid "View in Software"
+msgstr "Открыть в «Приложениях»"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2270,3 +2258,12 @@ msgstr "Ключ удалён из SSH-агента"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "Аутентификация sudo отключена · Защищено: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Удалить ключ входа?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Двухфакторный вход активен. Удаление ключа без рабочего резервного ключа может заблокировать доступ к учётной записи."
+
+msgid "Remove"
+msgstr "Удалить"

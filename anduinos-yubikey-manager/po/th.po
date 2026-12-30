@@ -47,8 +47,8 @@ msgid "Add another SSH key"
 msgstr "เพิ่มคีย์ SSH อีกรายการ"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr "เพิ่มคีย์สาธารณะนี้ลงใน GitHub ในฐานะคีย์สำหรับการลงนาม"
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "เพิ่มคีย์สาธารณะนี้ไปยังผู้ให้บริการโฮสต์ Git ของคุณเป็นคีย์สำหรับลงนาม"
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -127,10 +127,6 @@ msgstr "ใช้ได้ผ่าน SSH agent"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "ใช้ได้ผ่าน local key handle"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "ซื้อ YubiKey"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -670,10 +666,6 @@ msgstr "ยังไม่ได้ตรวจสอบ"
 msgid "Not inspected yet · {0}"
 msgstr "ยังไม่ได้ตรวจสอบ · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "เปิดร้าน Yubico อย่างเป็นทางการ"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "ติดตั้ง Git"
@@ -907,12 +899,8 @@ msgid "Test signing"
 msgstr "การทดสอบลายเซ็น"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"เครื่องมือลงทะเบียน FIDO ยังไม่ได้ติดตั้ง กรุณาติดตั้งแพ็กเกจ libpam-u2f "
-"แล้วลองอีกครั้ง"
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "ไม่ได้ติดตั้งเครื่องมือลงทะเบียน FIDO โปรดติดตั้งแพ็กเกจ pamu2fcfg แล้วลองอีกครั้ง"
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1245,8 +1233,8 @@ msgstr ""
 "กำลังตรวจสอบและลบข้อมูลประจำตัวแบบถาวรที่เลือกอย่างถาวร อย่าถอดสาย YubiKey…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "ดูในร้านค้าแอป"
+msgid "View in Software"
+msgstr "ดูในซอฟต์แวร์"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2217,3 +2205,12 @@ msgstr "ลบกุญแจออกจาก SSH agent แล้ว"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "ข้ามการยืนยันตัวตน sudo · ได้รับการปกป้อง: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "ลบคีย์สำหรับลงชื่อเข้าใช้หรือไม่?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "การลงชื่อเข้าใช้แบบสองขั้นตอนเปิดใช้งานอยู่ การลบคีย์โดยไม่มีคีย์สำรองที่ใช้งานได้อาจทำให้คุณเข้าบัญชีไม่ได้"
+
+msgid "Remove"
+msgstr "ลบ"

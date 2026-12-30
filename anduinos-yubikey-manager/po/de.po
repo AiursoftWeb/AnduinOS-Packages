@@ -49,10 +49,8 @@ msgid "Add another SSH key"
 msgstr "Einen weiteren SSH-Schlüssel hinzufügen"
 
 #: src/window.rs:1316
-msgid "Add this public key to GitHub as a Signing Key."
-msgstr ""
-"Fügen Sie diesen öffentlichen Schlüssel als Signierschlüssel zu GitHub "
-"hinzu."
+msgid "Add this public key to your Git hosting provider as a Signing Key."
+msgstr "Fügen Sie diesen öffentlichen Schlüssel bei Ihrem Git-Hosting-Anbieter als Signaturschlüssel hinzu."
 
 #: src/home.rs:338 src/home.rs:391
 msgid "Administrator access"
@@ -130,10 +128,6 @@ msgstr "Verfügbar über SSH-Agent"
 #: src/window.rs:1255
 msgid "Available through local key handle"
 msgstr "Verfügbar über lokalen Key-Handle"
-
-#: src/home.rs:174
-msgid "Buy a YubiKey"
-msgstr "Einen YubiKey kaufen"
 
 #: src/window.rs:2700 src/window.rs:2757 src/window.rs:3029
 msgid "Cancel"
@@ -689,10 +683,6 @@ msgstr "Nicht inspiziert"
 msgid "Not inspected yet · {0}"
 msgstr "Noch nicht inspiziert · {0}"
 
-#: src/home.rs:176
-msgid "Open the official Yubico Store"
-msgstr "Den offiziellen Yubico-Store öffnen"
-
 #: src/window.rs:1091 src/window.rs:1113
 msgid "Install Git"
 msgstr "Git installieren"
@@ -933,12 +923,8 @@ msgid "Test signing"
 msgstr "Testsignierung"
 
 #: src/backend.rs:255
-msgid ""
-"The FIDO enrollment tool is not installed. Install the libpam-u2f package, "
-"then try again."
-msgstr ""
-"Das FIDO-Anmeldetool ist nicht installiert. Installieren Sie das Paket "
-"libpam-u2f und versuchen Sie es erneut."
+msgid "The FIDO enrollment tool is not installed. Install the pamu2fcfg package, then try again."
+msgstr "Das FIDO-Registrierungswerkzeug ist nicht installiert. Installieren Sie das Paket pamu2fcfg und versuchen Sie es erneut."
 
 #: src/window.rs:1881
 msgid "The PIN is sent directly to ssh-add and is never stored."
@@ -1304,8 +1290,8 @@ msgstr ""
 "(resident credential). YubiKey nicht abziehen…"
 
 #: src/window.rs:695
-msgid "View in App Store"
-msgstr "Im App Store ansehen"
+msgid "View in Software"
+msgstr "In Software anzeigen"
 
 #: src/window.rs:2269
 msgid "Waiting"
@@ -2324,3 +2310,12 @@ msgstr "Schlüssel aus SSH-Agent entfernt"
 
 msgid "sudo authentication is bypassed · Protected: {0}"
 msgstr "sudo-Authentifizierung wird umgangen · Geschützt: {0}"
+
+msgid "Remove sign-in key?"
+msgstr "Anmeldeschlüssel entfernen?"
+
+msgid "Two-factor sign-in is active. Removing a key without a working backup can lock you out of your account."
+msgstr "Die Zwei-Faktor-Anmeldung ist aktiv. Das Entfernen eines Schlüssels ohne funktionierenden Ersatzschlüssel kann Sie von Ihrem Konto aussperren."
+
+msgid "Remove"
+msgstr "Entfernen"
