@@ -70,6 +70,37 @@ class UiContainerStructureTests(unittest.TestCase):
             for key in expected_keys:
                 self.assertIn(f'msgid "{key}"', text, f"Missing {key!r} in {po_file.name}")
 
+    def test_firewall_log_filtering_error_states_and_event_badges_in_all_locales(self):
+        stats_rs = (ROOT / "src" / "ufw" / "stats.rs").read_text(encoding="utf-8")
+        ports_view = (ROOT / "src" / "views" / "ports_logs_view.rs").read_text(encoding="utf-8")
+        window_rs = (ROOT / "src" / "window.rs").read_text(encoding="utf-8")
+
+        self.assertIn(r'r"\[UFW (BLOCK|ALLOW)\]"', stats_rs)
+        self.assertIn('"-g"', stats_rs)
+        self.assertNotIn('"Recent Blocked Events"', ports_view)
+        self.assertIn('"Recent Firewall Events"', ports_view)
+        self.assertIn("event_action_badge_label", ports_view)
+        self.assertIn("set_logging_state(active, logging_enabled)", window_rs)
+
+        expected_keys = [
+            "Recent Firewall Events",
+            "BLOCK",
+            "ALLOW",
+            "Logging Off",
+            "Unavailable",
+            "No permission to read system firewall logs",
+            "System firewall logs are unavailable",
+            "Firewall logging is turned off",
+            "Enable logging in Overview to record firewall events.",
+            "Failed to read system journal",
+        ]
+        po_files = sorted((ROOT / "po").glob("*.po"))
+        self.assertEqual(len(po_files), 29)
+        for po_file in po_files:
+            text = po_file.read_text(encoding="utf-8")
+            for key in expected_keys:
+                self.assertIn(f'msgid "{key}"', text, f"Missing {key!r} in {po_file.name}")
+
 
 if __name__ == "__main__":
     unittest.main()

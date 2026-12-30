@@ -9,6 +9,7 @@ use crate::i18n::i18n;
 use crate::ufw::backend;
 use crate::ufw::health;
 use crate::ufw::show_error;
+use crate::ufw::stats::BlockedEventsSummary;
 use crate::ufw::types::{Direction, MdnsState, Policy, UfwStatus};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -104,6 +105,26 @@ pub fn format_rule_count(count: usize) -> String {
     }
 }
 
+pub fn format_blocked_kpi_label(
+    ufw_active: bool,
+    logging_enabled: bool,
+    summary: Option<BlockedEventsSummary>,
+) -> (String, bool) {
+    if !ufw_active {
+        return (i18n("Inactive"), true);
+    }
+    if !logging_enabled {
+        return (i18n("Logging Off"), true);
+    }
+    match summary {
+        Some(BlockedEventsSummary::Count(count)) => (count.to_string(), false),
+        Some(BlockedEventsSummary::PermissionDenied | BlockedEventsSummary::Unavailable) => {
+            (i18n("Unavailable"), true)
+        }
+        None => ("—".to_string(), true),
+    }
+}
+
 mod imp {
     use super::*;
 
@@ -144,7 +165,7 @@ mod imp {
         pub last_outgoing_idx: Rc<Cell<u32>>,
         pub last_logging_idx: Rc<Cell<u32>>,
         pub last_listening_count: Cell<usize>,
-        pub last_blocked_count: Cell<usize>,
+        pub last_blocked_summary: Cell<Option<BlockedEventsSummary>>,
 
         pub in_handler: RefCell<Option<glib::SignalHandlerId>>,
         pub out_handler: RefCell<Option<glib::SignalHandlerId>>,
@@ -186,7 +207,7 @@ mod imp {
                 last_outgoing_idx: Rc::new(Cell::new(1)),
                 last_logging_idx: Rc::new(Cell::new(0)),
                 last_listening_count: Cell::new(0),
-                last_blocked_count: Cell::new(0),
+                last_blocked_summary: Cell::new(None),
                 in_handler: Default::default(),
                 out_handler: Default::default(),
                 log_handler: Default::default(),
@@ -998,27 +1019,32 @@ impl OverviewView {
         self.refresh_kpi_activity_labels();
     }
 
-    pub fn update_activity_counts(&self, listening_count: usize, blocked_count: usize) {
+    pub fn update_activity_counts(&self, listening_count: usize, blocked_summary: BlockedEventsSummary) {
         let imp = self.imp();
         imp.last_listening_count.set(listening_count);
-        imp.last_blocked_count.set(blocked_count);
+        imp.last_blocked_summary.set(Some(blocked_summary));
         self.refresh_kpi_activity_labels();
     }
 
     fn refresh_kpi_activity_labels(&self) {
         let imp = self.imp();
         let ufw_active = imp.last_ufw_active.get();
+        let logging_enabled = imp.last_logging_idx.get() > 0;
 
         if let Some(lbl) = imp.ports_kpi_value.borrow().as_ref() {
             lbl.set_label(&imp.last_listening_count.get().to_string());
         }
         if let Some(lbl) = imp.blocked_kpi_value.borrow().as_ref() {
-            if ufw_active {
-                lbl.set_label(&imp.last_blocked_count.get().to_string());
-                lbl.remove_css_class("dim-label");
-            } else {
-                lbl.set_label(&i18n("Inactive"));
+            let (text, is_dim) = format_blocked_kpi_label(
+                ufw_active,
+                logging_enabled,
+                imp.last_blocked_summary.get(),
+            );
+            lbl.set_label(&text);
+            if is_dim {
                 lbl.add_css_class("dim-label");
+            } else {
+                lbl.remove_css_class("dim-label");
             }
         }
     }
@@ -1164,5 +1190,32 @@ mod tests {
             outgoing_policy_subtitle(Policy::Reject)
         );
         assert!(outgoing_policy_subtitle(Policy::Allow).contains("recommended"));
+    }
+
+    #[test]
+    fn blocked_kpi_distinguishes_inactive_logging_off_unavailable_and_count() {
+        use super::format_blocked_kpi_label;
+        use crate::ufw::stats::BlockedEventsSummary;
+
+        assert_eq!(
+            format_blocked_kpi_label(false, true, Some(BlockedEventsSummary::Count(5))),
+            ("Inactive".to_string(), true)
+        );
+        assert_eq!(
+            format_blocked_kpi_label(true, false, Some(BlockedEventsSummary::Count(0))),
+            ("Logging Off".to_string(), true)
+        );
+        assert_eq!(
+            format_blocked_kpi_label(true, true, Some(BlockedEventsSummary::PermissionDenied)),
+            ("Unavailable".to_string(), true)
+        );
+        assert_eq!(
+            format_blocked_kpi_label(true, true, Some(BlockedEventsSummary::Unavailable)),
+            ("Unavailable".to_string(), true)
+        );
+        assert_eq!(
+            format_blocked_kpi_label(true, true, Some(BlockedEventsSummary::Count(12))),
+            ("12".to_string(), false)
+        );
     }
 }
