@@ -84,8 +84,19 @@ pub fn parse_ufw_log_tail(content: &str, limit: usize) -> Vec<BlockedEvent> {
     events
 }
 
+fn is_journal_no_match(exit_code: Option<i32>, stdout: &str, stderr: &str) -> bool {
+    if exit_code != Some(1) || !stderr.trim().is_empty() {
+        return false;
+    }
+    stdout
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .all(|line| line.starts_with("-- "))
+}
+
 fn evaluate_log_sources(
-    journal_result: Result<(bool, String, String), String>,
+    journal_result: Result<(Option<i32>, String, String), String>,
     ufw_log_result: Result<String, (ErrorKind, String)>,
     limit: usize,
 ) -> Result<Vec<BlockedEvent>, FirewallLogError> {
@@ -94,10 +105,10 @@ fn evaluate_log_sources(
     let mut journal_readable = false;
 
     match journal_result {
-        Ok((success, stdout, stderr)) => {
+        Ok((exit_code, stdout, stderr)) => {
             if stderr_indicates_permission_denied(&stderr) {
                 journal_permission_denied = true;
-            } else if success {
+            } else if exit_code == Some(0) {
                 let events: Vec<BlockedEvent> = stdout
                     .lines()
                     .filter_map(parse_kernel_log_line)
@@ -105,6 +116,10 @@ fn evaluate_log_sources(
                 if !events.is_empty() {
                     return Ok(events);
                 }
+                journal_readable = true;
+            } else if is_journal_no_match(exit_code, &stdout, &stderr) {
+                // systemd `journalctl -g` exits 1 (like grep) when the journal is readable
+                // but 0 entries match the pattern, printing only `-- No entries --` and no stderr.
                 journal_readable = true;
             } else {
                 let detail = stderr.trim();
@@ -151,7 +166,7 @@ pub fn read_blocked_events(limit: usize) -> Result<Vec<BlockedEvent>, FirewallLo
         .output()
         .map(|output| {
             (
-                output.status.success(),
+                output.status.code(),
                 String::from_utf8_lossy(&output.stdout).into_owned(),
                 String::from_utf8_lossy(&output.stderr).into_owned(),
             )
@@ -160,7 +175,7 @@ pub fn read_blocked_events(limit: usize) -> Result<Vec<BlockedEvent>, FirewallLo
 
     // Only read /var/log/ufw.log if journalctl did not already return UFW entries.
     let need_file_fallback = match &journal_result {
-        Ok((true, stdout, stderr)) => {
+        Ok((Some(0), stdout, stderr)) => {
             stderr_indicates_permission_denied(stderr)
                 || !stdout.lines().any(|l| parse_kernel_log_line(l).is_some())
         }
@@ -383,7 +398,7 @@ mod tests {
     fn permission_warning_on_journal_and_unreadable_file_returns_permission_denied() {
         let res = evaluate_log_sources(
             Ok((
-                true,
+                Some(0),
                 "-- No entries --\n".to_string(),
                 "Hint: You are currently not seeing messages from other users and the system.\n"
                     .to_string(),
@@ -397,21 +412,47 @@ mod tests {
     #[test]
     fn failed_journal_and_missing_file_returns_unavailable_not_zero() {
         let res = evaluate_log_sources(
-            Ok((false, String::new(), "No journal files were found.\n".to_string())),
+            Ok((Some(1), "-- No entries --\n".to_string(), "No journal files were found.\n".to_string())),
             Err((ErrorKind::NotFound, "No such file".to_string())),
             50,
         );
         assert!(matches!(res, Err(FirewallLogError::Unavailable(_))));
+
+        let res_err2 = evaluate_log_sources(
+            Ok((Some(2), String::new(), String::new())),
+            Err((ErrorKind::NotFound, "No such file".to_string())),
+            50,
+        );
+        assert!(matches!(res_err2, Err(FirewallLogError::Unavailable(_))));
     }
 
     #[test]
-    fn readable_empty_journal_without_warnings_returns_empty_ok() {
+    fn readable_journal_with_zero_grep_matches_exiting_1_returns_empty_ok() {
+        // systemd `journalctl -g` exits 1 with `-- No entries --` and empty stderr on 0 matches.
         let res = evaluate_log_sources(
-            Ok((true, "-- No entries --\n".to_string(), String::new())),
+            Ok((Some(1), "-- No entries --\n".to_string(), String::new())),
             Err((ErrorKind::NotFound, "No such file".to_string())),
             50,
         );
         assert_eq!(res, Ok(Vec::new()));
+
+        let res_boot_marker = evaluate_log_sources(
+            Ok((
+                Some(1),
+                "-- Boot 1234567890abcdef --\n-- No entries --\n".to_string(),
+                String::new(),
+            )),
+            Err((ErrorKind::NotFound, "No such file".to_string())),
+            50,
+        );
+        assert_eq!(res_boot_marker, Ok(Vec::new()));
+
+        let res_exit0 = evaluate_log_sources(
+            Ok((Some(0), "-- No entries --\n".to_string(), String::new())),
+            Err((ErrorKind::NotFound, "No such file".to_string())),
+            50,
+        );
+        assert_eq!(res_exit0, Ok(Vec::new()));
     }
 
     #[test]
