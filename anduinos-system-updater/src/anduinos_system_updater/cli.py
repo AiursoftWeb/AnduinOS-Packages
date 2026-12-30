@@ -10,7 +10,7 @@ from typing import Sequence
 from . import APP_NAME, __version__
 from .apt_probe import collect_system_update_status
 from .i18n import _
-from .notifier import dispatch_update_notification
+from .notifier import dispatch_update_notification, reset_notify_state
 from .reboot import get_reboot_info, request_reboot
 from .refresh import run_refresh_cache
 from .runner import SystemUpdaterRunner
@@ -117,6 +117,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         runner = SystemUpdaterRunner()
         on_raw = (lambda ev: print(json.dumps(ev, ensure_ascii=False), flush=True)) if args.as_json else None
         res_u = runner.upgrade(refresh=args.refresh, on_raw_event=on_raw)
+        if res_u.ok:
+            try:
+                reset_notify_state(reboot_required=res_u.reboot_required)
+            except OSError:
+                pass
         if args.as_json:
             print(json.dumps(res_u.to_done_dict(), ensure_ascii=False), flush=True)
         elif res_u.ok:

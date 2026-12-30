@@ -16,6 +16,7 @@ from unittest import mock
 from anduinos_system_updater.cli import main
 from anduinos_system_updater.models import EnvironmentStatus, SystemUpdateStatus, UpgradablePackage
 from anduinos_system_updater.refresh import run_refresh_cache
+from anduinos_system_updater.runner import UpdaterResult
 
 
 class RefreshAndCliTests(unittest.TestCase):
@@ -149,6 +150,40 @@ class RefreshAndCliTests(unittest.TestCase):
                 rc = main(["--refresh-cache", "--json"])
         self.assertEqual(rc, 0)
         self.assertEqual(json.loads(buf.getvalue())["reason"], "fresh_cache")
+
+    def test_cli_upgrade_resets_notify_state_only_on_success(self) -> None:
+        ok_res = UpdaterResult(ok=True, action="upgrade", reboot_required=False, remaining_updates=0)
+        buf = io.StringIO()
+        with (
+            mock.patch("anduinos_system_updater.cli.SystemUpdaterRunner.upgrade", return_value=ok_res),
+            mock.patch("anduinos_system_updater.cli.reset_notify_state") as mock_reset,
+        ):
+            with contextlib.redirect_stdout(buf):
+                rc = main(["--upgrade", "--json"])
+        self.assertEqual(rc, 0)
+        mock_reset.assert_called_once_with(reboot_required=False)
+
+        ok_reboot_res = UpdaterResult(ok=True, action="upgrade", reboot_required=True, remaining_updates=0)
+        buf = io.StringIO()
+        with (
+            mock.patch("anduinos_system_updater.cli.SystemUpdaterRunner.upgrade", return_value=ok_reboot_res),
+            mock.patch("anduinos_system_updater.cli.reset_notify_state") as mock_reset,
+        ):
+            with contextlib.redirect_stdout(buf):
+                rc = main(["--upgrade"])
+        self.assertEqual(rc, 0)
+        mock_reset.assert_called_once_with(reboot_required=True)
+
+        fail_res = UpdaterResult(ok=False, action="upgrade", returncode=1, error_message="dpkg failed")
+        buf = io.StringIO()
+        with (
+            mock.patch("anduinos_system_updater.cli.SystemUpdaterRunner.upgrade", return_value=fail_res),
+            mock.patch("anduinos_system_updater.cli.reset_notify_state") as mock_reset,
+        ):
+            with contextlib.redirect_stdout(buf):
+                rc = main(["--upgrade"])
+        self.assertEqual(rc, 1)
+        mock_reset.assert_not_called()
 
 
 if __name__ == "__main__":

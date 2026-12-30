@@ -1,4 +1,4 @@
-"""Zero-daemon 29-language desktop notification router with 24h deduplication."""
+"""Zero-daemon 29-language desktop notification router with tiered 72h/24h cooldown."""
 
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from .models import NotificationDecision, SystemUpdateStatus, format_bytes
 
 STORE_APP_ID = "com.anduinos.Store"
 STORE_NOTIF_ID = "system-updates-available"
-DEFAULT_COOLDOWN_SECONDS = 24 * 3600
+NORMAL_COOLDOWN_SECONDS = 72 * 3600
+URGENT_COOLDOWN_SECONDS = 24 * 3600
 NOTIFICATION_ICON = "software-update-available-symbolic"
 
 
@@ -136,7 +137,8 @@ def evaluate_notification(
     has_store: bool,
     force: bool = False,
     now_ts: int | None = None,
-    cooldown_seconds: int = DEFAULT_COOLDOWN_SECONDS,
+    normal_cooldown_seconds: int = NORMAL_COOLDOWN_SECONDS,
+    urgent_cooldown_seconds: int = URGENT_COOLDOWN_SECONDS,
 ) -> NotificationDecision:
     """Decide whether to notify, clear an obsolete notification, or skip cleanly."""
     now = now_unix() if now_ts is None else now_ts
@@ -156,7 +158,8 @@ def evaluate_notification(
         if env.low_battery:
             return NotificationDecision(action="skip", reason="low_battery", fingerprint=fp)
 
-    # 24h anti-spam deduplication with instant escalation for new reboot-required or higher security count
+    # Tiered anti-spam cooldown (72h normal / 24h security or reboot) with instant
+    # escalation for newly appearing reboot-required or higher security update count
     last_sent = int(prev_state.get("last_sent_at") or 0)
     last_fp = str(prev_state.get("fingerprint") or "")
     last_sec = int(prev_state.get("security_count") or 0)
@@ -165,10 +168,14 @@ def evaluate_notification(
     escalated = (env.reboot_required and not last_reboot) or (status.security_count > last_sec)
     if not force and not escalated and last_sent > 0:
         elapsed = now - last_sent
-        if last_fp == fp and elapsed < cooldown_seconds:
-            return NotificationDecision(action="skip", reason="deduplicated_cooldown", fingerprint=fp)
-        if elapsed < cooldown_seconds and status.security_count == 0 and not env.reboot_required:
-            return NotificationDecision(action="skip", reason="cooldown_active", fingerprint=fp)
+        cooldown = (
+            urgent_cooldown_seconds
+            if (status.security_count > 0 or env.reboot_required)
+            else normal_cooldown_seconds
+        )
+        if elapsed < cooldown:
+            reason = "deduplicated_cooldown" if last_fp == fp else "cooldown_active"
+            return NotificationDecision(action="skip", reason=reason, fingerprint=fp)
 
     kind, title, body = _compose_notification_copy(status, has_store=has_store)
     route = "store_gtk" if has_store else "fdo_terminal"
@@ -278,6 +285,29 @@ def send_fdo_notification(title: str, body: str, *, urgent: bool = False) -> boo
         return False
 
 
+def reset_notify_state(
+    *,
+    reboot_required: bool = False,
+    state_path: pathlib.Path | None = None,
+    gtk_clearer: Callable[[], bool] | None = None,
+) -> dict[str, Any]:
+    """Reset notification cooldown state after a completed upgrade while preserving schema."""
+    spath = default_state_path() if state_path is None else state_path
+    prev_state = load_notify_state(spath)
+    if prev_state.get("active"):
+        clear_fn = clear_gtk_store_notification if gtk_clearer is None else gtk_clearer
+        clear_fn()
+    new_state: dict[str, Any] = {
+        "active": False,
+        "fingerprint": "",
+        "last_sent_at": 0,
+        "security_count": 0,
+        "reboot_required": bool(reboot_required),
+    }
+    save_notify_state(new_state, spath)
+    return new_state
+
+
 def dispatch_update_notification(
     status: SystemUpdateStatus,
     *,
@@ -310,7 +340,7 @@ def dispatch_update_notification(
             {
                 "active": False,
                 "fingerprint": decision.fingerprint,
-                "last_sent_at": int(prev_state.get("last_sent_at") or 0),
+                "last_sent_at": 0,
                 "security_count": 0,
                 "reboot_required": False,
             },
