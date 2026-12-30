@@ -1584,9 +1584,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 title=dev.title,
                 description=(
                     f"{summary} · "
-                    + _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation.")
+                    + _("Choose the driver used by this device. The recommended option is matched to your hardware.")
                     if summary
-                    else _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation.")
+                    else _("Choose the driver used by this device. The recommended option is matched to your hardware.")
                 ),
                 chip_label=dev.title,
                 target=graphics_page_name(dev),
@@ -2751,7 +2751,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
     def _graphics_page(self, device: HardwareDevice, secure_boot: SecureBootState) -> Gtk.Widget:
         scroll, content = self._page_shell(
             device.title,
-            _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation."),
+            _("Choose the driver used by this device. The recommended option is matched to your hardware."),
             "nvidia.svg" if device.is_nvidia else None,
         )
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
