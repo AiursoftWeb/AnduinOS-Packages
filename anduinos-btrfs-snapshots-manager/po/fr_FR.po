@@ -2045,8 +2045,8 @@ msgid "Safety snapshots are created before rollback so recovery can be reversed 
 msgstr "Des instantanés de sécurité sont créés avant la restauration afin de pouvoir annuler la récupération en cas d’échec. Une fois la récupération réussie, ils sont supprimés avec tous les instantanés autres que ceux d’usine. Le redémarrage aura lieu dans les 60 secondes."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "All data will be erased and cannot be recovered."
-msgstr "Toutes les données seront effacées et ne pourront pas être récupérées."
+msgid "Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds."
+msgstr "L'historique des instantanés sera supprimé après la récupération, cette réinitialisation ne pourra donc pas être annulée. Le redémarrage interviendra dans les 60 secondes."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."

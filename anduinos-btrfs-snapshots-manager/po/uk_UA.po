@@ -2045,8 +2045,8 @@ msgid "Safety snapshots are created before rollback so recovery can be reversed 
 msgstr "Перед відкатом створюються захисні знімки, щоб відновлення можна було скасувати у разі збою. Після успішного відновлення їх буде видалено разом з усіма незаводськими знімками. Перезавантаження відбудеться протягом 60 секунд."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "All data will be erased and cannot be recovered."
-msgstr "Усі дані буде стерто без можливості відновлення."
+msgid "Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds."
+msgstr "Історію знімків буде видалено після відновлення, тому це скидання неможливо скасувати. Перезавантаження відбудеться протягом 60 секунд."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."

@@ -2045,8 +2045,8 @@ msgid "Safety snapshots are created before rollback so recovery can be reversed 
 msgstr "रोलबैक से पहले सुरक्षा स्नैपशॉट बनाए जाते हैं ताकि विफल होने पर पुनर्प्राप्ति को उलटा जा सके। पुनर्प्राप्ति सफल होने के बाद, इन्हें सभी गैर-फ़ैक्टरी स्नैपशॉट के साथ हटा दिया जाता है। 60 सेकंड के भीतर पुनरारंभ होगा।"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
-msgid "All data will be erased and cannot be recovered."
-msgstr "सभी डेटा मिटा दिया जाएगा और उसे पुनर्प्राप्त नहीं किया जा सकेगा।"
+msgid "Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds."
+msgstr "रिकवरी के बाद स्नैपशॉट इतिहास हटा दिया जाएगा, इसलिए इस रीसेट को पूर्ववत नहीं किया जा सकता। 60 सेकंड के भीतर पुनरारंभ होगा।"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."

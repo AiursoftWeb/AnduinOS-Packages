@@ -65,7 +65,7 @@ pub(crate) fn confirmation(
     let cleanup_note = note.clone();
     purge_history.connect_toggled(move |check| {
         cleanup_note.set_label(&if check.is_active() {
-            tr("All data will be erased and cannot be recovered.")
+            tr("Snapshot history will be removed after recovery, so this reset cannot be undone. Restart follows within 60 seconds.")
         } else {
             tr("Safety snapshots are created before rollback. Restart follows within 60 seconds.")
         });
