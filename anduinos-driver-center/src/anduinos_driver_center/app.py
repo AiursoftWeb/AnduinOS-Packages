@@ -1695,9 +1695,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             hero_badge.append(hero_icon)
             badge_text = _("Ready")
             badge_class = "success-pill"
-            title = _("All Systems Ready")
+            title = _("No Action Needed")
             description = _(
-                "All hardware drivers, firmware, and system protection are in an ideal state."
+                "No pending driver, firmware, or configuration issues were detected."
             )
 
         hero.append(hero_badge)

@@ -1130,7 +1130,7 @@ class WindowScanTests(unittest.TestCase):
                 ok_hero = next(w for w in descendants(ok_home) if w.has_css_class("hero-card"))
                 self.assertTrue(ok_hero.has_css_class("hero-healthy"))
                 ok_labels = [w.get_label() for w in descendants(ok_hero) if isinstance(w, Gtk.Label)]
-                self.assertIn("All Systems Ready", ok_labels)
+                self.assertIn("No Action Needed", ok_labels)
                 self.assertNotIn("Recovery Environment", ok_labels)
                 apply_btn = next(
                     w for w in descendants(ok_home)
@@ -1226,7 +1226,7 @@ class WindowScanTests(unittest.TestCase):
                 self.assertEqual(len(rows_ok), 1)
                 self.assertEqual(rows_ok[0].get_subtitle(), "Installed")
 
-                # Uninstalled state: offers Install Rules button without disturbing Home All Systems Ready.
+                # Uninstalled state: offers Install Rules button without disturbing Home No Action Needed.
                 missing_xbox = XboxState(
                     XboxStatus.NOT_INSTALLED, False, False, False, None, False,
                     controller_rules_installed=False,
@@ -1249,7 +1249,11 @@ class WindowScanTests(unittest.TestCase):
                 hero_labels = [
                     w.get_label() for w in descendants(hero) if isinstance(w, Gtk.Label)
                 ]
-                self.assertIn("All Systems Ready", hero_labels)
+                self.assertIn("No Action Needed", hero_labels)
+                self.assertIn(
+                    "No pending driver, firmware, or configuration issues were detected.",
+                    hero_labels,
+                )
             finally:
                 window.destroy()
 
@@ -1464,10 +1468,10 @@ class WindowScanTests(unittest.TestCase):
                 self.assertLess(intel_idx, cam_idx)
                 self.assertEqual(nav_names[cam_idx][1], "Intel Camera (IPU6)")
 
-                # Home card shows BOTH Intel Graphics and Intel Camera (IPU6), and Hero is All Systems Ready.
+                # Home card shows BOTH Intel Graphics and Intel Camera (IPU6), and Hero is No Action Needed.
                 home = window.stack.get_child_by_name("home")
                 home_labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
-                self.assertIn("All Systems Ready", home_labels)
+                self.assertIn("No Action Needed", home_labels)
                 self.assertIn("Intel Graphics · Intel Camera (IPU6)", home_labels)
 
                 # Active single-driver page has ZERO buttons and ZERO warning banners.
