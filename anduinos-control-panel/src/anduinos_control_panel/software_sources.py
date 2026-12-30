@@ -798,7 +798,7 @@ class SoftwareSourceWindow(Adw.Window):
         )
 
     def _flathub_labels(self):
-        names = [_("Official Flathub"), "SJTU", _("USTC (China)")]
+        names = [_("Official Flathub"), _("SJTU (China)"), _("USTC (China)")]
         for index, uri in enumerate(FLATHUB_SOURCES.values()):
             item = self._flathub_measurements.get(uri)
             if item:
