@@ -230,8 +230,8 @@ msgid "Permissions & Safety"
 msgstr "권한 및 안전"
 
 #: src/anduinos_store/detail_drawer.py:608
-msgid "Verified Manifest"
-msgstr "인증된 매니페스트"
+msgid "Permissions from Flathub"
+msgstr "Flathub 권한 정보"
 
 #: src/anduinos_store/detail_drawer.py:612
 msgid "Installed Manifest"
@@ -475,12 +475,12 @@ msgid "Installed Flatpak (%s)"
 msgstr "설치된 Flatpak (%s)"
 
 #: src/anduinos_store/engine.py:346
-msgid "Flatpak sandbox"
-msgstr "Flatpak 샌드박스"
+msgid "Permissions unavailable"
+msgstr "권한 정보 없음"
 
 #: src/anduinos_store/engine.py:347
-msgid "Isolated via Flathub; never modifies system libraries"
-msgstr "Flathub에서 격리 실행되며 시스템 라이브러리를 변경하지 않음"
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "권한 세부 정보를 보려면 온라인에 연결하거나 설치하세요"
 
 #: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
@@ -1803,3 +1803,30 @@ msgstr "%s 앱을 설치할까요?"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "%s의 이 Flatpak 패키지를 시스템 Flatpak에 설치할까요?"
+
+msgid "%s (+%d more)"
+msgstr "%s (+%d more)"
+
+msgid "Sensitive folder access"
+msgstr "Sensitive folder access"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "Can access sensitive folders (%s)"
+
+msgid "Host & bus access"
+msgstr "Host & bus access"
+
+msgid "Can talk to host services (%s)"
+msgstr "Can talk to host services (%s)"
+
+msgid "Credential agent access"
+msgstr "Credential agent access"
+
+msgid "Can access SSH or GPG agents"
+msgstr "Can access SSH or GPG agents"
+
+msgid "Debugging & tracing"
+msgstr "Debugging & tracing"
+
+msgid "Allows low-level process inspection"
+msgstr "Allows low-level process inspection"

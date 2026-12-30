@@ -50,6 +50,19 @@ def _default_http_get(url: str, timeout: float, *, max_bytes: int = MAX_SCREENSH
         return data
 
 
+def _extract_bus_names(bus_obj: Any) -> list[str]:
+    if isinstance(bus_obj, Mapping):
+        names: list[str] = []
+        for key in ("talk", "own"):
+            vals = bus_obj.get(key)
+            if isinstance(vals, (list, tuple)):
+                names.extend(str(v) for v in vals if v)
+        return names
+    if isinstance(bus_obj, (list, tuple)):
+        return [str(v) for v in bus_obj if v]
+    return []
+
+
 def parse_flathub_summary_permissions(meta: Mapping[str, Any]) -> list[PermissionBadge]:
     """Parse Flathub `/summary/{app_id}` metadata.permissions into PermissionBadges."""
     perms = meta.get("permissions")
@@ -60,6 +73,9 @@ def parse_flathub_summary_permissions(meta: Mapping[str, Any]) -> list[Permissio
         shared=[str(x) for x in (perms.get("shared") or ())],
         sockets=[str(x) for x in (perms.get("sockets") or ())],
         devices=[str(x) for x in (perms.get("devices") or ())],
+        features=[str(x) for x in (perms.get("features") or ())],
+        session_bus_talk=_extract_bus_names(perms.get("session-bus")),
+        system_bus_talk=_extract_bus_names(perms.get("system-bus")),
     )
 
 

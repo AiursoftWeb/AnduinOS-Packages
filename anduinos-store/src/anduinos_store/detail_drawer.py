@@ -605,12 +605,12 @@ class DetailDrawerController:
             or (cached_live is not None and cached_live.real_permissions)
         )
         if has_verified_manifest:
-            rp = Gtk.Label(label=_("Verified Manifest"))
-            rp.add_css_class("badge-safe")
+            rp = Gtk.Label(label=_("Permissions from Flathub"))
+            rp.add_css_class("badge-standard")
             ph.append(rp)
         elif self.engine.has_installed_manifest_permissions(app):
             rp = Gtk.Label(label=_("Installed Manifest"))
-            rp.add_css_class("badge-safe")
+            rp.add_css_class("badge-standard")
             ph.append(rp)
         pi.append(ph)
 

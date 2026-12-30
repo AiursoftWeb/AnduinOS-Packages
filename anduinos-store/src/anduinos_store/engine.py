@@ -342,10 +342,10 @@ class StoreEngine:
         publisher = app.verified_by or app.developer or app.remote_name
         return [
             PermissionBadge(
-                "safe",
-                _("Flatpak sandbox"),
-                _("Isolated via Flathub; never modifies system libraries"),
-                "security-high-symbolic",
+                "standard",
+                _("Permissions unavailable"),
+                _("Connect online or install to inspect manifest permissions"),
+                "dialog-information-symbolic",
             ),
             PermissionBadge(
                 "safe" if app.verified else "standard",
