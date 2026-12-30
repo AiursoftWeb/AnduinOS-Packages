@@ -11,4 +11,4 @@ Declarative dual-state Kiosk Mode for **AnduinOS 2 Pro**.
 - **True zero-write OverlayFS**: mounts a read-only golden snapshot (`/@snapshots/anduinos-kiosk/golden-root`) directly as `lowerdir` with RAM `tmpfs` for `/` and `/var/log`.
 - **Non-mutating `DCONF_PROFILE` RAM overlay**: hides window buttons (`— □ ×`), inhibits AC idle sleep, and silences notifications without modifying `~/.config/dconf/user`.
 - **Dedicated non-`sudo` account isolation**: strictly blocks `sudo`/admin accounts from Kiosk auto-login.
-- **Always escapable**: press `Ctrl+Shift+F9` (evdev-level), open the `Kiosk Mode` app from the desktop, or choose the GRUB `Exit Kiosk / Normal Desktop` entry.
+- **Always escapable**: press `Ctrl+Shift+F9` (evdev-level), open the `Kiosk Mode` app from the desktop, or choose the GRUB `Normal Desktop — Bypass Kiosk Once` entry for a single-boot return to your normal desktop.

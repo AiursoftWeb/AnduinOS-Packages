@@ -1037,6 +1037,102 @@ class SystemOpsTests(unittest.TestCase):
                 self.assertEqual(res2["env"]["anduinos_kiosk_overlay"], "0")
                 self.assertEqual(res2["env"]["anduinos_kiosk_rollback_home"], "0")
 
+    def test_grub_escape_preserves_luks2_params_key_handoff_and_separate_boot(self) -> None:
+        import os
+
+        script = Path(__file__).resolve().parents[1] / "data" / "grub" / "43_anduinos_kiosk_escape"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            boot_dir = tmp_path / "boot"
+            boot_dir.mkdir()
+            (boot_dir / "vmlinuz-7.3.0-23-generic").write_bytes(b"vmlinuz")
+            (boot_dir / "initrd.img-7.3.0-23-generic").write_bytes(b"initrd")
+
+            grub_default = tmp_path / "grub"
+            grub_default_d = tmp_path / "grub.d"
+            grub_default_d.mkdir()
+            key_file = tmp_path / "machine.key"
+            key_file.write_bytes(b"K" * 64)
+
+            probe = tmp_path / "fake-grub-probe"
+            probe.write_text(
+                "#!/bin/sh\n"
+                'target=""; path=""\n'
+                'for a in "$@"; do\n'
+                '  case "$a" in --target=*) target="${a#--target=}" ;; *) path="$a" ;; esac\n'
+                "done\n"
+                'if [ "$path" = "/" ]; then\n'
+                '  [ "$target" = "fs_uuid" ] && echo "$FAKE_ROOT_UUID" || echo "$FAKE_ROOT_FS"\n'
+                "else\n"
+                '  [ "$target" = "fs_uuid" ] && echo "$FAKE_BOOT_UUID" || echo "$FAKE_BOOT_FS"\n'
+                "fi\n",
+                encoding="utf-8",
+            )
+            probe.chmod(0o755)
+
+            # Case 1: LUKS2 encrypted Btrfs Pro root (same /boot on encrypted @root)
+            grub_default.write_text(
+                'GRUB_CMDLINE_LINUX="rd.luks.uuid=luks-aaaa-bbbb"\n'
+                'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"\n',
+                encoding="utf-8",
+            )
+            (grub_default_d / "50-anduinos-crypt.cfg").write_text(
+                'GRUB_ENABLE_CRYPTODISK=y\n'
+                'GRUB_ANDUINOS_CRYPT_HANDOFF=y\n',
+                encoding="utf-8",
+            )
+            (grub_default_d / "95-anduinos-kiosk.cfg").write_text(
+                'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT \\${anduinos_kiosk_args}"\n',
+                encoding="utf-8",
+            )
+            env1 = {
+                "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+                "GRUB_PROBE": str(probe),
+                "BOOT_DIR": str(boot_dir),
+                "GRUB_DEFAULT_FILE": str(grub_default),
+                "GRUB_DEFAULT_D": str(grub_default_d),
+                "ANDUINOS_LUKS_KEY_PATH": str(key_file),
+                "FAKE_ROOT_UUID": "root-uuid-1111",
+                "FAKE_ROOT_FS": "btrfs",
+                "FAKE_BOOT_UUID": "root-uuid-1111",
+                "FAKE_BOOT_FS": "btrfs",
+            }
+            out1 = subprocess.check_output(["sh", str(script)], env=env1, text=True)
+            self.assertIn("Normal Desktop — Bypass Kiosk Once", out1)
+            self.assertIn("search --no-floppy --fs-uuid --set=root root-uuid-1111", out1)
+            self.assertIn(
+                "linux /@root/boot/vmlinuz-7.3.0-23-generic root=UUID=root-uuid-1111 ro rootflags=subvol=@root rd.luks.uuid=luks-aaaa-bbbb quiet splash",
+                out1,
+            )
+            self.assertIn(
+                "initrd /@root/boot/initrd.img-7.3.0-23-generic newc:/anduinos-unlock.key:/@root/etc/anduinos-luks/machine.key",
+                out1,
+            )
+            self.assertNotIn("anduinos_kiosk_args", out1)
+            self.assertNotIn("anduinos.kiosk", out1)
+
+            # Case 2: Separate /boot ext4 partition + unencrypted ext4 root
+            (grub_default_d / "50-anduinos-crypt.cfg").unlink()
+            grub_default.write_text(
+                'GRUB_CMDLINE_LINUX=""\n'
+                'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash anduinos.kiosk=1"\n',
+                encoding="utf-8",
+            )
+            env2 = dict(env1)
+            env2.update({
+                "FAKE_ROOT_UUID": "root-uuid-2222",
+                "FAKE_ROOT_FS": "ext4",
+                "FAKE_BOOT_UUID": "boot-uuid-3333",
+                "FAKE_BOOT_FS": "ext4",
+            })
+            out2 = subprocess.check_output(["sh", str(script)], env=env2, text=True)
+            self.assertIn("search --no-floppy --fs-uuid --set=root boot-uuid-3333", out2)
+            self.assertIn("linux /vmlinuz-7.3.0-23-generic root=UUID=root-uuid-2222 ro quiet splash", out2)
+            self.assertIn("initrd /initrd.img-7.3.0-23-generic\n", out2)
+            self.assertNotIn("newc:/anduinos-unlock.key", out2)
+            self.assertNotIn("anduinos.kiosk", out2)
+
 
 if __name__ == "__main__":
     unittest.main()
