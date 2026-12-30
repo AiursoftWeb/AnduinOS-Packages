@@ -928,10 +928,12 @@ msgstr "請在下方設定離開密碼"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "使用者：{u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1058,3 +1060,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "設定 專機模式需要先啟用 AnduinOS 2 Pro。請開啟「關於 AnduinOS」（aosver）進行啟用。"
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "需要 Btrfs 檔案系統才能在每次重新啟動時清空使用者資料"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "需要 Btrfs 檔案系統或獨立的 /home 分割區"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "使用者資料：每次重新啟動清空"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "使用者資料：持久保留"

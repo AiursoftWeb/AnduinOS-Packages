@@ -64,7 +64,9 @@ class KioskGuiTests(unittest.TestCase):
 
     def test_oobe_split_shell_sidebar_dark_light_and_presets(self) -> None:
         app = self._make_app(bypass_payment=True)
-        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=True), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=True):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertTrue(win._pro_ok)
             self.assertIsInstance(win._split_view, Adw.OverlaySplitView)
@@ -185,6 +187,7 @@ class KioskGuiTests(unittest.TestCase):
         app = self._make_app(bypass_payment=True)
         # Desktop without battery -> only 2 options (normal, never), gaming_console maps to normal
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=True), \
              mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertEqual(win._sleep_policy_keys, ["normal", "never"])
@@ -342,7 +345,9 @@ class KioskGuiTests(unittest.TestCase):
 
     def test_hide_cursor_switch_syncs_with_presets_and_config(self) -> None:
         app = self._make_app(bypass_payment=True)
-        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=True), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=True):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             # Default digital_signage preset enables auto-hide mouse cursor
             self.assertTrue(win._hide_cursor_switch.get_active())
@@ -388,6 +393,55 @@ class KioskGuiTests(unittest.TestCase):
 
         markup_warnings = [w for w in warnings if "markup" in w.lower() or "pango" in w.lower()]
         self.assertEqual(markup_warnings, [], f"Pango markup warnings across locales: {markup_warnings}")
+
+    def test_non_btrfs_single_partition_ext4_disables_public_and_signage_and_shows_summary(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=False):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertFalse(win._preset_buttons["public_terminal"].get_sensitive())
+            self.assertFalse(win._preset_buttons["digital_signage"].get_sensitive())
+            self.assertTrue(win._preset_buttons["gaming_console"].get_sensitive())
+            self.assertTrue(win._preset_buttons["advanced"].get_sensitive())
+            self.assertEqual(win.cfg.preset, "gaming_console")
+            self.assertEqual(win.cfg.storage.system_protection, "none")
+            self.assertFalse(win.cfg.storage.rollback_home)
+            self.assertEqual(win._sys_prot_keys, ["none"])
+            self.assertFalse(win._sys_prot_combo.get_sensitive())
+            self.assertFalse(win._home_data_combo.get_sensitive())
+            # Defensive guard: programmatic call to disabled presets must be ignored
+            win._on_select_preset(win._preset_buttons["public_terminal"], "public_terminal")
+            self.assertEqual(win.cfg.preset, "gaming_console")
+            self.assertFalse(win.cfg.storage.rollback_home)
+            # Step 5 summary explicitly displays user data persistence policy
+            self.assertIn("User Data: Kept across reboots", win._summary_body.get_text())
+            win.close()
+
+    def test_non_btrfs_separate_home_disables_public_only_and_btrfs_shows_wipe_summary(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=True):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertFalse(win._preset_buttons["public_terminal"].get_sensitive())
+            self.assertTrue(win._preset_buttons["digital_signage"].get_sensitive())
+            self.assertEqual(win.cfg.preset, "digital_signage")
+            self.assertEqual(win._sys_prot_keys, ["none", "overlayfs"])
+            self.assertTrue(win._sys_prot_combo.get_sensitive())
+            self.assertFalse(win._home_data_combo.get_sensitive())
+            self.assertIn("User Data: Kept across reboots", win._summary_body.get_text())
+            win.close()
+
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=True), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=True):
+            win_btrfs = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertTrue(win_btrfs._preset_buttons["public_terminal"].get_sensitive())
+            win_btrfs._on_select_preset(win_btrfs._preset_buttons["public_terminal"], "public_terminal")
+            self.assertTrue(win_btrfs.cfg.storage.rollback_home)
+            self.assertIn("User Data: Wiped on every reboot", win_btrfs._summary_body.get_text())
+            win_btrfs.close()
 
 
 if __name__ == "__main__":

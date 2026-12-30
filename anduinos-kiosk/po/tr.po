@@ -928,10 +928,12 @@ msgstr "Aşağıdan çıkış parolasını belirleyin"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Kullanıcı: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1061,3 +1063,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Kiosk Modu’nu yapılandırmak için AnduinOS 2 Pro etkinleştirmesi gereklidir. Etkinleştirmek için AnduinOS Hakkında’yı (aosver) açın."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Yeniden başlatmada kullanıcı verilerini silmek için Btrfs gerekir"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Btrfs veya ayrı bir /home bölümü gerekir"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Kullanıcı Verileri: Her yeniden başlatmada silinir"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Kullanıcı Verileri: Yeniden başlatmalar arasında korunur"

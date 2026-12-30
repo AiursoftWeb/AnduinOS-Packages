@@ -928,10 +928,12 @@ msgstr "Aseta poistumissalasana alla"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Käyttäjä: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1060,3 +1062,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "AnduinOS 2 Pro -aktivointi vaaditaan Kioskitilan määrittämiseen. Avaa Tietoja AnduinOS:stä (aosver) aktivoidaksesi."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Vaatii Btrfs-tiedostojärjestelmän käyttäjätietojen tyhjentämiseen uudelleenkäynnistyksessä"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Vaatii Btrfs-tiedostojärjestelmän tai erillisen /home-osion"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Käyttäjätiedot: Tyhjennetään jokaisessa uudelleenkäynnistyksessä"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Käyttäjätiedot: Säilytetään uudelleenkäynnistysten yli"

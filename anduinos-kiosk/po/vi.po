@@ -928,10 +928,12 @@ msgstr "Đặt mật khẩu thoát bên dưới"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Người dùng: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1061,3 +1063,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Cần kích hoạt AnduinOS 2 Pro để cấu hình Chế độ Kiosk. Hãy mở Giới thiệu về AnduinOS (aosver) để kích hoạt."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Yêu cầu Btrfs để xóa dữ liệu người dùng khi khởi động lại"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Yêu cầu Btrfs hoặc phân vùng /home riêng biệt"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Dữ liệu người dùng: Xóa sau mỗi lần khởi động lại"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Dữ liệu người dùng: Giữ nguyên sau khi khởi động lại"

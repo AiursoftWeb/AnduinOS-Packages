@@ -25,6 +25,7 @@ from .system_ops import (
     detect_gnome_kiosk_installed,
     detect_libreoffice_installed,
     find_kiosk_grubenv,
+    has_separate_home_mount,
     has_system_flatpak,
     is_btrfs_root,
     is_kiosk_active,
@@ -195,10 +196,25 @@ def cmd_enable(raw_json: str, *, bypass_payment: bool = False, reboot: bool = Fa
 
     _preflight_dependencies(cfg)
 
+    btrfs_ok = is_btrfs_root()
+    separate_home_ok = has_separate_home_mount()
+    if cfg.storage.rollback_home and not btrfs_ok:
+        raise ValueError(
+            "Wiping user data on reboot (rollback_home) requires a Btrfs root filesystem."
+        )
+    if cfg.storage.system_protection == "btrfs_rollback" and not btrfs_ok:
+        raise ValueError(
+            "Btrfs root snapshot rollback (btrfs_rollback) requires a Btrfs root filesystem."
+        )
+    if cfg.storage.system_protection == "overlayfs" and not btrfs_ok and not separate_home_ok:
+        raise ValueError(
+            "OverlayFS read-only root protection requires a Btrfs root filesystem or a separate /home mount "
+            "so user data is not silently wiped on reboot."
+        )
+
     # Persist declarative configs BEFORE taking golden-root snapshot so snapshot freezes exact state.
     save_configs(cfg, private_path=CONFIG_PATH, public_path=PUBLIC_CONFIG_PATH)
 
-    btrfs_ok = is_btrfs_root()
     planned = cfg.planned_snapshots(btrfs_available=btrfs_ok)
     created_snaps: list[str] = []
     if "golden-root" in planned:
@@ -212,9 +228,7 @@ def cmd_enable(raw_json: str, *, bypass_payment: bool = False, reboot: bool = Fa
         "anduinos_kiosk_rollback_root": (
             "1" if (cfg.storage.system_protection in ("btrfs_rollback", "overlayfs") and btrfs_ok) else "0"
         ),
-        "anduinos_kiosk_rollback_home": (
-            "1" if (cfg.storage.rollback_home and btrfs_ok) else "0"
-        ),
+        "anduinos_kiosk_rollback_home": "1" if cfg.storage.rollback_home else "0",
     }
     env_path = write_grubenv(env_values)
     RECONFIGURE_FLAG.unlink(missing_ok=True)
@@ -301,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
                 "kiosk_boot": is_kiosk_boot(),
                 "kiosk_active": is_kiosk_active(),
                 "btrfs_root": is_btrfs_root(),
+                "separate_home": has_separate_home_mount(),
                 "grubenv_path": str(find_kiosk_grubenv()),
                 "grubenv": read_grubenv(),
             }

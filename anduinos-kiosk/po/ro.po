@@ -928,10 +928,12 @@ msgstr "Setați parola de ieșire mai jos"
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 msgstr ""
 "{e}\n"
 "Utilizator: {u} · {p}\n"
+"{ud}\n"
 "{s} · {pw}"
 
 #: src/anduinos_kiosk/gui.py:2259
@@ -1061,3 +1063,19 @@ msgstr ""
 #: src/anduinos_kiosk/license_gate.py:11
 msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
 msgstr "Este necesară activarea AnduinOS 2 Pro pentru a configura Modul Kiosk. Deschideți Despre AnduinOS (aosver) pentru activare."
+
+#, no-python-format
+msgid "Requires Btrfs to wipe user data on reboot"
+msgstr "Necesită Btrfs pentru a șterge datele utilizatorului la fiecare repornire"
+
+#, no-python-format
+msgid "Requires Btrfs or a separate /home partition"
+msgstr "Necesită Btrfs sau o partiție /home separată"
+
+#, no-python-format
+msgid "User Data: Wiped on every reboot"
+msgstr "Date utilizator: Șterse la fiecare repornire"
+
+#, no-python-format
+msgid "User Data: Kept across reboots"
+msgstr "Date utilizator: Păstrate între reporniri"

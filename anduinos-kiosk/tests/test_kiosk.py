@@ -957,6 +957,86 @@ class SystemOpsTests(unittest.TestCase):
         self.assertEqual(missing, [])
         self.assertIn("activation is required to configure Kiosk Mode", pot_text)
 
+    def test_has_separate_home_mount_detection(self) -> None:
+        from anduinos_kiosk.system_ops import has_separate_home_mount
+
+        with tempfile.TemporaryDirectory() as tmp:
+            m_single = Path(tmp) / "single.mountinfo"
+            m_single.write_text(
+                "29 1 8:2 / / rw,relatime - ext4 /dev/sda2 rw\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(has_separate_home_mount(m_single))
+
+            m_sep = Path(tmp) / "sep.mountinfo"
+            m_sep.write_text(
+                "29 1 8:2 / / rw,relatime - ext4 /dev/sda2 rw\n"
+                "30 29 8:3 / /home rw,relatime - ext4 /dev/sda3 rw\n",
+                encoding="utf-8",
+            )
+            self.assertTrue(has_separate_home_mount(m_sep))
+
+    def test_cmd_enable_hard_rejects_unsupported_non_btrfs_storage(self) -> None:
+        import json
+        from anduinos_kiosk.config import KioskConfig, apply_preset, hash_exit_password
+        from anduinos_kiosk.helper import cmd_enable
+
+        def _make_raw(preset_id: str, *, sys_prot: str | None = None, rollback_home: bool | None = None) -> str:
+            cfg = apply_preset(KioskConfig(), preset_id)
+            cfg.user = "kiosk"
+            cfg.recipe.kind = "desktop"
+            cfg.compile_from_recipe()
+            if sys_prot is not None:
+                cfg.storage.system_protection = sys_prot
+            if rollback_home is not None:
+                cfg.storage.rollback_home = rollback_home
+            cfg.exit_password_salt, cfg.exit_password_hash = hash_exit_password("1234")
+            return json.dumps(cfg.to_dict(include_secrets=True))
+
+        fake_pw = mock.Mock(pw_uid=1001, pw_gid=1001)
+        with mock.patch("anduinos_kiosk.helper.require_pro_license_exact"), \
+             mock.patch("anduinos_kiosk.helper.pwd.getpwnam", return_value=fake_pw), \
+             mock.patch("anduinos_kiosk.helper.is_user_privileged", return_value=False), \
+             mock.patch("anduinos_kiosk.helper._preflight_dependencies"), \
+             mock.patch("anduinos_kiosk.helper.save_configs") as m_save, \
+             mock.patch("anduinos_kiosk.helper.write_grubenv", return_value=Path("/tmp/kiosk-grubenv")) as m_grub:
+
+            # 1) Non-Btrfs + separate /home: rollback_home=True MUST be hard-rejected (no silent downgrade)
+            with mock.patch("anduinos_kiosk.helper.is_btrfs_root", return_value=False), \
+                 mock.patch("anduinos_kiosk.helper.has_separate_home_mount", return_value=True):
+                with self.assertRaisesRegex(ValueError, "rollback_home"):
+                    cmd_enable(_make_raw("public_terminal"), bypass_payment=True)
+                m_save.assert_not_called()
+                m_grub.assert_not_called()
+
+                # btrfs_rollback MUST also be rejected on non-Btrfs
+                with self.assertRaisesRegex(ValueError, "btrfs_rollback"):
+                    cmd_enable(_make_raw("advanced", sys_prot="btrfs_rollback", rollback_home=False), bypass_payment=True)
+                m_save.assert_not_called()
+
+                # overlayfs + Keep Data IS allowed when /home is a separate mount
+                res = cmd_enable(_make_raw("digital_signage"), bypass_payment=True)
+                self.assertTrue(res["ok"])
+                self.assertEqual(res["env"]["anduinos_kiosk_overlay"], "1")
+                self.assertEqual(res["env"]["anduinos_kiosk_rollback_home"], "0")
+
+            m_save.reset_mock()
+            m_grub.reset_mock()
+
+            # 2) Single-partition ext4 (non-Btrfs, no separate /home): overlayfs MUST be hard-rejected
+            with mock.patch("anduinos_kiosk.helper.is_btrfs_root", return_value=False), \
+                 mock.patch("anduinos_kiosk.helper.has_separate_home_mount", return_value=False):
+                with self.assertRaisesRegex(ValueError, "OverlayFS"):
+                    cmd_enable(_make_raw("digital_signage"), bypass_payment=True)
+                m_save.assert_not_called()
+                m_grub.assert_not_called()
+
+                # Writable mode (none + Keep Data) succeeds cleanly on single-partition ext4
+                res2 = cmd_enable(_make_raw("gaming_console"), bypass_payment=True)
+                self.assertTrue(res2["ok"])
+                self.assertEqual(res2["env"]["anduinos_kiosk_overlay"], "0")
+                self.assertEqual(res2["env"]["anduinos_kiosk_rollback_home"], "0")
+
 
 if __name__ == "__main__":
     unittest.main()
