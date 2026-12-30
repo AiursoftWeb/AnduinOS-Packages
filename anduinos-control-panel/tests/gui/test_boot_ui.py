@@ -481,8 +481,8 @@ class RecommendedInstallTests(unittest.TestCase):
                             "import sys,time; print('Downloading support'); time.sleep(.15); "
                             f"print('Finished', file=sys.stderr); sys.exit({code})"], **kwargs)
                     with patch.object(app.ControlPanelWindow, '_rebuild_categories'), \
-                         patch.object(app, '_', side_effect=lambda value: value),
-            patch.object(app, 'ngettext', side_effect=lambda singular, plural, n: singular if n == 1 else plural), \
+                         patch.object(app, '_', side_effect=lambda value: value), \
+                         patch.object(app, 'ngettext', side_effect=lambda singular, plural, n: singular if n == 1 else plural), \
                          patch.object(app, 'command_available', return_value=False), \
                          patch.object(app.subprocess, 'Popen', side_effect=child):
                         parent = app.ControlPanelWindow(application)
