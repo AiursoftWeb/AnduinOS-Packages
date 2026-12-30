@@ -93,7 +93,7 @@ full model license are shipped as `MODEL-NOTICE` and `MODEL-LICENSE`.
 
 > **Note:** `libgtk-4-dev`, `libglib2.0-dev`, `libadwaita-1-dev` (and their
 > `:arm64` variants) are also installed in the CI runner image but are used by
-> other projects (`anduinos-deskmon`, `ufwall-gtk`), not by `why` itself.
+> other projects (`anduinos-swapcontrol-gtk`, `ufwall-gtk`), not by `why` itself.
 
 ### One-liner for a fresh machine
 

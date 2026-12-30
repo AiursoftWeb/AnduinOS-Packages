@@ -203,7 +203,6 @@ These ship files or declare dependencies without replacing any Ubuntu package.
 | `anduinos-dracut-migration` | Migration | Retry-safe bootstrap that moves existing installations from initramfs-tools to the published pure-Dracut package set |
 | `anduinos-live-layers` | Core | Dracut Live root integration, temporary/persistent overlay composition, expanded-USB GPT repair, `/cdrom`, and installer source contracts |
 | `anduinos-secureboot-toolkit` | Library | Shared Secure Boot, MOK enrollment, and DKMS signing health/repair backend and UI |
-| `anduinos-deskmon` | Service | Desktop monitor that automatically trusts and marks `.desktop` files as executable |
 | `anduinos-system-tweaks` | Config | System tuning (swappiness, I/O scheduler, sysctl) |
 | `anduinos-system-tweaks-server` | Service | Background service for system tweaks |
 | `anduinos-templates` | Data | Default file templates (`~/Templates`) |
