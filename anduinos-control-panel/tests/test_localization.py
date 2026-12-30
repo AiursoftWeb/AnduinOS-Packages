@@ -180,7 +180,7 @@ class LocalizationTests(unittest.TestCase):
     def test_pro_encryption_and_recovery_entries_are_localized_in_every_non_english_catalog(self):
         messages = (
             "Disk Encryption",
-            "Manage LUKS encryption, recovery keys, and TPM unlock",
+            "Manage LUKS encryption and recovery keys",
             "Recovery Environment",
             "Manage the independent offline recovery environment",
             "System Updates",
