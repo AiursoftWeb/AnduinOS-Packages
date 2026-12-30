@@ -153,8 +153,8 @@ msgstr "ทีวี ป้ายโฆษณา และแดชบอร์�
 
 #: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."
-msgstr "ล็อกดิสก์ระบบไม่ให้เขียน แต่เก็บข้อมูลผู้ใช้และการล็อกอินไว้ ไม่พักเครื่อง ถอดปลั๊กได้ทุกเมื่อ"
+msgid "Read-only system partition while keeping user data and logins. Never sleeps."
+msgstr "พาร์ติชันระบบแบบอ่านอย่างเดียวโดยยังคงข้อมูลผู้ใช้และการเข้าสู่ระบบ ไม่เข้าสู่โหมดสลีป"
 
 #: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -173,8 +173,8 @@ msgstr "เครื่องสาธารณะ / ห้องเรียน
 
 #: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."
-msgstr "ล็อกระบบเต็มรูปแบบและล้างข้อมูลผู้ใช้ทุกครั้งที่รีบูต ไม่พักเครื่อง ถอดปลั๊กได้ทุกเมื่อ"
+msgid "Read-only system partition with user data reset on every reboot. Never sleeps."
+msgstr "พาร์ติชันระบบแบบอ่านอย่างเดียวพร้อมรีเซ็ตข้อมูลผู้ใช้ทุกครั้งที่รีบูต ไม่เข้าสู่โหมดสลีป"
 
 #: src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -255,8 +255,8 @@ msgstr "ไม่ทราบ"
 
 #: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "System Disk Locked (Safe to unplug)"
-msgstr "ล็อกดิสก์ระบบแล้ว (ถอดปลั๊กได้ทุกเมื่ออย่างปลอดภัย)"
+msgid "Read-only System Partition"
+msgstr "พาร์ติชันระบบแบบอ่านอย่างเดียว"
 
 #: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
@@ -375,13 +375,13 @@ msgstr "ล็อกทั้งหมดทำงานบน RAM เมื่�
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
-msgid "Safe to Unplug Anytime"
-msgstr "ถอดปลั๊กได้ทุกเมื่อ"
+msgid "Protected System Files"
+msgstr "ไฟล์ระบบได้รับการปกป้อง"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Locked system disk and snapshots protect your OS"
-msgstr "ดิสก์ระบบที่ล็อกไว้และสแนปช็อตช่วยปกป้องระบบปฏิบัติการของคุณ"
+msgid "Read-only root overlay and snapshots keep the OS intact"
+msgstr "เลเยอร์ระบบแบบอ่านอย่างเดียวและสแนปช็อตช่วยรักษาระบบปฏิบัติการให้สมบูรณ์"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -430,8 +430,8 @@ msgstr "คืนค่าเมื่อรีบูต (ประหยัด�
 
 #: src/anduinos_kiosk/gui.py:1165 src/anduinos_kiosk/gui.py:1170
 #, no-python-format
-msgid "Read-only RAM (Safe to unplug)"
-msgstr "อ่านอย่างเดียวในแรม (ถอดปลั๊กปลอดภัย)"
+msgid "Read-only system in RAM"
+msgstr "ระบบแบบอ่านอย่างเดียวใน RAM"
 
 #: src/anduinos_kiosk/gui.py:1175
 #, no-python-format
@@ -450,13 +450,13 @@ msgid ""
 "\n"
 "Roll back OS snapshot restores system files cleanly every reboot without erasing personal logins.\n"
 "\n"
-"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to unplug anytime."
+"OverlayFS read-only keeps OS and /var/log writes in RAM while user data remains on /home."
 msgstr ""
 "OS เขียนได้ จะเก็บการติดตั้งและอัปเดตไว้หลังรีบูต (เหมาะที่สุดสำหรับการเล่นเกม)\n"
 "\n"
 "ย้อนกลับสแนปช็อต OS จะคืนค่าไฟล์ระบบให้สะอาดทุกครั้งที่รีบูตโดยไม่ลบการเข้าสู่ระบบส่วนตัว\n"
 "\n"
-"OverlayFS อ่านอย่างเดียว จะส่งการเขียนทั้งหมดของ OS และ /var/log ไปยัง RAM จึงสามารถถอดปลั๊กได้ทุกเมื่อ"
+"OverlayFS แบบอ่านอย่างเดียวจะเก็บการเขียนของระบบและ /var/log ไว้ใน RAM ขณะที่ข้อมูลผู้ใช้ยังคงอยู่ใน /home"
 
 #: src/anduinos_kiosk/gui.py:1195
 #, no-python-format

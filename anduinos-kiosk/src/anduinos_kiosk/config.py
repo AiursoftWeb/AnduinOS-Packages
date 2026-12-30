@@ -466,7 +466,7 @@ PRESETS: tuple[PresetSpec, ...] = (
     PresetSpec(
         id="digital_signage",
         title="TV, Signage & Dashboard",
-        subtitle="System disk locked (zero writes) while keeping user data & browser logins. Never sleeps; safe to unplug anytime. Ideal for live TV, dashboards, videos & photos.",
+        subtitle="Read-only system partition while keeping user data and browser logins. Never sleeps. Ideal for live TV, dashboards, videos & photos.",
         icon_name="applications-multimedia-symbolic",
         default_recipe_kind="web",
         session="kiosk",
@@ -484,7 +484,7 @@ PRESETS: tuple[PresetSpec, ...] = (
     PresetSpec(
         id="public_terminal",
         title="Public Terminal / Classroom",
-        subtitle="System disk locked and user data discarded on every reboot. Never sleeps; safe to unplug anytime. Ideal for libraries, lobbies, exhibits & classrooms.",
+        subtitle="Read-only system partition with user data reset on every reboot. Never sleeps. Ideal for libraries, lobbies, exhibits & classrooms.",
         icon_name="computer-symbolic",
         default_recipe_kind="desktop",
         session="desktop",

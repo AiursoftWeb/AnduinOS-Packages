@@ -153,8 +153,8 @@ msgstr "ТВ, вывески и дашборд"
 
 #: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."
-msgstr "Системный диск заблокирован (без записи), данные и входы сохраняются. Без сна; безопасно отключать питание."
+msgid "Read-only system partition while keeping user data and logins. Never sleeps."
+msgstr "Системный раздел только для чтения с сохранением данных пользователя и входов. Без спящего режима."
 
 #: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -173,8 +173,8 @@ msgstr "Публичный терминал / Класс"
 
 #: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."
-msgstr "Система заблокирована, а данные пользователя стираются при каждой перезагрузке. Без сна; безопасно отключать питание."
+msgid "Read-only system partition with user data reset on every reboot. Never sleeps."
+msgstr "Системный раздел только для чтения со сбросом данных пользователя при каждой перезагрузке. Без спящего режима."
 
 #: src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -255,8 +255,8 @@ msgstr "Неизвестно"
 
 #: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "System Disk Locked (Safe to unplug)"
-msgstr "Системный диск заблокирован (Можно отключать питание)"
+msgid "Read-only System Partition"
+msgstr "Системный раздел только для чтения"
 
 #: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
@@ -375,13 +375,13 @@ msgstr "Все блокировки работают в ОЗУ; выход во�
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
-msgid "Safe to Unplug Anytime"
-msgstr "Безопасное отключение питания"
+msgid "Protected System Files"
+msgstr "Защита системных файлов"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Locked system disk and snapshots protect your OS"
-msgstr "Заблокированный системный диск и снимки защищают вашу ОС"
+msgid "Read-only root overlay and snapshots keep the OS intact"
+msgstr "Слой только для чтения и снимки сохраняют систему в целости"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -430,8 +430,8 @@ msgstr "Сброс при перезагрузке (ОЗУ)"
 
 #: src/anduinos_kiosk/gui.py:1165 src/anduinos_kiosk/gui.py:1170
 #, no-python-format
-msgid "Read-only RAM (Safe to unplug)"
-msgstr "Только чтение в ОЗУ (Безопасно)"
+msgid "Read-only system in RAM"
+msgstr "Система только для чтения в ОЗУ"
 
 #: src/anduinos_kiosk/gui.py:1175
 #, no-python-format
@@ -450,13 +450,13 @@ msgid ""
 "\n"
 "Roll back OS snapshot restores system files cleanly every reboot without erasing personal logins.\n"
 "\n"
-"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to unplug anytime."
+"OverlayFS read-only keeps OS and /var/log writes in RAM while user data remains on /home."
 msgstr ""
 "«ОС с записью» сохраняет установленные программы и обновления между перезагрузками (лучше всего для игр).\n"
 "\n"
 "«Откат снимка ОС» чисто восстанавливает системные файлы при каждой перезагрузке, не затрагивая личные входы.\n"
 "\n"
-"«OverlayFS только чтение» направляет всю запись ОС и /var/log в ОЗУ, поэтому питание можно безопасно отключать в любой момент."
+"OverlayFS только для чтения хранит записи системы и /var/log в ОЗУ, а данные пользователя остаются в /home."
 
 #: src/anduinos_kiosk/gui.py:1195
 #, no-python-format

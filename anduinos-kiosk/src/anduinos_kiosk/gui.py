@@ -384,13 +384,13 @@ PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
     ),
     "digital_signage": (
         N_("TV, Signage & Dashboard"),
-        N_("Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."),
+        N_("Read-only system partition while keeping user data and logins. Never sleeps."),
         "preset-signage.svg",
         (N_("System Locked"), N_("Keep Data"), N_("Never Sleep")),
     ),
     "public_terminal": (
         N_("Public Terminal / Classroom"),
-        N_("System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."),
+        N_("Read-only system partition with user data reset on every reboot. Never sleeps."),
         "preset-public.svg",
         (N_("System Locked"), N_("Discard Data"), N_("Never Sleep")),
     ),
@@ -697,7 +697,7 @@ class KioskWindow(Adw.ApplicationWindow):
         exec_summary = self._format_primitives_summary(pub) if pub else _("Unknown")
         prot = env.get("anduinos_kiosk_overlay") == "1"
         prot_label = (
-            _("System Disk Locked (Safe to unplug)")
+            _("Read-only System Partition")
             if prot
             else (
                 _("Reset System on Reboot")
@@ -990,8 +990,8 @@ class KioskWindow(Adw.ApplicationWindow):
                 (
                     "promise-power.svg",
                     "system-reboot-symbolic",
-                    _("Safe to Unplug Anytime"),
-                    _("Locked system disk and snapshots protect your OS"),
+                    _("Protected System Files"),
+                    _("Read-only root overlay and snapshots keep the OS intact"),
                 ),
                 (
                     "promise-isolated.svg",
@@ -1180,13 +1180,13 @@ class KioskWindow(Adw.ApplicationWindow):
             sys_prot_labels = [
                 _("Writable (Normal)"),
                 _("Reset on reboot (Saves RAM)"),
-                _("Read-only RAM (Safe to unplug)"),
+                _("Read-only system in RAM"),
             ]
         elif self._separate_home_ok:
             self._sys_prot_keys = ["none", "overlayfs"]
             sys_prot_labels = [
                 _("Writable (Normal)"),
-                _("Read-only RAM (Safe to unplug)"),
+                _("Read-only system in RAM"),
             ]
         else:
             self._sys_prot_keys = ["none"]
@@ -1207,7 +1207,7 @@ class KioskWindow(Adw.ApplicationWindow):
                 _(
                     "Writable OS keeps installs and updates across reboots (best for gaming).\n\n"
                     "Roll back OS snapshot restores system files cleanly every reboot without erasing personal logins.\n\n"
-                    "OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to unplug anytime."
+                    "OverlayFS read-only keeps OS and /var/log writes in RAM while user data remains on /home."
                 ),
             )
         )
@@ -2268,7 +2268,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._summary_title.set_text(title_txt)
 
         prot_labels = {
-            "overlayfs": _("System Disk Locked (Safe to unplug)"),
+            "overlayfs": _("Read-only System Partition"),
             "btrfs_rollback": _("Reset System on Reboot"),
             "none": _("Writable System Disk"),
         }

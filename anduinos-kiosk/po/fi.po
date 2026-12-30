@@ -153,8 +153,8 @@ msgstr "TV, diginäyttö ja kojelauta"
 
 #: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."
-msgstr "Järjestelmälevy lukittu (ei kirjoitusta), käyttäjätiedot ja kirjautumiset säilyvät. Ei lepotilaa; turvallinen irrottaa virrasta."
+msgid "Read-only system partition while keeping user data and logins. Never sleeps."
+msgstr "Kirjoitussuojattu järjestelmäosio, käyttäjätiedot ja kirjautumiset säilyvät. Ei mene lepotilaan."
 
 #: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -173,8 +173,8 @@ msgstr "Julkinen pääte / Luokkahuone"
 
 #: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."
-msgstr "Järjestelmä lukittu ja käyttäjätiedot tyhjennetään joka käynnistyksessä. Ei lepotilaa; turvallinen irrottaa virrasta."
+msgid "Read-only system partition with user data reset on every reboot. Never sleeps."
+msgstr "Kirjoitussuojattu järjestelmäosio, käyttäjätiedot palautetaan joka käynnistyksessä. Ei mene lepotilaan."
 
 #: src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -255,8 +255,8 @@ msgstr "Tuntematon"
 
 #: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "System Disk Locked (Safe to unplug)"
-msgstr "Järjestelmälevy lukittu (Turvallista irrottaa virta)"
+msgid "Read-only System Partition"
+msgstr "Kirjoitussuojattu järjestelmäosio"
 
 #: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
@@ -375,13 +375,13 @@ msgstr "Kaikki lukitukset toimivat RAM-muistissa; poistuminen palauttaa kaiken e
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
-msgid "Safe to Unplug Anytime"
-msgstr "Turvallinen irrottaa milloin vain"
+msgid "Protected System Files"
+msgstr "Suojatut järjestelmätiedostot"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Locked system disk and snapshots protect your OS"
-msgstr "Lukittu järjestelmälevy ja tilannevedokset suojaavat käyttöjärjestelmääsi"
+msgid "Read-only root overlay and snapshots keep the OS intact"
+msgstr "Kirjoitussuojattu järjestelmäkerros ja tilannekuvat pitävät järjestelmän ehjänä"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -430,8 +430,8 @@ msgstr "Palauta käynnistyksessä (Säästää RAM)"
 
 #: src/anduinos_kiosk/gui.py:1165 src/anduinos_kiosk/gui.py:1170
 #, no-python-format
-msgid "Read-only RAM (Safe to unplug)"
-msgstr "Vain luku RAM (Sähkökatkoturvallinen)"
+msgid "Read-only system in RAM"
+msgstr "Kirjoitussuojattu järjestelmä RAM-muistissa"
 
 #: src/anduinos_kiosk/gui.py:1175
 #, no-python-format
@@ -450,13 +450,13 @@ msgid ""
 "\n"
 "Roll back OS snapshot restores system files cleanly every reboot without erasing personal logins.\n"
 "\n"
-"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to unplug anytime."
+"OverlayFS read-only keeps OS and /var/log writes in RAM while user data remains on /home."
 msgstr ""
 "Kirjoitettava OS säilyttää asennukset ja päivitykset uudelleenkäynnistysten yli (paras pelaamiseen).\n"
 "\n"
 "Palauta OS-tilannevedos palauttaa järjestelmätiedostot puhtaasti jokaisella käynnistyksellä poistamatta omia kirjautumisia.\n"
 "\n"
-"OverlayFS vain luku ohjaa kaikki OS- ja /var/log-kirjoitukset RAM-muistiin, joten virran voi katkaista turvallisesti milloin tahansa."
+"OverlayFS-kirjoitussuojaus pitää järjestelmän ja /var/log-kirjoitukset RAM-muistissa, kun taas käyttäjätiedot säilyvät hakemistossa /home."
 
 #: src/anduinos_kiosk/gui.py:1195
 #, no-python-format
