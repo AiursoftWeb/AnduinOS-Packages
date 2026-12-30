@@ -114,6 +114,7 @@ class LocalizationMatrixTests(unittest.TestCase):
                 # Verify Chinese, German, Arabic (including regional ar_EG -> ar fallback!), and British English
                 reload_translations("zh_CN", loc_root)
                 self.assertEqual(_(APP_NAME), "应用中心")
+                self.assertEqual(_("Not specified"), "未注明")
                 self.assertNotEqual(_("Check Updates"), "Check Updates")
 
                 reload_translations("de_AT", loc_root)
@@ -126,8 +127,14 @@ class LocalizationMatrixTests(unittest.TestCase):
                 reload_translations("en_US", loc_root)
                 self.assertEqual(_(APP_NAME), "App Center")
                 self.assertEqual(_("Discover"), "Discover")
+                self.assertEqual(_("Not specified"), "Not specified")
             finally:
                 reload_translations("C", loc_root)
+
+    def test_missing_license_does_not_fallback_to_open_source(self) -> None:
+        src = (PKG_ROOT / "src" / "anduinos_store" / "detail_drawer.py").read_text(encoding="utf-8")
+        self.assertNotIn('_("Open Source")', src)
+        self.assertIn('format_license(app.license) or _("Not specified")', src)
 
     def test_detect_locale_tag_strips_utf8_and_handles_c(self) -> None:
         self.assertEqual(detect_locale_tag({"LC_ALL": "zh_CN.UTF-8"}), "zh_CN")

@@ -409,7 +409,7 @@ class DetailDrawerController:
             tot_str = _("%s total") % format_count(live.installs_total)
         else:
             tot_label = _("LICENSE")
-            tot_str = format_license(app.license) or _("Open Source")
+            tot_str = format_license(app.license) or _("Not specified")
         ver_str = (
             (live.whats_new_version if live and live.whats_new_version else "")
             or app.installed_version
