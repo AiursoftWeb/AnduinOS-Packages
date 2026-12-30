@@ -364,13 +364,46 @@ class LaunchTests(unittest.TestCase):
         self.window._show_error.assert_not_called()
 
         self.window.reset_mock()
-        with patch.object(app, "command_available", return_value=False):
+        with (
+            patch.object(app, "command_available", return_value=False),
+            patch.object(app, "is_btrfs_root", return_value=False),
+        ):
             app.ControlPanelWindow._open_factory_reset(self.window)
         self.window._launch.assert_not_called()
         self.window._show_error.assert_called_once_with(
             "Factory Reset Is Not Available",
             "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it.",
         )
+
+        self.window.reset_mock()
+        with (
+            patch.object(app, "command_available", return_value=False),
+            patch.object(app, "is_btrfs_root", return_value=True),
+        ):
+            app.ControlPanelWindow._open_factory_reset(self.window)
+        self.window._launch.assert_not_called()
+        self.window._show_error.assert_called_once_with(
+            "Factory Reset Is Not Available",
+            "This system uses Btrfs, but anduinos-btrfs-snapshots-manager is not installed. Install or repair it to enable factory reset.",
+        )
+
+    def test_flatseal_supports_both_flatpak_and_apt(self):
+        with (
+            patch.object(app, "flatpak_installed", return_value=True),
+            patch.object(app, "package_installed", return_value=False),
+        ):
+            app.ControlPanelWindow._open_flatseal(self.window)
+        self.window._launch.assert_called_once_with(
+            ["flatpak", "run", app.FLATSEAL_APP_ID]
+        )
+
+        self.window.reset_mock()
+        with (
+            patch.object(app, "flatpak_installed", return_value=False),
+            patch.object(app, "package_installed", return_value=True),
+        ):
+            app.ControlPanelWindow._open_flatseal(self.window)
+        self.window._launch.assert_called_once_with(["com.github.tchx84.Flatseal"])
 
     def test_deja_dup_prefers_flatpak_then_native_then_store(self):
         with (

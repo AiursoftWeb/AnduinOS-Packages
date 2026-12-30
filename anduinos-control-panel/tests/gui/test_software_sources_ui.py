@@ -629,6 +629,29 @@ class SoftwareSourceUiTests(unittest.TestCase):
             self.ui._("✓ Mirror switched and package lists refreshed."),
         )
 
+    def test_manual_mirror_confirm_does_not_claim_fastest_mirror_found(self):
+        self.assertEqual(self.window.test_button.get_label(), self.ui._("Test selected mirror"))
+        self.assertEqual(self.window.flathub_test.get_label(), self.ui._("Test selected mirror"))
+        measurement = self.ui.MirrorMeasurement(
+            uri="https://mirrors.tuna.tsinghua.edu.cn/ubuntu/",
+            latency_ms=15.0,
+            bandwidth_mbps=50.0,
+        )
+        with (
+            patch.object(self.ui, "current_mirror", return_value="https://archive.ubuntu.com/ubuntu/"),
+            patch.object(self.ui.Adw, "MessageDialog") as dialog_cls,
+        ):
+            self.window._confirm_mirror(measurement, automatic=False)
+            self.assertEqual(
+                dialog_cls.call_args.kwargs["heading"],
+                self.ui._("Apply selected mirror"),
+            )
+            self.window._confirm_mirror(measurement, automatic=True)
+            self.assertEqual(
+                dialog_cls.call_args.kwargs["heading"],
+                self.ui._("Fastest Mirror Found"),
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

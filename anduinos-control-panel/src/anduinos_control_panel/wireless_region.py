@@ -500,9 +500,10 @@ def create_wireless_region_window(owner):
 
             hint = Gtk.Label(
                 label=_(
-                    "Changes take effect immediately without restarting. "
-                    "Remove anduinos-network-tweaks via APT if you prefer to "
-                    "manage regulatory settings manually."
+                    "System regulatory changes apply immediately without restarting, "
+                    "though firmware-managed Wi-Fi adapters may continue using their "
+                    "hardware-detected region. Remove anduinos-network-tweaks via APT "
+                    "if you prefer to manage regulatory settings manually."
                 ),
                 wrap=True,
                 xalign=0,
@@ -666,7 +667,8 @@ def create_wireless_region_window(owner):
         def _apply(self, _button) -> None:
             if self.busy:
                 return
-            if self.auto_switch.get_active():
+            requested_auto = self.auto_switch.get_active()
+            if requested_auto:
                 command = ["pkexec", WIRELESS_REGION_HELPER, "auto"]
             else:
                 code = validate_country_code(self._selected_country())
@@ -693,15 +695,29 @@ def create_wireless_region_window(owner):
                         error_text = detail or _("Could not update wireless region.")
                 except (OSError, subprocess.SubprocessError) as error:
                     error_text = str(error)
-                GLib.idle_add(self._apply_finished, error_text)
+                GLib.idle_add(self._apply_finished, error_text, requested_auto)
 
             threading.Thread(target=worker, daemon=True).start()
 
-        def _apply_finished(self, error_text: str) -> bool:
+        def _apply_finished(self, error_text: str, requested_auto: bool = False) -> bool:
             self.busy = False
             self.refresh()
             if error_text:
                 self._set_status(error_text, error=True)
+            elif requested_auto and not self.state.package_installed:
+                self._set_status(
+                    _(
+                        "Manual override cleared. Install anduinos-network-tweaks "
+                        "to apply the time zone region automatically."
+                    )
+                )
+            elif requested_auto and not self.state.timezone_country:
+                self._set_status(
+                    _(
+                        "Manual override cleared. Your current time zone has no "
+                        "country mapping, so the wireless region was not changed automatically."
+                    )
+                )
             else:
                 self._set_status(_("Wireless region updated."))
             return False

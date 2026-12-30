@@ -30,6 +30,7 @@ Runner = Callable[..., subprocess.CompletedProcess[str]]
 
 BOTTLES_APP_ID = "com.usebottles.bottles"
 DEJA_DUP_APP_ID = "org.gnome.DejaDup"
+FLATSEAL_APP_ID = "com.github.tchx84.Flatseal"
 GNOME_SOFTWARE_EXECUTABLE = "gnome-software"
 ANDUINOS_STORE_EXECUTABLE = "anduinos-store"
 SNAPSHOT_PACKAGE = "anduinos-btrfs-snapshots-manager"
@@ -326,6 +327,20 @@ def legacy_bootloader_upgrade_recommended(
         )
     except OSError:
         return False
+
+
+def is_btrfs_root(mounts_path: Path = Path("/proc/mounts")) -> bool:
+    """Return True when the root filesystem '/' is mounted as Btrfs."""
+    try:
+        lines = mounts_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return False
+    root_fstype = ""
+    for line in lines:
+        parts = line.split()
+        if len(parts) >= 3 and parts[1] == "/":
+            root_fstype = parts[2]
+    return root_fstype == "btrfs"
 
 
 def boot_policy_engine_installed(root: Path = Path("/")) -> bool:

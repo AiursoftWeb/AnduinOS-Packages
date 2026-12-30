@@ -105,7 +105,7 @@ class GamingUiTests(unittest.TestCase):
         self.assertTrue(win.uresourced_icon.get_visible())
         self.assertTrue(win.uresourced_icon.has_css_class("success"))
         self.assertFalse(win.uresourced_pill.get_visible())
-        self.assertFalse(hasattr(win, "uresourced_button"))
+        self.assertFalse(win.uresourced_fix_button.get_visible())
 
     def test_attention_states_for_nouveau_and_missing_controller_rules(self):
         win_gpu = self._open(self._make_state(nvidia_using_nouveau=True))
@@ -272,6 +272,26 @@ class GamingUiTests(unittest.TestCase):
         self.owner._launch.reset_mock()
         win_signout.gamemode_primary_button.emit("clicked")
         self.owner._launch.assert_called_once_with(["gnome-session-quit", "--logout"])
+
+    def test_uresourced_installed_but_inactive_shows_warning_and_fix_button(self):
+        win = self._open(
+            self._make_state(
+                uresourced_installed=True,
+                uresourced_active=False,
+            )
+        )
+        self.assertFalse(win.uresourced_icon.get_visible())
+        self.assertTrue(win.uresourced_pill.get_visible())
+        self.assertEqual(win.uresourced_pill.get_label(), "Inactive")
+        self.assertIn("not running", win.uresourced_row.get_subtitle())
+        self.assertTrue(win.uresourced_fix_button.get_visible())
+        with patch.object(win, "_run_quick_helper") as quick:
+            win.uresourced_fix_button.emit("clicked")
+        quick.assert_called_once()
+        self.assertEqual(
+            quick.call_args.args[0],
+            ["/usr/bin/pkexec", self.gaming.GAMING_HELPER, "start-uresourced"],
+        )
 
 
 if __name__ == "__main__":
