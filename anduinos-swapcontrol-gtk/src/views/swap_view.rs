@@ -427,12 +427,20 @@ impl SwapView {
         if needs_confirm {
             let win = self.root().and_then(|r| r.downcast::<gtk::Window>().ok());
             if let Some(p) = win {
-                utils::show_confirm(
+                let weak_cancel = self.downgrade();
+                utils::show_confirm_or_cancel(
                     &p,
                     &i18n("Hibernation Warning"),
                     &i18n("This swap file is the configured resume target. Disabling it will break hibernation. Continue?"),
                     do_toggle,
+                    move || {
+                        if let Some(v) = weak_cancel.upgrade() {
+                            v.refresh_data();
+                        }
+                    },
                 );
+            } else {
+                self.refresh_data();
             }
         } else {
             do_toggle();

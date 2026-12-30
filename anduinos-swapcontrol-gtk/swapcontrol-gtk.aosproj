@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-swapcontrol-gtk</PackageName>
-    <PackageVersion>2.1.2-4+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-6+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Swap Control — modern GTK4/Libadwaita frontend for swap, zswap, and zram management</PackageDescription>
     <Section>admin</Section>
@@ -36,6 +36,7 @@
     <IncludeScript Include="obj/swapcontrol-gtk" Target="/usr/bin/swapcontrol-gtk" />
     <IncludeFile Include="obj/RUST-THIRD-PARTY-NOTICES.gz" Target="/usr/share/doc/anduinos-swapcontrol-gtk/RUST-THIRD-PARTY-NOTICES.gz" />
     <IncludeScript Include="data/helper" Target="/usr/lib/anduinos-swapcontrol/helper" />
+    <IncludeScript Include="data/hardware-probe" Target="/usr/lib/anduinos-swapcontrol/hardware-probe" />
     <IncludeFile Include="data/com.anduinos.swapcontrol.policy" Target="/usr/share/polkit-1/actions/com.anduinos.swapcontrol.policy" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
   </ItemGroup>

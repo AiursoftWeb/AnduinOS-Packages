@@ -44,6 +44,20 @@ pub fn show_confirm<F>(parent: &gtk::Window, title: &str, message: &str, on_ok: 
 where
     F: FnOnce() + 'static,
 {
+    show_confirm_or_cancel(parent, title, message, on_ok, || {});
+}
+
+/// Show a confirmation dialog. Calls `on_ok` if confirmed, or `on_cancel` otherwise.
+pub fn show_confirm_or_cancel<F, C>(
+    parent: &gtk::Window,
+    title: &str,
+    message: &str,
+    on_ok: F,
+    on_cancel: C,
+) where
+    F: FnOnce() + 'static,
+    C: FnOnce() + 'static,
+{
     let dialog = gtk::MessageDialog::builder()
         .transient_for(parent)
         .modal(true)
@@ -54,11 +68,14 @@ where
         .build();
 
     let on_ok = RefCell::new(Some(on_ok));
+    let on_cancel = RefCell::new(Some(on_cancel));
     dialog.connect_response(move |dialog, response| {
         if response == gtk::ResponseType::Ok {
             if let Some(cb) = on_ok.borrow_mut().take() {
                 cb();
             }
+        } else if let Some(cb) = on_cancel.borrow_mut().take() {
+            cb();
         }
         dialog.close();
     });

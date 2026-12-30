@@ -640,8 +640,8 @@ fn draw_laptop(
 
     // Dual Horizontal SO-DIMM sticks (bottom-middle, preserving real empty/populated slots)
     let populated_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
-    let per_slot_used = bd.used / populated_count as u64;
     let per_slot_total = bd.total / populated_count as u64;
+    let total_populated_bytes = populated_capacity_bytes(&topo.slots, per_slot_total);
     for (idx, slot) in topo.slots.iter().take(2).enumerate() {
         let sy = 214.0 + idx as f64 * 69.0;
         let id = format!("ram-{idx}");
@@ -658,12 +658,14 @@ fn draw_laptop(
             draw_text(area, cr, 473.0, sy + 35.0, &slot.locator, 10.5, false, true, p.text_dim, 0.5);
             continue;
         }
-        let slot_total_bytes = if slot.size_gb > 0 {
-            slot.size_gb as u64 * 1024 * 1024 * 1024
-        } else {
-            per_slot_total
-        };
-        let cap_label = format_compact_pair(per_slot_used, slot_total_bytes);
+        let slot_total_bytes = slot_capacity_bytes(slot, per_slot_total);
+        let slot_used_bytes = allocate_slot_used_bytes(
+            slot_total_bytes,
+            total_populated_bytes,
+            bd.used,
+            populated_count,
+        );
+        let cap_label = format_compact_pair(slot_used_bytes, slot_total_bytes);
         draw_sodimm_h(area, cr, 348.0, sy, 250.0, 61.0, &cap_label, ram_segs, hovered, p);
         zones.push(HitZone {
             id,
@@ -671,7 +673,7 @@ fn draw_laptop(
             y: sy,
             w: 250.0,
             h: 61.0,
-            tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
+            tooltip: build_dimm_tooltip(slot, slot_used_bytes, slot_total_bytes, bd, topo.dmidecode_unlocked),
         });
     }
 
@@ -860,23 +862,25 @@ fn draw_desktop(
     // Vertical DIMM slots: exact SMBIOS physical order up to 24 slots (with bank split on
     // dual-socket 8/12/16/24-slot server boards).
     let total_pop_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
-    let per_slot_used = bd.used / total_pop_count as u64;
     let per_slot_total = bd.total / total_pop_count as u64;
+    let total_populated_bytes = populated_capacity_bytes(&topo.slots, per_slot_total);
     let half_bank = slot_count / 2;
     for (idx, slot) in visible_slots.iter().enumerate() {
         let extra_gap = if bank_gap > 0.0 && idx >= half_bank { bank_gap } else { 0.0 };
         let slot_x = bay_start_x + idx as f64 * pitch + extra_gap;
         let id = format!("dimm-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
-        let slot_total_bytes = if slot.size_gb > 0 {
-            slot.size_gb as u64 * 1024 * 1024 * 1024
-        } else {
-            per_slot_total
-        };
+        let slot_total_bytes = slot_capacity_bytes(slot, per_slot_total);
+        let slot_used_bytes = allocate_slot_used_bytes(
+            slot_total_bytes,
+            total_populated_bytes,
+            bd.used,
+            total_pop_count,
+        );
         let cap = if !slot.populated {
             String::new()
         } else if pitch >= 54.0 {
-            format_compact_pair(per_slot_used, slot_total_bytes).replace(" / ", "/")
+            format_compact_pair(slot_used_bytes, slot_total_bytes).replace(" / ", "/")
         } else if pitch >= 28.0 {
             if slot.size_gb > 0 {
                 format!("{}G", slot.size_gb)
@@ -899,7 +903,7 @@ fn draw_desktop(
                 y: 52.0,
                 w: dimm_w,
                 h: 224.0,
-                tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
+                tooltip: build_dimm_tooltip(slot, slot_used_bytes, slot_total_bytes, bd, topo.dmidecode_unlocked),
             });
         }
     }
@@ -1029,19 +1033,16 @@ fn draw_soc(
         tooltip: build_cpu_tooltip(topo),
     });
 
-    // Two soldered LPDDR packages with exact used/total
+    // Two soldered LPDDR packages with capacity-proportional used/total
     let pop_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
-    let per_used = bd.used / pop_count as u64;
     let per_total = bd.total / pop_count as u64;
+    let total_populated_bytes = populated_capacity_bytes(&topo.slots, per_total);
     for (idx, slot) in topo.slots.iter().take(2).enumerate() {
         let sy = 48.0 + idx as f64 * 76.0;
         let id = format!("lpddr-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
-        let st_bytes = if slot.size_gb > 0 {
-            slot.size_gb as u64 * 1024 * 1024 * 1024
-        } else {
-            per_total
-        };
+        let st_bytes = slot_capacity_bytes(slot, per_total);
+        let slot_used = allocate_slot_used_bytes(st_bytes, total_populated_bytes, bd.used, pop_count);
         rounded_rect(cr, 434.0, sy, 310.0, 66.0, 9.0);
         set_rgb(cr, p.module_bg);
         let _ = cr.fill_preserve();
@@ -1061,7 +1062,7 @@ fn draw_soc(
             cr,
             728.0,
             sy + 24.0,
-            &format_compact_pair(per_used, st_bytes),
+            &format_compact_pair(slot_used, st_bytes),
             12.0,
             true,
             true,
@@ -1075,7 +1076,7 @@ fn draw_soc(
             y: sy,
             w: 310.0,
             h: 66.0,
-            tooltip: build_dimm_tooltip(slot, per_used, st_bytes, bd, topo.dmidecode_unlocked),
+            tooltip: build_dimm_tooltip(slot, slot_used, st_bytes, bd, topo.dmidecode_unlocked),
         });
     }
 
@@ -2079,6 +2080,41 @@ fn select_desktop_display_slots(slots: &[DimmSlotVisual]) -> (Vec<&DimmSlotVisua
     (visible, hidden)
 }
 
+fn slot_capacity_bytes(slot: &DimmSlotVisual, fallback_bytes: u64) -> u64 {
+    if slot.size_gb > 0 {
+        slot.size_gb as u64 * 1024 * 1024 * 1024
+    } else {
+        fallback_bytes
+    }
+}
+
+fn populated_capacity_bytes(slots: &[DimmSlotVisual], fallback_per_slot: u64) -> u64 {
+    slots
+        .iter()
+        .filter(|s| s.populated)
+        .map(|s| slot_capacity_bytes(s, fallback_per_slot))
+        .sum()
+}
+
+/// Allocate system-wide RAM usage across populated DIMM slots proportionally by capacity,
+/// preventing impossible overflow labels (e.g. `9.0 / 8G`) on mixed-capacity kits (8G + 16G).
+fn allocate_slot_used_bytes(
+    slot_total_bytes: u64,
+    total_populated_bytes: u64,
+    total_used_bytes: u64,
+    populated_count: usize,
+) -> u64 {
+    if slot_total_bytes == 0 {
+        return 0;
+    }
+    if total_populated_bytes > 0 {
+        ((total_used_bytes as u128 * slot_total_bytes as u128) / total_populated_bytes as u128)
+            .min(slot_total_bytes as u128) as u64
+    } else {
+        (total_used_bytes / populated_count.max(1) as u64).min(slot_total_bytes)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2142,5 +2178,25 @@ mod tests {
         let (vis, hidden) = select_desktop_display_slots(&slots);
         assert_eq!(vis.len(), 24);
         assert_eq!(hidden, 8);
+    }
+
+    #[test]
+    fn mixed_capacity_dimms_allocate_usage_proportionally_without_overflow() {
+        let gib: u64 = 1024 * 1024 * 1024;
+        let slots = vec![mk_slot("DIMM A", 8), mk_slot("DIMM B", 16)];
+        let total_pop = populated_capacity_bytes(&slots, 12 * gib);
+        assert_eq!(total_pop, 24 * gib);
+
+        // 18 GiB used on 8 GiB + 16 GiB kit -> 6 GiB on 8G stick, 12 GiB on 16G stick (never 9.0/8G!)
+        let used_8 = allocate_slot_used_bytes(8 * gib, total_pop, 18 * gib, 2);
+        let used_16 = allocate_slot_used_bytes(16 * gib, total_pop, 18 * gib, 2);
+        assert_eq!(used_8, 6 * gib);
+        assert_eq!(used_16, 12 * gib);
+        assert!(used_8 <= 8 * gib);
+        assert!(used_16 <= 16 * gib);
+
+        // Even if total_used_bytes exceeds reported populated bytes, clamp to slot capacity
+        let clamped = allocate_slot_used_bytes(8 * gib, 16 * gib, 20 * gib, 2);
+        assert_eq!(clamped, 8 * gib);
     }
 }

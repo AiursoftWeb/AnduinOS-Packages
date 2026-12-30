@@ -336,12 +336,7 @@ pub fn read_ram_info_full() -> RamInfo {
 
     let output = std::process::Command::new("pkexec")
         .env("LC_ALL", "C")
-        .args([
-            "/usr/lib/anduinos-swapcontrol/helper",
-            "dmidecode",
-            "-t",
-            "memory",
-        ])
+        .arg("/usr/lib/anduinos-swapcontrol/hardware-probe")
         .output();
 
     let text = match output {

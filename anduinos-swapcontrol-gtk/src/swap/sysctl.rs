@@ -123,12 +123,16 @@ pub fn set_swappiness(value: u8) -> Result<String, String> {
     params.insert("vm.swappiness".to_string(), val_str);
     let persisted = write_sysctl_conf(&params);
 
-    // Return the first error if any
-    if immediate.is_err() && persisted.is_err() {
-        return Err(i18n_fmt(
+    // Surface ANY failure — never silently drop persistence or live errors.
+    match (immediate, persisted) {
+        (Err(e1), Err(e2)) => Err(i18n_fmt(
             &i18n("Failed to set swappiness: {0} / {1}"),
-            &[&immediate.err().unwrap(), &persisted.err().unwrap()],
-        ));
+            &[&e1, &e2],
+        )),
+        (Err(e), Ok(_)) | (Ok(_), Err(e)) => Err(i18n_fmt(
+            &i18n("Failed to set swappiness: {0}"),
+            &[&e],
+        )),
+        (Ok(_), Ok(_)) => Ok(i18n("swappiness updated")),
     }
-    Ok(i18n("swappiness updated"))
 }

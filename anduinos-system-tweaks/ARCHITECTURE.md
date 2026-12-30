@@ -102,3 +102,13 @@ PowerTOP "Good" flags or mimic desktop tuning scripts.
 Keep the upstream default `1` (matching Ubuntu, Fedora, Pop!_OS, and Zorin OS).
 Developers who need every hardware PMU counter for `perf` can override locally
 in `/etc/sysctl.d/95-custom-watchdog.conf` with `-kernel.nmi_watchdog = 0`.
+
+## AppArmor Unprivileged User Namespaces (`kernel.apparmor_restrict_unprivileged_userns`)
+
+`60-anduinos-tweaks.conf` sets `kernel.apparmor_restrict_unprivileged_userns = 0`
+on desktop installations so Electron applications, AppImages, and unprivileged
+sandboxed browsers run without failing on AppArmor user-namespace restrictions.
+
+Server installations using `anduinos-system-tweaks-server` explicitly keep
+`kernel.apparmor_restrict_unprivileged_userns = 1` to retain Ubuntu's stricter
+unprivileged user-namespace restriction.
