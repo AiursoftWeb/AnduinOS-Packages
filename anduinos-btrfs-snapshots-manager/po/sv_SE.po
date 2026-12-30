@@ -2042,11 +2042,11 @@ msgstr "Återställ alla användares filer och inställningar till ursprungligt 
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Säkerhetsögonblicksbilder skapas före återställningen så att återställningen kan ångras om den misslyckas. När återställningen lyckats tas de bort tillsammans med alla ögonblicksbilder som inte är fabriksögonblicksbilder. Omstart sker inom 60 sekunder."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "All data raderas och kan inte återställas."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} ändrade · {1} dolda"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Administratörsbehörigheten avbröts eller nekades. Systemögonblicksbilder förblir låsta."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Återställer…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Visa fler ({0} kvar)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Visar {0} objekt · {1} markerade ({2})"

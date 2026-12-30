@@ -2042,11 +2042,11 @@ msgstr "Przywróć pliki i ustawienia wszystkich użytkowników do stanu począt
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Przed przywróceniem tworzone są migawki bezpieczeństwa, aby w razie niepowodzenia można było cofnąć odzyskiwanie. Po pomyślnym odzyskaniu zostaną usunięte wraz ze wszystkimi migawkami innymi niż fabryczne. Ponowne uruchomienie nastąpi w ciągu 60 sekund."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Wszystkie dane zostaną usunięte i nie będzie można ich odzyskać."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} zmieniono · {1} ukryto"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Autoryzacja administratora została anulowana lub odrzucona. Migawki systemu pozostają zablokowane."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Przywracanie…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Pokaż więcej (pozostało {0})"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Wyświetlono {0} elementów · zaznaczono {1} ({2})"

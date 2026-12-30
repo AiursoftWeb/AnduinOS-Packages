@@ -2042,11 +2042,11 @@ msgstr "Tüm kullanıcıların dosyalarını ve ayarlarını ilk durumlarına ge
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Başarısız olması durumunda kurtarmanın geri alınabilmesi için geri alma öncesinde güvenlik anlık görüntüleri oluşturulur. Kurtarma başarıyla tamamlandıktan sonra bunlar, fabrika çıkışlı olmayan tüm anlık görüntülerle birlikte silinir. 60 saniye içinde yeniden başlatılır."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Tüm veriler silinecek ve kurtarılamayacaktır."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} değişti · {1} gizli"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Yönetici yetkilendirmesi iptal edildi veya reddedildi. Sistem anlık görüntüleri kilitli kalır."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Geri yükleniyor…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Daha fazla göster ({0} kaldı)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "{0} öge · {1} seçili ({2})"

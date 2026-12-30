@@ -505,7 +505,7 @@ msgstr "Menghapus"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Deleting snapshots…"
-msgstr "Menghapus snapshot..."
+msgstr "Menghapus snapshot…"
 
 #: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
 msgid "Details: {0}"
@@ -2042,11 +2042,11 @@ msgstr "Pulihkan berkas dan pengaturan semua pengguna ke keadaan awal."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Snapshot keamanan dibuat sebelum rollback agar pemulihan dapat dibatalkan jika gagal. Setelah pemulihan berhasil, snapshot tersebut dihapus bersama semua snapshot non-pabrik. Mulai ulang akan dilakukan dalam 60 detik."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Semua data akan dihapus dan tidak dapat dipulihkan."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} berubah · {1} tersembunyi"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Otorisasi administrator dibatalkan atau ditolak. Snapshot sistem tetap terkunci."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Memulihkan…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Tampilkan lebih banyak ({0} tersisa)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "Menampilkan {0} item · {1} dipilih ({2})"

@@ -2042,11 +2042,11 @@ msgstr "सभी उपयोगकर्ताओं की फ़ाइले
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "रोलबैक से पहले सुरक्षा स्नैपशॉट बनाए जाते हैं ताकि विफल होने पर पुनर्प्राप्ति को उलटा जा सके। पुनर्प्राप्ति सफल होने के बाद, इन्हें सभी गैर-फ़ैक्टरी स्नैपशॉट के साथ हटा दिया जाता है। 60 सेकंड के भीतर पुनरारंभ होगा।"
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "सभी डेटा मिटा दिया जाएगा और उसे पुनर्प्राप्त नहीं किया जा सकेगा।"
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} बदले · {1} छिपे"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "व्यवस्थापक अनुमति रद्द या अस्वीकृत कर दी गई। सिस्टम स्नैपशॉट लॉक रहते हैं।"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "पुनर्स्थापित हो रहा है…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "और दिखाएँ ({0} शेष)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "{0} आइटम · {1} चयनित ({2})"

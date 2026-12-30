@@ -10,10 +10,17 @@ for AnduinOS. It has two equal, explicit destinations:
 
 Both pages use the same snapshot-list model: create now, configure automatic
 snapshots, search, enter selection mode for one authenticated batch deletion,
-and browse snapshots read-only or schedule a safe rollback followed by a restart.
-System rollback changes only the system; Home rollback changes all users' Home
-files and settings without replacing the system. Both preserve snapshot history
-and create a safety snapshot before rollback. Browsing does not require a restart.
+and open the dedicated **File Time Machine** browser read-only or schedule a
+safe rollback followed by a restart. File Time Machine provides a chronological
+snapshot timeline rail with live search and status filter pills (`All`,
+`Changed`, `Deleted`), a **Deleted Files** cross-snapshot aggregation view,
+instant right-pane previews (text/code with unified diff, images with
+side-by-side compare, PDF, audio/video, and metadata), cancellable
+non-destructive copy/restore with conflict resolution, and bounded incremental
+rendering for large directories. System rollback changes only the system; Home
+rollback changes all users' Home files and settings without replacing the
+system. Both preserve snapshot history and create a safety snapshot before
+rollback. Browsing does not require a restart.
 
 ## Product behavior
 
@@ -111,10 +118,15 @@ service. GNOME starts it at login, and opening the application also ensures it
 is running, so installing or upgrading the package during an existing session
 does not require signing out first.
 
-Nautilus adds “View File History…” for one local Home item and “Browse This
-Folder’s History…” for a local Home folder. The extension only activates the
-unprivileged GApplication action. It never contacts the system helper or puts a
-selected path on the process command line.
+Nautilus adds “Previous Versions…” for one local Home file and “Restore Earlier
+or Deleted Files…” for a local Home folder, empty folder background, or
+multi-selection sharing one Home parent directory. For administrators (members
+of `sudo` or `root`), Nautilus also adds “View System File History…” for one
+local `@root` regular file and “Browse System Folder in Snapshots…” for a local
+`@root` folder or empty folder background outside virtual and excluded mount
+prefixes. The extension only activates the unprivileged GApplication action. It
+never contacts the system helper or puts a selected path on the process command
+line.
 
 ## Safety boundary
 
@@ -173,12 +185,15 @@ is non-authoritative; an explicit Properties request reads an existing level-zer
 qgroup or, when quotas are off, measures only the selected snapshot with
 `btrfs filesystem du`. Each available field is shown independently.
 
-Historical files are opened through descriptor-confined helper operations.
-System-snapshot browsing requires administrator authorization. Home browsing is
-restricted to the authenticated caller's own Home history. The helper never
-receives a caller-selected destination path; the unprivileged GTK process writes
-ordinary files and directories without following symbolic links or exporting
-special files. See [docs/RECOVERY-SCOPE.md](docs/RECOVERY-SCOPE.md).
+Historical files are opened through descriptor-confined helper operations with
+strict read-size caps for inline previews and diffs, and bounded incremental
+rendering for large directories. System-snapshot browsing and `@root` System
+File History require administrator authorization and bind a read-only lease to
+the caller's `(UID, PID, start_time)`. Home browsing is restricted to the
+authenticated caller's own Home history. The helper never receives a
+caller-selected destination path; the unprivileged GTK process writes ordinary
+files and directories without following symbolic links or exporting special
+files. See [docs/RECOVERY-SCOPE.md](docs/RECOVERY-SCOPE.md).
 
 ## Architecture and platform baseline
 

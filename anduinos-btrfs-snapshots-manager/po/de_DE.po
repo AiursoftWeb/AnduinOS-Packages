@@ -2042,11 +2042,11 @@ msgstr "Dateien und Einstellungen aller Benutzer auf den Anfangszustand zurücks
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
-msgstr "Safety snapshots are created before rollback so recovery can be reversed if it fails. After recovery succeeds, they are deleted along with all non-factory snapshots. Restart follows within 60 seconds."
+msgstr "Vor dem Rollback werden Sicherheits-Snapshots erstellt, damit die Wiederherstellung bei einem Fehler rückgängig gemacht werden kann. Nach erfolgreicher Wiederherstellung werden sie zusammen mit allen Nicht-Werks-Snapshots gelöscht. Der Neustart erfolgt innerhalb von 60 Sekunden."
 
 #: src/btrfs-snapshots-manager/src/ui/factory_reset.rs
 msgid "All data will be erased and cannot be recovered."
-msgstr "All data will be erased and cannot be recovered."
+msgstr "Alle Daten werden gelöscht und können nicht wiederhergestellt werden."
 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Recovery may restart this computer again. You may need to unlock encrypted disks again."
@@ -3087,3 +3087,15 @@ msgstr "{0} geändert · {1} ausgeblendet"
 #: src/btrfs-snapshots-manager/src/ui/history/mod.rs
 msgid "Administrator authorization was canceled or denied. System snapshots remain locked."
 msgstr "Die Administratorautorisierung wurde abgebrochen oder verweigert. Systemschnappschüsse bleiben gesperrt."
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Restoring…"
+msgstr "Wird wiederhergestellt…"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Show more ({0} remaining)"
+msgstr "Mehr anzeigen ({0} verbleibend)"
+
+#: src/btrfs-snapshots-manager/src/ui/history/browser.rs
+msgid "Showing {0} items · {1} selected ({2})"
+msgstr "{0} Objekte · {1} ausgewählt ({2})"
