@@ -767,8 +767,8 @@ msgid "Ready to inspect"
 msgstr "Sẵn sàng để kiểm tra"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Sẵn sàng để bảo vệ {0}"
+msgid "Ready to configure {0}"
+msgstr "Sẵn sàng cấu hình {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1838,8 +1838,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Mật khẩu + YubiKey (Hai yếu tố)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Yêu cầu cả mật khẩu và YubiKey đã đăng ký trên màn hình đăng nhập. Móc khóa đăng nhập sẽ tự động được mở khóa."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Chỉ áp dụng cho màn hình đăng nhập đồ họa và màn hình khóa GDM; TTY, su, Polkit và SSH vẫn dùng đăng nhập tiêu chuẩn."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2215,8 +2215,8 @@ msgstr "Tổng quan"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Đăng nhập không cần mật khẩu cho trang web và ứng dụng"
 
-msgid "Protected: {0}"
-msgstr "Đã bảo vệ: {0}"
+msgid "Enabled: {0}"
+msgstr "Đã bật: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Đã sao chép khóa công khai vào bảng nhớ tạm"
@@ -2227,8 +2227,8 @@ msgstr "Đang đọc cấu hình Git và các khóa bảo mật đã kết nối
 msgid "Removed key from SSH agent"
 msgstr "Đã xóa khóa khỏi SSH agent"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "Xác thực sudo đang bị bỏ qua · Đã bảo vệ: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "Xác thực sudo đang bị bỏ qua · Đã bật: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Xóa khóa đăng nhập?"

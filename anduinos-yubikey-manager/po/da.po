@@ -771,8 +771,8 @@ msgid "Ready to inspect"
 msgstr "Klar til inspektion"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Klar til at beskytte {0}"
+msgid "Ready to configure {0}"
+msgstr "Klar til at konfigurere {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1871,8 +1871,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Adgangskode + YubiKey (Tofaktor)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Kræv både din adgangskode og en registreret YubiKey på loginskærmen. Loginnøgleringen låses op automatisk."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Gælder kun for grafisk GDM-login og låseskærm; TTY, su, Polkit og SSH beholder standardlogin."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2298,8 +2298,8 @@ msgstr "Oversigt"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Adgangskodefrit login til websteder og apps"
 
-msgid "Protected: {0}"
-msgstr "Beskyttet: {0}"
+msgid "Enabled: {0}"
+msgstr "Aktiveret: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Offentlig nøgle kopieret til udklipsholder"
@@ -2310,8 +2310,8 @@ msgstr "Læser Git-konfiguration og tilsluttede sikkerhedsnøgler."
 msgid "Removed key from SSH agent"
 msgstr "Fjernede nøgle fra SSH-agent"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo-godkendelse omgås · Beskyttet: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo-godkendelse omgås · Aktiveret: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Fjern login-nøgle?"

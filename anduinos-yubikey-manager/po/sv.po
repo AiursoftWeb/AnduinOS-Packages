@@ -771,8 +771,8 @@ msgid "Ready to inspect"
 msgstr "Redo att inspektera"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Redo att skydda {0}"
+msgid "Ready to configure {0}"
+msgstr "Redo att konfigurera {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1875,8 +1875,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Lösenord + YubiKey (Tvåfaktor)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Kräv både ditt lösenord och en registrerad YubiKey på inloggningsskärmen. Inloggningsnyckelringen låses upp automatiskt."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Gäller endast grafisk GDM-inloggning och låsskärm; TTY, su, Polkit och SSH behåller standardinloggning."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2252,8 +2252,8 @@ msgstr "Översikt"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Lösenordsfri inloggning för webbplatser och appar"
 
-msgid "Protected: {0}"
-msgstr "Skyddat: {0}"
+msgid "Enabled: {0}"
+msgstr "Aktiverat: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Offentlig nyckel kopierad till urklipp"
@@ -2264,8 +2264,8 @@ msgstr "Läser Git-konfiguration och anslutna säkerhetsnycklar."
 msgid "Removed key from SSH agent"
 msgstr "Tog bort nyckel från SSH-agent"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo-autentisering kringgås · Skyddat: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo-autentisering förbigås · Aktiverat: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Ta bort inloggningsnyckel?"

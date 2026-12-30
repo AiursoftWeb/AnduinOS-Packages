@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-yubikey-manager</PackageName>
-    <PackageVersion>2.1.2-2+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-3+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>AnduinOS YubiKey Security Center — protect sign-in, sudo, SSH, and Git with security keys</PackageDescription>
+    <PackageDescription>AnduinOS YubiKey Security Center — use YubiKey for sign-in, sudo, SSH, and Git</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
@@ -54,7 +54,7 @@
 
   <ItemGroup>
     <AppStreamApplication Include="data/com.anduinos.yubikeymanager.desktop" Icon="data/com.anduinos.yubikeymanager.svg" />
-    <AppStreamScreenshot Include="screenshots/security-overview.png" Default="true" Caption="Protect sign-in, sudo, SSH, and Git with a security key" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/security-overview.png" Default="true" Caption="Use YubiKey for sign-in, sudo, SSH, and Git" Environment="GNOME:dark" />
     <AppStreamScreenshot Include="screenshots/ssh-key.png" Caption="Create a resident SSH key on your YubiKey" Environment="GNOME:dark" />
   </ItemGroup>
   <ItemGroup>

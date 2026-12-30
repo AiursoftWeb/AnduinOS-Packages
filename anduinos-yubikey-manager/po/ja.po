@@ -747,8 +747,8 @@ msgid "Ready to inspect"
 msgstr "確認の準備ができました"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "{0} を保護する準備ができました"
+msgid "Ready to configure {0}"
+msgstr "{0} の設定準備完了"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1752,8 +1752,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "パスワード + YubiKey（2要素認証）"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "ログイン画面でパスワードと登録済み YubiKey の両方を要求します。ログインキーリングは自動的にロック解除されます。"
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "グラフィカルな GDM サインインとロック画面にのみ適用されます。TTY、su、Polkit、SSH は標準ログインのままです。"
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2117,8 +2117,8 @@ msgstr "概要"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Web サイトやアプリへのパスワードレスサインイン"
 
-msgid "Protected: {0}"
-msgstr "保護済み: {0}"
+msgid "Enabled: {0}"
+msgstr "有効: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "公開鍵をクリップボードにコピーしました"
@@ -2129,8 +2129,8 @@ msgstr "Git 設定と接続中のセキュリティキーを読み込んでい�
 msgid "Removed key from SSH agent"
 msgstr "SSH エージェントから鍵を削除しました"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo 認証がバイパスされています · 保護済み: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo 認証がバイパスされています · 有効: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "サインイン鍵を削除しますか？"

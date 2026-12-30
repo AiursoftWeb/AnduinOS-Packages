@@ -784,8 +784,8 @@ msgid "Ready to inspect"
 msgstr "Έτοιμο για επιθεώρηση"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Έτοιμο να προστατεύσει το {0}"
+msgid "Ready to configure {0}"
+msgstr "Έτοιμο για ρύθμιση του {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1890,8 +1890,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Κωδικός + YubiKey (Δύο παραγόντων)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Απαίτηση τόσο του κωδικού σας όσο και ενός εγγεγραμμένου YubiKey στην οθόνη σύνδεσης. Η κλειδοθήκη σύνδεσης ξεκλειδώνει αυτόματα."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Ισχύει μόνο για τη γραφική είσοδο και οθόνη κλειδώματος GDM· τα TTY, su, Polkit και SSH διατηρούν την τυπική είσοδο."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2328,8 +2328,8 @@ msgstr "Επισκόπηση"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Σύνδεση χωρίς κωδικό για ιστότοπους και εφαρμογές"
 
-msgid "Protected: {0}"
-msgstr "Προστατευμένο: {0}"
+msgid "Enabled: {0}"
+msgstr "Ενεργοποιημένο: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Το δημόσιο κλειδί αντιγράφηκε στο πρόχειρο"
@@ -2340,8 +2340,8 @@ msgstr "Ανάγνωση ρυθμίσεων Git και συνδεδεμένων 
 msgid "Removed key from SSH agent"
 msgstr "Το κλειδί αφαιρέθηκε από τον SSH agent"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "Η πιστοποίηση sudo παρακάμπτεται · Προστατευμένο: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "Η πιστοποίηση sudo παρακάμπτεται · Ενεργοποιημένο: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Αφαίρεση κλειδιού εισόδου;"

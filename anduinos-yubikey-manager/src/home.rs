@@ -837,15 +837,15 @@ pub fn protection_summary(snapshot: &HomeSnapshot, inspected_ssh_keys: Option<us
             return i18n("sudo authentication is bypassed");
         }
         return i18n_fmt(
-            &i18n("sudo authentication is bypassed · Protected: {0}"),
+            &i18n("sudo authentication is bypassed · Enabled: {0}"),
             &[&active.join(" · ")],
         );
     }
 
     if active.is_empty() {
-        i18n_fmt(&i18n("Ready to protect {0}"), &[&snapshot.username])
+        i18n_fmt(&i18n("Ready to configure {0}"), &[&snapshot.username])
     } else {
-        i18n_fmt(&i18n("Protected: {0}"), &[&active.join(" · ")])
+        i18n_fmt(&i18n("Enabled: {0}"), &[&active.join(" · ")])
     }
 }
 

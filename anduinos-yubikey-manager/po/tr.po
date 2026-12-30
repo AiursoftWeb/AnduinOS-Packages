@@ -769,8 +769,8 @@ msgid "Ready to inspect"
 msgstr "İncelemeye hazır"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "{0}'ı korumaya hazır"
+msgid "Ready to configure {0}"
+msgstr "{0} yapılandırmaya hazır"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1849,8 +1849,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Parola + YubiKey (İki faktörlü)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Giriş ekranında hem parolanızı hem de kayıtlı bir YubiKey'i zorunlu kılın. Oturum açma anahtarlığı otomatik olarak açılır."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Yalnızca grafik GDM oturum açma ve kilit ekranı için geçerlidir; TTY, su, Polkit ve SSH standart oturum açmayı sürdürür."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2228,8 +2228,8 @@ msgstr "Genel Bakış"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Web siteleri ve uygulamalar için parolasız oturum açma"
 
-msgid "Protected: {0}"
-msgstr "Korunuyor: {0}"
+msgid "Enabled: {0}"
+msgstr "Etkin: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Ortak anahtar panoya kopyalandı"
@@ -2240,8 +2240,8 @@ msgstr "Git yapılandırması ve bağlı güvenlik anahtarları okunuyor."
 msgid "Removed key from SSH agent"
 msgstr "Anahtar SSH aracısından kaldırıldı"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo kimlik doğrulaması atlanıyor · Korunuyor: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo kimlik doğrulaması atlanıyor · Etkin: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Oturum açma anahtarı kaldırılsın mı?"

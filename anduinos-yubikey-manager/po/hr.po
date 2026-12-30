@@ -777,8 +777,8 @@ msgid "Ready to inspect"
 msgstr "Spremno za pregled"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "Spremno za zaštitu stavke {0}"
+msgid "Ready to configure {0}"
+msgstr "Spremno za postavljanje {0}"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1862,8 +1862,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "Lozinka + YubiKey (Dvostruka autentifikacija)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "Zahtijevajte i lozinku i registrirani YubiKey na zaslonu za prijavu. Privjesak za prijavu otključava se automatski."
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "Odnosi se samo na grafičku GDM prijavu i zaključani zaslon; TTY, su, Polkit i SSH zadržavaju standardnu prijavu."
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -1914,8 +1914,8 @@ msgstr "Pregled"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "Prijava bez lozinke za web-stranice i aplikacije"
 
-msgid "Protected: {0}"
-msgstr "Zaštićeno: {0}"
+msgid "Enabled: {0}"
+msgstr "Omogućeno: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "Javni ključ kopiran u međuspremnik"
@@ -1926,8 +1926,8 @@ msgstr "Čitanje Git konfiguracije i povezanih sigurnosnih ključeva."
 msgid "Removed key from SSH agent"
 msgstr "Ključ uklonjen iz SSH agenta"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo autentifikacija se zaobilazi · Zaštićeno: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo autentifikacija je zaobiđena · Omogućeno: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "Ukloniti ključ za prijavu?"

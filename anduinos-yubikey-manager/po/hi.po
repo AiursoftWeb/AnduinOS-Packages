@@ -767,8 +767,8 @@ msgid "Ready to inspect"
 msgstr "जांचने के लिए तैयार"
 
 #: src/home.rs:268
-msgid "Ready to protect {0}"
-msgstr "{0} को सुरक्षित करने के लिए तैयार"
+msgid "Ready to configure {0}"
+msgstr "{0} को कॉन्फ़िगर करने के लिए तैयार"
 
 #: src/window.rs:184
 msgid "Refresh connected YubiKeys"
@@ -1845,8 +1845,8 @@ msgid "Password + YubiKey (Two-factor)"
 msgstr "पासवर्ड + YubiKey (दो-कारक)"
 
 #: src/window.rs
-msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
-msgstr "लॉगिन स्क्रीन पर अपना पासवर्ड और पंजीकृत YubiKey दोनों आवश्यक करें। लॉगिन कीरिंग अपने आप अनलॉक हो जाती है।"
+msgid "Applies to graphical GDM sign-in and lock screen only; TTY, su, Polkit, and SSH keep standard login."
+msgstr "केवल ग्राफ़िकल GDM साइन-इन और लॉक स्क्रीन पर लागू होता है; TTY, su, Polkit और SSH मानक लॉगिन बनाए रखते हैं।"
 
 #: src/window.rs
 msgid "Passwordless (YubiKey or password)"
@@ -2223,8 +2223,8 @@ msgstr "सारांश"
 msgid "Passwordless sign-in for websites and apps"
 msgstr "वेबसाइटों और ऐप्स के लिए पासवर्ड रहित साइन-इन"
 
-msgid "Protected: {0}"
-msgstr "सुरक्षित: {0}"
+msgid "Enabled: {0}"
+msgstr "सक्षम: {0}"
 
 msgid "Public key copied to clipboard"
 msgstr "सार्वजनिक कुंजी क्लिपबोर्ड पर कॉपी की गई"
@@ -2235,8 +2235,8 @@ msgstr "Git कॉन्फ़िगरेशन और कनेक्टेड
 msgid "Removed key from SSH agent"
 msgstr "SSH एजेंट से कुंजी हटाई गई"
 
-msgid "sudo authentication is bypassed · Protected: {0}"
-msgstr "sudo प्रमाणीकरण बायपास है · सुरक्षित: {0}"
+msgid "sudo authentication is bypassed · Enabled: {0}"
+msgstr "sudo प्रमाणीकरण बायपास किया गया · सक्षम: {0}"
 
 msgid "Remove sign-in key?"
 msgstr "साइन-इन कुंजी हटाएँ?"
