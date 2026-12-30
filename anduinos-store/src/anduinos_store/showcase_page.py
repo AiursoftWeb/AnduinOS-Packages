@@ -20,6 +20,7 @@ from .widgets import (
     attach_card_activation,
     ellipsize_label,
     extract_appstream_blurb,
+    format_verified_publisher,
     make_app_card,
     make_app_icon,
     make_async_media_frame,
@@ -400,8 +401,7 @@ class ShowcasePageBuilder:
         pill_row.append(ep)
         if app.verified:
             vp_box = Gtk.Box(spacing=4)
-            pub = app.verified_by or app.developer or _("Official Publisher")
-            vp_box.append(make_verified_medal(15, _("Verified by %s") % pub))
+            vp_box.append(make_verified_medal(15, format_verified_publisher(app)))
             vl = Gtk.Label(label=_("Verified"))
             vl.add_css_class("badge-verified")
             vp_box.append(vl)

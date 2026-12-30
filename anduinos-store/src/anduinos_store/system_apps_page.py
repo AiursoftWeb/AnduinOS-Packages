@@ -222,7 +222,7 @@ class SystemAppsPageBuilder:
 
         tc.append(
             ellipsize_label(
-                _("Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."),
+                _("Desktop apps managed by APT. Click any app to inspect or uninstall it."),
                 lines=2,
                 css=["store-card-summary"],
             )

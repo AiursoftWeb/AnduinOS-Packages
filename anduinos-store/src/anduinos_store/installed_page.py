@@ -13,7 +13,7 @@ from gi.repository import Adw, Gtk
 from .engine import StoreEngine
 from .i18n import _
 from .models import AppEntry
-from .widgets import attach_card_activation, ellipsize_label, make_app_card, make_app_icon, make_verified_medal
+from .widgets import attach_card_activation, ellipsize_label, format_verified_publisher, make_app_card, make_app_icon, make_verified_medal
 
 
 class InstalledPageBuilder:
@@ -229,8 +229,7 @@ class InstalledPageBuilder:
             nr = Gtk.Box(spacing=5)
             nr.append(ellipsize_label(app.name, css=["store-card-title"]))
             if app.verified:
-                pub = app.verified_by or app.developer or _("Official Publisher")
-                nr.append(make_verified_medal(14, _("Verified by %s") % pub))
+                nr.append(make_verified_medal(14, format_verified_publisher(app)))
             tc.append(nr)
             ver_sub = app.installed_version or app.version or _("Update ready")
             tc.append(ellipsize_label(ver_sub, css=["store-subtle"]))

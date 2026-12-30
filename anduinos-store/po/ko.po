@@ -299,8 +299,8 @@ msgid "Create & Media →"
 msgstr "창작 및 미디어 →"
 
 #: src/anduinos_store/discover.py:174
-msgid "Popular in Your Region"
-msgstr "내 지역 인기 앱"
+msgid "Recommended Essentials"
+msgstr "추천 필수 앱"
 
 #: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
@@ -434,8 +434,8 @@ msgid "NEW ARRIVALS"
 msgstr "신규 출시"
 
 #: src/anduinos_store/discover.py:893
-msgid "Brand-new apps vetted this week"
-msgstr "이번 주 검증을 마친 새 앱"
+msgid "Recently added on Flathub"
+msgstr "Flathub에 최근 추가됨"
 
 #: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
@@ -466,8 +466,8 @@ msgid "Explore by Category"
 msgstr "카테고리별 탐색"
 
 #: src/anduinos_store/discover.py:1026
-msgid "Ranked by live Flathub popularity"
-msgstr "Flathub 실시간 인기순"
+msgid "Browse by category"
+msgstr "카테고리별 탐색"
 
 #: src/anduinos_store/engine.py:196
 #, python-format
@@ -1002,12 +1002,8 @@ msgid "%d apps"
 msgstr "앱 %d개"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid ""
-"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
-"uninstall it."
-msgstr ""
-"APT에서 관리하는 사전 설치된 데스크톱 앱입니다. 앱을 클릭하여 세부 정보를 확"
-"인하거나 안전하게 제거하세요."
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "APT로 관리되는 데스크톱 앱입니다. 앱을 클릭하여 확인하거나 제거할 수 있습니다."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1830,3 +1826,16 @@ msgstr "Debugging & tracing"
 
 msgid "Allows low-level process inspection"
 msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "이 로컬 파일에서 %s을(를) 설치하시겠습니까? 신뢰할 수 있는 출처의 파일만 설치하세요."
+
+msgid "Try a different search term or browse categories."
+msgstr "다른 검색어를 입력하거나 카테고리를 탐색해 보세요."
+
+#, python-format
+msgid "Verified · %s"
+msgstr "인증됨 · %s"
+
+msgid "Verified Publisher"
+msgstr "인증된 게시자"

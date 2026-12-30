@@ -145,7 +145,7 @@ class ShowcaseViewGuiTests(unittest.TestCase):
         meta = build_appstream_meta_line(short_app)
         self.assertEqual(meta, "Kdenlive Project · GPL-3.0-or-later")
 
-        # Markdown emphasis and Flathub packaging disclaimers must never leak into blurbs
+        # Markdown emphasis is stripped while upstream packaging disclaimers stay intact
         vscode_app = _make_app(
             "com.visualstudio.code",
             "Visual Studio Code",
@@ -158,8 +158,8 @@ class ShowcaseViewGuiTests(unittest.TestCase):
         )
         vs_blurb = extract_appstream_blurb(vscode_app, prefer_rich=True)
         self.assertNotIn("**", vs_blurb)
-        self.assertNotIn("NOTE:", vs_blurb)
-        self.assertIn("source code editor", vs_blurb)
+        self.assertIn("NOTE:", vs_blurb)
+        self.assertIn("not supported by Microsoft", vs_blurb)
 
         # Already descriptive summaries (>=26 chars) stay concise and skip disclaimers
         sober_app = _make_app(

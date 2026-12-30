@@ -621,8 +621,7 @@ def make_app_card(
     name_row = Gtk.Box(spacing=5)
     name_row.append(ellipsize_label(app.name, css=["store-card-title"]))
     if app.verified:
-        pub = app.verified_by or app.developer or _("Official Publisher")
-        name_row.append(make_verified_medal(15, _("Verified by %s") % pub))
+        name_row.append(make_verified_medal(15, format_verified_publisher(app)))
     text_col.append(name_row)
 
     sub = app.summary or app.app_id
@@ -701,8 +700,7 @@ def make_cinema_poster_card(
     nr = Gtk.Box(spacing=5)
     nr.append(ellipsize_label(app.name, css=["store-card-title"]))
     if app.verified:
-        pub = app.verified_by or app.developer or _("Official Publisher")
-        nr.append(make_verified_medal(15, _("Verified by %s") % pub))
+        nr.append(make_verified_medal(15, format_verified_publisher(app)))
     tc.append(nr)
     sub_txt = subtitle_override or (app.summary or app.app_id)
     tc.append(ellipsize_label(sub_txt, lines=1, css=["store-card-summary"]))
@@ -758,8 +756,7 @@ def make_leaderboard_row(
     nr = Gtk.Box(spacing=4)
     nr.append(ellipsize_label(app.name, css=["store-card-title"]))
     if app.verified:
-        pub = app.verified_by or app.developer or _("Official Publisher")
-        nr.append(make_verified_medal(14, _("Verified by %s") % pub))
+        nr.append(make_verified_medal(14, format_verified_publisher(app)))
     tc.append(nr)
     metric = (
         _("%s/mo") % format_count(app.monthly_installs)
@@ -781,18 +778,12 @@ def make_leaderboard_row(
     return row
 
 
-_DISCLAIMER_PREFIXES: tuple[str, ...] = (
-    "note:",
-    "warning:",
-    "disclaimer:",
-    "please note",
-    "important:",
-    "not affiliated with",
-    "this wrapper",
-    "this repackaging",
-    "unofficial ",
-    "unverified ",
-)
+def format_verified_publisher(app: AppEntry) -> str:
+    """Return a clear verified-publisher label without inverting verification voice."""
+    pub = (app.verified_by or app.developer or "").strip()
+    if pub:
+        return _("Verified · %s") % pub
+    return _("Verified Publisher")
 
 
 def _clean_blurb_line(raw: str) -> str:
@@ -805,7 +796,7 @@ def _clean_blurb_line(raw: str) -> str:
 
 
 def extract_appstream_blurb(app: AppEntry, *, prefer_rich: bool = True) -> str:
-    """Build a crisp AppStream summary/description blurb without raw Markdown or packaging disclaimers."""
+    """Build a crisp AppStream summary/description blurb with Markdown stripped."""
     summary = _clean_blurb_line(app.summary or "")
     if not prefer_rich or len(summary) >= 26:
         return summary or app.app_id
@@ -815,11 +806,6 @@ def extract_appstream_blurb(app: AppEntry, *, prefer_rich: bool = True) -> str:
         for raw_line in desc.splitlines():
             cleaned = _clean_blurb_line(raw_line)
             if len(cleaned) < 18:
-                continue
-            low = cleaned.lower()
-            if any(low.startswith(p) for p in _DISCLAIMER_PREFIXES):
-                continue
-            if "not supported by" in low or "not endorsed by" in low or "not affiliated with" in low:
                 continue
             first_para = cleaned
             break
@@ -919,8 +905,7 @@ def make_showcase_card(
     name_row = Gtk.Box(spacing=5)
     name_row.append(ellipsize_label(app.name, css=["store-card-title"]))
     if app.verified:
-        pub = app.verified_by or app.developer or _("Official Publisher")
-        name_row.append(make_verified_medal(14, _("Verified by %s") % pub))
+        name_row.append(make_verified_medal(14, format_verified_publisher(app)))
     title_col.append(name_row)
 
     if show_meta_line:

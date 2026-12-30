@@ -19,6 +19,7 @@ from .models import AppEntry, AppLiveDetail, format_bytes, format_count, format_
 from .widgets import (
     attach_card_activation,
     ellipsize_label,
+    format_verified_publisher,
     make_app_icon,
     make_async_media_frame,
     make_sparkline_widget,
@@ -339,10 +340,10 @@ class DetailDrawerController:
 
         pub_row = Gtk.Box(spacing=6)
         if app.verified:
-            pub = app.verified_by or app.developer or _("Official Publisher")
+            verified_text = format_verified_publisher(app)
             pub_row.append(make_verified_medal(16, _("Verified official publisher")))
-            vl = ellipsize_label(_("Verified by %s") % pub, css=["badge-verified"])
-            vl.set_tooltip_text(_("Verified by %s") % pub)
+            vl = ellipsize_label(verified_text, css=["badge-verified"])
+            vl.set_tooltip_text(verified_text)
             pub_row.append(vl)
         else:
             cp_text = _("Community packaged on Flathub")
@@ -398,7 +399,7 @@ class DetailDrawerController:
             box.append(ib)
 
     def _build_stats_grid(self, app: AppEntry, live: AppLiveDetail | None) -> Gtk.Widget:
-        dl_str = format_bytes(live.download_bytes) if (live and live.download_bytes > 0) else "Flathub"
+        dl_str = format_bytes(live.download_bytes) if (live and live.download_bytes > 0) else "—"
         inst_str = (
             format_bytes(live.installed_bytes)
             if (live and live.installed_bytes > 0)
