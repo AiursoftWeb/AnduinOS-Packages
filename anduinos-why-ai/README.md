@@ -140,14 +140,7 @@ copilot
 
 ## CI runner image
 
-The Dockerfile for the CI runner is in:
-```
-BoxForProart/stage4/images/runner/Dockerfile
-```
-
-Make sure it includes **all** the packages listed above. The `install.sh` script
-in `~/install.sh` on the ProArt host can patch running containers when new
-build dependencies are added between image rebuilds.
+Make sure your CI runner image includes **all** the build dependencies listed above before building `anduinos-why-ai`.
 
 ## Model download
 
