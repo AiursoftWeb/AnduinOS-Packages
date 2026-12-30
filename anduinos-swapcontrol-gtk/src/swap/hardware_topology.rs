@@ -63,7 +63,7 @@ impl DriveTopology {
         match self.media {
             DriveMedia::Nvme => "NVMe",
             DriveMedia::SataSsd => "SATA SSD",
-            DriveMedia::Hdd => "3.5\" HDD",
+            DriveMedia::Hdd => "HDD",
             DriveMedia::Bcache => "bcache",
             DriveMedia::VirtIo => "VirtIO Disk",
             DriveMedia::Emmc => "eMMC",
