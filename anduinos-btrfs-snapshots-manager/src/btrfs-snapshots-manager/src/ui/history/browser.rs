@@ -1108,11 +1108,13 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
 
     let preview_well = gtk::Box::new(gtk::Orientation::Vertical, 0);
     preview_well.add_css_class("bsm-preview-well");
-    preview_well.set_size_request(-1, 210);
+    preview_well.set_size_request(-1, 204);
+    preview_well.set_vexpand(false);
 
     let preview_stack = gtk::Stack::new();
     preview_stack.set_vexpand(true);
     preview_stack.set_hexpand(true);
+    preview_stack.set_vhomogeneous(false);
     preview_stack.set_transition_type(gtk::StackTransitionType::Crossfade);
 
     // 1. Empty state
@@ -1263,8 +1265,23 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     preview_stack.add_named(&unsupported_box, Some("unsupported"));
 
     preview_stack.set_visible_child_name("empty");
-    preview_well.append(&preview_stack);
-    inner.append(&preview_well);
+    let preview_clamp = adw::Clamp::new();
+    preview_clamp.set_orientation(gtk::Orientation::Vertical);
+    preview_clamp.set_maximum_size(204);
+    preview_clamp.set_tightening_threshold(204);
+    preview_clamp.set_vexpand(true);
+    preview_clamp.set_hexpand(true);
+    preview_clamp.set_child(Some(&preview_stack));
+    preview_well.append(&preview_clamp);
+
+    let body_scroll = gtk::ScrolledWindow::new();
+    body_scroll.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
+    body_scroll.set_propagate_natural_height(false);
+    body_scroll.set_vexpand(true);
+    body_scroll.set_hexpand(true);
+
+    let body_box = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    body_box.append(&preview_well);
 
     let name_label = gtk::Label::new(None);
     name_label.add_css_class("heading");
@@ -1273,9 +1290,9 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     name_label.set_wrap(true);
     name_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
     name_label.set_selectable(true);
-    inner.append(&name_label);
+    body_box.append(&name_label);
 
-    let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 6);
     meta_box.set_visible(false);
     let (status_row, _, status_value) = meta_kv_row(&tr("Status"), false);
     status_row.set_visible(false);
@@ -1297,11 +1314,10 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     meta_box.append(&path_row);
     meta_box.append(&snapshot_row);
     meta_box.append(&history_row);
-    inner.append(&meta_box);
+    body_box.append(&meta_box);
 
-    let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    spacer.set_vexpand(true);
-    inner.append(&spacer);
+    body_scroll.set_child(Some(&body_box));
+    inner.append(&body_scroll);
 
     let action_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let open_button = gtk::Button::with_label(&tr("Open Temporary Copy"));

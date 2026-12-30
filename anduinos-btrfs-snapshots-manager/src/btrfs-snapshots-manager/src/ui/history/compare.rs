@@ -555,8 +555,8 @@ mod tests {
             entries.push(mk_file(&name, 1024 + (i as u64), 1_700_000_000));
         }
         // Keep 10 files on disk (5 unchanged-size, 5 modified) and treat the rest as deleted.
-        for i in 0..10usize {
-            let p = dir.join(&entries[i].name);
+        for entry in entries.iter().take(10) {
+            let p = dir.join(&entry.name);
             std::fs::write(&p, vec![b'x'; 2048]).unwrap();
         }
 
