@@ -43,9 +43,7 @@ The package layout, replacement contracts and maintenance procedures below descr
 
 ### Directory Naming Convention
 
-Each package directory follows a strict naming convention. **There is only one
-`.gitignore`** — the one at the repository root. No per-package `.gitignore`
-files.
+Each package directory follows a strict naming convention.
 
 | Directory | Purpose | Git | Examples |
 |-----------|---------|-----|----------|
@@ -86,7 +84,7 @@ User **cannot** install both.  Dpkg removes the Ubuntu package at install time.
 
 | # | AnduinOS Package | Ubuntu Package Removed | Provides? | Notes |
 |---|---|---|---|---|
-| 1 | `anduinos-no-snapd` | `snapd` | — | APT pin (-10); postinst unmounts & purges `/snap`, `/var/snap` |
+| 1 | `anduinos-no-snapd` | `snapd` | — | APT pin (-10) and package conflict; does not delete existing Snap data |
 | 2 | `anduinos-desktop` | `ubuntu-desktop` | `yaru-theme-gnome-shell` | Metapackage — also kills the 7 packages below |
 | 3 | 〃 | `yaru-theme-gnome-shell` | 〃 | 〃 |
 | 4 | 〃 | `update-notifier` | 〃 | 〃 |
@@ -205,7 +203,7 @@ These ship files or declare dependencies without replacing any Ubuntu package.
 | `anduinos-dracut-migration` | Migration | Retry-safe bootstrap that moves existing installations from initramfs-tools to the published pure-Dracut package set |
 | `anduinos-live-layers` | Core | Dracut Live root integration, temporary/persistent overlay composition, expanded-USB GPT repair, `/cdrom`, and installer source contracts |
 | `anduinos-secureboot-toolkit` | Library | Shared Secure Boot, MOK enrollment, and DKMS signing health/repair backend and UI |
-| `anduinos-deskmon` | Service | Desktop monitoring / hardware info agent |
+| `anduinos-deskmon` | Service | Desktop monitor that automatically trusts and marks `.desktop` files as executable |
 | `anduinos-system-tweaks` | Config | System tuning (swappiness, I/O scheduler, sysctl) |
 | `anduinos-system-tweaks-server` | Service | Background service for system tweaks |
 | `anduinos-templates` | Data | Default file templates (`~/Templates`) |
@@ -577,7 +575,7 @@ These URLs are not on a monthly schedule, but should be reviewed whenever infras
 |---|---|---|
 | `https://apkg-dev.aiursoft.com` | `.gitlab-ci.yml` (dev CI target) | APKG build server (dev) |
 | `https://apkg.aiursoft.com` | `.gitlab-ci.yml` (prod CI target) | APKG build server (production) |
-| `https://apkg-dev.aiursoft.com/artifacts/certs/anduinos` | `anduinos-archive-keyring.aosproj:17` | GPG signing key |
+| `https://packages.anduinos.com/artifacts/certs/anduinos` | `anduinos-archive-keyring.aosproj:19` | GPG signing key |
 | `https://apkg-dev.aiursoft.com/artifacts/anduinos/` | `anduinos-apt-config-dev/deploy/**/*.sources` | APT repo (dev channel) |
 | `https://packages.anduinos.com/artifacts/anduinos/` | `anduinos-apt-config/deploy/**/*.sources` | APT repo (production channel) |
 | `https://packages.aiursoft.cn/artifacts/anduinos/` | `anduinos-apt-config-for-china/assets/**/*.sources` | APT repo (production mirror for China) |
@@ -637,7 +635,7 @@ Types: deb
 URIs: ${APKG_SERVER}/artifacts/anduinos/
 Suites: ${SUITE}
 Components: main
-Architectures: amd64
+Architectures: $(dpkg --print-architecture)
 Signed-By: ${KEYRING_PATH}
 EOF
 
@@ -659,7 +657,7 @@ sudo apt install -y \
     firefox-anduinos \
     gnome-shell-extension-appindicator-anduinos \
     gnome-shell-extension-dash-to-panel-anduinos \
-    gnome-shell-extension-desktop-icons-ng-anduinos \
+    gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos \
     plymouth-anduinos \
     alsa-ucm-conf-anduinos \
     firmware-sof-anduinos \
@@ -739,7 +737,7 @@ For a new OS point release, follow the
 | Category | Packages | Monthly action |
 |---|---|---|
 | 🔧 **Manual — update commit/version** | Apkg client, Fluent GTK (+ GDM wallpaper), Fluent icon, ALSA UCM (within `MAX_UCM_SYNTAX`), Firmware SOF, Xbox Driver (`xpadneo`), plus low-frequency `uresourced`/`lvgl` & pinned-ID DING extensions | Check upstream, edit `download.sh`/`build.*`, bump `.aosproj` |
-| 🤖 **Auto — CI resolves at build time** | 13 GNOME Shell extensions (`resolve-gnome-ext.py`) | Verify `lib/gnome-versions.sh`; bump package versions when publishing updated upstream extensions |
+| 🤖 **Auto — CI resolves at build time** | 10 GNOME Shell extensions (`resolve-gnome-ext.py`) | Verify `lib/gnome-versions.sh`; bump package versions when publishing updated upstream extensions |
 | 🤖 **Auto — pulls latest upstream .deb** | `base-files`, `plymouth-anduinos`, `anduinos-software-properties-common`, `firefox-anduinos` | Verify mirrors and confirm `prod` (`packages.anduinos.com`) is promoted so Firefox stays current |
 | 🤖 **Auto — metapackages** | `anduinos-desktop`, `anduinos-theme`, `anduinos-desktop-core`, etc. | Bump `<PackageVersion>` and run CI only when the dependency list changes |
 | ⏸️ **On-demand only (not monthly)** | `carapace-bin` (`anduinos-bash-guess-command`), GGUF/Whisper weights (`anduinos-why-ai`, `anduinos-whisper-worker`) | Keep pinned; refresh only when deliberately updating the corpus or model |
