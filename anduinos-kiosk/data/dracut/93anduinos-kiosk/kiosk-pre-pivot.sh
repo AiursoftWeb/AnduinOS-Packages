@@ -62,7 +62,7 @@ if [ "$kiosk_rb_home" -eq 1 ] && [ "$root_fstype" = "btrfs" ]; then
     reset_btrfs_subvol "@home" "@snapshots/anduinos-kiosk/golden-home" || true
 fi
 
-# 2. System root protection: OverlayFS (0-write) vs Btrfs @root rollback
+# 2. System root protection: OverlayFS (read-only root) vs Btrfs @root rollback
 if [ "$kiosk_overlay" -eq 1 ]; then
     modprobe overlay 2>/dev/null || true
     mkdir -p /run/anduinos-kiosk/lower /run/anduinos-kiosk/rw
@@ -72,7 +72,7 @@ if [ "$kiosk_overlay" -eq 1 ]; then
     lower_mounted=0
     if [ "$root_fstype" = "btrfs" ]; then
         if mount -t btrfs -o ro,subvol=@snapshots/anduinos-kiosk/golden-root "$root_dev" /run/anduinos-kiosk/lower 2>/dev/null; then
-            info "anduinos-kiosk: mounted ro golden-root snapshot as OverlayFS lowerdir (0-byte disk write)"
+            info "anduinos-kiosk: mounted ro golden-root snapshot as OverlayFS lowerdir (RAM upperdir)"
             lower_mounted=1
         elif mount -t btrfs -o ro,subvol=@root "$root_dev" /run/anduinos-kiosk/lower 2>/dev/null; then
             warn "anduinos-kiosk: golden-root missing, mounted ro @root as OverlayFS lowerdir"

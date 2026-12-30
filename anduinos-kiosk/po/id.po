@@ -153,8 +153,8 @@ msgstr "TV, Papan Digital & Dasbor"
 
 #: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."
-msgstr "Disk sistem terkunci (nol tulis) sambil menyimpan data dan login pengguna. Tidak pernah tidur; aman cabut listrik kapan saja."
+msgid "Read-only system partition while keeping user data and logins. Never sleeps."
+msgstr "Partisi sistem hanya-baca sambil mempertahankan data pengguna dan login. Tidak pernah tidur."
 
 #: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -173,8 +173,8 @@ msgstr "Terminal Publik / Ruang Kelas"
 
 #: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."
-msgstr "Sistem terkunci dan data pengguna dihapus tiap mulai ulang. Tidak pernah tidur; aman cabut listrik kapan saja."
+msgid "Read-only system partition with user data reset on every reboot. Never sleeps."
+msgstr "Partisi sistem hanya-baca dengan data pengguna diatur ulang setiap kali mulai ulang. Tidak pernah tidur."
 
 #: src/anduinos_kiosk/gui.py:394
 #, no-python-format
@@ -255,8 +255,8 @@ msgstr "Tidak diketahui"
 
 #: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "System Disk Locked (Safe to unplug)"
-msgstr "Disk Sistem Terkunci (Aman dicabut kapan saja)"
+msgid "Read-only System Partition"
+msgstr "Partisi Sistem Hanya-Baca"
 
 #: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
@@ -375,13 +375,13 @@ msgstr "Semua kunci berjalan di RAM; keluar memulihkan semuanya tanpa perubahan"
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
-msgid "Safe to Unplug Anytime"
-msgstr "Aman Dicabut Kapan Saja"
+msgid "Protected System Files"
+msgstr "File Sistem Terlindungi"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Locked system disk and snapshots protect your OS"
-msgstr "Disk sistem terkunci dan snapshot melindungi OS Anda"
+msgid "Read-only root overlay and snapshots keep the OS intact"
+msgstr "Lapisan sistem hanya-baca dan snapshot menjaga OS tetap utuh"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -430,8 +430,8 @@ msgstr "Reset saat boot (Hemat RAM)"
 
 #: src/anduinos_kiosk/gui.py:1165 src/anduinos_kiosk/gui.py:1170
 #, no-python-format
-msgid "Read-only RAM (Safe to unplug)"
-msgstr "RAM baca-saja (Aman cabut listrik)"
+msgid "Read-only system in RAM"
+msgstr "Sistem hanya-baca di RAM"
 
 #: src/anduinos_kiosk/gui.py:1175
 #, no-python-format
@@ -450,13 +450,13 @@ msgid ""
 "\n"
 "Roll back OS snapshot restores system files cleanly every reboot without erasing personal logins.\n"
 "\n"
-"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to unplug anytime."
+"OverlayFS read-only keeps OS and /var/log writes in RAM while user data remains on /home."
 msgstr ""
 "OS bisa tulis mempertahankan pemasangan dan pembaruan lintas mulai ulang (terbaik untuk game).\n"
 "\n"
 "Pulihkan snapshot OS mengembalikan berkas sistem secara bersih setiap mulai ulang tanpa menghapus login pribadi.\n"
 "\n"
-"OverlayFS baca-saja mengarahkan semua penulisan OS dan /var/log ke RAM sehingga aman dicabut kapan saja."
+"OverlayFS hanya-baca menyimpan penulisan OS dan /var/log di RAM, sedangkan data pengguna tetap berada di /home."
 
 #: src/anduinos_kiosk/gui.py:1195
 #, no-python-format
