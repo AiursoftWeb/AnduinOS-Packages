@@ -78,7 +78,7 @@ accept text and Enter remains the execution boundary. The sole narrow replay
 guard is a complete historical `dd` command writing directly to a `/dev/` device;
 manually typed `dd` paths still complete normally.
 
-Bounded directory snapshots cover the current tree plus useful home locations
+Bounded directory snapshots cover the current tree, top-level paths (`/`, `/dev`, `/tmp`, `/var/tmp`, `~`), and common home locations
 such as `~/.ssh`, `~/.config` and `~/.local/bin`. Successful `ssh-keygen`,
 `mkdir`, `git clone` and Python venv commands publish only artifacts that a
 background observer verifies actually exist. SSH config aliases and unhashed

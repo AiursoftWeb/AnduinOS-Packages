@@ -56,9 +56,11 @@ static void trust_file(const char *path) {
         return;
     }
 
+    gboolean ok = TRUE;
     if (needs_chmod) {
         if (chmod(path, st.st_mode | S_IXUSR | S_IXGRP | S_IXOTH) < 0) {
             g_warning("chmod(%s) failed: %s", path, strerror(errno));
+            ok = FALSE;
         }
     }
     if (needs_trust) {
@@ -71,11 +73,14 @@ static void trust_file(const char *path) {
                 &error)) {
             g_warning("Failed to set trusted on %s: %s", path, error->message);
             g_clear_error(&error);
+            ok = FALSE;
         }
     }
 
     g_object_unref(file);
-    g_message("Trusted and marked executable: %s", path);
+    if (ok) {
+        g_message("Trusted and marked executable: %s", path);
+    }
 }
 
 static void initial_scan(const char *dir) {
