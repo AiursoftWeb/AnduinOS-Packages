@@ -13,7 +13,7 @@ use gtk::{gdk, gio, glib};
 use crate::application::{normalize_magnet_uri, AtcApplication};
 use crate::config::effective_download_dir;
 use crate::format::{effective_target_size, format_bytes, format_speed};
-use crate::i18n::{i18n, i18n_f, ni18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n, ni18n_f};
 use crate::model::TorrentObject;
 use crate::widgets::{
     AddDialog, AddOutcome, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
@@ -1466,8 +1466,10 @@ impl AtcWindow {
                     }
                     if !hashes.is_empty() {
                         let count_s = hashes.len().to_string();
-                        this.show_toast(&i18n_f(
-                            "Resumed {count} transfer(s)",
+                        this.show_toast(&ni18n_f(
+                            "Resumed {count} transfer",
+                            "Resumed {count} transfers",
+                            hashes.len() as u32,
                             &[("count", &count_s)],
                         ));
                     }
@@ -1486,8 +1488,10 @@ impl AtcWindow {
                     }
                     if !hashes.is_empty() {
                         let count_s = hashes.len().to_string();
-                        this.show_toast(&i18n_f(
-                            "Paused {count} transfer(s)",
+                        this.show_toast(&ni18n_f(
+                            "Paused {count} transfer",
+                            "Paused {count} transfers",
+                            hashes.len() as u32,
                             &[("count", &count_s)],
                         ));
                     }
@@ -1759,9 +1763,14 @@ impl AtcWindow {
             .halign(gtk::Align::Center)
             .build();
 
+        let body = ni18n(
+            "This removes the transfer from your list.",
+            "This removes these transfers from your list.",
+            targets.len() as u32,
+        );
         let dialog = adw::AlertDialog::builder()
             .heading(&heading)
-            .body(i18n("This removes the transfer from your list."))
+            .body(&body)
             .extra_child(&delete_files_check)
             .build();
 
@@ -1787,11 +1796,31 @@ impl AtcWindow {
                             }
                         }
                         this.imp().select_mode_btn.set_active(false);
-                        this.show_toast(&if delete_files {
-                            i18n("Removed transfer and deleted files")
+                        let toast = if targets.len() == 1 {
+                            if delete_files {
+                                i18n("Removed transfer and deleted files")
+                            } else {
+                                i18n("Removed transfer")
+                            }
                         } else {
-                            i18n("Removed transfer")
-                        });
+                            let count_s = targets.len().to_string();
+                            if delete_files {
+                                ni18n_f(
+                                    "Removed {count} transfer and deleted files",
+                                    "Removed {count} transfers and deleted files",
+                                    targets.len() as u32,
+                                    &[("count", &count_s)],
+                                )
+                            } else {
+                                ni18n_f(
+                                    "Removed {count} transfer",
+                                    "Removed {count} transfers",
+                                    targets.len() as u32,
+                                    &[("count", &count_s)],
+                                )
+                            }
+                        };
+                        this.show_toast(&toast);
                     }
                 }
             ),

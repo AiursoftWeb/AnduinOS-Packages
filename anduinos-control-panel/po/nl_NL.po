@@ -290,8 +290,10 @@ msgstr "Automatisch"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Onbeperkt wachten (herstel)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (herstel)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (herstel)"
+msgstr[1] "%d s (herstel)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Verborgen"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Er is een onderbroken opstart gedetecteerd. Bij de volgende start wordt het herstelmenu %d seconden getoond."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Er is een onderbroken opstart gedetecteerd. Bij de volgende start wordt het herstelmenu %d seconde getoond."
+msgstr[1] "Er is een onderbroken opstart gedetecteerd. Bij de volgende start wordt het herstelmenu %d seconden getoond."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Een actief stuurprogrammaveiligheidsbeleid vereist een zichtbaar opstartmenu gedurende ten minste %d seconden."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Een actief stuurprogrammaveiligheidsbeleid vereist een zichtbaar opstartmenu gedurende ten minste %d seconde."
+msgstr[1] "Een actief stuurprogrammaveiligheidsbeleid vereist een zichtbaar opstartmenu gedurende ten minste %d seconden."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

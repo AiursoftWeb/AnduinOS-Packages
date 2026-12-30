@@ -290,8 +290,9 @@ msgstr "自動"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d 秒"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d 秒"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +489,9 @@ msgstr "無制限に待機（リカバリ）"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d 秒（リカバリ）"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d 秒（リカバリ）"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +503,15 @@ msgstr "非表示"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "前回の起動の中断が検出されました。次回の起動ではリカバリメニューを %d 秒間表示します。"
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "前回の起動の中断が検出されました。次回の起動ではリカバリメニューを %d 秒間表示します。"
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "有効なドライバー安全ポリシーにより、ブートメニューが少なくとも %d 秒間表示されます。"
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "有効なドライバー安全ポリシーにより、ブートメニューが少なくとも %d 秒間表示されます。"
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

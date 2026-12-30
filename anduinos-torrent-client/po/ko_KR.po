@@ -489,8 +489,9 @@ msgid "Paused transfers will appear here."
 msgstr "일시 중지된 전송이 여기에 표시됩니다."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "전송 {count}개를 일시 중지했습니다"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "전송 {count}개를 일시 중지했습니다"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +642,9 @@ msgid "Resumed all transfers"
 msgstr "모든 전송을 재개했습니다"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "전송 {count}개를 재개했습니다"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "전송 {count}개를 재개했습니다"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +764,8 @@ msgstr "디스크에서 다운로드한 파일을 영구적으로 삭제하고 �
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "목록에서 이 전송을 제거합니다."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "목록에서 이 전송을 제거합니다."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1045,3 +1048,11 @@ msgstr "{mins}분 {secs}초"
 
 msgid "{secs}s"
 msgstr "{secs}초"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "전송 {count}개를 제거하고 파일을 삭제했습니다"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "전송 {count}개를 제거했습니다"

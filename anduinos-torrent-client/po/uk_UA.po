@@ -489,8 +489,11 @@ msgid "Paused transfers will appear here."
 msgstr "Тут відображатимуться призупинені передачі."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "Призупинено передач: {count}"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "Призупинено {count} передачу"
+msgstr[1] "Призупинено {count} передачі"
+msgstr[2] "Призупинено {count} передач"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +644,11 @@ msgid "Resumed all transfers"
 msgstr "Усі передачі відновлено"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "Відновлено передач: {count}"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "Відновлено {count} передачу"
+msgstr[1] "Відновлено {count} передачі"
+msgstr[2] "Відновлено {count} передач"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +768,10 @@ msgstr "Це назавжди видалить завантажені файли
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "Це вилучить передачу з вашого списку."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "Це вилучить передачу з вашого списку."
+msgstr[1] "Це вилучить ці передачі з вашого списку."
+msgstr[2] "Це вилучить ці передачі з вашого списку."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1061,3 +1070,15 @@ msgstr "{mins} хв {secs} с"
 
 msgid "{secs}s"
 msgstr "{secs} с"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "Вилучено {count} передачу, файли видалено"
+msgstr[1] "Вилучено {count} передачі, файли видалено"
+msgstr[2] "Вилучено {count} передач, файли видалено"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "Вилучено {count} передачу"
+msgstr[1] "Вилучено {count} передачі"
+msgstr[2] "Вилучено {count} передач"

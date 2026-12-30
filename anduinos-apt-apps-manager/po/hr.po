@@ -161,8 +161,11 @@ msgstr "Također uklanja"
 
 #: src/anduinos_apt_apps_manager/window.py:798
 #, python-format
-msgid "%d packages"
-msgstr "Paketi: %d"
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] "%d paket"
+msgstr[1] "%d paketa"
+msgstr[2] "%d paketa"
 
 #: src/anduinos_apt_apps_manager/window.py:821
 msgid "Section"

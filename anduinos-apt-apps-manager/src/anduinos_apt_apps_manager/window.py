@@ -21,7 +21,7 @@ from .catalog import (
     scan_system_apps,
     simulate_removal,
 )
-from .i18n import _
+from .i18n import _, ngettext
 from .models import PackageChange, RemovalImpact, SystemAppEntry
 from .runner import AptRemovalRunner, RemovalEvent, RemovalResult, is_helper_available
 from .theme import GLASS_FOCUS_CSS
@@ -774,7 +774,10 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         if not app.is_protected and app.also_removes:
             exp_rem = Adw.ExpanderRow(use_markup=False)
             exp_rem.set_title(_("Also Removes"))
-            exp_rem.add_suffix(_pill(_("%d packages") % len(app.also_removes), "warn"))
+            rem_count = len(app.also_removes)
+            exp_rem.add_suffix(
+                _pill(ngettext("%d package", "%d packages", rem_count) % rem_count, "warn")
+            )
             for ch in app.also_removes:
                 exp_rem.add_row(self._build_also_removes_row(ch))
             exp_rem.set_expanded(True)

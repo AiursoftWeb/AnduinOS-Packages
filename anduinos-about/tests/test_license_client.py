@@ -486,6 +486,26 @@ class CryptoAndFourStateTests(unittest.TestCase):
                 "2027-01-13 (30 days left)",
             )
 
+            one_day_later = (now + timedelta(days=1) - timedelta(seconds=1)).strftime(
+                "%Y-%m-%dT%H:%M:%S.1234567Z"
+            )
+            one_day_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=2,
+                suffix="1111",
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=one_day_later,
+                license_type="preview",
+            )
+            one_day_verified = verify_signed_license(one_day_env, public_keys=keys)
+            self.assertEqual(one_day_verified.remaining_days(now=now), 1)
+            self.assertEqual(
+                format_expiration_display(one_day_verified, now=now),
+                "2026-12-15 (1 day left)",
+            )
+
             # Persist preview license (use future expiry relative to real wall clock)
             real_future = (datetime.now(timezone.utc) + timedelta(days=30)).strftime(
                 "%Y-%m-%dT%H:%M:%SZ"

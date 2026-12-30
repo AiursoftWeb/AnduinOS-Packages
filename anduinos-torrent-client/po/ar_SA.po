@@ -489,8 +489,14 @@ msgid "Paused transfers will appear here."
 msgstr "ستظهر عمليات النقل المتوقفة مؤقتًا هنا."
 
 #: crates/app/src/window.rs:1207
-msgid "Paused {count} transfer(s)"
-msgstr "تم إيقاف {count} عملية نقل مؤقتًا"
+msgid "Paused {count} transfer"
+msgid_plural "Paused {count} transfers"
+msgstr[0] "تم إيقاف {count} عملية نقل مؤقتًا"
+msgstr[1] "تم إيقاف {count} عملية نقل مؤقتًا"
+msgstr[2] "تم إيقاف عمليتي نقل ({count}) مؤقتًا"
+msgstr[3] "تم إيقاف {count} عمليات نقل مؤقتًا"
+msgstr[4] "تم إيقاف {count} عملية نقل مؤقتًا"
+msgstr[5] "تم إيقاف {count} عملية نقل مؤقتًا"
 
 #: crates/app/src/ui/inspector-view.blp:400
 msgid "Peers"
@@ -641,8 +647,14 @@ msgid "Resumed all transfers"
 msgstr "تم استئناف جميع عمليات النقل"
 
 #: crates/app/src/window.rs:1187
-msgid "Resumed {count} transfer(s)"
-msgstr "تم استئناف {count} عملية نقل"
+msgid "Resumed {count} transfer"
+msgid_plural "Resumed {count} transfers"
+msgstr[0] "تم استئناف {count} عملية نقل"
+msgstr[1] "تم استئناف {count} عملية نقل"
+msgstr[2] "تم استئناف عمليتي نقل ({count})"
+msgstr[3] "تم استئناف {count} عمليات نقل"
+msgstr[4] "تم استئناف {count} عملية نقل"
+msgstr[5] "تم استئناف {count} عملية نقل"
 
 #: crates/app/src/ui/preferences-dialog.blp:93
 msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
@@ -762,7 +774,13 @@ msgstr "سيؤدي هذا إلى حذف الملفات المنزّلة نهائ
 
 #: crates/app/src/window.rs:1455
 msgid "This removes the transfer from your list."
-msgstr "سيؤدي هذا إلى إزالة عملية النقل من قائمتك."
+msgid_plural "This removes these transfers from your list."
+msgstr[0] "سيؤدي هذا إلى إزالة عمليات النقل هذه من قائمتك."
+msgstr[1] "سيؤدي هذا إلى إزالة عملية النقل من قائمتك."
+msgstr[2] "سيؤدي هذا إلى إزالة عمليتي النقل هاتين من قائمتك."
+msgstr[3] "سيؤدي هذا إلى إزالة عمليات النقل هذه من قائمتك."
+msgstr[4] "سيؤدي هذا إلى إزالة عمليات النقل هذه من قائمتك."
+msgstr[5] "سيؤدي هذا إلى إزالة عمليات النقل هذه من قائمتك."
 
 #: crates/app/src/widgets/inspector_view.rs:680
 msgid "Tier {tier}"
@@ -1085,3 +1103,21 @@ msgstr "{mins} د {secs} ث"
 
 msgid "{secs}s"
 msgstr "{secs} ث"
+
+msgid "Removed {count} transfer and deleted files"
+msgid_plural "Removed {count} transfers and deleted files"
+msgstr[0] "تمت إزالة {count} عملية نقل وحذف الملفات"
+msgstr[1] "تمت إزالة {count} عملية نقل وحذف الملفات"
+msgstr[2] "تمت إزالة عمليتي نقل ({count}) وحذف الملفات"
+msgstr[3] "تمت إزالة {count} عمليات نقل وحذف الملفات"
+msgstr[4] "تمت إزالة {count} عملية نقل وحذف الملفات"
+msgstr[5] "تمت إزالة {count} عملية نقل وحذف الملفات"
+
+msgid "Removed {count} transfer"
+msgid_plural "Removed {count} transfers"
+msgstr[0] "تمت إزالة {count} عملية نقل"
+msgstr[1] "تمت إزالة {count} عملية نقل"
+msgstr[2] "تمت إزالة عمليتي نقل ({count})"
+msgstr[3] "تمت إزالة {count} عمليات نقل"
+msgstr[4] "تمت إزالة {count} عملية نقل"
+msgstr[5] "تمت إزالة {count} عملية نقل"

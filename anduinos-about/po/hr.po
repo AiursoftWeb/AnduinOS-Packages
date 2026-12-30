@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
 #: src/anduinos_license/aosver_app.py:82
@@ -75,8 +76,11 @@ msgstr "Trajno aktivirano"
 
 #: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-msgid "{date} ({days} days left)"
-msgstr "{date} (preostalo {days} dana)"
+msgid "{date} ({days} day left)"
+msgid_plural "{date} ({days} days left)"
+msgstr[0] "{date} (preostao {days} dan)"
+msgstr[1] "{date} (preostala {days} dana)"
+msgstr[2] "{date} (preostalo {days} dana)"
 
 #: src/anduinos_license/aosver_app.py:244
 #: src/anduinos_license/aosver_app.py:1514

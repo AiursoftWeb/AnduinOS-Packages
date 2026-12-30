@@ -290,8 +290,10 @@ msgstr "Automatico"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d s"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Attendi indefinitamente (ripristino)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d s (ripristino)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d s (ripristino)"
+msgstr[1] "%d s (ripristino)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Nascosto"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "È stato rilevato un avvio interrotto. Al prossimo avvio verrà mostrato il menu di ripristino per %d secondi."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "È stato rilevato un avvio interrotto. Al prossimo avvio verrà mostrato il menu di ripristino per %d secondo."
+msgstr[1] "È stato rilevato un avvio interrotto. Al prossimo avvio verrà mostrato il menu di ripristino per %d secondi."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Un criterio di sicurezza dei driver attivo impone un menu di avvio visibile per almeno %d secondi."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Un criterio di sicurezza dei driver attivo impone un menu di avvio visibile per almeno %d secondo."
+msgstr[1] "Un criterio di sicurezza dei driver attivo impone un menu di avvio visibile per almeno %d secondi."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

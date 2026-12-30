@@ -50,7 +50,7 @@ from .entitlements import (
     install_pro_package_privileged,
 )
 from .hardware import BoardModelIdentity, collect_board_model_identity
-from .i18n import N_, _
+from .i18n import N_, _, ngettext
 from .protocol import (
     OSS_URL,
     PORTAL_MY_LICENSES_URL,
@@ -221,7 +221,11 @@ def format_expiration_display(
     date_str = exp_dt.strftime("%Y-%m-%d")
     days = envelope.remaining_days(now=now)
     if days is not None:
-        return _("{date} ({days} days left)").format(date=date_str, days=days)
+        return ngettext(
+            "{date} ({days} day left)",
+            "{date} ({days} days left)",
+            days,
+        ).format(date=date_str, days=days)
     return date_str
 
 

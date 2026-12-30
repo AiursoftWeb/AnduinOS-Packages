@@ -290,8 +290,10 @@ msgstr "Otomatis"
 #: src/anduinos_control_panel/app.py:1566
 #: src/anduinos_control_panel/app.py:1923
 #, python-format
-msgid "%d seconds"
-msgstr "%d detik"
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d detik"
+msgstr[1] "%d detik"
 
 #: src/anduinos_control_panel/app.py:1568
 #: src/anduinos_control_panel/app.py:1921
@@ -488,8 +490,10 @@ msgstr "Tunggu tanpa batas (pemulihan)"
 
 #: src/anduinos_control_panel/app.py:1918
 #, python-format
-msgid "%d seconds (recovery)"
-msgstr "%d detik (pemulihan)"
+msgid "%d second (recovery)"
+msgid_plural "%d seconds (recovery)"
+msgstr[0] "%d detik (pemulihan)"
+msgstr[1] "%d detik (pemulihan)"
 
 #: src/anduinos_control_panel/app.py:1926
 msgid "Visible"
@@ -501,13 +505,17 @@ msgstr "Tersembunyi"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
-msgstr "Startup yang terputus terdeteksi. Boot berikutnya akan menampilkan menu pemulihan selama %d detik."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Startup yang terputus terdeteksi. Boot berikutnya akan menampilkan menu pemulihan selama %d detik."
+msgstr[1] "Startup yang terputus terdeteksi. Boot berikutnya akan menampilkan menu pemulihan selama %d detik."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
-msgstr "Kebijakan keamanan driver yang aktif mewajibkan menu boot terlihat setidaknya selama %d detik."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Kebijakan keamanan driver yang aktif mewajibkan menu boot terlihat setidaknya selama %d detik."
+msgstr[1] "Kebijakan keamanan driver yang aktif mewajibkan menu boot terlihat setidaknya selama %d detik."
 
 #: src/anduinos_control_panel/app.py:1967
 msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."

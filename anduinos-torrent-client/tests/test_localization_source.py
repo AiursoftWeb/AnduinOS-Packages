@@ -107,6 +107,40 @@ class LocalizationSourceTests(unittest.TestCase):
             self.assertEqual(zh.gettext("{days}d {hours}h"), "{days}天 {hours}小时")
             self.assertEqual(zh.gettext("{mins}m {secs}s"), "{mins}分 {secs}秒")
 
+            en_gb = load_mo("en_GB")
+            self.assertEqual(
+                en_gb.ngettext(
+                    "This removes the transfer from your list.",
+                    "This removes these transfers from your list.",
+                    1,
+                ),
+                "This removes the transfer from your list.",
+            )
+            self.assertEqual(
+                en_gb.ngettext(
+                    "This removes the transfer from your list.",
+                    "This removes these transfers from your list.",
+                    5,
+                ),
+                "This removes these transfers from your list.",
+            )
+            self.assertEqual(
+                en_gb.ngettext("Removed {count} transfer", "Removed {count} transfers", 5),
+                "Removed {count} transfers",
+            )
+            self.assertEqual(
+                en_gb.ngettext("Paused {count} transfer", "Paused {count} transfers", 1),
+                "Paused {count} transfer",
+            )
+            self.assertEqual(
+                en_gb.ngettext("Paused {count} transfer", "Paused {count} transfers", 3),
+                "Paused {count} transfers",
+            )
+            self.assertEqual(
+                ru.ngettext("Removed {count} transfer", "Removed {count} transfers", 5),
+                "Удалено {count} передач",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
