@@ -194,7 +194,7 @@ def is_bottles_installed():
 
 
 def is_chinese_locale():
-    lang = os.environ.get('LANGUAGE', os.environ.get('LANG', ''))
+    lang = os.environ.get('LANGUAGE', os.environ.get('LANG', '')).replace('-', '_')
     return lang.replace('-', '_').startswith('zh_CN')
 
 
@@ -1217,7 +1217,7 @@ def create_security_page():
                         fw_reverting[0] = False
                 GLib.idle_add(_revert)
             else:
-                icon_name = 'preferences-security-firewall.svg' if enable else 'preferences-security.svg'
+                icon_name = 'preferences-security-firewall.svg' if enable else 'security-low-symbolic'
                 path = _icon(icon_name)
                 def _update_icon():
                     if os.path.isfile(path):
@@ -1986,7 +1986,7 @@ def create_apps_page():
     ]
 
     # Prepend regional apps for the current locale.
-    lang = os.environ.get('LANGUAGE', os.environ.get('LANG', ''))
+    lang = os.environ.get('LANGUAGE', os.environ.get('LANG', '')).replace('-', '_')
     for locale_prefix, extras in REGIONAL_APPS.items():
         if lang.startswith(locale_prefix):
             apps = extras + apps
@@ -2057,7 +2057,7 @@ def create_apps_page():
         click = Gtk.GestureClick()
         click.connect('released',
                       lambda g, n, x, y, fid=app_id, s=status:
-                      (_open_software_center(fid), s.set_label('✓ ' + _('Opening…'))))
+                      (s.set_label(_('Opening…')) if _open_software_center(fid) else None))
         card.add_controller(click)
 
         child = Gtk.FlowBoxChild()
@@ -2222,8 +2222,10 @@ def _store_command(app_id=None, which=None):
 def _open_software_center(app_id=None):
     try:
         subprocess.Popen(_store_command(app_id))
+        return True
     except Exception as e:
         print(f"Failed to open software center: {e}")
+        return False
 
 
 def create_agents_page(update_navigation=lambda: None):

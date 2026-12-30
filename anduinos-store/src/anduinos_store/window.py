@@ -1536,7 +1536,7 @@ class StoreWindow(Adw.ApplicationWindow):
         if not added:
             self.show_toast(_("%s is already in the queue") % app.name)
         elif was_busy:
-            self.show_toast(_("Queued %s — click bottom-left to manage queue") % app.name, timeout=2)
+            self.show_toast(_("Queued %s — open the download queue to manage") % app.name, timeout=2)
 
     def _enqueue_update_app(self, app: AppEntry) -> None:
         was_busy = self.tx_queue.active_task is not None
@@ -1544,7 +1544,7 @@ class StoreWindow(Adw.ApplicationWindow):
         if not added:
             self.show_toast(_("%s is already in the queue") % app.name)
         elif was_busy:
-            self.show_toast(_("Queued %s — click bottom-left to manage queue") % app.name, timeout=2)
+            self.show_toast(_("Queued %s — open the download queue to manage") % app.name, timeout=2)
 
     def open_download_queue(self) -> DownloadQueueDialog:
         """Present the interactive Glass Card Download Queue modal."""

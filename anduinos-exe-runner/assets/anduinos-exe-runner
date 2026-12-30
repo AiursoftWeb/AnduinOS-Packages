@@ -1127,8 +1127,8 @@ def _create_runner_app(exe_path):
                             # 如果程序稳定运行超过 5 秒且没有闪退，我们认为启动成功，关闭启动器窗口
                             if elapsed_time >= 5.0:
                                 self.log("=========================================")
-                                self.log(_("Launcher mission complete, program is running in the background."))
-                                self.log(_("Automatically hiding launcher window, enjoy!"))
+                                self.log(_("Application started in the background."))
+                                self.log(_("Closing launcher window."))
                                 time.sleep(1.0)
                                 def _close():
                                     if self.window: self.window.close()
