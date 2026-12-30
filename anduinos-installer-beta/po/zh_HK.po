@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "關於"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "查看原始碼"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "官方網站"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "回報問題"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "主選單"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "安裝輸入法需要互聯網連線。"
@@ -851,10 +871,6 @@ msgstr "低於建議容量，空間可能很快耗盡。仍要繼續？"
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "安裝 AnduinOS 至少需要 6 GiB 空間。"
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "此安裝程式不會縮小或保留其他系統。"
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "時區"
@@ -1014,10 +1030,6 @@ msgstr "偏移量 {offset} 處的未分配空間大小 {size}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} 失敗"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠️ 僅選中的未分配空間會被分割和格式化。現有分區將保留，但 EFI/AnduinOS 檔案及 AnduinOS 韌體開機項目可能會變更。此安裝程式不會為您縮小 Windows 的容量。"
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "要啟用此功能，請開啟 UEFI 韌體設定，並查看「開機」
 msgid "Advanced"
 msgstr "進階"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "保留 Windows 或其他分割區，重用或建立 ESP，並精確規劃 Root 及 Swap 分割區的大小。"
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "手動變更具有破壞性。現有分割區的起始位置絕不會移動。只有通過嚴格的安全檢查後，才可縮小未加密的 NTFS/ext4 磁碟區；加密、已掛載或未正常卸載的磁碟區絕不會調整大小。"
@@ -1487,10 +1495,6 @@ msgstr "偵測到 BitLocker。請返回 Windows，開啟「管理 BitLocker」�
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows 處於休眠狀態或已啟用快速啟動。請在管理員終端機中執行 'powercfg /h off'，停用快速啟動，然後執行 'shutdown /s /t 0'。只有在 Windows 完全關機後，才能再次啟動安裝程式。"
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows 未將此 NTFS 磁碟區正常卸載。請返回 Windows，執行 'chkdsk C: /f'，讓所有要求的重新啟動完成，然後在再次嘗試前將 Windows 完全關機。"
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOS 只會將已審閱的手動變更套用至 {disk}。\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "只會刪除或格式化明確列出的分割區。未涉及的分割區保持不變；EFI/BOOT 不會被覆寫。"
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "縮小 ext4 可能導致永久資料遺失。請備份重要檔案。最小容量為估算值；縮容前後都會檢查檔案系統。"
 
@@ -1941,26 +1941,6 @@ msgstr "在未分配空間中建立並格式化新的 FAT32 ESP（至少 512 MiB
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "兩種方案都會將開機檔案安裝至 EFI/AnduinOS，並將新的 AnduinOS UEFI 開機項目排在首位。偵測到的受支援系統會加入新 GRUB 選單；不會改動它們的檔案和選單。"
 
-#: src/app_menu.py
-msgid "About"
-msgstr "關於"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "查看原始碼"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "官方網站"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "回報問題"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "主選單"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "重試"
@@ -2048,10 +2028,6 @@ msgstr "我已將緊急恢復金鑰儲存在此電腦之外。"
 msgid "Emergency recovery key saved"
 msgstr "已儲存緊急恢復金鑰"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "任何能實際接觸這部電腦的人都可以存取你的資料。建議設定硬碟密碼以保護資料。"
-
 msgid "Recovery environment (RE)"
 msgstr "恢復環境 (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "準備顯示相容模式"
 msgid "Croatian"
 msgstr "克羅地亞語"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "任何能實際接觸這部電腦的人都可以存取你的資料。建議設定硬碟密碼以保護資料。"
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "留空則不加密磁碟。請使用 8 至 128 個可列印 ASCII 字元。"
 
@@ -2116,9 +2096,6 @@ msgstr "緊急恢復環境"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "建立緊急恢復環境 (RE)"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "預留 256 MiB 空間，即使系統無法啟動亦可用於檢查及修復系統。"
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "尚未新增任何分割區。請按需要新增一個 ESP 分割區，以及一個根分割區。"
@@ -2168,9 +2145,6 @@ msgstr "前往 licenses.anduinos.com 管理裝置"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "已離線驗證 AnduinOS 2 Pro 啟用碼"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "您的啟用碼將安全儲存在系統中；安裝完成後聯網開啟「關於 AnduinOS」即可一鍵完成連線啟用。"
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "已驗證 AnduinOS 2 Pro 啟用碼（尾號 {suffix}）"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS 版本"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro（已驗證）"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro（離線 — 安裝後連線啟用）"
@@ -2381,3 +2352,56 @@ msgstr "Windows：{windows} · AnduinOS：{anduin}"
 
 msgid "Configure Game Mode"
 msgstr "設定遊戲模式"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro（已驗證 — 安裝期間自動啟用）"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS 將安裝到 {disk} 上的未分配空間。您的 Windows 分區與檔案將被保留。\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS 將縮容 {disk} 上選定的 Windows 分區，並在騰出的空間中安裝。您的 Windows 檔案將被保留。\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "現有 Windows 檔案將被保留。新的 AnduinOS 分區僅在分配的空間內建立；不會覆寫 EFI/BOOT。"
+
+msgid "Install alongside Windows?"
+msgstr "與 Windows 共存安裝？"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "保留 Windows 或其他分區，重用或建立 ESP，並自訂 Root 分區大小。"
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "只會調整、刪除或格式化明確列出的分區。未涉及的分區保持不變；不會覆寫 EFI/BOOT。"
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "預留 256 MiB，在系統無法啟動時提供應急診斷工具（ext4 不支援快照回滾）。"
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "預留 256 MiB，在系統無法啟動時檢查、回滾快照或修復系統。"
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "目前選擇的整盤清除模式不會保留其他作業系統。"
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows 未能正常關閉此 NTFS 磁碟區。請返回 Windows，以管理員身分執行「chkdsk X: /f」（將 X 替換為此磁碟區的磁碟機代號），等待所有要求的重新啟動完成，並徹底關閉 Windows 後再重試。"
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "您的啟用碼將儲存在本機，連線後可在「關於 AnduinOS」中完成線上啟用。"
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "自動登入桌面（解鎖仍需密碼）"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ 只會對選定的未分配空間進行分區和格式化。現有分區將被保留且不會調整大小，但 EFI/AnduinOS 檔案和 AnduinOS 韌體開機項目可能會變更。"
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ 任何選定的 Windows 縮容操作都會在保留 Windows 檔案的前提下縮小該分區，並格式化新的 AnduinOS 分區。請先備份重要資料；這些分區操作無法復原。"

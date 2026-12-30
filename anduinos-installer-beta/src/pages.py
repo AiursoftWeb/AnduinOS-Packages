@@ -3721,7 +3721,7 @@ def build_storage_strategy_page(shared, nav_view):
         _("Advanced", lang),
         _(
             "Keep Windows or other partitions, reuse or create an ESP, and "
-            "design Root and Swap partitions with exact sizes.",
+            "customize the Root partition size.",
             lang,
         ),
         "flashing-disk",
@@ -4203,6 +4203,11 @@ def build_disk_layout_page(shared, nav_view):
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     filesystem = str(shared.get("filesystem", "btrfs"))
     manual_mode = shared.get("storage_mode") == InstallMode.MANUAL.value
+    alongside_windows_mode = (
+        manual_mode
+        and shared.get("storage_strategy")
+        == StorageStrategy.ALONGSIDE_WINDOWS.value
+    )
     manual_root = _manual_root_request(shared) if manual_mode else None
     size_summary = (
         _human_size(manual_root.size_mib * MIB)
@@ -4318,9 +4323,16 @@ def build_disk_layout_page(shared, nav_view):
         )
         recovery_row = Adw.ActionRow(
             title=_("Create emergency recovery environment (RE)", lang),
-            subtitle=_(
-                "Reserves 256 MiB to inspect and repair the system even when it cannot start.",
-                lang,
+            subtitle=(
+                _(
+                    "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start.",
+                    lang,
+                )
+                if filesystem == "btrfs"
+                else _(
+                    "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback).",
+                    lang,
+                )
             ),
         )
         recovery_row.add_prefix(recovery_check)
@@ -5253,7 +5265,11 @@ def _read_integer_spin_value(spin):
 
 
 def _resize_block_message(inspection, language=None):
-    active_lang = language if language is not None else lang
+    active_lang = (
+        language
+        if language is not None
+        else globals().get("lang", globals().get("DEFAULT_LANGUAGE", "en_US"))
+    )
     if inspection.filesystem == "ext4":
         return inspection.message
     reason = inspection.block_reason
@@ -5290,7 +5306,8 @@ def _resize_block_message(inspection, language=None):
     }:
         return _(
             "Windows did not leave this NTFS volume clean. Return to "
-            "Windows, run 'chkdsk C: /f', allow every requested reboot "
+            "Windows, run 'chkdsk X: /f' as administrator (replace X with "
+            "this volume's drive letter), allow every requested reboot "
             "to finish, then fully shut Windows down before trying again.",
             active_lang,
         )
@@ -8073,6 +8090,11 @@ def build_summary_page(shared, nav_view):
         == InstallMode.GUIDED_COEXISTENCE.value
     )
     manual_mode = shared.get("storage_mode") == InstallMode.MANUAL.value
+    alongside_windows_mode = (
+        manual_mode
+        and shared.get("storage_strategy")
+        == StorageStrategy.ALONGSIDE_WINDOWS.value
+    )
     guided_preview = shared.get("guided_storage_preview_model")
     manual_preview = shared.get("manual_storage_preview_model")
     if development_mode:
@@ -8266,7 +8288,11 @@ def build_summary_page(shared, nav_view):
         )
         return [
             f"<b>{_('Storage mode', lang)}:</b> "
-            + _("Advanced manual GPT", lang),
+            + (
+                _("Install alongside Windows", lang)
+                if alongside_windows_mode
+                else _("Advanced manual GPT", lang)
+            ),
             f"<b>{_('Partition table', lang)}:</b> {escape(table_policy)}",
             f"<b>{_('Preserved partitions', lang)}:</b> {escape(preserved)}",
             f"<b>{_('Deleted partitions', lang)}:</b> {escape(deleted)}",
@@ -8441,7 +8467,10 @@ def build_summary_page(shared, nav_view):
         system_group.add(_summary_row(_("Install input method", lang), method_val))
     if pro_mode == "online":
         system_group.add(
-            _summary_row(_("AnduinOS edition", lang), _("AnduinOS 2 Pro (activated)", lang))
+            _summary_row(
+                _("AnduinOS edition", lang),
+                _("AnduinOS 2 Pro (verified — activates during installation)", lang),
+            )
         )
     elif pro_mode == "offline":
         system_group.add(
@@ -8500,6 +8529,8 @@ def build_summary_page(shared, nav_view):
     mode_val = (
         _("Install alongside", lang)
         if guided_mode
+        else _("Install alongside Windows", lang)
+        if alongside_windows_mode
         else _("Advanced manual GPT", lang)
         if manual_mode
         else _("Erase every partition and all data on the selected disk.", lang)
@@ -8626,7 +8657,11 @@ def build_summary_page(shared, nav_view):
     account_group.add(
         _summary_row(
             _("Account security", lang),
-            _("password required for login", lang)
+            (
+                _("automatic desktop login (password required to unlock)", lang)
+                if shared.get("automatic_login", False)
+                else _("password required for login", lang)
+            )
             + (
                 _("; sudo does not require a password", lang)
                 if shared.get("sudo_without_password", False)
@@ -8729,12 +8764,20 @@ def build_summary_page(shared, nav_view):
     warning_text = (
         _(
             "⚠ Only the selected unallocated space will be partitioned and "
-            "formatted. Existing partitions are preserved, but EFI/AnduinOS "
-            "files and the AnduinOS firmware boot entry may change. This "
-            "installer will not shrink Windows for you.",
+            "formatted. Existing partitions are preserved and will not be "
+            "resized, but EFI/AnduinOS files and the AnduinOS firmware boot "
+            "entry may change.",
             lang,
         )
         if guided_mode
+        else _(
+            "⚠ Any selected Windows resize will shrink that partition while "
+            "preserving your Windows files, and new AnduinOS partitions will "
+            "be formatted. Back up important data first; these partitioning "
+            "operations cannot be undone.",
+            lang,
+        )
+        if alongside_windows_mode
         else _(
             "⚠ Listed NTFS/ext4 resizes will move filesystem data and partition "
             "boundaries. Listed partitions will be deleted and every listed "
@@ -8857,12 +8900,16 @@ def build_summary_page(shared, nav_view):
         assert install_button is not None
         disk = plan.storage.disk.path
         stable_id = plan.storage.disk.stable_id
+        has_resizes = bool(plan.storage.graph and plan.storage.graph.partition_resizes)
         if development_mode:
             confirmation_heading = N_("Validate this installation plan?")
             confirmation_action = N_("Validate Plan (No Installation)")
         elif guided_mode:
             confirmation_heading = N_("Install in the selected free space?")
             confirmation_action = N_("Install Alongside")
+        elif alongside_windows_mode:
+            confirmation_heading = N_("Install alongside Windows?")
+            confirmation_action = N_("Install Alongside Windows")
         elif manual_mode:
             confirmation_heading = N_("Apply this manual disk layout?")
             confirmation_action = N_("Apply Layout and Install")
@@ -8887,6 +8934,23 @@ def build_summary_page(shared, nav_view):
                         lang,
                     ).format(disk=disk)
                     if guided_mode
+                    else (
+                        _(
+                            "AnduinOS will shrink the selected Windows "
+                            "partition on {disk} and install into the "
+                            "reclaimed space. Your Windows files will be "
+                            "preserved.\n\n",
+                            lang,
+                        ).format(disk=disk)
+                        if has_resizes
+                        else _(
+                            "AnduinOS will install into unallocated space "
+                            "on {disk}. Your Windows partitions and files "
+                            "will be preserved.\n\n",
+                            lang,
+                        ).format(disk=disk)
+                    )
+                    if alongside_windows_mode
                     else _(
                         "AnduinOS will apply only the reviewed manual changes "
                         "to {disk}.\n\n",
@@ -8916,15 +8980,22 @@ def build_summary_page(shared, nav_view):
                     )
                     if guided_mode
                     else _(
+                        "Existing Windows files will be preserved. New AnduinOS "
+                        "partitions will be created only in the allocated "
+                        "space; EFI/BOOT is not overwritten.",
+                        lang,
+                    )
+                    if alongside_windows_mode
+                    else _(
                         "Only the explicitly listed partitions will be "
-                        "deleted or formatted. Uninvolved partitions remain "
-                        "unchanged; EFI/BOOT is not overwritten.",
+                        "resized, deleted, or formatted. Uninvolved partitions "
+                        "remain unchanged; EFI/BOOT is not overwritten.",
                         lang,
                     )
                     if manual_mode
                     else _(
-                        "This installer does not shrink or preserve other "
-                        "systems.",
+                        "The selected Erase Disk mode does not preserve "
+                        "other operating systems.",
                         lang,
                     )
                 )
@@ -8994,6 +9065,8 @@ def build_summary_page(shared, nav_view):
         next_label=(
             _("Install Alongside", lang)
             if guided_mode
+            else _("Install Alongside Windows", lang)
+            if alongside_windows_mode
             else _("Apply Layout and Install", lang)
             if manual_mode
             else _("Install", lang)

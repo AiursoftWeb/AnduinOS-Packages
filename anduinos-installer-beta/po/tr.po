@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "Hakkında"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "Kaynak Kodunu Görüntüle"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "Resmî Web Sitesi"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "Sorun Bildir"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "Ana Menü"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "Bir giriş yöntemi yüklemek için İnternet bağlantısı gerekir."
@@ -851,10 +871,6 @@ msgstr "Önerilen kapasitenin altında. Alan hızla tükenebilir. Devam edilsin 
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "AnduinOS'u kurmak için en az 6 GiB gereklidir."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "Bu kurucu diğer sistemleri küçültmez veya korumaz."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "Saat Dilimi"
@@ -1014,10 +1030,6 @@ msgstr "{size} atanmamış, {offset} konumunda"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} başarısız oldu"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ Sadece seçilen atanmamış alan bölümlenecek ve biçimlendirilecek. Mevcut bölümler korunur, ancak EFI/AnduinOS dosyaları ve AnduinOS firmware önyükleme girdisi değişebilir. Bu kurucu Windows'u sizin için küçültmez."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "Etkinleştirmek için UEFI yazılım ayarlarını açın ve Boot, Securi
 msgid "Advanced"
 msgstr "Gelişmiş"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Windows veya diğer bölümleri koruyun, bir ESP’yi yeniden kullanın ya da oluşturun ve Root ile Swap bölümlerini tam boyutlarıyla tasarlayın."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "Manuel değişiklikler yıkıcıdır. Mevcut bölümlerin başlangıç konumları asla taşınmaz. Şifrelenmemiş NTFS/ext4 birimleri yalnızca sıkı güvenlik denetimlerinden sonra küçültülebilir; şifrelenmiş, bağlı veya düzgün kapatılmamış birimler asla yeniden boyutlandırılmaz."
@@ -1487,10 +1495,6 @@ msgstr "BitLocker algılandı. Windows'a dönün, BitLocker'ı Yönet seçeneği
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows hazırda bekletme modunda veya Hızlı Başlatma etkin. Yönetici Terminalinde 'powercfg /h off' komutunu çalıştırın, Hızlı Başlatmayı devre dışı bırakın, ardından 'shutdown /s /t 0' komutunu çalıştırın. Kurulum programını yalnızca Windows tamamen kapandıktan sonra yeniden başlatın."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows bu NTFS birimini düzgün biçimde kapatılmış durumda bırakmadı. Windows'a dönün, 'chkdsk C: /f' komutunu çalıştırın, istenen her yeniden başlatmanın tamamlanmasını bekleyin, ardından tekrar denemeden önce Windows'u tamamen kapatın."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOS yalnızca gözden geçirilen manuel değişiklikleri {disk} uygulayacak.\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "Sadece açıkça listelenen bölümler silinecek veya biçimlendirilecektir. İlişkisiz bölümler değişmeden kalır; EFI/BOOT üzerine yazılmaz."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "ext4 küçültme kalıcı veri kaybına yol açabilir. Önemli dosyaları yedekleyin. En küçük boyut bir tahmindir; dosya sistemi boyut değişiminden önce ve sonra denetlenir."
 
@@ -1941,26 +1941,6 @@ msgstr "Ayrılmamış alanda yeni bir FAT32 ESP oluşturup biçimlendirin (en az
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "Her iki seçenek de önyükleme dosyalarını EFI/AnduinOS içine kurar ve yeni AnduinOS UEFI önyükleme girdisini ilk sıraya yerleştirir. Algılanan desteklenen sistemler yeni GRUB menüsüne eklenir; dosyaları ve menüleri değiştirilmez."
 
-#: src/app_menu.py
-msgid "About"
-msgstr "Hakkında"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "Kaynak Kodunu Görüntüle"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "Resmî Web Sitesi"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "Sorun Bildir"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "Ana Menü"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "Yeniden dene"
@@ -2048,10 +2028,6 @@ msgstr "Acil durum kurtarma anahtarını bu bilgisayarın dışında kaydettim."
 msgid "Emergency recovery key saved"
 msgstr "Acil durum kurtarma anahtarı kaydedildi"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "Bu bilgisayara fiziksel erişimi olan herkes verilerinize erişebilecektir. Verilerinizi korumak için bir disk parolası belirleyin."
-
 msgid "Recovery environment (RE)"
 msgstr "Kurtarma ortamı (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "Ekran uyumluluk modunu hazırla"
 msgid "Croatian"
 msgstr "Hırvatça"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "Bu bilgisayara fiziksel erişimi olan herkes verilerinize erişebilecektir. Verilerinizi korumak için bir disk parolası belirleyin."
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Diski şifrelemeden bırakmak için boş bırakın. 8–128 yazdırılabilir ASCII karakteri kullanın."
 
@@ -2116,9 +2096,6 @@ msgstr "Acil kurtarma ortamı"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "Acil kurtarma ortamı (RE) oluştur"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "Sistem başlatılamadığında bile sistemi incelemek ve onarmak için 256 MiB ayırır."
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Henüz yeni bölüm yok. Gerekirse bir ESP ve bir Root bölümü ekleyin."
@@ -2168,9 +2145,6 @@ msgstr "licenses.anduinos.com üzerinde cihazları yönet"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "AnduinOS 2 Pro çevrimdışı kurulum için doğrulandı"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "Etkinleştirme kodunuz güvenle kaydedilecek; bağlandığınızda AnduinOS Hakkında üzerinden çevrimiçi etkinleştirmeyi tamamlayabilirsiniz."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "AnduinOS 2 Pro doğrulandı ({suffix} ile bitiyor)"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS sürümü"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro (etkinleştirildi)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro (çevrimdışı — kurulumdan sonra çevrimiçi etkinleştirin)"
@@ -2381,3 +2352,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Oyun Modunu Yapılandır"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (doğrulandı — kurulum sırasında etkinleştirilir)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS, {disk} üzerindeki ayrılmamış alana kurulacak. Windows bölümleriniz ve dosyalarınız korunacaktır.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS, {disk} üzerindeki seçili Windows bölümünü küçültecek ve açılan alana kurulacaktır. Windows dosyalarınız korunacaktır.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "Mevcut Windows dosyaları korunacaktır. Yeni AnduinOS bölümleri yalnızca ayrılan alanda oluşturulur; EFI/BOOT üzerine yazılmaz."
+
+msgid "Install alongside Windows?"
+msgstr "Windows'un yanına kurulsun mu?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Windows'u veya diğer bölümleri koruyun, bir ESP'yi yeniden kullanın ya da oluşturun ve Root bölümü boyutunu özelleştirin."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Yalnızca açıkça listelenen bölümler yeniden boyutlandırılır, silinir veya biçimlendirilir. İlgili olmayan bölümler değişmeden kalır; EFI/BOOT üzerine yazılmaz."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "Sistem başlatılamadığında acil durum tanılaması için 256 MiB ayırır (ext4 anlık görüntü geri almayı desteklemez)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "Sistem başlatılamadığında bile sistemi incelemek, anlık görüntülere geri dönmek veya onarmak için 256 MiB ayırır."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "Seçilen Diski Sil modu diğer işletim sistemlerini korumaz."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows bu NTFS birimini temiz bırakmadı. Windows'a dönün, yönetici olarak 'chkdsk X: /f' komutunu çalıştırın (X yerine bu birimin sürücü harfini yazın), istenen tüm yeniden başlatmaların tamamlanmasına izin verin, ardından yeniden denemeden önce Windows'u tamamen kapatın."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "Etkinleştirme kodunuz yerel olarak kaydedilecek, böylece bağlandığınızda AnduinOS Hakkında bölümünden çevrimiçi etkinleştirmeyi tamamlayabileceksiniz."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "otomatik masaüstü oturum açma (kilidi açmak için parola gerekir)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ Yalnızca seçilen ayrılmamış alan bölümlenecek ve biçimlendirilecektir. Mevcut bölümler korunur ve yeniden boyutlandırılmaz; ancak EFI/AnduinOS dosyaları ve AnduinOS aygıt yazılımı önyükleme girdisi değişebilir."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Seçilen herhangi bir Windows küçültme işlemi, Windows dosyalarınızı koruyarak o bölümü küçültür ve yeni AnduinOS bölümleri biçimlendirilir. Önce önemli verilerinizi yedekleyin; bu bölümleme işlemleri geri alınamaz."

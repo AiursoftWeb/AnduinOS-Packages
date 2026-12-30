@@ -37,6 +37,21 @@ class SlideshowTests(unittest.TestCase):
                 self.assertTrue(slide.title, f"Empty title for {lang}/{slide.key}")
                 self.assertTrue(slide.body, f"Empty body for {lang}/{slide.key}")
 
+    def test_slide_markup_preserves_hyperlinks_and_accurate_claims(self):
+        slides = {s.key: s for s in load_slides("en_US")}
+        support_markup = "\n".join(slides["support"].paragraphs_markup)
+        self.assertIn('<a href="https://docs.anduinos.com/">', support_markup)
+        self.assertIn(
+            '<a href="https://github.com/Anduin2017/AnduinOS/discussions">',
+            support_markup,
+        )
+        self.assertIn('<a href="https://discord.gg/YGBzvmyBrR">', support_markup)
+
+        apps_markup = "\n".join(slides["apps"].paragraphs_markup)
+        self.assertIn('<a href="https://flatpak.org/">', apps_markup)
+        self.assertNotIn("saves disk space", slides["apps"].body.lower())
+        self.assertNotIn("granted root privileges", slides["root"].body.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

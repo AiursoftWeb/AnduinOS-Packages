@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "Om"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "Vis kildekode"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "Officielt websted"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "Rapportér et problem"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "Hovedmenu"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "Installation af en inputmetode kræver en internetforbindelse."
@@ -851,10 +871,6 @@ msgstr "Under den anbefalede kapacitet. Pladsen kan hurtigt slippe op. Fortsæt?
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "Der kræves mindst 6 GiB for at installere AnduinOS."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "Dette installationsprogram trækker ikke andre systemer tilbage eller bevarer dem."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "Tidzone"
@@ -1014,10 +1030,6 @@ msgstr "{size} ubenyttet plads ved {offset}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} mislykkedes"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ Kun det valgte ubenyttede område vil blive op delt og formatteret. Eksisterende partitioner bevares, men EFI/AnduinOS-filer og AnduinOS-firmwareens boot-post kan ændres. Denne installationsprogram vil ikke mindske Windows for dig."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "For at aktivere det skal du åbne UEFI firmwareindstillingerne og kigge 
 msgid "Advanced"
 msgstr "Avanceret"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Behold Windows eller andre partitioner, genbrug eller opret en ESP, og planlæg Root- og Swap-partitioner med præcise størrelser."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "Manuelle ændringer er destruktive. Eksisterende partitioners startpositioner flyttes aldrig. Almindelige NTFS/ext4-diskenheder kan kun formindskes efter strenge sikkerhedskontroller; krypterede, monterede eller ikke korrekt afmonterede diskenheder ændres aldrig i størrelse."
@@ -1487,10 +1495,6 @@ msgstr "BitLocker blev registreret. Gå tilbage til Windows, åbn Administrer Bi
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows er i dvaletilstand, eller Hurtig opstart er aktiv. Kør 'powercfg /h off' i en administratorterminal, deaktiver Hurtig opstart, og kør derefter 'shutdown /s /t 0'. Start installationsprogrammet igen først, når Windows er fuldstændigt slukket."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows lukkede ikke denne NTFS-diskenhed korrekt. Gå tilbage til Windows, kør 'chkdsk C: /f', lad alle påkrævede genstarter blive gennemført, og luk derefter Windows helt ned, før du prøver igen."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOS anvender kun de gennemgåede manuelle ændringer på {disk}.\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "Kun de eksplicit listede partitioner slettes eller formateres. Ikke-involverede partitioner forbliver uændrede; EFI/BOOT overskrives ikke"
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Formindskelse af ext4 kan medføre permanent datatab. Sikkerhedskopiér vigtige filer. Minimumsstørrelsen er et skøn; filsystemet kontrolleres før og efter størrelsesændringen."
 
@@ -1941,26 +1941,6 @@ msgstr "Opret og formatér en ny FAT32-ESP i ikke-allokeret plads (mindst 512 Mi
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "Begge valg installerer opstartsfiler i EFI/AnduinOS og placerer den nye AnduinOS-UEFI-opstartspost først. Registrerede understøttede systemer føjes til den nye GRUB-menu; deres filer og menuer ændres ikke."
 
-#: src/app_menu.py
-msgid "About"
-msgstr "Om"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "Vis kildekode"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "Officielt websted"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "Rapportér et problem"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "Hovedmenu"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "Prøv igen"
@@ -2048,10 +2028,6 @@ msgstr "Jeg har gemt nøglen til akut gendannelse uden for denne computer."
 msgid "Emergency recovery key saved"
 msgstr "Nøgle til akut gendannelse gemt"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "Alle med fysisk adgang til denne computer vil kunne få adgang til dine data. Angiv en diskadgangskode for at beskytte dine data."
-
 msgid "Recovery environment (RE)"
 msgstr "Genopretningsmiljø (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "Forbered skærmkompatibilitetstilstand"
 msgid "Croatian"
 msgstr "Kroatisk"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "Alle med fysisk adgang til denne computer vil kunne få adgang til dine data. Angiv en diskadgangskode for at beskytte dine data."
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Lad feltet stå tomt for at beholde disken ukrypteret. Brug 8–128 udskrivbare ASCII-tegn."
 
@@ -2116,9 +2096,6 @@ msgstr "Nødgendarbejdelsesmiljø"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "Opret nødgendarbejdelsesmiljø (RE)"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "Reserverer 256 MiB til at inspicere og reparere systemet, selv når det ikke kan starte."
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Ingen nye partitioner endnu. Tilføj en ESP efter behov og én Root-partition."
@@ -2168,9 +2145,6 @@ msgstr "Administrer enheder på licenses.anduinos.com"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "AnduinOS 2 Pro bekræftet til offlineinstallation"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "Din aktiveringskode gemmes sikkert, så du kan fuldføre onlineaktiveringen i Om AnduinOS, når du har internetforbindelse."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "AnduinOS 2 Pro bekræftet (slutter med {suffix})"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS-udgave"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro (aktiveret)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro (offline — aktivér online efter installationen)"
@@ -2381,3 +2352,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Konfigurer spiltilstand"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (verificeret — aktiveres under installationen)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS installeres i ikke-allokeret plads på {disk}. Dine Windows-partitioner og filer bevares.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS formindsker den valgte Windows-partition på {disk} og installerer i den frigjorte plads. Dine Windows-filer bevares.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "Eksisterende Windows-filer bevares. Nye AnduinOS-partitioner oprettes kun i den tildelte plads; EFI/BOOT overskrives ikke."
+
+msgid "Install alongside Windows?"
+msgstr "Installér ved siden af Windows?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Behold Windows eller andre partitioner, genbrug eller opret en ESP, og tilpas størrelsen på Root-partitionen."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Kun de udtrykkeligt angivne partitioner ændres i størrelse, slettes eller formateres. Ikke-berørte partitioner forbliver uændrede; EFI/BOOT overskrives ikke."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "Reserverer 256 MiB til nøddiagnostik, når systemet ikke kan starte (ext4 understøtter ikke snapshot-tilbagerulning)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "Reserverer 256 MiB til at inspicere, rulle snapshots tilbage eller reparere systemet, selv når det ikke kan starte."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "Den valgte Slet disk-tilstand bevarer ikke andre operativsystemer."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows efterlod ikke denne NTFS-enhed i ren tilstand. Vend tilbage til Windows, kør 'chkdsk X: /f' som administrator (erstat X med enhedens drevbogstav), lad alle anmodede genstarter fuldføre, og luk derefter Windows helt ned, før du prøver igen."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "Din aktiveringskode gemmes lokalt, så du kan fuldføre onlineaktiveringen i Om AnduinOS, når du er tilsluttet."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "automatisk skrivebordslogin (adgangskode kræves for at låse op)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ Kun den valgte ikke-allokerede plads bliver partitioneret og formateret. Eksisterende partitioner bevares og ændres ikke i størrelse, men EFI/AnduinOS-filer og AnduinOS-firmware-opstartsposten kan ændres."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Enhver valgt Windows-formindskelse reducerer den partition, mens dine Windows-filer bevares, og nye AnduinOS-partitioner formateres. Tag sikkerhedskopi af vigtige data først; disse partitionsoperationer kan ikke fortrydes."

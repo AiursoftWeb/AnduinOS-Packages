@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "정보"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "소스 코드 보기"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "공식 웹사이트"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "문제 보고"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "주 메뉴"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "입력기를 설치하려면 인터넷 연결이 필요합니다."
@@ -851,10 +871,6 @@ msgstr "권장 용량 미만입니다. 공간이 빠르게 부족해질 수 있�
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "AnduinOS를 설치하려면 최소 6 GiB가 필요합니다."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "이 설치 관리자는 다른 시스템을 축소하거나 보존하지 않습니다."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "시간대"
@@ -1014,10 +1030,6 @@ msgstr "{offset}의 할당되지 않은 {size}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} 실패"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ 선택된 할당되지 않은 공간만 파티션 나누고 포맷합니다. 기존 파티션은 유지되지만 EFI/AnduinOS 파일과 AnduinOS 펌웨어 부트 항목이 변경될 수 있습니다. 이 설치 프로그램은 Windows의 크기를 자동으로 줄이지 않습니다."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "활성화하려면 UEFI 펌웨어 설정을 열고 '부팅', '보안', �
 msgid "Advanced"
 msgstr "고급"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Windows 또는 다른 파티션을 유지하고 ESP를 재사용하거나 만든 다음 Root 및 Swap 파티션의 정확한 크기를 설계합니다."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "수동 변경은 데이터를 손상시킬 수 있습니다. 기존 파티션의 시작 위치는 절대 이동하지 않습니다. 암호화되지 않은 NTFS/ext4는 엄격한 안전 검사를 통과한 경우에만 축소할 수 있으며, 암호화되었거나 마운트되어 있거나 정상적으로 종료되지 않은 볼륨의 크기는 절대 조정하지 않습니다."
@@ -1487,10 +1495,6 @@ msgstr "BitLocker가 감지되었습니다. Windows로 돌아가 'BitLocker 관�
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows가 최대 절전 모드이거나 빠른 시작이 활성화되어 있습니다. 관리자 터미널에서 'powercfg /h off'를 실행하고 빠른 시작을 비활성화한 다음, 'shutdown /s /t 0'을 실행하십시오. Windows가 완전히 종료된 후에만 설치 프로그램을 다시 시작하십시오."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows가 이 NTFS 볼륨을 정상적으로 종료하지 않았습니다. Windows로 돌아가 'chkdsk C: /f'를 실행하고, 필요하다고 안내되는 모든 재부팅이 완료될 때까지 기다린 다음, 다시 시도하기 전에 Windows를 완전히 종료하십시오."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOSは{disk}にレビュー済みの手動変更のみを適用します。\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "명시적으로 나열된 파티션만 삭제 또는 포맷됩니다. 관련 없는 파티션은 변경되지 않으며, EFI/BOOT는 덮어쓰지 않습니다."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "ext4를 축소하면 데이터가 영구적으로 손실될 수 있습니다. 중요한 파일을 백업하세요. 최소 크기는 추정값이며 크기 변경 전후에 파일 시스템을 검사합니다."
 
@@ -1941,26 +1941,6 @@ msgstr "할당되지 않은 공간에 새 FAT32 ESP를 만들고 포맷합니다
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "두 옵션 모두 EFI/AnduinOS에 부팅 파일을 설치하고 새 AnduinOS UEFI 부팅 항목을 첫 번째로 설정합니다. 감지된 지원 시스템은 새 GRUB 메뉴에 추가하며, 해당 시스템의 파일과 메뉴는 변경하지 않습니다."
 
-#: src/app_menu.py
-msgid "About"
-msgstr "정보"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "소스 코드 보기"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "공식 웹사이트"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "문제 보고"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "주 메뉴"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "다시 시도"
@@ -2048,10 +2028,6 @@ msgstr "비상 복구 키를 이 컴퓨터 외부에 저장했습니다."
 msgid "Emergency recovery key saved"
 msgstr "비상 복구 키 저장됨"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "이 컴퓨터에 물리적으로 접근할 수 있는 사람은 누구나 데이터에 접근할 수 있습니다. 데이터를 보호하려면 디스크 암호를 설정하세요."
-
 msgid "Recovery environment (RE)"
 msgstr "재covery 환경 (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "디스플레이 호환 모드 준비"
 msgid "Croatian"
 msgstr "크로아티아어"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "이 컴퓨터에 물리적으로 접근할 수 있는 사람은 누구나 데이터에 접근할 수 있습니다. 데이터를 보호하려면 디스크 암호를 설정하세요."
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "디스크를 암호화하지 않으려면 비워 두세요. 인쇄 가능한 ASCII 문자 8~128자를 사용하세요."
 
@@ -2116,9 +2096,6 @@ msgstr "긴급 복구 환경"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "긴급 복구 환경 (RE) 만들기"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "시스템을 시작할 수 없을 때도 점검하고 복구할 수 있도록 256 MiB를 예약합니다."
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "아직 새 파티션이 없습니다. 필요하면 ESP와 하나의 Root 파티션을 추가하세요."
@@ -2168,9 +2145,6 @@ msgstr "licenses.anduinos.com에서 기기 관리"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "오프라인 설치용 AnduinOS 2 Pro 확인 완료"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "정품 인증 코드가 안전하게 저장되며, 인터넷 연결 후 'AnduinOS 정보'에서 온라인 정품 인증을 완료할 수 있습니다."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "AnduinOS 2 Pro 확인 완료(끝자리 {suffix})"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS 에디션"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro(정품 인증됨)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro(오프라인 — 설치 후 온라인 인증)"
@@ -2381,3 +2352,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "게임 모드 구성"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (확인됨 — 설치 중 자동 활성화)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS가 {disk}의 할당되지 않은 공간에 설치됩니다. Windows 파티션과 파일은 보존됩니다.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS가 {disk}에서 선택한 Windows 파티션을 축소하고 확보된 공간에 설치합니다. Windows 파일은 보존됩니다.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "기존 Windows 파일은 보존됩니다. 새 AnduinOS 파티션은 할당된 공간에만 생성되며 EFI/BOOT는 덮어쓰지 않습니다."
+
+msgid "Install alongside Windows?"
+msgstr "Windows와 함께 설치할까요?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Windows 또는 다른 파티션을 유지하고, ESP를 재사용하거나 새로 만들며, Root 파티션 크기를 사용자 지정합니다."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "명시적으로 나열된 파티션만 크기 조정, 삭제 또는 포맷됩니다. 관련 없는 파티션은 변경되지 않으며 EFI/BOOT는 덮어쓰지 않습니다."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "시스템을 시작할 수 없을 때 비상 진단을 위해 256 MiB를 예약합니다(ext4는 스냅샷 롤백을 지원하지 않음)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "시스템을 시작할 수 없을 때도 검사, 스냅샷 롤백 또는 복구를 수행할 수 있도록 256 MiB를 예약합니다."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "선택한 디스크 지우기 모드는 다른 운영 체제를 보존하지 않습니다."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows가 이 NTFS 볼륨을 정상 상태로 종료하지 않았습니다. Windows로 돌아가 관리자 권한으로 'chkdsk X: /f'를 실행하고(X를 이 볼륨의 드라이브 문자로 바꾸세요), 요청된 모든 재부팅을 완료한 뒤 Windows를 완전히 종료하고 다시 시도하세요."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "활성화 코드가 로컬에 저장되므로 연결 후 'AnduinOS 정보'에서 온라인 활성화를 완료할 수 있습니다."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "데스크톱 자동 로그인(잠금 해제 시 비밀번호 필요)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ 선택한 할당되지 않은 공간만 분할되고 포맷됩니다. 기존 파티션은 보존되며 크기가 조정되지 않지만 EFI/AnduinOS 파일과 AnduinOS 펌웨어 부팅 항목은 변경될 수 있습니다."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ 선택한 Windows 크기 조정은 Windows 파일을 보존하면서 해당 파티션을 축소하고 새 AnduinOS 파티션을 포맷합니다. 먼저 중요한 데이터를 백업하세요. 이러한 파티션 작업은 되돌릴 수 없습니다."

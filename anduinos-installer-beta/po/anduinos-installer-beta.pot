@@ -857,10 +857,6 @@ msgstr ""
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr ""
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr ""
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr ""
@@ -1019,10 +1015,6 @@ msgstr ""
 
 #: src/pages.py:7272
 msgid "{step} failed"
-msgstr ""
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
 msgstr ""
 
 #: src/pages.py:6504
@@ -1372,10 +1364,6 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr ""
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr ""
@@ -1492,10 +1480,6 @@ msgstr ""
 
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
-msgstr ""
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
 msgstr ""
 
 #: src/pages.py:4701
@@ -1746,10 +1730,6 @@ msgstr ""
 msgid ""
 "AnduinOS will apply only the reviewed manual changes to {disk}.\n"
 "\n"
-msgstr ""
-
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr ""
 
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
@@ -2098,9 +2078,6 @@ msgstr ""
 msgid "Create emergency recovery environment (RE)"
 msgstr ""
 
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr ""
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr ""
 
@@ -2149,9 +2126,6 @@ msgstr ""
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr ""
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr ""
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr ""
 
@@ -2168,9 +2142,6 @@ msgid "AnduinOS 2 Pro"
 msgstr ""
 
 msgid "AnduinOS edition"
-msgstr ""
-
-msgid "AnduinOS 2 Pro (activated)"
 msgstr ""
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
@@ -2361,4 +2332,53 @@ msgid "Windows: {windows} · AnduinOS: {anduin}"
 msgstr ""
 
 msgid "Configure Game Mode"
+msgstr ""
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr ""
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr ""
+
+msgid "Install alongside Windows?"
+msgstr ""
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr ""
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr ""
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr ""
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr ""
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr ""
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr ""
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr ""
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr ""
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr ""
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr ""

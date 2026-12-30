@@ -418,7 +418,7 @@ def build_activation_widget(
                 status_title.set_text(_("AnduinOS 2 Pro verified for offline installation", lang))
                 status_detail.set_text(
                     _(
-                        "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected.",
+                        "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected.",
                         lang,
                     )
                 )

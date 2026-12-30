@@ -17,6 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/app_menu.py
+msgid "About"
+msgstr "Tentang"
+
+#: src/app_menu.py
+msgid "View Source"
+msgstr "Lihat Kode Sumber"
+
+#: src/app_menu.py
+msgid "Official Website"
+msgstr "Situs Web Resmi"
+
+#: src/app_menu.py
+msgid "Report an Issue"
+msgstr "Laporkan Masalah"
+
+#: src/app_menu.py
+msgid "Main Menu"
+msgstr "Menu Utama"
+
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
 msgstr "Memasang metode masukan memerlukan koneksi Internet."
@@ -851,10 +871,6 @@ msgstr "Di bawah kapasitas yang disarankan. Ruang dapat cepat habis. Lanjutkan?"
 msgid "At least 6 GiB is required to install AnduinOS."
 msgstr "Diperlukan setidaknya 6 GiB untuk memasang AnduinOS."
 
-#: src/pages.py:6665
-msgid "This installer does not shrink or preserve other systems."
-msgstr "Penginstal ini tidak mengecilkan atau melestarikan sistem lain."
-
 #: src/pages.py:6209
 msgid "Timezone"
 msgstr "Zona Waktu"
@@ -1014,10 +1030,6 @@ msgstr "{size} tidak dialokasikan pada {offset}"
 #: src/pages.py:7272
 msgid "{step} failed"
 msgstr "{step} gagal"
-
-#: src/pages.py:6488
-msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
-msgstr "⚠ Hanya ruang tidak dialokasikan yang dipilih akan dipartisi dan diformat. Partisi yang ada tetap dipertahankan, tetapi file EFI/AnduinOS dan entri boot firmware AnduinOS mungkin berubah. Pemasang ini tidak akan mengecilkan Windows untuk Anda."
 
 #: src/pages.py:6504
 msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
@@ -1366,10 +1378,6 @@ msgstr "Untuk mengaktifkannya, buka pengaturan firmware UEFI dan cari di bawah B
 msgid "Advanced"
 msgstr "Lanjutan"
 
-#: src/pages.py:3181
-msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
-msgstr "Pertahankan Windows atau partisi lain, gunakan kembali atau buat ESP, dan rancang partisi Root serta Swap dengan ukuran yang tepat."
-
 #: src/pages.py:3230
 msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
 msgstr "Perubahan manual bersifat merusak. Posisi awal partisi yang ada tidak pernah dipindahkan. NTFS/ext4 tanpa enkripsi hanya dapat diperkecil setelah pemeriksaan keamanan yang ketat; volume terenkripsi, terpasang, atau yang sistem berkasnya tidak ditutup dengan benar tidak pernah diubah ukurannya."
@@ -1487,10 +1495,6 @@ msgstr "BitLocker terdeteksi. Kembali ke Windows, buka Kelola BitLocker, pilih N
 #: src/pages.py:4682
 msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
 msgstr "Windows sedang dalam hibernasi atau Startup Cepat aktif. Di Terminal Administrator, jalankan 'powercfg /h off', nonaktifkan Startup Cepat, lalu jalankan 'shutdown /s /t 0'. Jalankan kembali penginstal hanya setelah Windows benar-benar dimatikan."
-
-#: src/pages.py:4694
-msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
-msgstr "Windows tidak menutup volume NTFS ini dengan benar. Kembali ke Windows, jalankan 'chkdsk C: /f', biarkan setiap mulai ulang yang diminta selesai, lalu matikan Windows sepenuhnya sebelum mencoba lagi."
 
 #: src/pages.py:4701
 msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
@@ -1744,10 +1748,6 @@ msgstr ""
 "AnduinOS hanya akan menerapkan perubahan manual yang ditinjau ke {disk}.\n"
 "\n"
 
-#: src/pages.py:6658
-msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr "Hanya partisi yang secara eksplisit terdaftar yang akan dihapus atau diformat. Partisi yang tidak terlibat tetap tidak berubah; EFI/BOOT tidak ditimpa."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Memperkecil ext4 dapat menyebabkan kehilangan data permanen. Cadangkan berkas penting. Ukuran minimum adalah perkiraan; sistem berkas diperiksa sebelum dan setelah perubahan ukuran."
 
@@ -1941,26 +1941,6 @@ msgstr "Buat dan format ESP FAT32 baru di ruang yang belum dialokasikan (minimal
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
 msgstr "Kedua opsi memasang berkas boot di EFI/AnduinOS dan menempatkan entri boot UEFI AnduinOS yang baru di urutan pertama. Sistem yang didukung dan terdeteksi ditambahkan ke menu GRUB baru; berkas dan menunya tidak diubah."
 
-#: src/app_menu.py
-msgid "About"
-msgstr "Tentang"
-
-#: src/app_menu.py
-msgid "View Source"
-msgstr "Lihat Kode Sumber"
-
-#: src/app_menu.py
-msgid "Official Website"
-msgstr "Situs Web Resmi"
-
-#: src/app_menu.py
-msgid "Report an Issue"
-msgstr "Laporkan Masalah"
-
-#: src/app_menu.py
-msgid "Main Menu"
-msgstr "Menu Utama"
-
 #: src/pages.py
 msgid "Retry"
 msgstr "Coba lagi"
@@ -2048,10 +2028,6 @@ msgstr "Saya telah menyimpan kunci pemulihan darurat di luar komputer ini."
 msgid "Emergency recovery key saved"
 msgstr "Kunci pemulihan darurat disimpan"
 
-#: src/pages.py
-msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
-msgstr "Siapa pun yang memiliki akses fisik ke komputer ini akan dapat mengakses data Anda. Tetapkan kata sandi disk untuk melindungi data Anda."
-
 msgid "Recovery environment (RE)"
 msgstr "Lingkungan pemulihan (RE)"
 
@@ -2102,6 +2078,10 @@ msgstr "Siapkan mode kompatibilitas tampilan"
 msgid "Croatian"
 msgstr "Kroasia"
 
+#: src/pages.py:3909
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
+msgstr "Siapa pun yang memiliki akses fisik ke komputer ini akan dapat mengakses data Anda. Tetapkan kata sandi disk untuk melindungi data Anda."
+
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Biarkan kosong agar disk tetap tidak terenkripsi. Gunakan 8–128 karakter ASCII yang dapat dicetak."
 
@@ -2116,9 +2096,6 @@ msgstr "Lingkungan pemulihan darurat"
 
 msgid "Create emergency recovery environment (RE)"
 msgstr "Buat lingkungan pemulihan darurat (RE)"
-
-msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
-msgstr "Menyediakan 256 MiB untuk memeriksa dan memperbaiki sistem meskipun tidak dapat dimulai."
 
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan dan satu partisi Root."
@@ -2168,9 +2145,6 @@ msgstr "Kelola Perangkat di licenses.anduinos.com"
 msgid "AnduinOS 2 Pro verified for offline installation"
 msgstr "AnduinOS 2 Pro terverifikasi untuk pemasangan offline"
 
-msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
-msgstr "Kode aktivasi Anda akan disimpan dengan aman agar Anda dapat menyelesaikan aktivasi online di Tentang AnduinOS setelah terhubung."
-
 msgid "AnduinOS 2 Pro verified (ending {suffix})"
 msgstr "AnduinOS 2 Pro terverifikasi (berakhiran {suffix})"
 
@@ -2188,9 +2162,6 @@ msgstr "AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Edisi AnduinOS"
-
-msgid "AnduinOS 2 Pro (activated)"
-msgstr "AnduinOS 2 Pro (aktif)"
 
 msgid "AnduinOS 2 Pro (offline — activate online after installation)"
 msgstr "AnduinOS 2 Pro (offline — aktifkan online setelah pemasangan)"
@@ -2381,3 +2352,56 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Konfigurasi Mode Permainan"
+
+msgid "AnduinOS 2 Pro (verified — activates during installation)"
+msgstr "AnduinOS 2 Pro (terverifikasi — diaktifkan saat instalasi)"
+
+msgid ""
+"AnduinOS will install into unallocated space on {disk}. Your Windows partitions and files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS akan dipasang ke ruang belum teralokasi pada {disk}. Partisi dan berkas Windows Anda akan tetap dipertahankan.\n"
+"\n"
+
+msgid ""
+"AnduinOS will shrink the selected Windows partition on {disk} and install into the reclaimed space. Your Windows files will be preserved.\n"
+"\n"
+msgstr ""
+"AnduinOS akan mengecilkan partisi Windows yang dipilih pada {disk} dan memasang di ruang yang tersedia. Berkas Windows Anda akan tetap dipertahankan.\n"
+"\n"
+
+msgid "Existing Windows files will be preserved. New AnduinOS partitions will be created only in the allocated space; EFI/BOOT is not overwritten."
+msgstr "Berkas Windows yang ada akan dipertahankan. Partisi AnduinOS baru hanya akan dibuat di ruang yang dialokasikan; EFI/BOOT tidak ditimpa."
+
+msgid "Install alongside Windows?"
+msgstr "Pasang berdampingan dengan Windows?"
+
+msgid "Keep Windows or other partitions, reuse or create an ESP, and customize the Root partition size."
+msgstr "Pertahankan Windows atau partisi lain, gunakan kembali atau buat ESP, dan sesuaikan ukuran partisi Root."
+
+msgid "Only the explicitly listed partitions will be resized, deleted, or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Hanya partisi yang tercantum secara eksplisit yang akan diubah ukurannya, dihapus, atau diformat. Partisi lain tetap tidak berubah; EFI/BOOT tidak ditimpa."
+
+msgid "Reserves 256 MiB for emergency diagnostics when the system cannot start (ext4 does not support snapshot rollback)."
+msgstr "Mencadangkan 256 MiB untuk diagnostik darurat saat sistem tidak dapat dimulai (ext4 tidak mendukung pemulihan snapshot)."
+
+msgid "Reserves 256 MiB to inspect, roll back snapshots, or repair the system even when it cannot start."
+msgstr "Mencadangkan 256 MiB untuk memeriksa, mengembalikan snapshot, atau memperbaiki sistem bahkan saat tidak dapat dimulai."
+
+msgid "The selected Erase Disk mode does not preserve other operating systems."
+msgstr "Mode Hapus Disk yang dipilih tidak mempertahankan sistem operasi lain."
+
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter), allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows tidak meninggalkan volume NTFS ini dalam keadaan bersih. Kembali ke Windows, jalankan 'chkdsk X: /f' sebagai administrator (ganti X dengan huruf drive volume ini), biarkan setiap mulai ulang yang diminta selesai, lalu matikan Windows sepenuhnya sebelum mencoba lagi."
+
+msgid "Your activation code will be saved locally so you can finish online activation in About AnduinOS once connected."
+msgstr "Kode aktivasi Anda akan disimpan secara lokal sehingga Anda dapat menyelesaikan aktivasi daring di Tentang AnduinOS setelah terhubung."
+
+msgid "automatic desktop login (password required to unlock)"
+msgstr "masuk desktop otomatis (kata sandi diperlukan untuk membuka kunci)"
+
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved and will not be resized, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change."
+msgstr "⚠ Hanya ruang belum teralokasi yang dipilih yang akan dipartisi dan diformat. Partisi yang ada tetap dipertahankan dan tidak akan diubah ukurannya, tetapi berkas EFI/AnduinOS dan entri boot firmware AnduinOS dapat berubah."
+
+msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Setiap pengubahan ukuran Windows yang dipilih akan mengecilkan partisi tersebut sambil mempertahankan berkas Windows Anda, dan partisi AnduinOS baru akan diformat. Cadangkan data penting terlebih dahulu; operasi partisi ini tidak dapat dibatalkan."

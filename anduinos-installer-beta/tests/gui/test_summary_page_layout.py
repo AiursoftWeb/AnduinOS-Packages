@@ -225,3 +225,58 @@ class SummaryPageLayoutTests(unittest.TestCase):
                         self.assertIn(labels_by_text[expected], reset_rows)
                 finally:
                     window.destroy()
+
+    def test_summary_autologin_pro_and_alongside_windows_truthful_copy(self):
+        recorded_labels = []
+        orig_update = Gtk.Accessible.update_property
+
+        def spy_update(widget, props, values):
+            if isinstance(widget, Adw.ActionRow) and Gtk.AccessibleProperty.LABEL in props:
+                idx = list(props).index(Gtk.AccessibleProperty.LABEL)
+                recorded_labels.append(values[idx])
+            return orig_update(widget, props, values)
+
+        window = Adw.Window(default_width=1060, default_height=700)
+        try:
+            navigation = Adw.NavigationView()
+            shared = {
+                "lang": "en_US",
+                "keyboard": "us",
+                "storage_mode": "manual",
+                "storage_strategy": "alongside-windows",
+                "pro_activation_mode": "online",
+                "has_pro_entitlement": True,
+                "disk": "/dev/vda",
+                "disk_size": "128.0 GiB",
+                "disk_model": "QEMU HARDDISK",
+                "disk_stable_id": "wwn:test",
+                "filesystem": "btrfs",
+                "btrfs_compression": "balanced",
+                "full_name": "Anduin User",
+                "username": "anduin",
+                "hostname": "anduinos-test",
+                "timezone": "Asia/Shanghai",
+                "sudo_without_password": False,
+                "automatic_login": True,
+                "ssh_password_login": False,
+            }
+            with patch.object(Adw.ActionRow, "update_property", spy_update):
+                page = pages.build_summary_page(shared, navigation)
+            navigation.add(page)
+            window.set_content(navigation)
+            window.present()
+            _settle()
+
+            self.assertIn("Storage mode: Install alongside Windows", recorded_labels)
+            self.assertNotIn("Storage mode: Advanced manual GPT", recorded_labels)
+            self.assertIn(
+                "AnduinOS edition: AnduinOS 2 Pro (verified — activates during installation)",
+                recorded_labels,
+            )
+            self.assertIn(
+                "Account security: automatic desktop login (password required to unlock); sudo requires the account password",
+                recorded_labels,
+            )
+            self.assertIn("Automatic desktop login: enabled", recorded_labels)
+        finally:
+            window.destroy()
