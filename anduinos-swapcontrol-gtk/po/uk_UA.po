@@ -456,12 +456,8 @@ msgid "On"
 msgstr "Увімкнено"
 
 #: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Зберігати лише сторінки, які стискаються до ≤ цього % від оригіналу. Вище = "
-"більше сторінок у кеші. Рекомендовано: 90%"
+msgid "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%"
+msgstr "Відсоток заповнення пулу, нижче якого Zswap відновлює прийом сторінок після досягнення максимального розміру пулу. Рекомендовано: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"

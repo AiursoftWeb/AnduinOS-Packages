@@ -281,7 +281,7 @@ impl ZramView {
         let thresh_row = adw::ActionRow::builder()
             .title(&i18n("Accept threshold percent"))
             .subtitle(&i18n(
-                "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%",
+                "Pool fill % below which Zswap resumes accepting pages after reaching max pool size. Recommended: 90%",
             ))
             .build();
         thresh_row.add_suffix(&threshold_scale);
