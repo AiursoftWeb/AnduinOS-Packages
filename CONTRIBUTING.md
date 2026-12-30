@@ -81,8 +81,7 @@ APT treats the metapackage as the new owner. `autoremove` will never touch them.
 
 ### Be restrained: don't over-claim
 
-- **Do** conflict with packages that break your brand identity (session, shell theme)
-- **Do not** conflict with `ubuntu-desktop` or `ubuntu-desktop-minimal` — users may need them as dependency anchors
+- **Do** conflict with packages that break your brand identity (session, shell theme, or the upstream `ubuntu-desktop` metapackage when replaced by `anduinos-desktop`)
 - **Do not** conflict with wallpaper packages — let users choose their own desktop background
 - **Do not** `Provides` the Ubuntu metapackage identity unless you genuinely satisfy all its contracts
 
