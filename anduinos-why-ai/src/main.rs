@@ -21,6 +21,21 @@ use std::process;
 
 use clap::Parser;
 
+fn app_version() -> &'static str {
+    static VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    VERSION.get_or_init(|| {
+        std::process::Command::new("dpkg-query")
+            .args(["-W", "-f=${Version}", "anduinos-why-ai"])
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+            .and_then(|o| String::from_utf8(o.stdout).ok())
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| env!("CARGO_PKG_VERSION").to_string())
+    })
+}
+
 /// A fully offline, zero-daemon LLM CLI backed by a local Gemma 4 E2B model.
 ///
 /// Ask a question in plain text, get an answer on stdout, then exit.
@@ -29,7 +44,7 @@ use clap::Parser;
 ///
 /// Start `why --serve` to run an OpenAI-compatible HTTP API on localhost.
 #[derive(Parser, Debug)]
-#[command(name = "why", version, about, long_about = None)]
+#[command(name = "why", version = app_version(), about, long_about = None)]
 struct Cli {
     /// The question or prompt (positional). e.g. `why "Why is the sky blue?"`.
     /// When stdin is a pipe, its content is prepended as context before this prompt.

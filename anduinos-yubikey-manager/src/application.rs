@@ -66,7 +66,7 @@ impl YubiKeyManagerApplication {
             .application_name(i18n("AnduinOS YubiKey Security Center"))
             .application_icon(config::APP_ID)
             .developer_name(i18n("AnduinOS Team"))
-            .version(config::VERSION)
+            .version(config::app_version())
             .website("https://github.com/AiursoftWeb/AnduinOS-Packages")
             .issue_url("https://github.com/AiursoftWeb/AnduinOS-Packages/issues")
             .license_type(gtk::License::Gpl30)

@@ -92,7 +92,7 @@ impl UfwallApplication {
             .application_name("Firewall")
             .application_icon(config::APP_ID)
             .developer_name("AnduinOS Team")
-            .version(config::VERSION)
+            .version(config::app_version())
             .website("https://github.com/anduin/ufwall-gtk")
             .issue_url("https://github.com/anduin/ufwall-gtk/issues")
             .license_type(gtk::License::Gpl30)

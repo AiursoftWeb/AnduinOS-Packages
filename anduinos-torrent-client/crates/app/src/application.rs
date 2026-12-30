@@ -12,7 +12,7 @@ use gtk::{gdk, gio, glib};
 use log::{debug, info, warn};
 
 use crate::config::{
-    load_settings, read_session_config, resume_data_dir, APP_ID, APP_NAME, VERSION,
+    app_version, load_settings, read_session_config, resume_data_dir, APP_ID, APP_NAME,
 };
 use crate::format::format_speed;
 use crate::i18n::{i18n, i18n_f, ni18n_f};
@@ -526,7 +526,7 @@ impl AtcApplication {
             .application_icon(APP_ID)
             .application_name(i18n(APP_NAME))
             .developer_name("AnduinOS Team")
-            .version(VERSION)
+            .version(app_version())
             .website("https://www.anduinos.com/")
             .license_type(gtk::License::Gpl30)
             .comments(i18n("A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."))

@@ -1,6 +1,18 @@
 pub const APP_ID: &str = "com.anduinos.swapcontrol";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const GETTEXT_PACKAGE: &str = "swapcontrol-gtk";
+
+pub fn app_version() -> String {
+    std::process::Command::new("dpkg-query")
+        .args(["-W", "-f=${Version}", "anduinos-swapcontrol-gtk"])
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| VERSION.to_string())
+}
 // sysctl configuration
 pub const SYSCTL_CONF: &str = "/etc/sysctl.d/90-anduinos-swapcontrol.conf";
 
