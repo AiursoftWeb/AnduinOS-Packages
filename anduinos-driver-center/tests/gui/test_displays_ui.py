@@ -152,7 +152,7 @@ class DisplaysUiTests(unittest.TestCase):
         win = self._make_window(DisplaysState(displays=(d,), available=True))
         home = win.stack.get_child_by_name("home")
         home_texts = [w.get_label() for w in _walk(home) if isinstance(w, Gtk.Label)]
-        self.assertTrue(any("All Systems Ready" in t for t in home_texts))
+        self.assertTrue(any("No Action Needed" in t for t in home_texts))
         self.assertIsNotNone(win.stack.get_child_by_name("displays"))
 
 
