@@ -23,10 +23,10 @@ DEFAULT_APP_NAME = _("App")
 RECOMMENDATION_TITLE_TEMPLATE = N_("Looking for {target}?")
 RECOMMENDATION_REASON_TEMPLATES = {
     "native_app": N_(
-        "For the best stability and system integration on AnduinOS, we recommend installing the native Linux version of {app}."
+        "We recommend installing the native Linux version of {app} on AnduinOS."
     ),
     "native_alternative": N_(
-        "For the best stability and system integration on AnduinOS, we recommend using {app} as a native Linux alternative to {target}."
+        "We recommend using {app} as a native Linux alternative to {target}."
     ),
     "community_compat": N_(
         "{target} has no official Linux version. {app} is an unofficial community compatibility wrapper on Flathub."
@@ -832,7 +832,8 @@ def _create_runner_app(exe_path):
                     # Progress Bar
                     self.progress_bar = Gtk.ProgressBar()
                     self.progress_bar.set_visible(False)
-                    self.progress_bar.set_show_text(True)
+                    self.progress_bar.set_show_text(False)
+                    self._pulse_source_id = None
                     box.append(self.progress_bar)
 
                     # Action Buttons Box (Hidden initially)
@@ -977,43 +978,33 @@ def _create_runner_app(exe_path):
             GLib.idle_add(_update)
 
         def start_fake_progress(self):
-            self.start_time = time.time()
-            if not self.progress_running:
+            if self._pulse_source_id is None:
                 self.progress_running = True
-                threading.Thread(target=self._fake_progress_thread, daemon=True).start()
+                self.progress_bar.pulse()
+                self._pulse_source_id = GLib.timeout_add(100, self._pulse_progress)
 
         def stop_fake_progress(self):
             self.progress_running = False
+            if self._pulse_source_id is not None:
+                GLib.source_remove(self._pulse_source_id)
+                self._pulse_source_id = None
 
-        def _fake_progress_thread(self):
-            while self.progress_running:
-                time.sleep(0.03)  # ~30fps smooth update
-                if not self.progress_running:
-                    break
+        def _pulse_progress(self):
+            if not self.progress_running:
+                self._pulse_source_id = None
+                return False
+            self.progress_bar.pulse()
+            return True
 
-                x = time.time() - self.start_time
-                if x <= 0: continue
-
-                k = 5.0
-                denom = x - k * k
-                if abs(denom) < 0.001:
-                    denom = 0.001 if denom >= 0 else -0.001
-
-                y = 100.0 * (x - k * math.sqrt(x)) / denom
-                if y < 0: y = 0
-                if y > 99.99: y = 99.99
-
-                GLib.idle_add(self._update_progress_ui, y)
-
-        def _update_progress_ui(self, y):
-            self.progress_bar.set_fraction(y / 100.0)
-            self.progress_bar.set_text(f"{y:.2f}%")
-            return False
-
-        def prompt_install(self):
+        def prompt_install(self, *, bottles_installed=False):
             def _update():
                 self.action_box.set_visible(True)
-                self.set_status(_("Windows Compatibility Environment Required"), _("The system is not configured with the Bottles compatibility layer.") + "\n" + _("Would you like to automatically download and install it? This may take a few minutes."), show_progress=False)
+                lead = (
+                    _("Bottles is installed, but its default environment needs setup.")
+                    if bottles_installed
+                    else _("The system is not configured with the Bottles compatibility layer.")
+                )
+                self.set_status(_("Windows Compatibility Environment Required"), lead + "\n" + _("Would you like to automatically download and install it? This may take a few minutes."), show_progress=False)
             GLib.idle_add(_update)
 
         def on_confirm_install(self, btn):
@@ -1039,7 +1030,7 @@ def _create_runner_app(exe_path):
             self.log(_("Checking if Default bottle exists via filesystem..."))
             if not has_default_bottle():
                 self.log(_("Default bottle not found."))
-                self.prompt_install()
+                self.prompt_install(bottles_installed=True)
                 return
 
             self.log(_("Compatibility layer is ready, preparing to start program..."))
@@ -1064,7 +1055,7 @@ def _create_runner_app(exe_path):
                 self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
                 return
 
-            self.set_status(_("Configuring Fonts"), _("Installing core fonts to prevent text rendering issues..."), show_progress=True)
+            self.set_status(_("Configuring Fonts"), _("Installing Windows and CJK compatibility fonts..."), show_progress=True)
             configurator_path = find_bottles_configurator()
             if configurator_path is None:
                 self.log("Bottles configurator helper was not found.")

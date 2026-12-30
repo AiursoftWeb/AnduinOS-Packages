@@ -1092,6 +1092,53 @@ class PreinstalledRuntimeDetectionTests(unittest.TestCase):
                 if locale == "zh_CN":
                     self.assertEqual(pres["action_label"], "打开 Celluloid")
 
+    def test_audit_084_regex_templates_progress_and_po_hygiene(self):
+        def _match(filename: str):
+            for r in self.recs:
+                if re.search(r["pattern"], filename, re.IGNORECASE):
+                    return r
+            return None
+
+        # False positives removed & typos fixed
+        self.assertIsNone(_match("ProjectZomboid.exe"))
+        self.assertIsNone(_match("jan_2025.exe"))
+        self.assertIsNone(_match("lineinst.exe"))
+        bleachbit = _match("bleachbit_setup.exe")
+        self.assertIsNotNone(bleachbit)
+        self.assertEqual(bleachbit["template"], "native_app")
+
+        mcafee = _match("mcafee_setup.exe")
+        self.assertIsNotNone(mcafee)
+        self.assertEqual(mcafee["template"], "antivirus")
+
+        izarc = _match("izarc_setup.exe")
+        self.assertIsNotNone(izarc)
+        self.assertEqual(izarc["app_name"], "PeaZip")
+
+        jan_ok = _match("jan-v0.5.6.exe")
+        self.assertIsNotNone(jan_ok)
+        self.assertEqual(jan_ok["target"], "Jan AI")
+
+        syncthing = next(r for r in self.recs if r.get("target") == "Syncthing")
+        self.assertEqual(syncthing.get("app_name"), "Syncthing")
+        self.assertEqual(syncthing.get("template"), "linux_download")
+
+        lwks = next(r for r in self.recs if r.get("target") == "Lightworks")
+        self.assertEqual(lwks.get("docs_url"), "https://app.lwks.com/downloads/lightworks")
+
+        # No fake 25s formula; uses native pulse
+        runner_src = open(os.path.join(os.path.dirname(PO_DIR), "assets", "anduinos-exe-runner"), encoding="utf-8").read()
+        self.assertNotIn("math.sqrt(x)", runner_src)
+        self.assertIn("self.progress_bar.pulse()", runner_src)
+        self.assertIn("Bottles is installed, but its default environment needs setup.", runner_src)
+        self.assertIn("Installing Windows and CJK compatibility fonts...", runner_src)
+
+        # No glued Office translations in any .po
+        for po_path in sorted(glob.glob(os.path.join(PO_DIR, "*.po"))):
+            txt = open(po_path, encoding="utf-8").read()
+            self.assertNotIn("ONLYOFFICE.Newer", txt, po_path)
+            self.assertNotIn("办公套件。新版", txt, po_path)
+
 
 if __name__ == "__main__":
     unittest.main()

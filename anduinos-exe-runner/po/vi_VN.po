@@ -120,21 +120,13 @@ msgstr "Đang tải xuống và cài đặt Bottles qua Flatpak..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"Để có độ ổn định và khả năng tích hợp hệ thống tốt nhất trên AnduinOS, chúng "
-"tôi khuyên bạn nên cài đặt phiên bản Linux gốc của {app}."
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "Chúng tôi khuyên dùng phiên bản Linux gốc của {app} trên AnduinOS."
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"Để có độ ổn định và khả năng tích hợp hệ thống tốt nhất trên AnduinOS, chúng "
-"tôi khuyên bạn nên dùng {app} làm giải pháp thay thế Linux gốc cho {target}."
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "Chúng tôi khuyên dùng {app} làm giải pháp thay thế Linux gốc cho {target}."
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -165,8 +157,8 @@ msgid "Installing Environment"
 msgstr "Đang cài đặt môi trường"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr "Đang cài đặt các phông chữ cốt lõi để tránh lỗi hiển thị văn bản..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Đang cài đặt phông chữ tương thích Windows và CJK..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -209,15 +201,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office sử dụng các tích hợp và DRM riêng của Windows nên không "
-"hoạt động ổn định trong lớp tương thích. Bạn có thể dùng Microsoft 365 trên "
-"web hoặc cài đặt bộ ứng dụng Linux gốc như LibreOffice hoặc ONLYOFFICE.Các "
-"phiên bản mới hơn của Microsoft Office có DRM sâu và tích hợp Windows hoạt "
-"động kém hiệu quả trong các lớp tương thích.\n"
-"\n"
-"Bạn có thể sử dụng Microsoft Office/365 trên web, hoặc cài đặt các bộ ứng "
-"dụng Linux gốc như ONLYOFFICE."
+msgstr "Microsoft Office sử dụng các tích hợp và DRM riêng của Windows nên không hoạt động ổn định trong lớp tương thích. Bạn có thể dùng Microsoft 365 trên web hoặc cài đặt bộ ứng dụng Linux gốc như LibreOffice hoặc ONLYOFFICE."
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -469,3 +453,6 @@ msgstr ""
 #~ "Nhạc, Video) và thư mục của chính nó.\n"
 #~ "\n"
 #~ "Chỉ chạy chương trình Windows từ các nguồn bạn tin cậy."
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles đã được cài đặt, nhưng môi trường mặc định cần được thiết lập."

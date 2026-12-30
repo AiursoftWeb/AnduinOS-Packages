@@ -119,21 +119,13 @@ msgstr "Flatpak経由でBottlesをダウンロードしてインストール中.
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"AnduinOS で最高の安定性とシステム統合を得るため、{app} のネイティブ Linux 版"
-"のインストールをおすすめします。"
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "AnduinOS では {app} のネイティブ Linux 版のインストールをおすすめします。"
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"AnduinOS で最高の安定性とシステム統合を得るため、{target} のネイティブ Linux "
-"代替として {app} の使用をおすすめします。"
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "{target} のネイティブ Linux 代替として {app} の利用をおすすめします。"
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -164,8 +156,8 @@ msgid "Installing Environment"
 msgstr "環境をインストール中"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr "テキスト表示の問題を防ぐため、基本フォントをインストールしています..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Windows および CJK 互換フォントをインストールしています..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -208,15 +200,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office は Windows 固有の統合機能や DRM に依存しているため、互換レイ"
-"ヤーでは安定して動作しません。Web 版の Microsoft 365 を利用するか、"
-"LibreOffice や ONLYOFFICE などのネイティブ Linux スイートをインストールしてく"
-"ださい。新しいバージョンの Microsoft Office は DRM や Windows との統合が深"
-"く、互換レイヤーでは十分な性能を発揮できません。\n"
-"\n"
-"Microsoft Office/365 は Web 上で使用できます。または、ONLYOFFICE などのネイ"
-"ティブ Linux オフィススイートをインストールしてください。"
+msgstr "Microsoft Office は Windows 固有の統合機能や DRM に依存しているため、互換レイヤーでは安定して動作しません。Web 版の Microsoft 365 を利用するか、LibreOffice や ONLYOFFICE などのネイティブ Linux スイートをインストールしてください。"
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -466,3 +450,6 @@ msgstr ""
 #~ "を読み書きできます。\n"
 #~ "\n"
 #~ "信頼できるソースの Windows プログラムのみを実行してください。"
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles はインストールされていますが、既定環境のセットアップが必要です。"

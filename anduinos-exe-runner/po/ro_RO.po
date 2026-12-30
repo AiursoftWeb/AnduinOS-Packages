@@ -123,21 +123,13 @@ msgstr "Descărcarea și instalarea Bottles prin Flatpak..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"Pentru cea mai bună stabilitate și integrare în AnduinOS, vă recomandăm să "
-"instalați versiunea nativă Linux a {app}."
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "Recomandăm instalarea versiunii Linux native pentru {app} pe AnduinOS."
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"Pentru cea mai bună stabilitate și integrare în AnduinOS, vă recomandăm să "
-"folosiți {app} ca alternativă nativă Linux pentru {target}."
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "Recomandăm utilizarea {app} ca alternativă Linux nativă pentru {target}."
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -168,10 +160,8 @@ msgid "Installing Environment"
 msgstr "Instalarea mediului"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr ""
-"Se instalează fonturile de bază pentru a preveni problemele de redare a "
-"textului..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Se instalează fonturile de compatibilitate Windows și CJK..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -215,15 +205,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office utilizează integrări și DRM specifice Windows care nu "
-"funcționează fiabil într-un strat de compatibilitate. Puteți folosi "
-"Microsoft 365 pe web sau instala o suită Linux nativă precum LibreOffice sau "
-"ONLYOFFICE.Versiunile mai noi ale Microsoft Office au integrări DRM și "
-"Windows profunde care funcționează prost în straturile de compatibilitate.\n"
-"\n"
-"Puteți utiliza Microsoft Office/365 pe web sau să instalați suite native "
-"Linux, cum ar fi ONLYOFFICE."
+msgstr "Microsoft Office utilizează integrări și DRM specifice Windows care nu funcționează fiabil într-un strat de compatibilitate. Puteți folosi Microsoft 365 pe web sau instala o suită Linux nativă precum LibreOffice sau ONLYOFFICE."
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -475,3 +457,6 @@ msgstr ""
 #~ "Descărcări, Imagini, Muzică, Videoclipuri) și din propriul său folder.\n"
 #~ "\n"
 #~ "Rulați programe Windows doar din surse în care aveți încredere."
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles este instalat, dar mediul său implicit trebuie configurat."

@@ -119,21 +119,13 @@ msgstr "Mengunduh dan memasang Bottles melalui Flatpak..."
 
 #: assets/anduinos-exe-runner:26
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"installing the native Linux version of {app}."
-msgstr ""
-"Untuk stabilitas dan integrasi sistem terbaik di AnduinOS, kami menyarankan "
-"memasang versi Linux asli dari {app}."
+msgid "We recommend installing the native Linux version of {app} on AnduinOS."
+msgstr "Kami menyarankan untuk menginstal versi Linux asli dari {app} di AnduinOS."
 
 #: assets/anduinos-exe-runner:29
 #, python-brace-format
-msgid ""
-"For the best stability and system integration on AnduinOS, we recommend "
-"using {app} as a native Linux alternative to {target}."
-msgstr ""
-"Untuk stabilitas dan integrasi sistem terbaik di AnduinOS, kami menyarankan "
-"menggunakan {app} sebagai alternatif Linux asli untuk {target}."
+msgid "We recommend using {app} as a native Linux alternative to {target}."
+msgstr "Kami menyarankan menggunakan {app} sebagai alternatif Linux asli untuk {target}."
 
 #: assets/anduinos-exe-runner:901
 msgid "Force Run Anyway"
@@ -164,8 +156,8 @@ msgid "Installing Environment"
 msgstr "Memasang lingkungan"
 
 #: assets/anduinos-exe-runner:1067
-msgid "Installing core fonts to prevent text rendering issues..."
-msgstr "Memasang font inti untuk mencegah masalah perenderan teks..."
+msgid "Installing Windows and CJK compatibility fonts..."
+msgstr "Menginstal font kompatibilitas Windows dan CJK..."
 
 #: assets/anduinos-exe-runner:47
 #, python-brace-format
@@ -208,15 +200,7 @@ msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
 "install a native Linux suite like LibreOffice or ONLYOFFICE."
-msgstr ""
-"Microsoft Office menggunakan integrasi dan DRM khusus Windows yang tidak "
-"berjalan andal di lapisan kompatibilitas. Anda dapat menggunakan Microsoft "
-"365 di web, atau memasang paket Linux asli seperti LibreOffice atau "
-"ONLYOFFICE.Versi Microsoft Office yang lebih baru memiliki DRM mendalam dan "
-"integrasi Windows yang kinerjanya buruk di lapisan kompatibilitas.\n"
-"\n"
-"Anda dapat menggunakan Microsoft Office/365 di web, atau instal paket asli "
-"Linux seperti ONLYOFFICE."
+msgstr "Microsoft Office menggunakan integrasi dan DRM khusus Windows yang tidak berjalan andal di lapisan kompatibilitas. Anda dapat menggunakan Microsoft 365 di web, atau memasang paket Linux asli seperti LibreOffice atau ONLYOFFICE."
 
 #: assets/anduinos-exe-runner:68
 #, python-brace-format
@@ -467,3 +451,6 @@ msgstr ""
 #~ "Video) serta foldernya sendiri.\n"
 #~ "\n"
 #~ "Hanya jalankan program Windows dari sumber yang Anda percaya."
+
+msgid "Bottles is installed, but its default environment needs setup."
+msgstr "Bottles sudah terinstal, tetapi lingkungan default-nya perlu disiapkan."

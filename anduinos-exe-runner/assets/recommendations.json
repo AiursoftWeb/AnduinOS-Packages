@@ -1,3120 +1,3115 @@
 [
-    {
-        "pattern": "^thunderbird.*\\.(exe|msi)$",
-        "target": "Thunderbird",
-        "template": "native_app",
-        "app_name": "Thunderbird",
-        "app_id": "org.mozilla.thunderbird"
-    },
-    {
-        "pattern": "^goland-20.*\\.exe$",
-        "target": "JetBrains GoLand",
-        "template": "native_app",
-        "app_name": "JetBrains GoLand",
-        "app_id": "com.jetbrains.GoLand"
-    },
-    {
-        "pattern": "^gog[_-]?galaxy.*\\.exe$",
-        "target": "GOG Galaxy",
-        "template": "game_launcher",
-        "app_name": "Heroic Games Launcher",
-        "app_id": "com.heroicgameslauncher.hgl"
-    },
-    {
-        "pattern": "^(epicgames|epicinstaller).*\\.(exe|msi)$",
-        "target": "Epic Games Launcher",
-        "template": "game_launcher",
-        "app_name": "Heroic Games Launcher",
-        "app_id": "com.heroicgameslauncher.hgl"
-    },
-    {
-        "pattern": "^googleearthprowin.*\\.exe$",
-        "target": "Google Earth Pro",
-        "template": "linux_download",
-        "app_name": "Google Earth Pro",
-        "docs_url": "https://www.google.com/earth/about/versions/#download-pro"
-    },
-    {
-        "pattern": "^googledrivesetup.*\\.exe$",
-        "target": "Google Drive",
-        "template": "preinstalled",
-        "app_name": "GNOME Online Accounts"
-    },
-    {
-        "pattern": "^(chromesetup|chrome.*installer|googlechrome.*)\\.(exe|msi)$",
-        "target": "Google Chrome",
-        "template": "native_app",
-        "app_name": "Google Chrome",
-        "app_id": "com.google.Chrome"
-    },
-    {
-        "pattern": "^(fusion\\s*360|fusion.*client.*downloader|autodesk.*fusion).*\\.(exe|msi)$",
-        "target": "Autodesk Fusion",
-        "template": "native_alternative",
-        "app_name": "FreeCAD",
-        "app_id": "org.freecad.FreeCAD"
-    },
-    {
-        "pattern": "^freecad.*\\.(exe|msi)$",
-        "target": "FreeCAD",
-        "template": "native_app",
-        "app_name": "FreeCAD",
-        "app_id": "org.freecad.FreeCAD"
-    },
-    {
-        "pattern": "^steamsetup.*\\.(exe|msi)$",
-        "target": "Steam",
-        "template": "game_launcher",
-        "app_name": "Steam",
-        "app_id": "com.valvesoftware.Steam"
-    },
-    {
-        "pattern": "^libreoffice.*win.*\\.(exe|msi)$",
-        "target": "LibreOffice",
-        "template": "native_app",
-        "app_name": "LibreOffice",
-        "app_id": "org.libreoffice.LibreOffice"
-    },
-    {
-        "pattern": "^apache_openoffice.*\\.exe$",
-        "target": "Apache OpenOffice",
-        "template": "native_alternative",
-        "app_name": "LibreOffice",
-        "app_id": "org.libreoffice.LibreOffice"
-    },
-    {
-        "pattern": "^wps[_-]?(office|setup).*\\.(exe|msi)$",
-        "target": "WPS Office",
-        "template": "native_app",
-        "app_name": "WPS Office",
-        "app_id": "com.wps.Office"
-    },
-    {
-        "pattern": "^(onlyoffice|desktopeditors).*\\.(exe|msi)$",
-        "target": "ONLYOFFICE",
-        "template": "native_app",
-        "app_name": "ONLYOFFICE Desktop Editors",
-        "app_id": "org.onlyoffice.desktopeditors"
-    },
-    {
-        "pattern": "^outlook.*(setup|installer|windows).*\\.(exe|msi)$",
-        "target": "Microsoft Outlook",
-        "template": "native_alternative",
-        "app_name": "Evolution",
-        "app_id": "org.gnome.Evolution"
-    },
-    {
-        "pattern": "^rubymine-20.*\\.exe$",
-        "target": "JetBrains RubyMine",
-        "template": "native_app",
-        "app_name": "JetBrains RubyMine",
-        "app_id": "com.jetbrains.RubyMine"
-    },
-    {
-        "pattern": "^dataspell-20.*\\.exe$",
-        "target": "JetBrains DataSpell",
-        "template": "linux_download",
-        "app_name": "JetBrains DataSpell",
-        "docs_url": "https://www.jetbrains.com/dataspell/download/#section=linux"
-    },
-    {
-        "pattern": "^geany.*setup.*\\.exe$",
-        "target": "Geany",
-        "template": "native_app",
-        "app_name": "Geany",
-        "app_id": "org.geany.Geany"
-    },
-    {
-        "pattern": "^(battle\\.net|bethesdanetlauncher_setup|originthinsetup|eaappinstaller|ubisoftconnectinstaller|overwatch|warframe|world-of-warcraft|.*league\\s+of\\s+legends).*\\.(exe|msi)$",
-        "target": "Windows Game Launchers",
-        "template": "game_launcher",
-        "app_name": "Lutris",
-        "app_id": "net.lutris.Lutris",
-        "store_aliases": [
-            "battle.net",
-            "battlenet",
-            "origin",
-            "ea app",
-            "ubisoft",
-            "ubisoft connect"
-        ]
-    },
-    {
-        "pattern": "^.*distance.*windows_setup.*\\.exe$",
-        "target": "Distance",
-        "template": "game_launcher",
-        "app_name": "Steam",
-        "app_id": "com.valvesoftware.Steam"
-    },
-    {
-        "pattern": "^(antimicro.*win64|xpadder).*\\.(exe|msi)$",
-        "target": "AntiMicro / Xpadder",
-        "template": "native_alternative",
-        "app_name": "AntiMicroX",
-        "app_id": "io.github.antimicrox.antimicrox"
-    },
-    {
-        "pattern": "^(reader|acrordr|sumatrapdf.*install|foxit-pdf-reader|nitro_pro).*\\.(exe|msi)$",
-        "target": "Adobe Acrobat / PDF Readers",
-        "template": "preinstalled",
-        "app_name": "Papers (Document Viewer)",
-        "app_id": "org.gnome.Papers",
-        "store_aliases": [
-            "adobe reader",
-            "acrobat reader",
-            "foxit",
-            "foxit reader",
-            "sumatra",
-            "sumatrapdf",
-            "nitro pdf"
-        ]
-    },
-    {
-        "pattern": "^wireshark.*\\.(exe|msi)$",
-        "target": "Wireshark",
-        "template": "vpn_network",
-        "app_name": "Wireshark",
-        "app_id": "org.wireshark.Wireshark"
-    },
-    {
-        "pattern": "^nmap.*setup.*\\.(exe|msi)$",
-        "target": "Nmap",
-        "template": "vpn_network",
-        "app_name": "Nmap",
-        "docs_url": "https://nmap.org/download.html"
-    },
-    {
-        "pattern": "^mpc-hc.*\\.exe$",
-        "target": "MPC-HC",
-        "template": "preinstalled",
-        "app_name": "Celluloid",
-        "app_id": "io.github.celluloid_player.Celluloid"
-    },
-    {
-        "pattern": "^flux-setup.*\\.exe$",
-        "target": "f.lux",
-        "template": "preinstalled",
-        "app_name": "Night Light"
-    },
-    {
-        "pattern": "^nord(vpn)?installer.*\\.exe$",
-        "target": "NordVPN",
-        "template": "vpn_network",
-        "app_name": "NordVPN",
-        "docs_url": "https://nordvpn.com/download/linux/"
-    },
-    {
-        "pattern": "^purevpn_setup.*\\.exe$",
-        "target": "PureVPN",
-        "template": "vpn_network",
-        "app_name": "PureVPN",
-        "docs_url": "https://www.purevpn.com/download/linux-vpn"
-    },
-    {
-        "pattern": "^citrixworkspace.*\\.(exe|msi)$",
-        "target": "Citrix Workspace",
-        "template": "vpn_network",
-        "app_name": "Citrix Workspace",
-        "docs_url": "https://www.citrix.com/downloads/workspace-app/"
-    },
-    {
-        "pattern": "^davinci.*resolve.*windows.*\\.exe$",
-        "target": "DaVinci Resolve",
-        "template": "linux_download",
-        "app_name": "DaVinci Resolve",
-        "docs_url": "https://www.blackmagicdesign.com/products/davinciresolve"
-    },
-    {
-        "pattern": "^(dotnet-sdk|dotnet-hosting).*\\.(exe|msi)$",
-        "target": ".NET SDK",
-        "template": "sdk_runtime",
-        "app_name": ".NET SDK",
-        "docs_url": "https://learn.microsoft.com/en-us/dotnet/core/install/linux"
-    },
-    {
-        "pattern": "^go[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
-        "target": "Go",
-        "template": "sdk_runtime",
-        "app_name": "Go",
-        "docs_url": "https://go.dev/doc/install"
-    },
-    {
-        "pattern": "^node-v[0-9]+.*\\.(exe|msi)$",
-        "target": "Node.js",
-        "template": "sdk_runtime",
-        "app_name": "Node.js",
-        "docs_url": "https://nodejs.org/en/download"
-    },
-    {
-        "pattern": "^powershell.*\\.(exe|msi)$",
-        "target": "PowerShell",
-        "template": "sdk_runtime",
-        "app_name": "PowerShell",
-        "docs_url": "https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-linux"
-    },
-    {
-        "pattern": "^(idman|idmsetup|thunder([0-9_-]|setup|mini|x)|xunlei|bitcomet|fdm_x64_setup).*\\.(exe|msi)$",
-        "target": "IDM / Xunlei / BitComet",
-        "template": "vpn_network",
-        "app_name": "Motrix",
-        "app_id": "net.agalwood.Motrix",
-        "store_aliases": [
-            "internet download manager",
-            "free download manager",
-            "fdm"
-        ]
-    },
-    {
-        "pattern": "^(plexmediaserver|plex.*media.*server.*installer).*\\.exe$",
-        "target": "Plex Media Server",
-        "template": "linux_download",
-        "app_name": "Plex Media Server",
-        "docs_url": "https://www.plex.tv/media-server-downloads/?cat=computer&plat=linux#plex-media-server"
-    },
-    {
-        "pattern": "^(plex.*for.*windows.*installer|plexdesktop|plex[0-9_.-]).*\\.exe$",
-        "target": "Plex Desktop",
-        "template": "native_app",
-        "app_name": "Plex",
-        "app_id": "tv.plex.PlexDesktop"
-    },
-    {
-        "pattern": "^jellyfin.*\\.(exe|msi)$",
-        "target": "Jellyfin",
-        "template": "native_app",
-        "app_name": "Jellyfin Desktop",
-        "app_id": "org.jellyfin.JellyfinDesktop"
-    },
-    {
-        "pattern": "^(pcqq|qq[0-9_.-]|tim[0-9_.-]).*\\.exe$",
-        "target": "QQ / TIM",
-        "template": "native_app",
-        "app_name": "Linux QQ",
-        "app_id": "com.qq.QQ"
-    },
-    {
-        "pattern": "^tailscale-setup.*\\.(exe|msi)$",
-        "target": "Tailscale",
-        "template": "vpn_network",
-        "app_name": "Tailscale",
-        "docs_url": "https://tailscale.com/download/linux"
-    },
-    {
-        "pattern": "^(openvpn|wireguard).*\\.(exe|msi)$",
-        "target": "OpenVPN / WireGuard",
-        "template": "preinstalled",
-        "app_name": "GNOME Network Settings"
-    },
-    {
-        "pattern": "^mailspring.*\\.(exe|msi)$",
-        "target": "Mailspring",
-        "template": "native_app",
-        "app_name": "Mailspring",
-        "app_id": "com.getmailspring.Mailspring"
-    },
-    {
-        "pattern": "^todoist.*\\.(exe|msi)$",
-        "target": "Todoist",
-        "template": "native_app",
-        "app_name": "Todoist",
-        "app_id": "com.todoist.Todoist"
-    },
-    {
-        "pattern": "^joplin.*\\.(exe|msi)$",
-        "target": "Joplin",
-        "template": "native_app",
-        "app_name": "Joplin",
-        "app_id": "net.cozic.joplin_desktop"
-    },
-    {
-        "pattern": "^obsidian.*\\.(exe|msi)$",
-        "target": "Obsidian",
-        "template": "native_app",
-        "app_name": "Obsidian",
-        "app_id": "md.obsidian.Obsidian"
-    },
-    {
-        "pattern": "^nextcloud.*\\.(exe|msi)$",
-        "target": "Nextcloud",
-        "template": "native_app",
-        "app_name": "Nextcloud Desktop",
-        "app_id": "com.nextcloud.desktopclient.nextcloud"
-    },
-    {
-        "pattern": "^bottles.*\\.(exe|msi)$",
-        "target": "Bottles",
-        "template": "native_app",
-        "app_name": "Bottles",
-        "app_id": "com.usebottles.bottles"
-    },
-    {
-        "pattern": "^heroic.*\\.(exe|msi)$",
-        "target": "Heroic Games Launcher",
-        "template": "game_launcher",
-        "app_name": "Heroic Games Launcher",
-        "app_id": "com.heroicgameslauncher.hgl"
-    },
-    {
-        "pattern": "^lutris.*\\.(exe|msi)$",
-        "target": "Lutris",
-        "template": "game_launcher",
-        "app_name": "Lutris",
-        "app_id": "net.lutris.Lutris"
-    },
-    {
-        "pattern": "^firefox.*setup.*\\.(exe|msi)$",
-        "target": "Mozilla Firefox",
-        "template": "native_app",
-        "app_name": "Mozilla Firefox",
-        "app_id": "org.mozilla.firefox"
-    },
-    {
-        "pattern": "^(microsoftedge|msedge.*setup).*\\.(exe|msi)$",
-        "target": "Microsoft Edge",
-        "template": "native_app",
-        "app_name": "Microsoft Edge",
-        "app_id": "com.microsoft.Edge"
-    },
-    {
-        "pattern": "^bravebrowser.*setup.*\\.(exe|msi)$",
-        "target": "Brave Browser",
-        "template": "native_app",
-        "app_name": "Brave",
-        "app_id": "com.brave.Browser"
-    },
-    {
-        "pattern": "^vivaldi.*\\.(exe|msi)$",
-        "target": "Vivaldi",
-        "template": "native_app",
-        "app_name": "Vivaldi",
-        "app_id": "com.vivaldi.Vivaldi"
-    },
-    {
-        "pattern": "^librewolf.*\\.(exe|msi)$",
-        "target": "LibreWolf",
-        "template": "native_app",
-        "app_name": "LibreWolf",
-        "app_id": "io.gitlab.librewolf-community"
-    },
-    {
-        "pattern": "^retroarch.*\\.(exe|msi)$",
-        "target": "RetroArch",
-        "template": "emulator",
-        "app_name": "RetroArch",
-        "app_id": "org.libretro.RetroArch"
-    },
-    {
-        "pattern": "^dolphin.*\\.(exe|msi)$",
-        "target": "Dolphin Emulator",
-        "template": "emulator",
-        "app_name": "Dolphin Emulator",
-        "app_id": "org.DolphinEmu.dolphin-emu"
-    },
-    {
-        "pattern": "^ppsspp.*\\.(exe|msi)$",
-        "target": "PPSSPP",
-        "template": "emulator",
-        "app_name": "PPSSPP",
-        "app_id": "org.ppsspp.PPSSPP"
-    },
-    {
-        "pattern": "^handbrake.*\\.(exe|msi)$",
-        "target": "HandBrake",
-        "template": "media_comms",
-        "app_name": "HandBrake",
-        "app_id": "fr.handbrake.ghb"
-    },
-    {
-        "pattern": "^keepass.*\\.(exe|msi)$",
-        "target": "KeePass",
-        "template": "password_manager",
-        "app_name": "KeePassXC",
-        "app_id": "org.keepassxc.KeePassXC"
-    },
-    {
-        "pattern": "^bitwarden.*\\.(exe|msi)$",
-        "target": "Bitwarden",
-        "template": "password_manager",
-        "app_name": "Bitwarden",
-        "app_id": "com.bitwarden.desktop"
-    },
-    {
-        "pattern": "^(rufus|universal-usb-installer|balenaetcher.*setup).*\\.exe$",
-        "target": "Rufus / balenaEtcher",
-        "template": "hardware_tool",
-        "app_name": "Impression",
-        "app_id": "io.gitlab.adhami3310.Impression"
-    },
-    {
-        "pattern": "^(cpu[-_]?z|gpu[-_]?z|aida64|openhardwaremonitor|hdtunepro|crystaldisk.*|spsetup|hwmonitor).*\\.exe$",
-        "target": "CPU-Z / GPU-Z / HWiNFO",
-        "template": "hardware_tool",
-        "app_name": "Mission Center",
-        "app_id": "io.missioncenter.MissionCenter"
-    },
-    {
-        "pattern": "^(windirstat|treesize.*setup).*\\.(exe|msi)$",
-        "target": "WinDirStat / TreeSize",
-        "template": "hardware_tool",
-        "app_name": "Baobab (Disk Usage Analyzer)",
-        "app_id": "org.gnome.baobab"
-    },
-    {
-        "pattern": "^(visualstudiosetup|vs_.*).*\\.exe$",
-        "target": "Visual Studio",
-        "template": "native_alternative",
-        "app_name": "JetBrains Rider",
-        "app_id": "com.jetbrains.Rider"
-    },
-    {
-        "pattern": "^(vscodesetup|vscodeusersetup).*\\.exe$",
-        "target": "Visual Studio Code",
-        "template": "native_alternative",
-        "app_name": "VS Code (Native Linux)",
-        "app_id": "com.visualstudio.code",
-        "store_aliases": [
-            "vscode",
-            "vs code"
-        ]
-    },
-    {
-        "pattern": "^(vscodiumsetup|vscodiumusersetup).*\\.exe$",
-        "target": "VSCodium",
-        "template": "native_app",
-        "app_name": "VSCodium",
-        "app_id": "com.vscodium.codium"
-    },
-    {
-        "pattern": "^(cursorusersetup).*\\.exe$",
-        "target": "Cursor",
-        "template": "linux_download",
-        "app_name": "Cursor",
-        "docs_url": "https://cursor.com/"
-    },
-    {
-        "pattern": "^(windsurfusersetup).*\\.exe$",
-        "target": "Windsurf",
-        "template": "linux_download",
-        "app_name": "Windsurf",
-        "docs_url": "https://windsurf.com/download/editor"
-    },
-    {
-        "pattern": "^idea-20.*\\.exe$",
-        "target": "JetBrains IntelliJ IDEA",
-        "template": "native_app",
-        "app_name": "JetBrains IntelliJ IDEA",
-        "app_id": "com.jetbrains.IntelliJ-IDEA-Ultimate"
-    },
-    {
-        "pattern": "^pycharm-20.*\\.exe$",
-        "target": "JetBrains PyCharm",
-        "template": "native_app",
-        "app_name": "JetBrains PyCharm",
-        "app_id": "com.jetbrains.PyCharm-Professional"
-    },
-    {
-        "pattern": "^phpstorm-20.*\\.exe$",
-        "target": "JetBrains PhpStorm",
-        "template": "native_app",
-        "app_name": "JetBrains PhpStorm",
-        "app_id": "com.jetbrains.PhpStorm"
-    },
-    {
-        "pattern": "^(jetbrains\\.)?rider-20.*\\.exe$",
-        "target": "JetBrains Rider",
-        "template": "native_app",
-        "app_name": "JetBrains Rider",
-        "app_id": "com.jetbrains.Rider"
-    },
-    {
-        "pattern": "^clion-20.*\\.exe$",
-        "target": "JetBrains CLion",
-        "template": "native_app",
-        "app_name": "JetBrains CLion",
-        "app_id": "com.jetbrains.CLion"
-    },
-    {
-        "pattern": "^rustrover-20.*\\.exe$",
-        "target": "JetBrains RustRover",
-        "template": "native_app",
-        "app_name": "JetBrains RustRover",
-        "app_id": "com.jetbrains.RustRover"
-    },
-    {
-        "pattern": "^webstorm-20.*\\.exe$",
-        "target": "JetBrains WebStorm",
-        "template": "native_app",
-        "app_name": "JetBrains WebStorm",
-        "app_id": "com.jetbrains.WebStorm"
-    },
-    {
-        "pattern": "^datagrip-20.*\\.exe$",
-        "target": "JetBrains DataGrip",
-        "template": "native_app",
-        "app_name": "JetBrains DataGrip",
-        "app_id": "com.jetbrains.DataGrip"
-    },
-    {
-        "pattern": "^eclipse.*\\.exe$",
-        "target": "Eclipse IDE",
-        "template": "native_app",
-        "app_name": "Eclipse IDE",
-        "app_id": "org.eclipse.Java"
-    },
-    {
-        "pattern": "^jgrasp.*\\.exe$",
-        "target": "jGRASP",
-        "template": "linux_download",
-        "app_name": "jGRASP",
-        "docs_url": "https://spider.eng.auburn.edu/user-cgi/grasp/grasp.pl?;dl=download_jgrasp.html"
-    },
-    {
-        "pattern": "^sublime_text.*setup.*\\.exe$",
-        "target": "Sublime Text",
-        "template": "native_app",
-        "app_name": "Sublime Text",
-        "app_id": "com.sublimehq.SublimeText"
-    },
-    {
-        "pattern": "^brackets.*\\.exe$",
-        "target": "Brackets",
-        "template": "native_alternative",
-        "app_name": "VSCodium",
-        "app_id": "com.vscodium.codium"
-    },
-    {
-        "pattern": "^npp.*\\.(exe|msi)$",
-        "target": "Notepad++",
-        "template": "native_alternative",
-        "app_name": "Notepad Next",
-        "app_id": "com.github.dail8859.NotepadNext"
-    },
-    {
-        "pattern": "^gvim.*\\.exe$",
-        "target": "VIM",
-        "template": "native_app",
-        "app_name": "VIM",
-        "app_id": "org.vim.Vim"
-    },
-    {
-        "pattern": "^emacs.*installer.*\\.exe$",
-        "target": "GNU Emacs",
-        "template": "native_app",
-        "app_name": "GNU Emacs",
-        "app_id": "org.gnu.emacs"
-    },
-    {
-        "pattern": "^git-.*\\.exe$",
-        "target": "Git",
-        "template": "sdk_runtime",
-        "app_name": "Terminal"
-    },
-    {
-        "pattern": "^githubdesktopsetup.*\\.(exe|msi)$",
-        "target": "GitHub Desktop",
-        "template": "sdk_runtime",
-        "app_name": "GitHub Desktop",
-        "docs_url": "https://github.com/shiftkey/desktop/releases"
-    },
-    {
-        "pattern": "^postman.*\\.exe$",
-        "target": "Postman",
-        "template": "native_app",
-        "app_name": "Postman",
-        "app_id": "com.getpostman.Postman"
-    },
-    {
-        "pattern": "^insomnia\\.core.*\\.exe$",
-        "target": "Insomnia",
-        "template": "native_app",
-        "app_name": "Insomnia",
-        "app_id": "rest.insomnia.Insomnia"
-    },
-    {
-        "pattern": "^arduino-ide.*\\.(exe|msi)$",
-        "target": "Arduino IDE",
-        "template": "native_app",
-        "app_name": "Arduino IDE",
-        "app_id": "cc.arduino.IDE2"
-    },
-    {
-        "pattern": "^android-studio-.*\\.exe$",
-        "target": "Android Studio",
-        "template": "native_app",
-        "app_name": "Android Studio",
-        "app_id": "com.google.AndroidStudio"
-    },
-    {
-        "pattern": "^ssms-setup.*\\.exe$",
-        "target": "SQL Server Management Studio",
-        "template": "native_alternative",
-        "app_name": "DBeaver Community",
-        "app_id": "io.dbeaver.DBeaverCommunity",
-        "store_aliases": [
-            "ssms"
-        ]
-    },
-    {
-        "pattern": "^.*sql_server.*\\.exe$",
-        "target": "Microsoft SQL Server",
-        "template": "sdk_runtime",
-        "docs_url": "https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-setup"
-    },
-    {
-        "pattern": "^(rewrite|requestrouter|iiscrypto).*\\.(exe|msi)$",
-        "target": "IIS",
-        "template": "native_alternative",
-        "docs_url": "https://caddyserver.com/docs/getting-started",
-        "app_name": "Caddy"
-    },
-    {
-        "pattern": "^docker.*desktop.*installer.*\\.exe$",
-        "target": "Docker Desktop",
-        "template": "sdk_runtime",
-        "docs_url": "https://docs.docker.com/desktop/setup/install/linux/ubuntu/"
-    },
-    {
-        "pattern": "^(virtualbox|vmware).*\\.exe$",
-        "target": "VirtualBox / VMware",
-        "template": "virtualization",
-        "app_name": "GNOME Boxes",
-        "app_id": "org.gnome.Boxes"
-    },
-    {
-        "pattern": "^xampp-windows(.*installer|).*\\.(exe|msi)$",
-        "target": "XAMPP",
-        "template": "sdk_runtime",
-        "docs_url": "https://www.apachefriends.org/download.html"
-    },
-    {
-        "pattern": "^ollamasetup.*\\.exe$",
-        "target": "Ollama",
-        "template": "sdk_runtime",
-        "docs_url": "https://ollama.com/download/linux"
-    },
-    {
-        "pattern": "^(putty(.*installer|)?|bvsshclient-inst).*\\.(exe|msi)$",
-        "target": "PuTTY / Bitvise",
-        "template": "vpn_network",
-        "app_name": "Remmina",
-        "app_id": "org.remmina.Remmina"
-    },
-    {
-        "pattern": "^winscp.*setup.*\\.exe$",
-        "target": "WinSCP",
-        "template": "vpn_network",
-        "app_name": "FileZilla",
-        "app_id": "org.filezillaproject.Filezilla"
-    },
-    {
-        "pattern": "^filezilla.*\\.exe$",
-        "target": "FileZilla",
-        "template": "native_app",
-        "app_name": "FileZilla",
-        "app_id": "org.filezillaproject.Filezilla"
-    },
-    {
-        "pattern": "^(creative.*cloud.*set-up|adobe.*creative.*cloud.*installer).*\\.(exe|msi)$",
-        "target": "Adobe Creative Cloud",
-        "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web"
-    },
-    {
-        "pattern": "^adobe.*photoshop.*installer.*\\.exe$",
-        "target": "Adobe Photoshop",
-        "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web",
-        "store_aliases": [
-            "ps",
-            "photoshop cc"
-        ],
-        "store_alternatives": [
-            {
-                "app_id": "org.gimp.GIMP",
-                "app_name": "GIMP"
-            },
-            {
-                "app_id": "org.kde.krita",
-                "app_name": "Krita"
-            }
-        ]
-    },
-    {
-        "pattern": "^adobe.*lightroom.*installer.*\\.exe$",
-        "target": "Adobe Lightroom",
-        "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web",
-        "store_aliases": [
-            "lightroom classic"
-        ],
-        "store_alternatives": [
-            {
-                "app_id": "org.darktable.Darktable",
-                "app_name": "Darktable"
-            },
-            {
-                "app_id": "com.rawtherapee.RawTherapee",
-                "app_name": "RawTherapee"
-            }
-        ]
-    },
-    {
-        "pattern": "^adobe.*illustrator.*installer.*\\.exe$",
-        "target": "Adobe Illustrator",
-        "template": "creative_drm",
-        "app_name": "Inkscape",
-        "app_id": "org.inkscape.Inkscape"
-    },
-    {
-        "pattern": "^adobe.*premiere.*installer.*\\.exe$",
-        "target": "Adobe Premiere",
-        "template": "creative_drm",
-        "app_name": "Kdenlive",
-        "app_id": "org.kde.kdenlive",
-        "store_aliases": [
-            "premiere pro"
-        ]
-    },
-    {
-        "pattern": "^photoshop.*cs6.*\\.exe$",
-        "target": "Adobe Photoshop CS6",
-        "template": "creative_drm",
-        "app_name": "GIMP",
-        "app_id": "org.gimp.GIMP"
-    },
-    {
-        "pattern": "^illustrator.*cs6.*\\.exe$",
-        "target": "Adobe Illustrator CS6",
-        "template": "creative_drm",
-        "app_name": "Inkscape",
-        "app_id": "org.inkscape.Inkscape"
-    },
-    {
-        "pattern": "^vegas.*pro.*\\.exe$",
-        "target": "VEGAS Pro",
-        "template": "creative_drm",
-        "app_name": "Kdenlive",
-        "app_id": "org.kde.kdenlive"
-    },
-    {
-        "pattern": "^capcut.*installer.*\\.exe$",
-        "target": "CapCut",
-        "template": "web_app",
-        "docs_url": "https://www.capcut.com/login",
-        "store_alternatives": [
-            {
-                "app_id": "org.kde.kdenlive",
-                "app_name": "Kdenlive"
-            },
-            {
-                "app_id": "org.shotcut.Shotcut",
-                "app_name": "Shotcut"
-            }
-        ]
-    },
-    {
-        "pattern": "^lightworks_windows.*\\.exe$",
-        "target": "Lightworks",
-        "template": "linux_download",
-        "docs_url": "https://lwks.com/pricing"
-    },
-    {
-        "pattern": "^photoscape.*\\.exe$",
-        "target": "Photoscape",
-        "template": "native_alternative",
-        "app_name": "GNU Image Manipulation Program (GIMP)",
-        "app_id": "org.gimp.GIMP"
-    },
-    {
-        "pattern": "^gimp.*setup.*\\.(exe|msi)$",
-        "target": "GIMP",
-        "template": "native_app",
-        "app_name": "GIMP",
-        "app_id": "org.gimp.GIMP"
-    },
-    {
-        "pattern": "^inkscape.*\\.(exe|msi)$",
-        "target": "Inkscape",
-        "template": "native_app",
-        "app_name": "Inkscape",
-        "app_id": "org.inkscape.Inkscape"
-    },
-    {
-        "pattern": "^affinity.*\\.exe$",
-        "target": "Affinity",
-        "template": "native_alternative",
-        "app_name": "GIMP",
+  {
+    "pattern": "^thunderbird.*\\.(exe|msi)$",
+    "target": "Thunderbird",
+    "template": "native_app",
+    "app_name": "Thunderbird",
+    "app_id": "org.mozilla.thunderbird"
+  },
+  {
+    "pattern": "^goland-20.*\\.exe$",
+    "target": "JetBrains GoLand",
+    "template": "native_app",
+    "app_name": "JetBrains GoLand",
+    "app_id": "com.jetbrains.GoLand"
+  },
+  {
+    "pattern": "^gog[_-]?galaxy.*\\.exe$",
+    "target": "GOG Galaxy",
+    "template": "game_launcher",
+    "app_name": "Heroic Games Launcher",
+    "app_id": "com.heroicgameslauncher.hgl"
+  },
+  {
+    "pattern": "^(epicgames|epicinstaller).*\\.(exe|msi)$",
+    "target": "Epic Games Launcher",
+    "template": "game_launcher",
+    "app_name": "Heroic Games Launcher",
+    "app_id": "com.heroicgameslauncher.hgl"
+  },
+  {
+    "pattern": "^googleearthprowin.*\\.exe$",
+    "target": "Google Earth Pro",
+    "template": "linux_download",
+    "app_name": "Google Earth Pro",
+    "docs_url": "https://www.google.com/earth/about/versions/#download-pro"
+  },
+  {
+    "pattern": "^googledrivesetup.*\\.exe$",
+    "target": "Google Drive",
+    "template": "preinstalled",
+    "app_name": "GNOME Online Accounts"
+  },
+  {
+    "pattern": "^(chromesetup|chrome.*installer|googlechrome.*)\\.(exe|msi)$",
+    "target": "Google Chrome",
+    "template": "native_app",
+    "app_name": "Google Chrome",
+    "app_id": "com.google.Chrome"
+  },
+  {
+    "pattern": "^(fusion\\s*360|fusion.*client.*downloader|autodesk.*fusion).*\\.(exe|msi)$",
+    "target": "Autodesk Fusion",
+    "template": "native_alternative",
+    "app_name": "FreeCAD",
+    "app_id": "org.freecad.FreeCAD"
+  },
+  {
+    "pattern": "^freecad.*\\.(exe|msi)$",
+    "target": "FreeCAD",
+    "template": "native_app",
+    "app_name": "FreeCAD",
+    "app_id": "org.freecad.FreeCAD"
+  },
+  {
+    "pattern": "^steamsetup.*\\.(exe|msi)$",
+    "target": "Steam",
+    "template": "game_launcher",
+    "app_name": "Steam",
+    "app_id": "com.valvesoftware.Steam"
+  },
+  {
+    "pattern": "^libreoffice.*win.*\\.(exe|msi)$",
+    "target": "LibreOffice",
+    "template": "native_app",
+    "app_name": "LibreOffice",
+    "app_id": "org.libreoffice.LibreOffice"
+  },
+  {
+    "pattern": "^apache_openoffice.*\\.exe$",
+    "target": "Apache OpenOffice",
+    "template": "native_alternative",
+    "app_name": "LibreOffice",
+    "app_id": "org.libreoffice.LibreOffice"
+  },
+  {
+    "pattern": "^wps[_-]?(office|setup).*\\.(exe|msi)$",
+    "target": "WPS Office",
+    "template": "native_app",
+    "app_name": "WPS Office",
+    "app_id": "com.wps.Office"
+  },
+  {
+    "pattern": "^(onlyoffice|desktopeditors).*\\.(exe|msi)$",
+    "target": "ONLYOFFICE",
+    "template": "native_app",
+    "app_name": "ONLYOFFICE Desktop Editors",
+    "app_id": "org.onlyoffice.desktopeditors"
+  },
+  {
+    "pattern": "^outlook.*(setup|installer|windows).*\\.(exe|msi)$",
+    "target": "Microsoft Outlook",
+    "template": "native_alternative",
+    "app_name": "Evolution",
+    "app_id": "org.gnome.Evolution"
+  },
+  {
+    "pattern": "^rubymine-20.*\\.exe$",
+    "target": "JetBrains RubyMine",
+    "template": "native_app",
+    "app_name": "JetBrains RubyMine",
+    "app_id": "com.jetbrains.RubyMine"
+  },
+  {
+    "pattern": "^dataspell-20.*\\.exe$",
+    "target": "JetBrains DataSpell",
+    "template": "linux_download",
+    "app_name": "JetBrains DataSpell",
+    "docs_url": "https://www.jetbrains.com/dataspell/download/#section=linux"
+  },
+  {
+    "pattern": "^geany.*setup.*\\.exe$",
+    "target": "Geany",
+    "template": "native_app",
+    "app_name": "Geany",
+    "app_id": "org.geany.Geany"
+  },
+  {
+    "pattern": "^(battle\\.net|bethesdanetlauncher_setup|originthinsetup|eaappinstaller|ubisoftconnectinstaller|overwatch|warframe|world-of-warcraft|.*league\\s+of\\s+legends).*\\.(exe|msi)$",
+    "target": "Windows Game Launchers",
+    "template": "game_launcher",
+    "app_name": "Lutris",
+    "app_id": "net.lutris.Lutris",
+    "store_aliases": [
+      "battle.net",
+      "battlenet",
+      "origin",
+      "ea app",
+      "ubisoft",
+      "ubisoft connect"
+    ]
+  },
+  {
+    "pattern": "^.*distance.*windows_setup.*\\.exe$",
+    "target": "Distance",
+    "template": "game_launcher",
+    "app_name": "Steam",
+    "app_id": "com.valvesoftware.Steam"
+  },
+  {
+    "pattern": "^(antimicro.*win64|xpadder).*\\.(exe|msi)$",
+    "target": "AntiMicro / Xpadder",
+    "template": "native_alternative",
+    "app_name": "AntiMicroX",
+    "app_id": "io.github.antimicrox.antimicrox"
+  },
+  {
+    "pattern": "^(reader|acrordr|sumatrapdf.*install|foxit-pdf-reader|nitro_pro).*\\.(exe|msi)$",
+    "target": "Adobe Acrobat / PDF Readers",
+    "template": "preinstalled",
+    "app_name": "Papers (Document Viewer)",
+    "app_id": "org.gnome.Papers",
+    "store_aliases": [
+      "adobe reader",
+      "acrobat reader",
+      "foxit",
+      "foxit reader",
+      "sumatra",
+      "sumatrapdf",
+      "nitro pdf"
+    ]
+  },
+  {
+    "pattern": "^wireshark.*\\.(exe|msi)$",
+    "target": "Wireshark",
+    "template": "vpn_network",
+    "app_name": "Wireshark",
+    "app_id": "org.wireshark.Wireshark"
+  },
+  {
+    "pattern": "^nmap.*setup.*\\.(exe|msi)$",
+    "target": "Nmap",
+    "template": "vpn_network",
+    "app_name": "Nmap",
+    "docs_url": "https://nmap.org/download.html"
+  },
+  {
+    "pattern": "^mpc-hc.*\\.exe$",
+    "target": "MPC-HC",
+    "template": "preinstalled",
+    "app_name": "Celluloid",
+    "app_id": "io.github.celluloid_player.Celluloid"
+  },
+  {
+    "pattern": "^flux-setup.*\\.exe$",
+    "target": "f.lux",
+    "template": "preinstalled",
+    "app_name": "Night Light"
+  },
+  {
+    "pattern": "^nord(vpn)?installer.*\\.exe$",
+    "target": "NordVPN",
+    "template": "vpn_network",
+    "app_name": "NordVPN",
+    "docs_url": "https://nordvpn.com/download/linux/"
+  },
+  {
+    "pattern": "^purevpn_setup.*\\.exe$",
+    "target": "PureVPN",
+    "template": "vpn_network",
+    "app_name": "PureVPN",
+    "docs_url": "https://www.purevpn.com/download/linux-vpn"
+  },
+  {
+    "pattern": "^citrixworkspace.*\\.(exe|msi)$",
+    "target": "Citrix Workspace",
+    "template": "linux_download",
+    "app_name": "Citrix Workspace",
+    "docs_url": "https://www.citrix.com/downloads/workspace-app/"
+  },
+  {
+    "pattern": "^davinci.*resolve.*windows.*\\.exe$",
+    "target": "DaVinci Resolve",
+    "template": "linux_download",
+    "app_name": "DaVinci Resolve",
+    "docs_url": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+    "pattern": "^(dotnet-sdk|dotnet-hosting).*\\.(exe|msi)$",
+    "target": ".NET SDK",
+    "template": "sdk_runtime",
+    "app_name": ".NET SDK",
+    "docs_url": "https://learn.microsoft.com/en-us/dotnet/core/install/linux"
+  },
+  {
+    "pattern": "^go[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
+    "target": "Go",
+    "template": "sdk_runtime",
+    "app_name": "Go",
+    "docs_url": "https://go.dev/doc/install"
+  },
+  {
+    "pattern": "^node-v[0-9]+.*\\.(exe|msi)$",
+    "target": "Node.js",
+    "template": "sdk_runtime",
+    "app_name": "Node.js",
+    "docs_url": "https://nodejs.org/en/download"
+  },
+  {
+    "pattern": "^powershell.*\\.(exe|msi)$",
+    "target": "PowerShell",
+    "template": "sdk_runtime",
+    "app_name": "PowerShell",
+    "docs_url": "https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-linux"
+  },
+  {
+    "pattern": "^(idman|idmsetup|thunder([0-9_-]|setup|mini|x)|xunlei|bitcomet|fdm_x64_setup).*\\.(exe|msi)$",
+    "target": "IDM / Xunlei / BitComet",
+    "template": "native_alternative",
+    "app_name": "Motrix",
+    "app_id": "net.agalwood.Motrix",
+    "store_aliases": [
+      "internet download manager",
+      "free download manager",
+      "fdm"
+    ]
+  },
+  {
+    "pattern": "^(plexmediaserver|plex.*media.*server.*installer).*\\.exe$",
+    "target": "Plex Media Server",
+    "template": "linux_download",
+    "app_name": "Plex Media Server",
+    "docs_url": "https://www.plex.tv/media-server-downloads/?cat=computer&plat=linux#plex-media-server"
+  },
+  {
+    "pattern": "^(plex.*for.*windows.*installer|plexdesktop|plex[0-9_.-]).*\\.exe$",
+    "target": "Plex Desktop",
+    "template": "native_app",
+    "app_name": "Plex",
+    "app_id": "tv.plex.PlexDesktop"
+  },
+  {
+    "pattern": "^jellyfin.*\\.(exe|msi)$",
+    "target": "Jellyfin",
+    "template": "native_app",
+    "app_name": "Jellyfin Desktop",
+    "app_id": "org.jellyfin.JellyfinDesktop"
+  },
+  {
+    "pattern": "^(pcqq|qq[0-9_.-]|tim[0-9_.-]).*\\.exe$",
+    "target": "QQ / TIM",
+    "template": "native_app",
+    "app_name": "Linux QQ",
+    "app_id": "com.qq.QQ"
+  },
+  {
+    "pattern": "^tailscale-setup.*\\.(exe|msi)$",
+    "target": "Tailscale",
+    "template": "vpn_network",
+    "app_name": "Tailscale",
+    "docs_url": "https://tailscale.com/download/linux"
+  },
+  {
+    "pattern": "^(openvpn|wireguard).*\\.(exe|msi)$",
+    "target": "OpenVPN / WireGuard",
+    "template": "preinstalled",
+    "app_name": "GNOME Network Settings"
+  },
+  {
+    "pattern": "^mailspring.*\\.(exe|msi)$",
+    "target": "Mailspring",
+    "template": "native_app",
+    "app_name": "Mailspring",
+    "app_id": "com.getmailspring.Mailspring"
+  },
+  {
+    "pattern": "^todoist.*\\.(exe|msi)$",
+    "target": "Todoist",
+    "template": "native_app",
+    "app_name": "Todoist",
+    "app_id": "com.todoist.Todoist"
+  },
+  {
+    "pattern": "^joplin.*\\.(exe|msi)$",
+    "target": "Joplin",
+    "template": "native_app",
+    "app_name": "Joplin",
+    "app_id": "net.cozic.joplin_desktop"
+  },
+  {
+    "pattern": "^obsidian.*\\.(exe|msi)$",
+    "target": "Obsidian",
+    "template": "native_app",
+    "app_name": "Obsidian",
+    "app_id": "md.obsidian.Obsidian"
+  },
+  {
+    "pattern": "^nextcloud.*\\.(exe|msi)$",
+    "target": "Nextcloud",
+    "template": "native_app",
+    "app_name": "Nextcloud Desktop",
+    "app_id": "com.nextcloud.desktopclient.nextcloud"
+  },
+  {
+    "pattern": "^bottles.*\\.(exe|msi)$",
+    "target": "Bottles",
+    "template": "native_app",
+    "app_name": "Bottles",
+    "app_id": "com.usebottles.bottles"
+  },
+  {
+    "pattern": "^heroic.*\\.(exe|msi)$",
+    "target": "Heroic Games Launcher",
+    "template": "game_launcher",
+    "app_name": "Heroic Games Launcher",
+    "app_id": "com.heroicgameslauncher.hgl"
+  },
+  {
+    "pattern": "^lutris.*\\.(exe|msi)$",
+    "target": "Lutris",
+    "template": "game_launcher",
+    "app_name": "Lutris",
+    "app_id": "net.lutris.Lutris"
+  },
+  {
+    "pattern": "^firefox.*setup.*\\.(exe|msi)$",
+    "target": "Mozilla Firefox",
+    "template": "native_app",
+    "app_name": "Mozilla Firefox",
+    "app_id": "org.mozilla.firefox"
+  },
+  {
+    "pattern": "^(microsoftedge|msedge.*setup).*\\.(exe|msi)$",
+    "target": "Microsoft Edge",
+    "template": "native_app",
+    "app_name": "Microsoft Edge",
+    "app_id": "com.microsoft.Edge"
+  },
+  {
+    "pattern": "^bravebrowser.*setup.*\\.(exe|msi)$",
+    "target": "Brave Browser",
+    "template": "native_app",
+    "app_name": "Brave",
+    "app_id": "com.brave.Browser"
+  },
+  {
+    "pattern": "^vivaldi.*\\.(exe|msi)$",
+    "target": "Vivaldi",
+    "template": "native_app",
+    "app_name": "Vivaldi",
+    "app_id": "com.vivaldi.Vivaldi"
+  },
+  {
+    "pattern": "^librewolf.*\\.(exe|msi)$",
+    "target": "LibreWolf",
+    "template": "native_app",
+    "app_name": "LibreWolf",
+    "app_id": "io.gitlab.librewolf-community"
+  },
+  {
+    "pattern": "^retroarch.*\\.(exe|msi)$",
+    "target": "RetroArch",
+    "template": "emulator",
+    "app_name": "RetroArch",
+    "app_id": "org.libretro.RetroArch"
+  },
+  {
+    "pattern": "^dolphin.*\\.(exe|msi)$",
+    "target": "Dolphin Emulator",
+    "template": "emulator",
+    "app_name": "Dolphin Emulator",
+    "app_id": "org.DolphinEmu.dolphin-emu"
+  },
+  {
+    "pattern": "^ppsspp.*\\.(exe|msi)$",
+    "target": "PPSSPP",
+    "template": "emulator",
+    "app_name": "PPSSPP",
+    "app_id": "org.ppsspp.PPSSPP"
+  },
+  {
+    "pattern": "^handbrake.*\\.(exe|msi)$",
+    "target": "HandBrake",
+    "template": "media_comms",
+    "app_name": "HandBrake",
+    "app_id": "fr.handbrake.ghb"
+  },
+  {
+    "pattern": "^keepass.*\\.(exe|msi)$",
+    "target": "KeePass",
+    "template": "password_manager",
+    "app_name": "KeePassXC",
+    "app_id": "org.keepassxc.KeePassXC"
+  },
+  {
+    "pattern": "^bitwarden.*\\.(exe|msi)$",
+    "target": "Bitwarden",
+    "template": "password_manager",
+    "app_name": "Bitwarden",
+    "app_id": "com.bitwarden.desktop"
+  },
+  {
+    "pattern": "^(rufus|universal-usb-installer|balenaetcher.*setup).*\\.exe$",
+    "target": "Rufus / balenaEtcher",
+    "template": "hardware_tool",
+    "app_name": "Impression",
+    "app_id": "io.gitlab.adhami3310.Impression"
+  },
+  {
+    "pattern": "^(cpu[-_]?z|gpu[-_]?z|aida64|openhardwaremonitor|hdtunepro|crystaldisk.*|spsetup|hwmonitor).*\\.exe$",
+    "target": "CPU-Z / GPU-Z / HWiNFO",
+    "template": "hardware_tool",
+    "app_name": "Mission Center",
+    "app_id": "io.missioncenter.MissionCenter"
+  },
+  {
+    "pattern": "^(windirstat|treesize.*setup).*\\.(exe|msi)$",
+    "target": "WinDirStat / TreeSize",
+    "template": "hardware_tool",
+    "app_name": "Baobab (Disk Usage Analyzer)",
+    "app_id": "org.gnome.baobab"
+  },
+  {
+    "pattern": "^(visualstudiosetup|vs_.*).*\\.exe$",
+    "target": "Visual Studio",
+    "template": "native_alternative",
+    "app_name": "JetBrains Rider",
+    "app_id": "com.jetbrains.Rider"
+  },
+  {
+    "pattern": "^(vscodesetup|vscodeusersetup).*\\.exe$",
+    "target": "Visual Studio Code",
+    "template": "native_alternative",
+    "app_name": "VS Code (Native Linux)",
+    "app_id": "com.visualstudio.code",
+    "store_aliases": [
+      "vscode",
+      "vs code"
+    ]
+  },
+  {
+    "pattern": "^(vscodiumsetup|vscodiumusersetup).*\\.exe$",
+    "target": "VSCodium",
+    "template": "native_app",
+    "app_name": "VSCodium",
+    "app_id": "com.vscodium.codium"
+  },
+  {
+    "pattern": "^(cursorusersetup).*\\.exe$",
+    "target": "Cursor",
+    "template": "linux_download",
+    "app_name": "Cursor",
+    "docs_url": "https://cursor.com/"
+  },
+  {
+    "pattern": "^(windsurfusersetup).*\\.exe$",
+    "target": "Windsurf",
+    "template": "linux_download",
+    "app_name": "Windsurf",
+    "docs_url": "https://windsurf.com/download/editor"
+  },
+  {
+    "pattern": "^idea-20.*\\.exe$",
+    "target": "JetBrains IntelliJ IDEA",
+    "template": "native_app",
+    "app_name": "JetBrains IntelliJ IDEA",
+    "app_id": "com.jetbrains.IntelliJ-IDEA-Ultimate"
+  },
+  {
+    "pattern": "^pycharm-20.*\\.exe$",
+    "target": "JetBrains PyCharm",
+    "template": "native_app",
+    "app_name": "JetBrains PyCharm",
+    "app_id": "com.jetbrains.PyCharm-Professional"
+  },
+  {
+    "pattern": "^phpstorm-20.*\\.exe$",
+    "target": "JetBrains PhpStorm",
+    "template": "native_app",
+    "app_name": "JetBrains PhpStorm",
+    "app_id": "com.jetbrains.PhpStorm"
+  },
+  {
+    "pattern": "^(jetbrains\\.)?rider-20.*\\.exe$",
+    "target": "JetBrains Rider",
+    "template": "native_app",
+    "app_name": "JetBrains Rider",
+    "app_id": "com.jetbrains.Rider"
+  },
+  {
+    "pattern": "^clion-20.*\\.exe$",
+    "target": "JetBrains CLion",
+    "template": "native_app",
+    "app_name": "JetBrains CLion",
+    "app_id": "com.jetbrains.CLion"
+  },
+  {
+    "pattern": "^rustrover-20.*\\.exe$",
+    "target": "JetBrains RustRover",
+    "template": "native_app",
+    "app_name": "JetBrains RustRover",
+    "app_id": "com.jetbrains.RustRover"
+  },
+  {
+    "pattern": "^webstorm-20.*\\.exe$",
+    "target": "JetBrains WebStorm",
+    "template": "native_app",
+    "app_name": "JetBrains WebStorm",
+    "app_id": "com.jetbrains.WebStorm"
+  },
+  {
+    "pattern": "^datagrip-20.*\\.exe$",
+    "target": "JetBrains DataGrip",
+    "template": "native_app",
+    "app_name": "JetBrains DataGrip",
+    "app_id": "com.jetbrains.DataGrip"
+  },
+  {
+    "pattern": "^eclipse.*\\.exe$",
+    "target": "Eclipse IDE",
+    "template": "native_app",
+    "app_name": "Eclipse IDE",
+    "app_id": "org.eclipse.Java"
+  },
+  {
+    "pattern": "^jgrasp.*\\.exe$",
+    "target": "jGRASP",
+    "template": "linux_download",
+    "app_name": "jGRASP",
+    "docs_url": "https://spider.eng.auburn.edu/user-cgi/grasp/grasp.pl?;dl=download_jgrasp.html"
+  },
+  {
+    "pattern": "^sublime_text.*setup.*\\.exe$",
+    "target": "Sublime Text",
+    "template": "native_app",
+    "app_name": "Sublime Text",
+    "app_id": "com.sublimehq.SublimeText"
+  },
+  {
+    "pattern": "^brackets.*\\.exe$",
+    "target": "Brackets",
+    "template": "native_alternative",
+    "app_name": "VSCodium",
+    "app_id": "com.vscodium.codium"
+  },
+  {
+    "pattern": "^npp.*\\.(exe|msi)$",
+    "target": "Notepad++",
+    "template": "native_alternative",
+    "app_name": "Notepad Next",
+    "app_id": "com.github.dail8859.NotepadNext"
+  },
+  {
+    "pattern": "^gvim.*\\.exe$",
+    "target": "VIM",
+    "template": "native_app",
+    "app_name": "VIM",
+    "app_id": "org.vim.Vim"
+  },
+  {
+    "pattern": "^emacs.*installer.*\\.exe$",
+    "target": "GNU Emacs",
+    "template": "native_app",
+    "app_name": "GNU Emacs",
+    "app_id": "org.gnu.emacs"
+  },
+  {
+    "pattern": "^git-.*\\.exe$",
+    "target": "Git",
+    "template": "sdk_runtime",
+    "app_name": "Terminal"
+  },
+  {
+    "pattern": "^githubdesktopsetup.*\\.(exe|msi)$",
+    "target": "GitHub Desktop",
+    "template": "sdk_runtime",
+    "app_name": "GitHub Desktop",
+    "docs_url": "https://github.com/shiftkey/desktop/releases"
+  },
+  {
+    "pattern": "^postman.*\\.exe$",
+    "target": "Postman",
+    "template": "native_app",
+    "app_name": "Postman",
+    "app_id": "com.getpostman.Postman"
+  },
+  {
+    "pattern": "^insomnia\\.core.*\\.exe$",
+    "target": "Insomnia",
+    "template": "native_app",
+    "app_name": "Insomnia",
+    "app_id": "rest.insomnia.Insomnia"
+  },
+  {
+    "pattern": "^arduino-ide.*\\.(exe|msi)$",
+    "target": "Arduino IDE",
+    "template": "native_app",
+    "app_name": "Arduino IDE",
+    "app_id": "cc.arduino.IDE2"
+  },
+  {
+    "pattern": "^android-studio-.*\\.exe$",
+    "target": "Android Studio",
+    "template": "native_app",
+    "app_name": "Android Studio",
+    "app_id": "com.google.AndroidStudio"
+  },
+  {
+    "pattern": "^ssms-setup.*\\.exe$",
+    "target": "SQL Server Management Studio",
+    "template": "native_alternative",
+    "app_name": "DBeaver Community",
+    "app_id": "io.dbeaver.DBeaverCommunity",
+    "store_aliases": [
+      "ssms"
+    ]
+  },
+  {
+    "pattern": "^.*sql_server.*\\.exe$",
+    "target": "Microsoft SQL Server",
+    "template": "sdk_runtime",
+    "docs_url": "https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-setup"
+  },
+  {
+    "pattern": "^(rewrite|requestrouter|iiscrypto).*\\.(exe|msi)$",
+    "target": "IIS",
+    "template": "native_alternative",
+    "docs_url": "https://caddyserver.com/docs/getting-started",
+    "app_name": "Caddy"
+  },
+  {
+    "pattern": "^docker.*desktop.*installer.*\\.exe$",
+    "target": "Docker Desktop",
+    "template": "sdk_runtime",
+    "docs_url": "https://docs.docker.com/desktop/setup/install/linux/ubuntu/"
+  },
+  {
+    "pattern": "^(virtualbox|vmware).*\\.exe$",
+    "target": "VirtualBox / VMware",
+    "template": "virtualization",
+    "app_name": "GNOME Boxes",
+    "app_id": "org.gnome.Boxes"
+  },
+  {
+    "pattern": "^xampp-windows(.*installer|).*\\.(exe|msi)$",
+    "target": "XAMPP",
+    "template": "sdk_runtime",
+    "docs_url": "https://www.apachefriends.org/download.html"
+  },
+  {
+    "pattern": "^ollamasetup.*\\.exe$",
+    "target": "Ollama",
+    "template": "sdk_runtime",
+    "docs_url": "https://ollama.com/download/linux"
+  },
+  {
+    "pattern": "^(putty(.*installer|)?|bvsshclient-inst).*\\.(exe|msi)$",
+    "target": "PuTTY / Bitvise",
+    "template": "native_alternative",
+    "app_name": "Remmina",
+    "app_id": "org.remmina.Remmina"
+  },
+  {
+    "pattern": "^winscp.*setup.*\\.exe$",
+    "target": "WinSCP",
+    "template": "native_alternative",
+    "app_name": "FileZilla",
+    "app_id": "org.filezillaproject.Filezilla"
+  },
+  {
+    "pattern": "^filezilla.*\\.exe$",
+    "target": "FileZilla",
+    "template": "native_app",
+    "app_name": "FileZilla",
+    "app_id": "org.filezillaproject.Filezilla"
+  },
+  {
+    "pattern": "^(creative.*cloud.*set-up|adobe.*creative.*cloud.*installer).*\\.(exe|msi)$",
+    "target": "Adobe Creative Cloud",
+    "template": "web_app",
+    "docs_url": "https://www.adobe.com/apps/all/web"
+  },
+  {
+    "pattern": "^adobe.*photoshop.*installer.*\\.exe$",
+    "target": "Adobe Photoshop",
+    "template": "web_app",
+    "docs_url": "https://www.adobe.com/apps/all/web",
+    "store_aliases": [
+      "ps",
+      "photoshop cc"
+    ],
+    "store_alternatives": [
+      {
         "app_id": "org.gimp.GIMP",
-        "store_aliases": [
-            "affinity photo",
-            "affinity designer"
-        ],
-        "store_alternatives": [
-            {
-                "app_id": "org.gimp.GIMP",
-                "app_name": "GIMP"
-            },
-            {
-                "app_id": "org.kde.krita",
-                "app_name": "Krita"
-            },
-            {
-                "app_id": "org.inkscape.Inkscape",
-                "app_name": "Inkscape"
-            }
-        ]
-    },
-    {
-        "pattern": "^figmasetup.*\\.exe$",
-        "target": "Figma",
-        "template": "web_app",
-        "docs_url": "https://www.figma.com/login"
-    },
-    {
-        "pattern": "^iview.*setup.*\\.exe$",
-        "target": "IrfanView",
-        "template": "native_alternative",
-        "app_name": "XnView MP",
-        "app_id": "com.xnview.XnViewMP"
-    },
-    {
-        "pattern": "^xnview(mp)?-win.*\\.exe$",
-        "target": "XnView MP",
-        "template": "native_app",
-        "app_name": "XnView MP",
-        "app_id": "com.xnview.XnViewMP"
-    },
-    {
-        "pattern": "^cinema4d.*\\.exe$",
-        "target": "Cinema 4D",
-        "template": "native_alternative",
-        "app_name": "Blender",
-        "app_id": "org.blender.Blender"
-    },
-    {
-        "pattern": "^paint\\.net.*\\.exe$",
-        "target": "Paint.NET",
-        "template": "native_alternative",
-        "app_name": "Pinta",
-        "app_id": "com.github.PintaProject.Pinta"
-    },
-    {
-        "pattern": "^krita.*setup.*\\.exe$",
-        "target": "Krita",
-        "template": "native_app",
-        "app_name": "Krita",
-        "app_id": "org.kde.krita"
-    },
-    {
-        "pattern": "^sketchbook.*\\.exe$",
-        "target": "Autodesk SketchBook",
-        "template": "native_alternative",
-        "app_name": "Krita",
-        "app_id": "org.kde.krita"
-    },
-    {
-        "pattern": "^flstudio.*\\.exe$",
-        "target": "FL Studio",
-        "template": "native_alternative",
-        "app_name": "Ardour",
-        "app_id": "org.ardour.Ardour"
-    },
-    {
-        "pattern": "^ableton\\s+live.*\\.exe$",
-        "target": "Ableton Live",
-        "template": "native_alternative",
-        "app_name": "Bitwig Studio",
-        "app_id": "com.bitwig.BitwigStudio"
-    },
-    {
-        "pattern": "^bitwig\\s+studio.*\\.(exe|msi)$",
-        "target": "Bitwig Studio",
-        "template": "native_app",
-        "app_name": "Bitwig Studio",
-        "app_id": "com.bitwig.BitwigStudio"
-    },
-    {
-        "pattern": "^itch-setup.*\\.exe$",
-        "target": "Itch",
-        "template": "linux_download",
-        "docs_url": "https://itch.io/app/",
-        "app_name": "Itch"
-    },
-    {
-        "pattern": "^geforcenow-release.*\\.exe$",
-        "target": "GeForce NOW",
-        "template": "linux_download",
-        "docs_url": "https://www.nvidia.com/en-us/geforce-now/download/",
-        "app_name": "GeForce NOW"
-    },
-    {
-        "pattern": "^minecraft.*\\.(exe|msi)$",
-        "target": "Minecraft",
-        "template": "native_app",
-        "app_name": "Minecraft",
-        "app_id": "com.mojang.Minecraft"
-    },
-    {
-        "pattern": "^robloxplayerlauncher.*\\.exe$",
-        "target": "Roblox Player Launcher",
-        "template": "community_compat",
-        "app_name": "Sober",
-        "app_id": "org.vinegarhq.Sober"
-    },
-    {
-        "pattern": "^robloxstudiolauncher.*\\.exe$",
-        "target": "Roblox Studio Launcher",
-        "template": "community_compat",
-        "app_name": "Vinegar",
-        "app_id": "org.vinegarhq.Vinegar"
-    },
-    {
-        "pattern": "^razersynapseinstaller.*\\.exe$",
-        "target": "Razer Synapse",
-        "template": "native_alternative",
-        "app_name": "RazerGenie",
-        "app_id": "xyz.z3ntu.razergenie"
-    },
-    {
-        "pattern": "^Setup Project64.*\\.exe$",
-        "target": "Project64",
-        "template": "emulator",
-        "app_name": "RMG (Nintendo 64)",
-        "app_id": "com.github.Rosalie241.RMG"
-    },
-    {
-        "pattern": "^(eie11|ie11).*\\.(exe|msi)$",
-        "target": "Internet Explorer",
-        "template": "native_alternative",
-        "app_name": "Microsoft Edge",
-        "app_id": "com.microsoft.Edge"
-    },
-    {
-        "pattern": "^(office365_setup|visio|project|officesetup).*\\.(exe|msi)$",
-        "target": "Microsoft Office",
-        "template": "office_suite",
-        "docs_url": "https://www.office.com",
-        "store_aliases": [
-            "ms office",
-            "office",
-            "office 365",
-            "microsoft 365",
-            "microsoft word",
-            "microsoft excel",
-            "microsoft powerpoint",
-            "word",
-            "excel",
-            "powerpoint",
-            "ms word",
-            "ms excel",
-            "ms powerpoint",
-            "ms visio"
-        ],
-        "store_alternatives": [
-            {
-                "app_id": "org.libreoffice.LibreOffice",
-                "app_name": "LibreOffice"
-            },
-            {
-                "app_id": "org.onlyoffice.desktopeditors",
-                "app_name": "ONLYOFFICE Desktop Editors"
-            }
-        ]
-    },
-    {
-        "pattern": "^microsoft.*365.*copilot.*installer.*\\.exe$",
-        "target": "Microsoft 365 Copilot",
-        "template": "office_suite",
-        "docs_url": "https://www.office.com",
-        "store_alternatives": [
-            {
-                "app_id": "org.libreoffice.LibreOffice",
-                "app_name": "LibreOffice"
-            },
-            {
-                "app_id": "org.onlyoffice.desktopeditors",
-                "app_name": "ONLYOFFICE Desktop Editors"
-            }
-        ]
-    },
-    {
-        "pattern": "^abbyy_finereader_pdf.*\\.(exe|msi)$",
-        "target": "ABBYY FineReader PDF",
-        "template": "native_alternative",
-        "docs_url": "https://www.naps2.com/download",
-        "app_name": "NAPS2",
-        "store_alternatives": [
-            {
-                "app_id": "com.naps2.Naps2",
-                "app_name": "NAPS2"
-            }
-        ]
-    },
-    {
-        "pattern": "^(finaldraftsetup|scrivener.*installer).*\\.(exe|msi)$",
-        "target": "Writing Tools",
-        "template": "native_alternative",
-        "app_name": "Trelby",
-        "app_id": "org.trelby.Trelby"
-    },
-    {
-        "pattern": "^iawriter.*\\.(exe|msi)$",
-        "target": "iA Writer",
-        "template": "native_alternative",
-        "app_name": "Apostrophe",
-        "app_id": "org.gnome.gitlab.somas.Apostrophe"
-    },
-    {
-        "pattern": "^anytype.*setup.*\\.exe$",
-        "target": "Anytype",
-        "template": "native_app",
-        "app_name": "Anytype",
-        "app_id": "io.anytype.anytype"
-    },
-    {
-        "pattern": "^draw\\.io.*windows-installer.*\\.exe$",
-        "target": "draw.io",
-        "template": "native_app",
-        "app_name": "draw.io",
-        "app_id": "com.jgraph.drawio.desktop"
-    },
-    {
-        "pattern": "^(discordsetup|discord_setup).*\\.(exe|msi)$",
-        "target": "Discord",
-        "template": "media_comms",
-        "app_name": "Discord (Native)",
-        "app_id": "com.discordapp.Discord"
-    },
-    {
-        "pattern": "^zoom.*\\.(exe|msi)$",
-        "target": "Zoom",
-        "template": "media_comms",
-        "app_name": "Zoom (Native)",
-        "app_id": "us.zoom.Zoom"
-    },
-    {
-        "pattern": "^slacksetup.*\\.(exe|msi)$",
-        "target": "Slack",
-        "template": "media_comms",
-        "app_name": "Slack (Native)",
-        "app_id": "com.slack.Slack"
-    },
-    {
-        "pattern": "^element.*setup.*\\.(exe|msi)$",
-        "target": "Element",
-        "template": "native_app",
-        "app_name": "Element (Native)",
-        "app_id": "im.riot.Riot"
-    },
-    {
-        "pattern": "^(tsetup|telegram).*\\.(exe|msi)$",
-        "target": "Telegram",
-        "template": "native_app",
-        "app_name": "Telegram Desktop",
-        "app_id": "org.telegram.desktop"
-    },
-    {
-        "pattern": "^signalsetup.*\\.(exe|msi)$",
-        "target": "Signal",
-        "template": "native_app",
-        "app_name": "Signal Desktop",
-        "app_id": "org.signal.Signal"
-    },
-    {
-        "pattern": "^wechat.*\\.(exe|msi)$",
-        "target": "WeChat",
-        "template": "native_app",
-        "app_name": "WeChat (Native)",
-        "app_id": "com.tencent.WeChat"
-    },
-    {
-        "pattern": "^oicq.*\\.(exe|msi)$",
-        "target": "QQ",
-        "template": "native_app",
-        "app_name": "Linux QQ",
-        "app_id": "com.qq.QQ"
-    },
-    {
-        "pattern": "^vibersetup.*\\.(exe|msi)$",
-        "target": "Viber",
-        "template": "native_app",
-        "app_name": "Viber (Native)",
-        "app_id": "com.viber.Viber"
-    },
-    {
-        "pattern": "^whatsapp.*\\.exe$",
-        "target": "WhatsApp",
-        "template": "web_app",
-        "docs_url": "https://web.whatsapp.com/"
-    },
-    {
-        "pattern": "^lineinst.*\\.exe$",
-        "target": "LINE",
-        "template": "web_app",
-        "docs_url": "https://chrome.google.com/webstore/detail/line/ophjlpahpchlmihnnnihgmmeilfjmjjc"
-    },
-    {
-        "pattern": "^webex.*\\.(exe|msi)$",
-        "target": "Cisco Webex",
-        "template": "linux_download",
-        "docs_url": "https://www.webex.com/downloads.html"
-    },
-    {
-        "pattern": "^syncthing-windows-setup.*\\.exe$",
-        "target": "Syncthing",
-        "template": "vpn_network",
-        "docs_url": "https://apt.syncthing.net/"
-    },
-    {
-        "pattern": "^calibre.*\\.msi$",
-        "target": "Calibre",
-        "template": "native_app",
-        "app_name": "Calibre",
-        "app_id": "com.calibre_ebook.calibre"
-    },
-    {
-        "pattern": "^kindleforpc.*\\.exe$",
-        "target": "Amazon Kindle",
-        "template": "web_app",
-        "docs_url": "https://read.amazon.com/",
-        "store_alternatives": [
-            {
-                "app_id": "com.calibre_ebook.calibre",
-                "app_name": "Calibre"
-            },
-            {
-                "app_id": "com.github.johnfactotum.Foliate",
-                "app_name": "Foliate"
-            }
-        ]
-    },
-    {
-        "pattern": "^(winrar|winzip|7z.*).*\\.(exe|msi)$",
-        "target": "WinRAR / WinZip / 7-Zip",
-        "template": "native_alternative",
-        "app_name": "Archive Manager (File Roller)",
-        "app_id": "org.gnome.FileRoller"
-    },
-    {
-        "pattern": "^proton.*drive.*setup.*\\.exe$",
-        "target": "Proton Drive",
-        "template": "web_app",
-        "docs_url": "https://account.proton.me/drive"
-    },
-    {
-        "pattern": "^(bcompare|winmerge.*setup).*\\.(exe|msi)$",
-        "target": "WinMerge / Beyond Compare",
-        "template": "native_alternative",
-        "app_name": "Meld",
-        "app_id": "org.gnome.meld"
-    },
-    {
-        "pattern": "^.*\\b(avast|avg|avira|kaspersky|mcaffe|malwarebytes|norton|sophos).*\\.(exe|msi)$",
-        "target": "Windows Antivirus",
-        "template": "antivirus"
-    },
-    {
-        "pattern": "^(bleachbit.*setup|ccsetup).*\\.exe$",
-        "target": "System Cleaners",
-        "template": "native_alternative",
-        "app_name": "BleachBit",
-        "app_id": "org.bleachbit.BleachBit"
-    },
-    {
-        "pattern": "^(sharex|greenshot-installer.*release).*\\.exe$",
-        "target": "Screenshot Tools",
-        "template": "native_alternative",
-        "app_name": "Flameshot",
-        "app_id": "org.flameshot.Flameshot",
-        "store_aliases": [
-            "sharex",
-            "greenshot",
-            "snipaste"
-        ]
-    },
-    {
-        "pattern": "^.*flash.*player.*\\.exe$",
-        "target": "Adobe Flash Player",
-        "template": "creative_drm",
-        "app_name": "Ruffle",
-        "app_id": "rs.ruffle.Ruffle"
-    },
-    {
-        "pattern": "^(windows.*(setup|install)|mediacreationtool).*\\.exe$",
-        "target": "Microsoft Windows",
-        "template": "virtualization",
-        "app_name": "GNOME Boxes",
-        "app_id": "org.gnome.Boxes"
-    },
-    {
-        "pattern": "^operagxsetup.*\\.exe$",
-        "target": "Opera GX",
-        "template": "native_app",
-        "app_name": "Opera GX",
-        "app_id": "com.opera.opera-gx"
-    },
-    {
-        "pattern": "^opera(.*|)setup.*\\.(exe|msi)$",
-        "target": "Opera",
-        "template": "native_app",
-        "app_name": "Opera",
-        "app_id": "com.opera.Opera"
-    },
-    {
-        "pattern": "^zen.installer.*\\.exe$",
-        "target": "Zen Browser",
-        "template": "native_app",
-        "app_name": "Zen Browser",
-        "app_id": "app.zen_browser.zen"
-    },
-    {
-        "pattern": "^arcinstaller.*\\.exe$",
-        "target": "Arc Browser",
-        "template": "native_alternative",
-        "app_name": "Zen Browser",
-        "app_id": "app.zen_browser.zen"
-    },
-    {
-        "pattern": "^.*samsungbrowsersetup.*\\.exe$",
-        "target": "Samsung Browser",
-        "template": "native_alternative",
-        "app_name": "Brave Browser",
-        "app_id": "com.brave.Browser"
-    },
-    {
-        "pattern": "^comet_installer_latest.*\\.exe$",
-        "target": "Comet Browser",
-        "template": "native_alternative",
-        "app_name": "Brave Browser",
-        "app_id": "com.brave.Browser"
-    },
-    {
-        "pattern": "^waterfox.*setup.*\\.exe$",
-        "target": "Waterfox",
-        "template": "native_app",
-        "app_name": "Waterfox",
-        "app_id": "net.waterfox.waterfox"
-    },
-    {
-        "pattern": "^ungoogled-chromium.*installer.*\\.exe$",
-        "target": "Ungoogled Chromium",
-        "template": "native_app",
-        "app_name": "Ungoogled Chromium",
-        "app_id": "io.github.ungoogled_software.ungoogled_chromium"
-    },
-    {
-        "pattern": "^floorp.*installer.*\\.exe$",
-        "target": "Floorp",
-        "template": "native_app",
-        "app_name": "Floorp",
-        "app_id": "one.ablaze.floorp"
-    },
-    {
-        "pattern": "^mullvad-browser-windows.*\\.exe$",
-        "target": "Mullvad Browser",
-        "template": "native_app",
-        "app_name": "Mullvad Browser",
-        "app_id": "net.mullvad.MullvadBrowser"
-    },
-    {
-        "pattern": "^dropbox.*\\.exe$",
-        "target": "Dropbox",
-        "template": "linux_download",
-        "app_name": "Dropbox",
-        "docs_url": "https://www.dropbox.com/install?os=lnx"
-    },
-    {
-        "pattern": "^skype.*\\.exe$",
-        "target": "Skype (Microsoft Teams)",
-        "template": "web_app",
-        "app_name": "Microsoft Teams",
-        "docs_url": "https://teams.microsoft.com/"
-    },
-    {
-        "pattern": "^foobar2000.*\\.exe$",
-        "target": "foobar2000",
-        "template": "native_alternative",
-        "app_name": "Strawberry Music Player",
-        "app_id": "org.strawberrymusicplayer.strawberry"
-    },
-    {
-        "pattern": "^winamp.*\\.exe$",
-        "target": "Winamp",
-        "template": "native_alternative",
-        "app_name": "Audacious",
-        "app_id": "org.atheme.audacious"
-    },
-    {
-        "pattern": "^(spotifysetup|spotify.*installer).*\\.exe$",
-        "target": "Spotify",
-        "template": "native_app",
-        "app_name": "Spotify",
-        "app_id": "com.spotify.Client"
-    },
-    {
-        "pattern": "^apple.*music.*installer.*\\.exe$",
-        "target": "Apple Music",
-        "template": "web_app",
-        "app_name": "Apple Music",
-        "docs_url": "https://music.apple.com/"
-    },
-    {
-        "pattern": "^(itunes.*setup|itunes.*installer).*\\.exe$",
-        "target": "Apple iTunes",
-        "template": "native_alternative",
-        "app_name": "Strawberry Music Player",
-        "app_id": "org.strawberrymusicplayer.strawberry"
-    },
-    {
-        "pattern": "^amazonmusicinstaller.*\\.exe$",
-        "target": "Amazon Music",
-        "template": "web_app",
-        "app_name": "Amazon Music",
-        "docs_url": "https://music.amazon.com/"
-    },
-    {
-        "pattern": "^picard-setup.*\\.exe$",
-        "target": " MusicBrainz Picard",
-        "template": "native_app",
-        "app_name": " MusicBrainz Picard",
-        "app_id": "org.musicbrainz.Picard"
-    },
-    {
-        "pattern": "^notion.*setup.*\\.exe$",
-        "target": "Notion",
-        "template": "web_app",
-        "app_name": "Notion",
-        "docs_url": "https://www.notion.so/login",
-        "store_alternatives": [
-            {
-                "app_id": "md.obsidian.Obsidian",
-                "app_name": "Obsidian"
-            },
-            {
-                "app_id": "io.appflowy.AppFlowy",
-                "app_name": "AppFlowy"
-            }
-        ]
-    },
-    {
-        "pattern": "^grammarlyinstaller.*\\.exe$",
-        "target": "Grammarly",
-        "template": "web_app",
-        "app_name": "Grammarly",
-        "docs_url": "https://www.grammarly.com/"
-    },
-    {
-        "pattern": "^trello.*installer.*\\.exe$",
-        "target": "Trello",
-        "template": "web_app",
-        "app_name": "Trello",
-        "docs_url": "https://trello.com/"
-    },
-    {
-        "pattern": "^evernote-latest.*\\.exe$",
-        "target": "Evernote",
-        "template": "web_app",
-        "app_name": "Evernote",
-        "docs_url": "https://accounts.evernote.com/login",
-        "store_alternatives": [
-            {
-                "app_id": "net.cozic.joplin_desktop",
-                "app_name": "Joplin"
-            },
-            {
-                "app_id": "md.obsidian.Obsidian",
-                "app_name": "Obsidian"
-            }
-        ]
-    },
-    {
-        "pattern": "^standard-notes.*\\.exe$",
-        "target": "Standard Notes",
-        "template": "native_app",
-        "app_name": "Standard Notes",
-        "app_id": "org.standardnotes.standardnotes"
-    },
-    {
-        "pattern": "^simplenote.*(win|installer).*\\.exe$",
-        "target": "Simplenote",
-        "template": "native_app",
-        "app_name": "Simplenote",
-        "app_id": "com.simplenote.Simplenote"
-    },
-    {
-        "pattern": "^xmind-for-windows.*\\.exe$",
-        "target": "Xmind",
-        "template": "native_app",
-        "app_name": "Xmind",
-        "app_id": "net.xmind.XMind"
-    },
-    {
-        "pattern": "^canva.*setup.*\\.exe$",
-        "target": "Canva",
-        "template": "web_app",
-        "app_name": "Canva",
-        "docs_url": "https://www.canva.com/"
-    },
-    {
-        "pattern": "^vlc.*\\.(exe|msi)$",
-        "target": "VLC",
-        "template": "native_app",
-        "app_name": "VLC",
-        "app_id": "org.videolan.VLC"
-    },
-    {
-        "pattern": "^1passwordsetup.*\\.exe$",
-        "target": "1Password",
-        "template": "password_manager",
-        "app_name": "1Password",
-        "docs_url": "https://1password.com/downloads/linux/",
-        "store_alternatives": [
-            {
-                "app_id": "com.bitwarden.desktop",
-                "app_name": "Bitwarden"
-            },
-            {
-                "app_id": "org.keepassxc.KeePassXC",
-                "app_name": "KeePassXC"
-            }
-        ]
-    },
-    {
-        "pattern": "^lastpassinstaller.*\\.exe$",
-        "target": "LastPass",
-        "template": "web_app",
-        "app_name": "LastPass",
-        "docs_url": "https://lastpass.com/",
-        "store_alternatives": [
-            {
-                "app_id": "com.bitwarden.desktop",
-                "app_name": "Bitwarden"
-            },
-            {
-                "app_id": "org.keepassxc.KeePassXC",
-                "app_name": "KeePassXC"
-            }
-        ]
-    },
-    {
-        "pattern": "^kodi.*\\.exe$",
-        "target": "Kodi",
-        "template": "native_app",
-        "app_name": "Kodi",
-        "app_id": "tv.kodi.Kodi"
-    },
-    {
-        "pattern": "^stremiosetup.*\\.exe$",
-        "target": "Stremio",
-        "template": "native_app",
-        "app_name": "Stremio",
-        "app_id": "com.stremio.Stremio"
-    },
-    {
-        "pattern": "^(utorrent|utweb).*\\.exe$",
-        "target": "µTorrent",
-        "template": "vpn_network",
-        "app_name": "Transmission",
-        "app_id": "com.transmissionbt.Transmission"
-    },
-    {
-        "pattern": "^(bittorrent|btweb).*\\.exe$",
-        "target": "BitTorrent",
-        "template": "vpn_network",
-        "app_name": "Transmission",
-        "app_id": "com.transmissionbt.Transmission"
-    },
-    {
-        "pattern": "^qbittorrent.*setup.*\\.exe$",
-        "target": "qBittorrent",
-        "template": "vpn_network",
-        "app_name": "qBittorrent",
-        "app_id": "org.qbittorrent.qBittorrent"
-    },
-    {
-        "pattern": "^teamviewer_setup.*\\.exe$",
-        "target": "TeamViewer",
-        "template": "vpn_network",
-        "app_name": "TeamViewer",
-        "docs_url": "https://www.teamviewer.com/download/linux/",
-        "store_alternatives": [
-            {
-                "app_id": "com.rustdesk.RustDesk",
-                "app_name": "RustDesk"
-            },
-            {
-                "app_id": "com.anydesk.Anydesk",
-                "app_name": "AnyDesk"
-            }
-        ]
-    },
-    {
-        "pattern": "^anydesk.*\\.(exe|msi)$",
-        "target": "AnyDesk",
-        "template": "vpn_network",
-        "app_name": "AnyDesk",
-        "app_id": "com.anydesk.Anydesk"
-    },
-    {
-        "pattern": "^bluestacks.*\\.exe$",
-        "target": "BlueStacks",
-        "template": "emulator",
-        "app_name": "Genymotion Desktop",
-        "docs_url": "https://www.genymotion.com/product-desktop/download/"
-    },
-    {
-        "pattern": "^scratch.*setup.*\\.(exe|msi)$",
-        "target": "Scratch",
-        "template": "native_alternative",
-        "app_name": "TurboWarp",
-        "app_id": "org.turbowarp.TurboWarp"
-    },
-    {
-        "pattern": "^antigravity.*\\.exe$",
-        "target": "Google Antigravity",
-        "template": "linux_download",
-        "app_name": "Google Antigravity",
-        "docs_url": "https://antigravity.google/download/linux"
-    },
-    {
-        "pattern": "^obs-studio-.*\\.exe$",
-        "target": "OBS Studio",
-        "template": "media_comms",
-        "app_name": "OBS Studio",
-        "app_id": "com.obsproject.Studio"
-    },
-    {
-        "pattern": "^bdcamsetup.*\\.exe$",
-        "target": "Bandicam",
-        "template": "native_alternative",
-        "app_name": "OBS Studio",
-        "app_id": "com.obsproject.Studio"
-    },
-    {
-        "pattern": "^blender-.*\\.msi$",
-        "target": "Blender",
-        "template": "media_comms",
-        "app_name": "Blender",
-        "app_id": "org.blender.Blender"
-    },
-    {
-        "pattern": "^bitcoin-.*-setup.*\\.exe$",
-        "target": "Bitcoin Core",
-        "template": "native_app",
-        "app_name": "Bitcoin Core",
-        "app_id": "org.bitcoincore.bitcoin-qt"
-    },
-    {
-        "pattern": "^audacity-win-.*\\.exe$",
-        "target": "Audacity",
-        "template": "native_app",
-        "app_name": "Audacity",
-        "app_id": "org.audacityteam.Audacity"
-    },
-    {
-        "pattern": "^pcsx2.*\\.exe$",
-        "target": "PCSX2",
-        "template": "emulator",
-        "app_name": "PCSX2",
-        "app_id": "net.pcsx2.PCSX2"
-    },
-    {
-        "pattern": "^yuzu.*\\.exe$",
-        "target": "yuzu",
-        "template": "emulator",
-        "app_name": "Ryujinx",
-        "app_id": "app.ryujinx.Ryujinx"
-    },
-    {
-        "pattern": "^rpcs3.*\\.exe$",
-        "target": "RPCS3",
-        "template": "emulator",
-        "app_name": "RPCS3",
-        "app_id": "net.rpcs3.RPCS3"
-    },
-    {
-        "pattern": "^citra-setup-windows.*\\.exe$",
-        "target": "Citra",
-        "template": "emulator",
-        "app_name": "Azahar",
-        "app_id": "org.azahar_emu.Azahar"
-    },
-    {
-        "pattern": "^duckstation-qt.*\\.exe$",
-        "target": "DuckStation",
-        "template": "native_app",
-        "app_name": "DuckStation",
-        "app_id": "org.duckstation.DuckStation"
-    },
-    {
-        "pattern": "^mame.*\\.exe$",
-        "target": "MAME",
-        "template": "emulator",
-        "app_name": "MAME",
-        "app_id": "org.mamedev.MAME"
-    },
-    {
-        "pattern": "^snes9x.*\\.exe$",
-        "target": "Snes9x",
-        "template": "native_app",
-        "app_name": "Snes9x",
-        "app_id": "com.snes9x.Snes9x"
-    },
-    {
-        "pattern": "^xemu.*\\.exe$",
-        "target": "Xemu",
-        "template": "emulator",
-        "app_name": "Xemu",
-        "app_id": "app.xemu.xemu"
-    },
-    {
-        "pattern": "^jdownloader2setup.*\\.exe$",
-        "target": "JDownloader",
-        "template": "native_app",
-        "app_name": "JDownloader",
-        "app_id": "org.jdownloader.JDownloader"
-    },
-    {
-        "pattern": "^tor-browser.*\\.(exe|msi)$",
-        "target": "Tor Browser",
-        "template": "native_app",
-        "app_name": "Tor Browser",
-        "app_id": "org.torproject.torbrowser-launcher"
-    },
-    {
-        "pattern": "^ultimaker-cura.*\\.exe$",
-        "target": "UltiMaker Cura",
-        "template": "native_app",
-        "app_name": "UltiMaker Cura",
-        "app_id": "com.ultimaker.cura"
-    },
-    {
-        "pattern": "^musescore.*\\.(exe|msi)$",
-        "target": "MuseScore",
-        "template": "native_app",
-        "app_name": "MuseScore",
-        "app_id": "org.musescore.MuseScore"
-    },
-    {
-        "pattern": "^protonmail.*\\.exe$",
-        "target": "Proton Mail",
-        "template": "native_app",
-        "app_name": "Proton Mail",
-        "app_id": "me.proton.Mail"
-    },
-    {
-        "pattern": "^protonvpn.*\\.exe$",
-        "target": "Proton VPN",
-        "template": "vpn_network",
-        "app_name": "Proton VPN",
-        "app_id": "com.protonvpn.www"
-    },
-    {
-        "pattern": "^protonpass.*setup.*\\.exe$",
-        "target": "Proton Pass",
-        "template": "native_app",
-        "app_name": "Proton Pass",
-        "app_id": "me.proton.Pass"
-    },
-    {
-        "pattern": "^surfsharksetup.*\\.exe$",
-        "target": "Surfshark VPN",
-        "template": "vpn_network",
-        "app_name": "Surfshark VPN",
-        "app_id": "com.surfshark.Surfshark"
-    },
-    {
-        "pattern": "^expressvpn.*windows.*release.*\\.exe$",
-        "target": "ExpressVPN",
-        "template": "vpn_network",
-        "app_name": "ExpressVPN",
-        "docs_url": "https://www.expressvpn.com/support/vpn-setup/app-for-linux/"
-    },
-    {
-        "pattern": "^mullvadvpn.*\\.exe$",
-        "target": "Mullvad VPN",
-        "template": "vpn_network",
-        "app_name": "Mullvad VPN",
-        "docs_url": "https://mullvad.net/download/vpn/linux"
-    },
-    {
-        "pattern": "^tunnelbear-installer.*\\.exe$",
-        "target": "TunnelBear VPN",
-        "template": "vpn_network",
-        "app_name": "TunnelBear (OpenVPN)",
-        "docs_url": "https://www.tunnelbear.com/blog/setting-up-tunnelbear-on-linux/"
-    },
-    {
-        "pattern": "^pia-windows.*\\.exe$",
-        "target": "Private Internet Access",
-        "template": "linux_download",
-        "app_name": "Private Internet Access",
-        "docs_url": "https://www.privateinternetaccess.com/download/linux-vpn"
-    },
-    {
-        "pattern": "^ipvanish-setup.*\\.exe$",
-        "target": "IPVanish VPN",
-        "template": "vpn_network",
-        "app_name": "IPVanish VPN",
-        "docs_url": "https://support.ipvanish.com/hc/en-us/articles/31805500046235-OpenVPN-setup-in-Ubuntu"
-    },
-    {
-        "pattern": "^cyberghostvpnsetup.*\\.exe$",
-        "target": "CyberGhost VPN",
-        "template": "vpn_network",
-        "app_name": "CyberGhost VPN",
-        "docs_url": "https://www.cyberghostvpn.com/download/linux-vpn"
-    },
-    {
-        "pattern": "^(msteamssetup|teams.*windows).*\\.(exe|msi)$",
-        "target": "Microsoft Teams",
-        "template": "web_app",
-        "app_name": "Microsoft Teams",
-        "docs_url": "https://teams.microsoft.com/"
-    },
-    {
-        "pattern": "^claude.*setup.*\\.exe$",
-        "target": "Claude",
-        "template": "web_app",
-        "app_name": "Claude",
-        "docs_url": "https://claude.ai"
-    },
-    {
-        "pattern": "^chatgpt.*installer.*\\.exe$",
-        "target": "ChatGPT",
-        "template": "web_app",
-        "app_name": "ChatGPT",
-        "docs_url": "https://chatgpt.com/"
-    },
-    {
-        "pattern": "^microsoft.*copilot.*installer.*\\.exe$",
-        "target": "Microsoft Copilot",
-        "template": "web_app",
-        "app_name": "Microsoft Copilot",
-        "docs_url": "https://copilot.microsoft.com/"
-    },
-    {
-        "pattern": "^perplexity.*setup.*\\.exe$",
-        "target": "Perplexity",
-        "template": "web_app",
-        "app_name": "Perplexity",
-        "docs_url": "https://www.perplexity.ai/"
-    },
-    {
-        "pattern": "^bambu[_-]?studio.*\\.(exe|msi)$",
-        "target": "Bambu Studio",
-        "template": "native_app",
-        "app_name": "Bambu Studio",
-        "app_id": "com.bambulab.BambuStudio"
-    },
-    {
-        "pattern": "^orcaslicer.*\\.(exe|msi)$",
-        "target": "OrcaSlicer",
-        "template": "native_app",
-        "app_name": "OrcaSlicer",
-        "app_id": "com.orcaslicer.OrcaSlicer"
-    },
-    {
-        "pattern": "^prusaslicer.*\\.(exe|msi)$",
-        "target": "PrusaSlicer",
-        "template": "native_app",
-        "app_name": "PrusaSlicer",
-        "app_id": "com.prusa3d.PrusaSlicer"
-    },
-    {
-        "pattern": "^kicad.*\\.(exe|msi)$",
-        "target": "KiCad",
-        "template": "native_app",
-        "app_name": "KiCad",
-        "app_id": "org.kicad.KiCad"
-    },
-    {
-        "pattern": "^(autocad|autodesk.*autocad|draftsight).*\\.(exe|msi)$",
-        "target": "AutoCAD",
-        "template": "native_alternative",
-        "app_name": "LibreCAD",
-        "app_id": "org.librecad.librecad"
-    },
-    {
-        "pattern": "^librecad.*\\.(exe|msi)$",
-        "target": "LibreCAD",
-        "template": "native_app",
-        "app_name": "LibreCAD",
-        "app_id": "org.librecad.librecad"
-    },
-    {
-        "pattern": "^(solidworks|sketchup|rhino[0-9_-]|autodesk.*inventor|catia|creo).*\\.(exe|msi)$",
-        "target": "SolidWorks / SketchUp",
-        "template": "native_alternative",
-        "app_name": "FreeCAD",
-        "app_id": "org.freecad.FreeCAD"
-    },
-    {
-        "pattern": "^sweethome3d.*\\.(exe|msi)$",
-        "target": "Sweet Home 3D",
-        "template": "native_app",
-        "app_name": "Sweet Home 3D",
-        "app_id": "com.sweethome3d.Sweethome3d"
-    },
-    {
-        "pattern": "^meshlab.*\\.(exe|msi)$",
-        "target": "MeshLab",
-        "template": "native_app",
-        "app_name": "MeshLab",
-        "app_id": "net.meshlab.MeshLab"
-    },
-    {
-        "pattern": "^openscad.*\\.(exe|msi)$",
-        "target": "OpenSCAD",
-        "template": "native_app",
-        "app_name": "OpenSCAD",
-        "app_id": "org.openscad.OpenSCAD"
-    },
-    {
-        "pattern": "^blockbench.*\\.(exe|msi)$",
-        "target": "Blockbench",
-        "template": "native_app",
-        "app_name": "Blockbench",
-        "app_id": "net.blockbench.Blockbench"
-    },
-    {
-        "pattern": "^cloudcompare.*\\.(exe|msi)$",
-        "target": "CloudCompare",
-        "template": "native_app",
-        "app_name": "CloudCompare",
-        "app_id": "org.cloudcompare.CloudCompare"
-    },
-    {
-        "pattern": "^paraview.*\\.(exe|msi)$",
-        "target": "ParaView",
-        "template": "native_app",
-        "app_name": "ParaView",
-        "app_id": "org.paraview.ParaView"
-    },
-    {
-        "pattern": "^stellarium.*\\.(exe|msi)$",
-        "target": "Stellarium",
-        "template": "native_app",
-        "app_name": "Stellarium",
-        "app_id": "org.stellarium.Stellarium"
-    },
-    {
-        "pattern": "^geogebra.*\\.(exe|msi)$",
-        "target": "GeoGebra",
-        "template": "native_app",
-        "app_name": "GeoGebra",
-        "app_id": "org.geogebra.GeoGebra"
-    },
-    {
-        "pattern": "^tenacity.*\\.(exe|msi)$",
-        "target": "Tenacity",
-        "template": "native_app",
-        "app_name": "Tenacity",
-        "app_id": "org.tenacityaudio.Tenacity"
-    },
-    {
-        "pattern": "^reaper[0-9_.-].*\\.(exe|msi)$",
-        "target": "REAPER",
-        "template": "native_app",
-        "app_name": "REAPER",
-        "app_id": "fm.reaper.Reaper"
-    },
-    {
-        "pattern": "^lmms.*\\.(exe|msi)$",
-        "target": "LMMS",
-        "template": "native_app",
-        "app_name": "LMMS",
-        "app_id": "io.lmms.LMMS"
-    },
-    {
-        "pattern": "^mixxx.*\\.(exe|msi)$",
-        "target": "Mixxx",
-        "template": "native_app",
-        "app_name": "Mixxx",
-        "app_id": "org.mixxx.Mixxx"
-    },
-    {
-        "pattern": "^(virtualdj|serato|rekordbox|traktor).*\\.(exe|msi)$",
-        "target": "VirtualDJ / Serato / Rekordbox",
-        "template": "native_alternative",
-        "app_name": "Mixxx",
-        "app_id": "org.mixxx.Mixxx"
-    },
-    {
-        "pattern": "^guitar[-_]?pro.*\\.(exe|msi)$",
-        "target": "Guitar Pro",
-        "template": "native_alternative",
-        "app_name": "TuxGuitar",
-        "app_id": "ar.com.tuxguitar.TuxGuitar"
-    },
-    {
-        "pattern": "^tuxguitar.*\\.(exe|msi)$",
-        "target": "TuxGuitar",
-        "template": "native_app",
-        "app_name": "TuxGuitar",
-        "app_id": "ar.com.tuxguitar.TuxGuitar"
-    },
-    {
-        "pattern": "^hydrogen.*\\.(exe|msi)$",
-        "target": "Hydrogen",
-        "template": "native_app",
-        "app_name": "Hydrogen",
-        "app_id": "org.hydrogenmusic.Hydrogen"
-    },
-    {
-        "pattern": "^(voicemeeter|equalizerapo|peace.*setup).*\\.(exe|msi)$",
-        "target": "VoiceMeeter / Equalizer APO",
-        "template": "native_alternative",
-        "app_name": "Easy Effects",
-        "app_id": "com.github.wwmm.easyeffects"
-    },
-    {
-        "pattern": "^shotcut.*\\.(exe|msi)$",
-        "target": "Shotcut",
-        "template": "native_app",
-        "app_name": "Shotcut",
-        "app_id": "org.shotcut.Shotcut"
-    },
-    {
-        "pattern": "^openshot.*\\.(exe|msi)$",
-        "target": "OpenShot",
-        "template": "native_app",
-        "app_name": "OpenShot",
-        "app_id": "org.openshot.OpenShot"
-    },
-    {
-        "pattern": "^(filmora|wondershare.*filmora|powerdirector|camtasia|movavi|clipchamp).*\\.(exe|msi)$",
-        "target": "Filmora / Camtasia / PowerDirector",
-        "template": "native_alternative",
-        "app_name": "Kdenlive",
-        "app_id": "org.kde.kdenlive"
-    },
-    {
-        "pattern": "^(bandicam|fraps|action[_-]?setup|streamlabs).*\\.(exe|msi)$",
-        "target": "Bandicam / Fraps / Streamlabs",
-        "template": "media_comms",
-        "app_name": "OBS Studio",
-        "app_id": "com.obsproject.Studio"
-    },
-    {
-        "pattern": "^losslesscut.*\\.(exe|msi)$",
-        "target": "LosslessCut",
-        "template": "native_app",
-        "app_name": "LosslessCut",
-        "app_id": "no.mifi.losslesscut"
-    },
-    {
-        "pattern": "^avidemux.*\\.(exe|msi)$",
-        "target": "Avidemux",
-        "template": "native_app",
-        "app_name": "Avidemux",
-        "app_id": "org.avidemux.Avidemux"
-    },
-    {
-        "pattern": "^makemkv.*\\.(exe|msi)$",
-        "target": "MakeMKV",
-        "template": "native_app",
-        "app_name": "MakeMKV",
-        "app_id": "com.makemkv.MakeMKV"
-    },
-    {
-        "pattern": "^mkvtoolnix.*\\.(exe|msi)$",
-        "target": "MKVToolNix",
-        "template": "native_app",
-        "app_name": "MKVToolNix",
-        "app_id": "org.bunkus.mkvtoolnix-gui"
-    },
-    {
-        "pattern": "^subtitle[-_]?edit.*\\.(exe|msi)$",
-        "target": "Subtitle Edit",
-        "template": "native_alternative",
-        "app_name": "Subtitle Composer",
-        "app_id": "org.kde.subtitlecomposer"
-    },
-    {
-        "pattern": "^darktable.*\\.(exe|msi)$",
-        "target": "darktable",
-        "template": "native_app",
-        "app_name": "darktable",
-        "app_id": "org.darktable.Darktable"
-    },
-    {
-        "pattern": "^rawtherapee.*\\.(exe|msi)$",
-        "target": "RawTherapee",
-        "template": "native_app",
-        "app_name": "RawTherapee",
-        "app_id": "com.rawtherapee.RawTherapee"
-    },
-    {
-        "pattern": "^digikam.*\\.(exe|msi)$",
-        "target": "digiKam",
-        "template": "native_app",
-        "app_name": "digiKam",
-        "app_id": "org.kde.digikam"
-    },
-    {
-        "pattern": "^scribus.*\\.(exe|msi)$",
-        "target": "Scribus",
-        "template": "native_app",
-        "app_name": "Scribus",
-        "app_id": "net.scribus.Scribus"
-    },
-    {
-        "pattern": "^(indesign|adobe.*indesign|quarkxpress).*\\.(exe|msi)$",
-        "target": "Adobe InDesign",
-        "template": "native_alternative",
-        "app_name": "Scribus",
-        "app_id": "net.scribus.Scribus"
-    },
-    {
-        "pattern": "^fontforge.*\\.(exe|msi)$",
-        "target": "FontForge",
-        "template": "native_app",
-        "app_name": "FontForge",
-        "app_id": "org.fontforge.FontForge"
-    },
-    {
-        "pattern": "^(coreldraw|corel.*graphics).*\\.(exe|msi)$",
-        "target": "CorelDRAW",
-        "template": "native_alternative",
-        "app_name": "Inkscape",
-        "app_id": "org.inkscape.Inkscape"
-    },
-    {
-        "pattern": "^(clip[-_]?studio|csp[-_]?setup|painttool[-_]?sai|sai2?[-_.\\s]|medibang|firealpaca|corel.*painter).*\\.(exe|msi)$",
-        "target": "Clip Studio Paint / PaintTool SAI",
-        "template": "native_alternative",
-        "app_name": "Krita",
+        "app_name": "GIMP"
+      },
+      {
         "app_id": "org.kde.krita",
-        "store_aliases": [
-            "sai",
-            "sai2",
-            "csp"
-        ]
-    },
-    {
-        "pattern": "^aseprite.*\\.(exe|msi)$",
-        "target": "Aseprite",
-        "template": "native_alternative",
-        "app_name": "LibreSprite",
-        "app_id": "com.github.libresprite.LibreSprite"
-    },
-    {
-        "pattern": "^pixelorama.*\\.(exe|msi)$",
-        "target": "Pixelorama",
-        "template": "native_app",
-        "app_name": "Pixelorama",
-        "app_id": "com.orama_interactive.Pixelorama"
-    },
-    {
-        "pattern": "^opentoonz.*\\.(exe|msi)$",
-        "target": "OpenToonz",
-        "template": "native_app",
-        "app_name": "OpenToonz",
-        "app_id": "io.github.OpenToonz"
-    },
-    {
-        "pattern": "^synfig.*\\.(exe|msi)$",
-        "target": "Synfig Studio",
-        "template": "native_app",
-        "app_name": "Synfig Studio",
-        "app_id": "org.synfig.SynfigStudio"
-    },
-    {
-        "pattern": "^upscayl.*\\.(exe|msi)$",
-        "target": "Upscayl",
-        "template": "native_app",
-        "app_name": "Upscayl",
-        "app_id": "org.upscayl.Upscayl"
-    },
-    {
-        "pattern": "^(topaz.*photo|topaz.*gigapixel|waifu2x).*\\.(exe|msi)$",
-        "target": "Topaz Photo AI / Gigapixel",
-        "template": "native_alternative",
-        "app_name": "Upscayl",
-        "app_id": "org.upscayl.Upscayl"
-    },
-    {
-        "pattern": "^tuxpaint.*\\.(exe|msi)$",
-        "target": "Tux Paint",
-        "template": "native_app",
-        "app_name": "Tux Paint",
-        "app_id": "org.tuxpaint.Tuxpaint"
-    },
-    {
-        "pattern": "^(faststone|fsviewer|fscapture|nomacs|honeyview|acdsee).*\\.(exe|msi)$",
-        "target": "FastStone / ACDSee / Honeyview",
-        "template": "native_alternative",
-        "app_name": "nomacs",
-        "app_id": "org.nomacs.ImageLounge"
-    },
-    {
-        "pattern": "^(potplayer|kmplayer|gomplayer|bsplayer|zoomplayer).*\\.(exe|msi)$",
-        "target": "PotPlayer / KMPlayer / GOM Player",
-        "template": "preinstalled",
-        "app_name": "Celluloid",
-        "app_id": "io.github.celluloid_player.Celluloid"
-    },
-    {
-        "pattern": "^smplayer.*\\.(exe|msi)$",
-        "target": "SMPlayer",
-        "template": "native_app",
-        "app_name": "SMPlayer",
-        "app_id": "info.smplayer.SMPlayer"
-    },
-    {
-        "pattern": "^(mp3tag|picard[-_]?setup).*\\.(exe|msi)$",
-        "target": "Mp3tag / MusicBrainz Picard",
-        "template": "native_alternative",
-        "app_name": "MusicBrainz Picard",
-        "app_id": "org.musicbrainz.Picard"
-    },
-    {
-        "pattern": "^freetube.*\\.(exe|msi)$",
-        "target": "FreeTube",
-        "template": "native_app",
-        "app_name": "FreeTube",
-        "app_id": "io.freetubeapp.FreeTube"
-    },
-    {
-        "pattern": "^plexamp.*\\.(exe|msi)$",
-        "target": "Plexamp",
-        "template": "native_app",
-        "app_name": "Plexamp",
-        "app_id": "com.plexamp.Plexamp"
-    },
-    {
-        "pattern": "^tidal.*\\.(exe|msi)$",
-        "target": "TIDAL",
-        "template": "native_alternative",
-        "app_name": "TIDAL Hi-Fi",
-        "app_id": "com.mastermindzh.tidal-hifi"
-    },
-    {
-        "pattern": "^anki.*\\.(exe|msi)$",
-        "target": "Anki",
-        "template": "native_app",
-        "app_name": "Anki",
-        "app_id": "net.ankiweb.Anki"
-    },
-    {
-        "pattern": "^zotero.*\\.(exe|msi)$",
-        "target": "Zotero",
-        "template": "native_app",
-        "app_name": "Zotero",
-        "app_id": "org.zotero.Zotero"
-    },
-    {
-        "pattern": "^mendeley.*\\.(exe|msi)$",
-        "target": "Mendeley",
-        "template": "native_alternative",
-        "app_name": "Zotero",
-        "app_id": "org.zotero.Zotero"
-    },
-    {
-        "pattern": "^jabref.*\\.(exe|msi)$",
-        "target": "JabRef",
-        "template": "native_app",
-        "app_name": "JabRef",
-        "app_id": "org.jabref.jabref"
-    },
-    {
-        "pattern": "^logseq.*\\.(exe|msi)$",
-        "target": "Logseq",
-        "template": "native_app",
-        "app_name": "Logseq",
-        "app_id": "com.logseq.Logseq"
-    },
-    {
-        "pattern": "^typora.*\\.(exe|msi)$",
-        "target": "Typora",
-        "template": "native_app",
-        "app_name": "Typora",
-        "app_id": "io.typora.Typora"
-    },
-    {
-        "pattern": "^marktext.*\\.(exe|msi)$",
-        "target": "MarkText",
-        "template": "native_app",
-        "app_name": "MarkText",
-        "app_id": "com.github.marktext.marktext"
-    },
-    {
-        "pattern": "^zettlr.*\\.(exe|msi)$",
-        "target": "Zettlr",
-        "template": "native_app",
-        "app_name": "Zettlr",
-        "app_id": "com.zettlr.Zettlr"
-    },
-    {
-        "pattern": "^siyuan.*\\.(exe|msi)$",
-        "target": "SiYuan",
-        "template": "native_app",
-        "app_name": "SiYuan",
-        "app_id": "org.b3log.siyuan"
-    },
-    {
-        "pattern": "^trilium.*\\.(exe|msi)$",
-        "target": "Trilium Notes",
-        "template": "native_app",
-        "app_name": "Trilium Notes",
-        "app_id": "org.triliumnotes.Trilium"
-    },
-    {
-        "pattern": "^appflowy.*\\.(exe|msi)$",
-        "target": "AppFlowy",
-        "template": "native_app",
-        "app_name": "AppFlowy",
-        "app_id": "io.appflowy.AppFlowy"
-    },
-    {
-        "pattern": "^ticktick.*\\.(exe|msi)$",
-        "target": "TickTick",
-        "template": "native_app",
-        "app_name": "TickTick",
-        "app_id": "com.ticktick.TickTick"
-    },
-    {
-        "pattern": "^freeplane.*\\.(exe|msi)$",
-        "target": "Freeplane",
-        "template": "native_app",
-        "app_name": "Freeplane",
-        "app_id": "org.freeplane.App"
-    },
-    {
-        "pattern": "^cherrytree.*\\.(exe|msi)$",
-        "target": "CherryTree",
-        "template": "native_app",
-        "app_name": "CherryTree",
-        "app_id": "net.giuspen.cherrytree"
-    },
-    {
-        "pattern": "^texstudio.*\\.(exe|msi)$",
-        "target": "TeXstudio",
-        "template": "native_app",
-        "app_name": "TeXstudio",
-        "app_id": "org.texstudio.TeXstudio"
-    },
-    {
-        "pattern": "^lyx([-_.0-9].*)?\\.(exe|msi)$",
-        "target": "LyX",
-        "template": "native_app",
-        "app_name": "LyX",
-        "app_id": "org.lyx.LyX"
-    },
-    {
-        "pattern": "^(scrivener|ulysses).*\\.(exe|msi)$",
-        "target": "Scrivener",
-        "template": "native_alternative",
-        "app_name": "Manuskript",
-        "app_id": "ch.theologeek.Manuskript"
-    },
-    {
-        "pattern": "^(onenote|goodnotes|notability|drawboard).*\\.(exe|msi)$",
-        "target": "OneNote / GoodNotes",
-        "template": "native_alternative",
-        "app_name": "Xournal++",
-        "app_id": "com.github.xournalpp.xournalpp"
-    },
-    {
-        "pattern": "^xournalpp.*\\.(exe|msi)$",
-        "target": "Xournal++",
-        "template": "native_app",
-        "app_name": "Xournal++",
-        "app_id": "com.github.xournalpp.xournalpp"
-    },
-    {
-        "pattern": "^(pdf24|pdf-?xchange|pdfelement|pdfsam|sejda).*\\.(exe|msi)$",
-        "target": "PDF24 / PDF-XChange / PDFsam",
-        "template": "native_alternative",
-        "app_name": "PDF Arranger",
-        "app_id": "com.github.jeromerobert.pdfarranger"
-    },
-    {
-        "pattern": "^cryptomator.*\\.(exe|msi)$",
-        "target": "Cryptomator",
-        "template": "native_app",
-        "app_name": "Cryptomator",
-        "app_id": "org.cryptomator.Cryptomator"
-    },
-    {
-        "pattern": "^veracrypt.*\\.(exe|msi)$",
-        "target": "VeraCrypt",
-        "template": "linux_download",
-        "app_name": "VeraCrypt",
-        "docs_url": "https://www.veracrypt.fr/en/Downloads.html"
-    },
-    {
-        "pattern": "^(quicken|quickbooks|moneydance|ynab).*\\.(exe|msi)$",
-        "target": "Quicken / QuickBooks",
-        "template": "native_alternative",
-        "app_name": "GnuCash",
-        "app_id": "org.gnucash.GnuCash"
-    },
-    {
-        "pattern": "^gnucash.*\\.(exe|msi)$",
-        "target": "GnuCash",
-        "template": "native_app",
-        "app_name": "GnuCash",
-        "app_id": "org.gnucash.GnuCash"
-    },
-    {
-        "pattern": "^kmymoney.*\\.(exe|msi)$",
-        "target": "KMyMoney",
-        "template": "native_app",
-        "app_name": "KMyMoney",
-        "app_id": "org.kde.kmymoney"
-    },
-    {
-        "pattern": "^homebank.*\\.(exe|msi)$",
-        "target": "HomeBank",
-        "template": "native_app",
-        "app_name": "HomeBank",
-        "app_id": "fr.free.Homebank"
-    },
-    {
-        "pattern": "^actual[-_]?budget.*\\.(exe|msi)$",
-        "target": "Actual Budget",
-        "template": "native_app",
-        "app_name": "Actual",
-        "app_id": "com.actualbudget.actual"
-    },
-    {
-        "pattern": "^electrum.*\\.(exe|msi)$",
-        "target": "Electrum",
-        "template": "native_app",
-        "app_name": "Electrum",
-        "app_id": "org.electrum.electrum"
-    },
-    {
-        "pattern": "^exodus.*\\.(exe|msi)$",
-        "target": "Exodus",
-        "template": "native_app",
-        "app_name": "Exodus",
-        "app_id": "io.exodus.Exodus"
-    },
-    {
-        "pattern": "^trezor[-_]?suite.*\\.(exe|msi)$",
-        "target": "Trezor Suite",
-        "template": "native_app",
-        "app_name": "Trezor Suite",
-        "app_id": "io.trezor.suite"
-    },
-    {
-        "pattern": "^dbeaver.*\\.(exe|msi)$",
-        "target": "DBeaver",
-        "template": "native_app",
-        "app_name": "DBeaver Community",
-        "app_id": "io.dbeaver.DBeaverCommunity"
-    },
-    {
-        "pattern": "^(navicat|heidisql|tableplus|sqlyog|mysql-workbench|dbvisualizer).*\\.(exe|msi)$",
-        "target": "Navicat / HeidiSQL / TablePlus",
-        "template": "native_alternative",
-        "app_name": "DBeaver Community",
-        "app_id": "io.dbeaver.DBeaverCommunity"
-    },
-    {
-        "pattern": "^beekeeper[-_]?studio.*\\.(exe|msi)$",
-        "target": "Beekeeper Studio",
-        "template": "native_app",
-        "app_name": "Beekeeper Studio",
-        "app_id": "io.beekeeperstudio.Studio"
-    },
-    {
-        "pattern": "^pgadmin.*\\.(exe|msi)$",
-        "target": "pgAdmin",
-        "template": "native_app",
-        "app_name": "pgAdmin 4",
-        "app_id": "org.pgadmin.pgadmin4"
-    },
-    {
-        "pattern": "^mongodb[-_]?compass.*\\.(exe|msi)$",
-        "target": "MongoDB Compass",
-        "template": "native_app",
-        "app_name": "MongoDB Compass",
-        "app_id": "com.mongodb.Compass"
-    },
-    {
-        "pattern": "^(mobaxterm|xshell|finalshell|securecrt|teraterm|mremoteng|royalts).*\\.(exe|msi)$",
-        "target": "MobaXterm / Xshell / FinalShell",
-        "template": "vpn_network",
-        "app_name": "Remmina",
-        "app_id": "org.remmina.Remmina"
-    },
-    {
-        "pattern": "^termius.*\\.(exe|msi)$",
-        "target": "Termius",
-        "template": "native_app",
-        "app_name": "Termius",
-        "app_id": "com.termius.Termius"
-    },
-    {
-        "pattern": "^wezterm.*\\.(exe|msi)$",
-        "target": "WezTerm",
-        "template": "native_app",
-        "app_name": "WezTerm",
-        "app_id": "org.wezfurlong.wezterm"
-    },
-    {
-        "pattern": "^(cmder|conemu|windows[-_]?terminal|alacritty|tabby|hyper).*\\.(exe|msi)$",
-        "target": "Windows Terminal / Cmder / Tabby",
-        "template": "native_alternative",
-        "app_name": "WezTerm",
-        "app_id": "org.wezfurlong.wezterm"
-    },
-    {
-        "pattern": "^gitkraken.*\\.(exe|msi)$",
-        "target": "GitKraken",
-        "template": "native_app",
-        "app_name": "GitKraken",
-        "app_id": "com.axosoft.GitKraken"
-    },
-    {
-        "pattern": "^(sourcetree|tortoisegit|smartgit|fork-?installer).*\\.(exe|msi)$",
-        "target": "SourceTree / TortoiseGit / Fork",
-        "template": "native_alternative",
-        "app_name": "GitKraken",
-        "app_id": "com.axosoft.GitKraken"
-    },
-    {
-        "pattern": "^kdiff3.*\\.(exe|msi)$",
-        "target": "KDiff3",
-        "template": "native_app",
-        "app_name": "KDiff3",
-        "app_id": "org.kde.kdiff3"
-    },
-    {
-        "pattern": "^bruno.*\\.(exe|msi)$",
-        "target": "Bruno",
-        "template": "native_app",
-        "app_name": "Bruno",
-        "app_id": "com.usebruno.Bruno"
-    },
-    {
-        "pattern": "^soapui.*\\.(exe|msi)$",
-        "target": "SoapUI",
-        "template": "native_app",
-        "app_name": "SoapUI",
-        "app_id": "org.soapui.SoapUI"
-    },
-    {
-        "pattern": "^ghidra.*\\.(exe|msi)$",
-        "target": "Ghidra",
-        "template": "native_app",
-        "app_name": "Ghidra",
-        "app_id": "org.ghidra_sre.Ghidra"
-    },
-    {
-        "pattern": "^zed([-_.0-9].*)?\\.(exe|msi)$",
-        "target": "Zed",
-        "template": "native_app",
-        "app_name": "Zed",
-        "app_id": "dev.zed.Zed"
-    },
-    {
-        "pattern": "^nvim.*\\.(exe|msi)$",
-        "target": "Neovim",
-        "template": "native_app",
-        "app_name": "Neovim",
-        "app_id": "io.neovim.nvim"
-    },
-    {
-        "pattern": "^kate[-_]?[0-9].*\\.(exe|msi)$",
-        "target": "Kate",
-        "template": "native_app",
-        "app_name": "Kate",
-        "app_id": "org.kde.kate"
-    },
-    {
-        "pattern": "^netbeans.*\\.(exe|msi)$",
-        "target": "Apache NetBeans",
-        "template": "native_app",
-        "app_name": "Apache NetBeans",
-        "app_id": "org.apache.netbeans"
-    },
-    {
-        "pattern": "^codeblocks.*\\.(exe|msi)$",
-        "target": "Code::Blocks",
-        "template": "native_app",
-        "app_name": "Code::Blocks",
-        "app_id": "org.codeblocks.codeblocks"
-    },
-    {
-        "pattern": "^qt[-_]?creator.*\\.(exe|msi)$",
-        "target": "Qt Creator",
-        "template": "native_app",
-        "app_name": "Qt Creator",
-        "app_id": "io.qt.QtCreator"
-    },
-    {
-        "pattern": "^godot.*\\.(exe|msi)$",
-        "target": "Godot Engine",
-        "template": "native_app",
-        "app_name": "Godot",
-        "app_id": "org.godotengine.Godot"
-    },
-    {
-        "pattern": "^unityhub.*\\.(exe|msi)$",
-        "target": "Unity Hub",
-        "template": "native_app",
-        "app_name": "Unity Hub",
-        "app_id": "com.unity.UnityHub"
-    },
-    {
-        "pattern": "^octave.*\\.(exe|msi)$",
-        "target": "GNU Octave",
-        "template": "native_app",
-        "app_name": "GNU Octave",
-        "app_id": "org.octave.Octave"
-    },
-    {
-        "pattern": "^matlab.*\\.(exe|msi)$",
-        "target": "MATLAB",
-        "template": "native_alternative",
-        "app_name": "GNU Octave",
-        "app_id": "org.octave.Octave"
-    },
-    {
-        "pattern": "^rstudio.*\\.(exe|msi)$",
-        "target": "RStudio",
-        "template": "linux_download",
-        "app_name": "RStudio",
-        "docs_url": "https://posit.co/download/rstudio-desktop/"
-    },
-    {
-        "pattern": "^(anaconda|miniconda).*\\.(exe|msi)$",
-        "target": "Anaconda / Miniconda",
-        "template": "linux_download",
-        "app_name": "Anaconda",
-        "docs_url": "https://www.anaconda.com/download"
-    },
-    {
-        "pattern": "^python-[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
-        "target": "Python",
-        "template": "preinstalled",
-        "app_name": "Python 3"
-    },
-    {
-        "pattern": "^rustup-init.*\\.(exe|msi)$",
-        "target": "Rust (rustup)",
-        "template": "sdk_runtime",
-        "app_name": "Rust",
-        "docs_url": "https://www.rust-lang.org/tools/install"
-    },
-    {
-        "pattern": "^lm[-_]?studio.*\\.(exe|msi)$",
-        "target": "LM Studio",
-        "template": "linux_download",
-        "app_name": "LM Studio",
-        "docs_url": "https://lmstudio.ai/download"
-    },
-    {
-        "pattern": "^cherry[-_]?studio.*\\.(exe|msi)$",
-        "target": "Cherry Studio",
-        "template": "linux_download",
-        "app_name": "Cherry Studio",
-        "docs_url": "https://github.com/CherryHQ/cherry-studio/releases"
-    },
-    {
-        "pattern": "^jan[-_]?[0-9].*\\.(exe|msi)$",
-        "target": "Jan AI",
-        "template": "linux_download",
-        "app_name": "Jan",
-        "docs_url": "https://jan.ai/download"
-    },
-    {
-        "pattern": "^flameshot.*\\.(exe|msi)$",
-        "target": "Flameshot",
-        "template": "native_app",
-        "app_name": "Flameshot",
-        "app_id": "org.flameshot.Flameshot"
-    },
-    {
-        "pattern": "^everything-[0-9].*\\.(exe|msi)$",
-        "target": "Everything Search",
-        "template": "native_alternative",
-        "app_name": "FSearch",
-        "app_id": "io.github.cboxdoerfer.FSearch"
-    },
-    {
-        "pattern": "^(bandizip|nanazip|izark|alzip).*\\.(exe|msi)$",
-        "target": "Bandizip / NanaZip",
-        "template": "native_alternative",
-        "app_name": "PeaZip",
-        "app_id": "io.github.peazip.PeaZip"
-    },
-    {
-        "pattern": "^peazip.*\\.(exe|msi)$",
-        "target": "PeaZip",
-        "template": "native_app",
-        "app_name": "PeaZip",
-        "app_id": "io.github.peazip.PeaZip"
-    },
-    {
-        "pattern": "^rpi-imager.*\\.(exe|msi)$",
-        "target": "Raspberry Pi Imager",
-        "template": "native_app",
-        "app_name": "Raspberry Pi Imager",
-        "app_id": "org.raspberrypi.rpi-imager"
-    },
-    {
-        "pattern": "^ventoy.*\\.(exe|msi)$",
-        "target": "Ventoy",
-        "template": "linux_download",
-        "app_name": "Ventoy",
-        "docs_url": "https://www.ventoy.net/en/download.html"
-    },
-    {
-        "pattern": "^(ccleaner|glary|advanced.*systemcare|wise.*care|privazer).*\\.(exe|msi)$",
-        "target": "CCleaner",
-        "template": "native_alternative",
-        "app_name": "BleachBit",
-        "app_id": "org.bleachbit.BleachBit"
-    },
-    {
-        "pattern": "^bleachbit.*\\.(exe|msi)$",
-        "target": "BleachBit",
-        "template": "native_app",
-        "app_name": "BleachBit",
-        "app_id": "org.bleachbit.BleachBit"
-    },
-    {
-        "pattern": "^(ditto|clipx|clipdiary).*\\.(exe|msi)$",
-        "target": "Ditto Clipboard",
-        "template": "native_alternative",
-        "app_name": "CopyQ",
-        "app_id": "com.github.hluk.copyq"
-    },
-    {
-        "pattern": "^copyq.*\\.(exe|msi)$",
-        "target": "CopyQ",
-        "template": "native_app",
-        "app_name": "CopyQ",
-        "app_id": "com.github.hluk.copyq"
-    },
-    {
-        "pattern": "^(synergy|barrier|input-?leap|mouse.*without.*borders).*\\.(exe|msi)$",
-        "target": "Synergy / Barrier / Input Leap",
-        "template": "native_alternative",
-        "app_name": "Deskflow",
-        "app_id": "org.deskflow.deskflow"
-    },
-    {
-        "pattern": "^deskflow.*\\.(exe|msi)$",
-        "target": "Deskflow",
-        "template": "native_app",
-        "app_name": "Deskflow",
-        "app_id": "org.deskflow.deskflow"
-    },
-    {
-        "pattern": "^freefilesync.*\\.(exe|msi)$",
-        "target": "FreeFileSync",
-        "template": "native_app",
-        "app_name": "FreeFileSync",
-        "app_id": "org.freefilesync.FreeFileSync"
-    },
-    {
-        "pattern": "^(wiztree|spacesniffer|folder[-_]?size).*\\.(exe|msi)$",
-        "target": "WizTree / SpaceSniffer",
-        "template": "hardware_tool",
-        "app_name": "Baobab (Disk Usage Analyzer)",
-        "app_id": "org.gnome.baobab"
-    },
-    {
-        "pattern": "^(msi[-_]?afterburner|rivatuner|evga.*precision|fancontrol).*\\.(exe|msi)$",
-        "target": "MSI Afterburner / FanControl",
-        "template": "hardware_tool",
-        "app_name": "LACT",
-        "app_id": "io.github.ilya_zlobintsev.LACT"
-    },
-    {
-        "pattern": "^(signalrgb|icue|armoury[-_]?crate|aura[-_]?sync|mystic[-_]?light|rgb[-_]?fusion).*\\.(exe|msi)$",
-        "target": "SignalRGB / Corsair iCUE / Armoury Crate",
-        "template": "hardware_tool",
-        "app_name": "OpenRGB",
-        "app_id": "org.openrgb.OpenRGB"
-    },
-    {
-        "pattern": "^openrgb.*\\.(exe|msi)$",
-        "target": "OpenRGB",
-        "template": "native_app",
-        "app_name": "OpenRGB",
-        "app_id": "org.openrgb.OpenRGB"
-    },
-    {
-        "pattern": "^(logioptions|logitech.*options|setpoint|unifying).*\\.(exe|msi)$",
-        "target": "Logitech Options+",
-        "template": "hardware_tool",
-        "app_name": "Solaar",
-        "app_id": "io.github.pwr_solaar.solaar"
-    },
-    {
-        "pattern": "^(lghub|logitech.*g.*hub|steelseries[-_]?gg|roccat[-_]?swarm).*\\.(exe|msi)$",
-        "target": "Logitech G HUB / SteelSeries GG",
-        "template": "hardware_tool",
-        "app_name": "Piper",
-        "app_id": "org.freedesktop.Piper"
-    },
-    {
-        "pattern": "^(stream[-_]?deck|elgato.*stream).*\\.(exe|msi)$",
-        "target": "Elgato Stream Deck",
-        "template": "hardware_tool",
-        "app_name": "StreamController",
-        "app_id": "com.core447.StreamController"
-    },
-    {
-        "pattern": "^(hwinfo|speccy|core[-_]?temp|realtemp|throttlestop|process[-_]?explorer|process[-_]?hacker).*\\.(exe|msi)$",
-        "target": "HWiNFO / Core Temp / Process Explorer",
-        "template": "hardware_tool",
-        "app_name": "Mission Center",
-        "app_id": "io.missioncenter.MissionCenter"
-    },
-    {
-        "pattern": "^(yubico[-_]?authenticator|yubikey[-_]?manager).*\\.(exe|msi)$",
-        "target": "Yubico Authenticator",
-        "template": "native_app",
-        "app_name": "Yubico Authenticator",
-        "app_id": "com.yubico.yubioath"
-    },
-    {
-        "pattern": "^(daemon[-_]?tools|poweriso|ultraiso|magiciso|virtual[-_]?clonedrive).*\\.(exe|msi)$",
-        "target": "DAEMON Tools / PowerISO / UltraISO",
-        "template": "preinstalled",
-        "app_name": "GNOME Disk Image Mounter"
-    },
-    {
-        "pattern": "^(minitool.*partition|easeus.*partition|aomei.*partition|diskgenius).*\\.(exe|msi)$",
-        "target": "MiniTool / EaseUS Partition Manager",
-        "template": "preinstalled",
-        "app_name": "GNOME Disks"
-    },
-    {
-        "pattern": "^localsend.*\\.(exe|msi)$",
-        "target": "LocalSend",
-        "template": "native_app",
-        "app_name": "LocalSend",
-        "app_id": "org.localsend.localsend_app"
-    },
-    {
-        "pattern": "^(teracopy|ultracopier|fastcopy|totalcmd|tcmd[0-9]|dopus|freecommander).*\\.(exe|msi)$",
-        "target": "Total Commander / TeraCopy / FastCopy",
-        "template": "preinstalled",
-        "app_name": "Files (Nautilus)"
-    },
-    {
-        "pattern": "^(prismlauncher|multimc|atlauncher|curseforge|lunar.*client|badlion).*\\.(exe|msi)$",
-        "target": "Prism / MultiMC / CurseForge",
-        "template": "game_launcher",
-        "app_name": "Prism Launcher",
-        "app_id": "org.prismlauncher.PrismLauncher"
-    },
-    {
-        "pattern": "^modrinth.*\\.(exe|msi)$",
-        "target": "Modrinth App",
-        "template": "native_app",
-        "app_name": "Modrinth App",
-        "app_id": "com.modrinth.ModrinthApp"
-    },
-    {
-        "pattern": "^moonlight.*\\.(exe|msi)$",
-        "target": "Moonlight",
-        "template": "native_app",
-        "app_name": "Moonlight",
-        "app_id": "com.moonlight_stream.Moonlight"
-    },
-    {
-        "pattern": "^parsec.*\\.(exe|msi)$",
-        "target": "Parsec",
-        "template": "native_app",
-        "app_name": "Parsec",
-        "app_id": "com.parsecgaming.parsec"
-    },
-    {
-        "pattern": "^chiaki.*\\.(exe|msi)$",
-        "target": "Chiaki (PS Remote Play)",
-        "template": "native_app",
-        "app_name": "Chiaki-ng",
-        "app_id": "io.github.streetpea.Chiaki4deck"
-    },
-    {
-        "pattern": "^ps[-_]?remote[-_]?play.*\\.(exe|msi)$",
-        "target": "PlayStation Remote Play",
-        "template": "native_alternative",
-        "app_name": "Chiaki-ng",
-        "app_id": "io.github.streetpea.Chiaki4deck"
-    },
-    {
-        "pattern": "^teamspeak.*\\.(exe|msi)$",
-        "target": "TeamSpeak",
-        "template": "media_comms",
-        "app_name": "TeamSpeak",
-        "app_id": "com.teamspeak.TeamSpeak"
-    },
-    {
-        "pattern": "^mumble.*\\.(exe|msi)$",
-        "target": "Mumble",
-        "template": "media_comms",
-        "app_name": "Mumble",
-        "app_id": "info.mumble.Mumble"
-    },
-    {
-        "pattern": "^cemu.*\\.(exe|msi)$",
-        "target": "Cemu",
-        "template": "emulator",
-        "app_name": "Cemu",
-        "app_id": "info.cemu.Cemu"
-    },
-    {
-        "pattern": "^melonds.*\\.(exe|msi)$",
-        "target": "melonDS",
-        "template": "emulator",
-        "app_name": "melonDS",
-        "app_id": "net.kuribo64.melonDS"
-    },
-    {
-        "pattern": "^mgba.*\\.(exe|msi)$",
-        "target": "mGBA",
-        "template": "emulator",
-        "app_name": "mGBA",
-        "app_id": "io.mgba.mGBA"
-    },
-    {
-        "pattern": "^desmume.*\\.(exe|msi)$",
-        "target": "DeSmuME",
-        "template": "emulator",
-        "app_name": "DeSmuME",
-        "app_id": "org.desmume.DeSmuME"
-    },
-    {
-        "pattern": "^flycast.*\\.(exe|msi)$",
-        "target": "Flycast",
-        "template": "emulator",
-        "app_name": "Flycast",
-        "app_id": "org.flycast.Flycast"
-    },
-    {
-        "pattern": "^scummvm.*\\.(exe|msi)$",
-        "target": "ScummVM",
-        "template": "emulator",
-        "app_name": "ScummVM",
-        "app_id": "org.scummvm.ScummVM"
-    },
-    {
-        "pattern": "^dosbox.*\\.(exe|msi)$",
-        "target": "DOSBox",
-        "template": "emulator",
-        "app_name": "DOSBox-X",
-        "app_id": "com.dosbox_x.DOSBox-X"
-    },
-    {
-        "pattern": "^openttd.*\\.(exe|msi)$",
-        "target": "OpenTTD",
-        "template": "native_app",
-        "app_name": "OpenTTD",
-        "app_id": "org.openttd.OpenTTD"
-    },
-    {
-        "pattern": "^osu!?.*(install|setup).*\\.(exe|msi)$",
-        "target": "osu!",
-        "template": "native_app",
-        "app_name": "osu!",
-        "app_id": "sh.ppy.osu"
-    },
-    {
-        "pattern": "^chatterino.*\\.(exe|msi)$",
-        "target": "Chatterino",
-        "template": "native_app",
-        "app_name": "Chatterino",
-        "app_id": "com.chatterino.chatterino"
-    },
-    {
-        "pattern": "^enpass.*\\.(exe|msi)$",
-        "target": "Enpass",
-        "template": "password_manager",
-        "app_name": "Enpass",
-        "app_id": "io.enpass.Enpass"
-    },
-    {
-        "pattern": "^(ente[-_]?auth|authy).*\\.(exe|msi)$",
-        "target": "Ente Auth / Authy",
-        "template": "password_manager",
-        "app_name": "Ente Auth",
-        "app_id": "io.ente.auth"
-    },
-    {
-        "pattern": "^(tuta[-_]?desktop|tutanota).*\\.(exe|msi)$",
-        "target": "Tuta Mail",
-        "template": "native_app",
-        "app_name": "Tuta Mail",
-        "app_id": "com.tutanota.Tutanota"
-    },
-    {
-        "pattern": "^onedrivesetup.*\\.(exe|msi)$",
-        "target": "Microsoft OneDrive",
-        "template": "web_app",
-        "app_name": "OneDrive",
-        "docs_url": "https://onedrive.live.com/"
-    },
-    {
-        "pattern": "^icloudsetup.*\\.(exe|msi)$",
-        "target": "Apple iCloud",
-        "template": "web_app",
-        "app_name": "iCloud",
-        "docs_url": "https://www.icloud.com/"
-    },
-    {
-        "pattern": "^seafile.*\\.(exe|msi)$",
-        "target": "Seafile",
-        "template": "native_app",
-        "app_name": "Seafile",
-        "app_id": "com.seafile.Client"
-    },
-    {
-        "pattern": "^megasync.*\\.(exe|msi)$",
-        "target": "MEGA Sync",
-        "template": "linux_download",
-        "app_name": "MEGA",
-        "docs_url": "https://mega.io/desktop"
-    },
-    {
-        "pattern": "^pcloud.*\\.(exe|msi)$",
-        "target": "pCloud Drive",
-        "template": "linux_download",
-        "app_name": "pCloud",
-        "docs_url": "https://www.pcloud.com/download-free-online-cloud-file-storage.html"
-    },
-    {
-        "pattern": "^rustdesk.*\\.(exe|msi)$",
-        "target": "RustDesk",
-        "template": "vpn_network",
-        "app_name": "RustDesk",
-        "app_id": "com.rustdesk.RustDesk"
-    },
-    {
-        "pattern": "^nomachine.*\\.(exe|msi)$",
-        "target": "NoMachine",
-        "template": "vpn_network",
-        "app_name": "NoMachine",
-        "app_id": "com.nomachine.nxplayer"
-    },
-    {
-        "pattern": "^(tigervnc|realvnc|vnc[-_]?viewer).*\\.(exe|msi)$",
-        "target": "VNC Viewer",
-        "template": "vpn_network",
-        "app_name": "TigerVNC",
-        "app_id": "org.tigervnc.vncviewer"
-    },
-    {
-        "pattern": "^cloudflare[-_]?warp.*\\.(exe|msi)$",
-        "target": "Cloudflare WARP",
-        "template": "vpn_network",
-        "app_name": "Cloudflare WARP",
-        "docs_url": "https://developers.cloudflare.com/warp-client/get-started/linux/"
-    },
-    {
-        "pattern": "^zerotier.*\\.(exe|msi)$",
-        "target": "ZeroTier",
-        "template": "vpn_network",
-        "app_name": "ZeroTier",
-        "docs_url": "https://www.zerotier.com/download/"
-    },
-    {
-        "pattern": "^deluge.*\\.(exe|msi)$",
-        "target": "Deluge",
-        "template": "vpn_network",
-        "app_name": "Deluge",
-        "app_id": "org.deluge_torrent.deluge"
-    },
-    {
-        "pattern": "^(soulseek|nicotine).*\\.(exe|msi)$",
-        "target": "Soulseek / Nicotine+",
-        "template": "vpn_network",
-        "app_name": "Nicotine+",
-        "app_id": "org.nicotine_plus.Nicotine"
-    },
-    {
-        "pattern": "^(4kvideodownloader|yt-?dlp|stacher).*\\.(exe|msi)$",
-        "target": "4K Video Downloader / yt-dlp",
-        "template": "native_alternative",
-        "app_name": "Parabolic",
-        "app_id": "org.nickvision.tubeconverter"
-    },
-    {
-        "pattern": "^ferdium.*\\.(exe|msi)$",
-        "target": "Ferdium",
-        "template": "native_app",
-        "app_name": "Ferdium",
-        "app_id": "org.ferdium.Ferdium"
-    },
-    {
-        "pattern": "^dingtalk.*\\.(exe|msi)$",
-        "target": "DingTalk",
-        "template": "native_app",
-        "app_name": "DingTalk",
-        "app_id": "com.dingtalk.DingTalk"
-    },
-    {
-        "pattern": "^(feishu|lark[-_]?setup|lark[-_]?win).*\\.(exe|msi)$",
-        "target": "Feishu / Lark",
-        "template": "native_app",
-        "app_name": "Feishu",
-        "app_id": "cn.feishu.Feishu"
-    },
-    {
-        "pattern": "^(wemeet|tencent[-_]?meeting).*\\.(exe|msi)$",
-        "target": "Tencent Meeting",
-        "template": "media_comms",
-        "app_name": "Tencent Meeting",
-        "app_id": "com.tencent.wemeet"
-    },
-    {
-        "pattern": "^(cloudmusic|netease.*music).*\\.(exe|msi)$",
-        "target": "NetEase Cloud Music",
-        "template": "native_alternative",
-        "app_name": "NetEase Cloud Music GTK (Community)",
-        "app_id": "com.github.gmg137.netease-cloud-music-gtk"
-    },
-    {
-        "pattern": "^qqmusic.*\\.(exe|msi)$",
-        "target": "QQ Music",
-        "template": "native_app",
-        "app_name": "QQ Music",
-        "app_id": "com.qq.QQmusic"
-    },
-    {
-        "pattern": "^bilibili.*\\.(exe|msi)$",
-        "target": "Bilibili",
-        "template": "web_app",
-        "app_name": "Bilibili",
-        "docs_url": "https://www.bilibili.com/"
-    },
-    {
-        "pattern": "^baidunetdisk.*\\.(exe|msi)$",
-        "target": "Baidu Netdisk",
-        "template": "linux_download",
-        "app_name": "Baidu Netdisk",
-        "docs_url": "https://pan.baidu.com/download"
-    },
-    {
-        "pattern": "^(aliyundrive|alipan).*\\.(exe|msi)$",
-        "target": "Aliyun Drive",
-        "template": "web_app",
-        "app_name": "Aliyun Drive",
-        "docs_url": "https://www.alipan.com/"
-    },
-    {
-        "pattern": "^(clash[-_.]?verge|clash\\.for\\.windows|mihomo[-_.]?party|flclash).*\\.(exe|msi)$",
-        "target": "Clash Verge / Mihomo",
-        "template": "vpn_network",
-        "app_name": "Clash Verge Rev",
-        "docs_url": "https://github.com/clash-verge-rev/clash-verge-rev/releases"
-    },
-    {
-        "pattern": "^(todesk|sunloginclient|oray).*\\.(exe|msi)$",
-        "target": "ToDesk / Sunlogin",
-        "template": "vpn_network",
-        "app_name": "RustDesk",
-        "app_id": "com.rustdesk.RustDesk"
-    }
+        "app_name": "Krita"
+      }
+    ]
+  },
+  {
+    "pattern": "^adobe.*lightroom.*installer.*\\.exe$",
+    "target": "Adobe Lightroom",
+    "template": "web_app",
+    "docs_url": "https://www.adobe.com/apps/all/web",
+    "store_aliases": [
+      "lightroom classic"
+    ],
+    "store_alternatives": [
+      {
+        "app_id": "org.darktable.Darktable",
+        "app_name": "Darktable"
+      },
+      {
+        "app_id": "com.rawtherapee.RawTherapee",
+        "app_name": "RawTherapee"
+      }
+    ]
+  },
+  {
+    "pattern": "^adobe.*illustrator.*installer.*\\.exe$",
+    "target": "Adobe Illustrator",
+    "template": "creative_drm",
+    "app_name": "Inkscape",
+    "app_id": "org.inkscape.Inkscape"
+  },
+  {
+    "pattern": "^adobe.*premiere.*installer.*\\.exe$",
+    "target": "Adobe Premiere",
+    "template": "creative_drm",
+    "app_name": "Kdenlive",
+    "app_id": "org.kde.kdenlive",
+    "store_aliases": [
+      "premiere pro"
+    ]
+  },
+  {
+    "pattern": "^photoshop.*cs6.*\\.exe$",
+    "target": "Adobe Photoshop CS6",
+    "template": "creative_drm",
+    "app_name": "GIMP",
+    "app_id": "org.gimp.GIMP"
+  },
+  {
+    "pattern": "^illustrator.*cs6.*\\.exe$",
+    "target": "Adobe Illustrator CS6",
+    "template": "creative_drm",
+    "app_name": "Inkscape",
+    "app_id": "org.inkscape.Inkscape"
+  },
+  {
+    "pattern": "^vegas.*pro.*\\.exe$",
+    "target": "VEGAS Pro",
+    "template": "creative_drm",
+    "app_name": "Kdenlive",
+    "app_id": "org.kde.kdenlive"
+  },
+  {
+    "pattern": "^capcut.*installer.*\\.exe$",
+    "target": "CapCut",
+    "template": "web_app",
+    "docs_url": "https://www.capcut.com/login",
+    "store_alternatives": [
+      {
+        "app_id": "org.kde.kdenlive",
+        "app_name": "Kdenlive"
+      },
+      {
+        "app_id": "org.shotcut.Shotcut",
+        "app_name": "Shotcut"
+      }
+    ]
+  },
+  {
+    "pattern": "^lightworks_windows.*\\.exe$",
+    "target": "Lightworks",
+    "template": "linux_download",
+    "docs_url": "https://app.lwks.com/downloads/lightworks"
+  },
+  {
+    "pattern": "^photoscape.*\\.exe$",
+    "target": "Photoscape",
+    "template": "native_alternative",
+    "app_name": "GNU Image Manipulation Program (GIMP)",
+    "app_id": "org.gimp.GIMP"
+  },
+  {
+    "pattern": "^gimp.*setup.*\\.(exe|msi)$",
+    "target": "GIMP",
+    "template": "native_app",
+    "app_name": "GIMP",
+    "app_id": "org.gimp.GIMP"
+  },
+  {
+    "pattern": "^inkscape.*\\.(exe|msi)$",
+    "target": "Inkscape",
+    "template": "native_app",
+    "app_name": "Inkscape",
+    "app_id": "org.inkscape.Inkscape"
+  },
+  {
+    "pattern": "^affinity.*\\.exe$",
+    "target": "Affinity",
+    "template": "native_alternative",
+    "app_name": "GIMP",
+    "app_id": "org.gimp.GIMP",
+    "store_aliases": [
+      "affinity photo",
+      "affinity designer"
+    ],
+    "store_alternatives": [
+      {
+        "app_id": "org.gimp.GIMP",
+        "app_name": "GIMP"
+      },
+      {
+        "app_id": "org.kde.krita",
+        "app_name": "Krita"
+      },
+      {
+        "app_id": "org.inkscape.Inkscape",
+        "app_name": "Inkscape"
+      }
+    ]
+  },
+  {
+    "pattern": "^figmasetup.*\\.exe$",
+    "target": "Figma",
+    "template": "web_app",
+    "docs_url": "https://www.figma.com/login"
+  },
+  {
+    "pattern": "^iview.*setup.*\\.exe$",
+    "target": "IrfanView",
+    "template": "native_alternative",
+    "app_name": "XnView MP",
+    "app_id": "com.xnview.XnViewMP"
+  },
+  {
+    "pattern": "^xnview(mp)?-win.*\\.exe$",
+    "target": "XnView MP",
+    "template": "native_app",
+    "app_name": "XnView MP",
+    "app_id": "com.xnview.XnViewMP"
+  },
+  {
+    "pattern": "^cinema4d.*\\.exe$",
+    "target": "Cinema 4D",
+    "template": "native_alternative",
+    "app_name": "Blender",
+    "app_id": "org.blender.Blender"
+  },
+  {
+    "pattern": "^paint\\.net.*\\.exe$",
+    "target": "Paint.NET",
+    "template": "native_alternative",
+    "app_name": "Pinta",
+    "app_id": "com.github.PintaProject.Pinta"
+  },
+  {
+    "pattern": "^krita.*setup.*\\.exe$",
+    "target": "Krita",
+    "template": "native_app",
+    "app_name": "Krita",
+    "app_id": "org.kde.krita"
+  },
+  {
+    "pattern": "^sketchbook.*\\.exe$",
+    "target": "Autodesk SketchBook",
+    "template": "native_alternative",
+    "app_name": "Krita",
+    "app_id": "org.kde.krita"
+  },
+  {
+    "pattern": "^flstudio.*\\.exe$",
+    "target": "FL Studio",
+    "template": "native_alternative",
+    "app_name": "Ardour",
+    "app_id": "org.ardour.Ardour"
+  },
+  {
+    "pattern": "^ableton\\s+live.*\\.exe$",
+    "target": "Ableton Live",
+    "template": "native_alternative",
+    "app_name": "Bitwig Studio",
+    "app_id": "com.bitwig.BitwigStudio"
+  },
+  {
+    "pattern": "^bitwig\\s+studio.*\\.(exe|msi)$",
+    "target": "Bitwig Studio",
+    "template": "native_app",
+    "app_name": "Bitwig Studio",
+    "app_id": "com.bitwig.BitwigStudio"
+  },
+  {
+    "pattern": "^itch-setup.*\\.exe$",
+    "target": "Itch",
+    "template": "linux_download",
+    "docs_url": "https://itch.io/app/",
+    "app_name": "Itch"
+  },
+  {
+    "pattern": "^geforcenow-release.*\\.exe$",
+    "target": "GeForce NOW",
+    "template": "linux_download",
+    "docs_url": "https://www.nvidia.com/en-us/geforce-now/download/",
+    "app_name": "GeForce NOW"
+  },
+  {
+    "pattern": "^minecraft.*\\.(exe|msi)$",
+    "target": "Minecraft",
+    "template": "native_app",
+    "app_name": "Minecraft",
+    "app_id": "com.mojang.Minecraft"
+  },
+  {
+    "pattern": "^robloxplayerlauncher.*\\.exe$",
+    "target": "Roblox Player Launcher",
+    "template": "community_compat",
+    "app_name": "Sober",
+    "app_id": "org.vinegarhq.Sober"
+  },
+  {
+    "pattern": "^robloxstudiolauncher.*\\.exe$",
+    "target": "Roblox Studio Launcher",
+    "template": "community_compat",
+    "app_name": "Vinegar",
+    "app_id": "org.vinegarhq.Vinegar"
+  },
+  {
+    "pattern": "^razersynapseinstaller.*\\.exe$",
+    "target": "Razer Synapse",
+    "template": "native_alternative",
+    "app_name": "RazerGenie",
+    "app_id": "xyz.z3ntu.razergenie"
+  },
+  {
+    "pattern": "^Setup Project64.*\\.exe$",
+    "target": "Project64",
+    "template": "emulator",
+    "app_name": "RMG (Nintendo 64)",
+    "app_id": "com.github.Rosalie241.RMG"
+  },
+  {
+    "pattern": "^(eie11|ie11).*\\.(exe|msi)$",
+    "target": "Internet Explorer",
+    "template": "native_alternative",
+    "app_name": "Microsoft Edge",
+    "app_id": "com.microsoft.Edge"
+  },
+  {
+    "pattern": "^(office365_setup|visio|(microsoft[_-]?project|projectsetup|project[_-]?(pro|std|20[0-9]{2}))|officesetup).*\\.(exe|msi)$",
+    "target": "Microsoft Office",
+    "template": "office_suite",
+    "docs_url": "https://www.office.com",
+    "store_aliases": [
+      "ms office",
+      "office",
+      "office 365",
+      "microsoft 365",
+      "microsoft word",
+      "microsoft excel",
+      "microsoft powerpoint",
+      "word",
+      "excel",
+      "powerpoint",
+      "ms word",
+      "ms excel",
+      "ms powerpoint",
+      "ms visio"
+    ],
+    "store_alternatives": [
+      {
+        "app_id": "org.libreoffice.LibreOffice",
+        "app_name": "LibreOffice"
+      },
+      {
+        "app_id": "org.onlyoffice.desktopeditors",
+        "app_name": "ONLYOFFICE Desktop Editors"
+      }
+    ]
+  },
+  {
+    "pattern": "^microsoft.*365.*copilot.*installer.*\\.exe$",
+    "target": "Microsoft 365 Copilot",
+    "template": "office_suite",
+    "docs_url": "https://www.office.com",
+    "store_alternatives": [
+      {
+        "app_id": "org.libreoffice.LibreOffice",
+        "app_name": "LibreOffice"
+      },
+      {
+        "app_id": "org.onlyoffice.desktopeditors",
+        "app_name": "ONLYOFFICE Desktop Editors"
+      }
+    ]
+  },
+  {
+    "pattern": "^abbyy_finereader_pdf.*\\.(exe|msi)$",
+    "target": "ABBYY FineReader PDF",
+    "template": "native_alternative",
+    "docs_url": "https://www.naps2.com/download",
+    "app_name": "NAPS2",
+    "store_alternatives": [
+      {
+        "app_id": "com.naps2.Naps2",
+        "app_name": "NAPS2"
+      }
+    ]
+  },
+  {
+    "pattern": "^(finaldraftsetup|scrivener.*installer).*\\.(exe|msi)$",
+    "target": "Writing Tools",
+    "template": "native_alternative",
+    "app_name": "Trelby",
+    "app_id": "org.trelby.Trelby"
+  },
+  {
+    "pattern": "^iawriter.*\\.(exe|msi)$",
+    "target": "iA Writer",
+    "template": "native_alternative",
+    "app_name": "Apostrophe",
+    "app_id": "org.gnome.gitlab.somas.Apostrophe"
+  },
+  {
+    "pattern": "^anytype.*setup.*\\.exe$",
+    "target": "Anytype",
+    "template": "native_app",
+    "app_name": "Anytype",
+    "app_id": "io.anytype.anytype"
+  },
+  {
+    "pattern": "^draw\\.io.*windows-installer.*\\.exe$",
+    "target": "draw.io",
+    "template": "native_app",
+    "app_name": "draw.io",
+    "app_id": "com.jgraph.drawio.desktop"
+  },
+  {
+    "pattern": "^(discordsetup|discord_setup).*\\.(exe|msi)$",
+    "target": "Discord",
+    "template": "media_comms",
+    "app_name": "Discord (Native)",
+    "app_id": "com.discordapp.Discord"
+  },
+  {
+    "pattern": "^zoom.*\\.(exe|msi)$",
+    "target": "Zoom",
+    "template": "media_comms",
+    "app_name": "Zoom (Native)",
+    "app_id": "us.zoom.Zoom"
+  },
+  {
+    "pattern": "^slacksetup.*\\.(exe|msi)$",
+    "target": "Slack",
+    "template": "media_comms",
+    "app_name": "Slack (Native)",
+    "app_id": "com.slack.Slack"
+  },
+  {
+    "pattern": "^element.*setup.*\\.(exe|msi)$",
+    "target": "Element",
+    "template": "native_app",
+    "app_name": "Element (Native)",
+    "app_id": "im.riot.Riot"
+  },
+  {
+    "pattern": "^(tsetup|telegram).*\\.(exe|msi)$",
+    "target": "Telegram",
+    "template": "native_app",
+    "app_name": "Telegram Desktop",
+    "app_id": "org.telegram.desktop"
+  },
+  {
+    "pattern": "^signalsetup.*\\.(exe|msi)$",
+    "target": "Signal",
+    "template": "native_app",
+    "app_name": "Signal Desktop",
+    "app_id": "org.signal.Signal"
+  },
+  {
+    "pattern": "^wechat.*\\.(exe|msi)$",
+    "target": "WeChat",
+    "template": "native_app",
+    "app_name": "WeChat (Native)",
+    "app_id": "com.tencent.WeChat"
+  },
+  {
+    "pattern": "^oicq.*\\.(exe|msi)$",
+    "target": "QQ",
+    "template": "native_app",
+    "app_name": "Linux QQ",
+    "app_id": "com.qq.QQ"
+  },
+  {
+    "pattern": "^vibersetup.*\\.(exe|msi)$",
+    "target": "Viber",
+    "template": "native_app",
+    "app_name": "Viber (Native)",
+    "app_id": "com.viber.Viber"
+  },
+  {
+    "pattern": "^whatsapp.*\\.exe$",
+    "target": "WhatsApp",
+    "template": "web_app",
+    "docs_url": "https://web.whatsapp.com/"
+  },
+  {
+    "pattern": "^webex.*\\.(exe|msi)$",
+    "target": "Cisco Webex",
+    "template": "linux_download",
+    "docs_url": "https://www.webex.com/downloads.html"
+  },
+  {
+    "pattern": "^syncthing-windows-setup.*\\.exe$",
+    "target": "Syncthing",
+    "template": "linux_download",
+    "docs_url": "https://apt.syncthing.net/",
+    "app_name": "Syncthing"
+  },
+  {
+    "pattern": "^calibre.*\\.msi$",
+    "target": "Calibre",
+    "template": "native_app",
+    "app_name": "Calibre",
+    "app_id": "com.calibre_ebook.calibre"
+  },
+  {
+    "pattern": "^kindleforpc.*\\.exe$",
+    "target": "Amazon Kindle",
+    "template": "web_app",
+    "docs_url": "https://read.amazon.com/",
+    "store_alternatives": [
+      {
+        "app_id": "com.calibre_ebook.calibre",
+        "app_name": "Calibre"
+      },
+      {
+        "app_id": "com.github.johnfactotum.Foliate",
+        "app_name": "Foliate"
+      }
+    ]
+  },
+  {
+    "pattern": "^(winrar|winzip|7z.*).*\\.(exe|msi)$",
+    "target": "WinRAR / WinZip / 7-Zip",
+    "template": "native_alternative",
+    "app_name": "Archive Manager (File Roller)",
+    "app_id": "org.gnome.FileRoller"
+  },
+  {
+    "pattern": "^proton.*drive.*setup.*\\.exe$",
+    "target": "Proton Drive",
+    "template": "web_app",
+    "docs_url": "https://account.proton.me/drive"
+  },
+  {
+    "pattern": "^(bcompare|winmerge.*setup).*\\.(exe|msi)$",
+    "target": "WinMerge / Beyond Compare",
+    "template": "native_alternative",
+    "app_name": "Meld",
+    "app_id": "org.gnome.meld"
+  },
+  {
+    "pattern": "^.*\\b(avast|avg|avira|kaspersky|mcafee|malwarebytes|norton|sophos).*\\.(exe|msi)$",
+    "target": "Windows Antivirus",
+    "template": "antivirus"
+  },
+  {
+    "pattern": "^(ccsetup).*\\.exe$",
+    "target": "System Cleaners",
+    "template": "native_alternative",
+    "app_name": "BleachBit",
+    "app_id": "org.bleachbit.BleachBit"
+  },
+  {
+    "pattern": "^(sharex|greenshot-installer.*release).*\\.exe$",
+    "target": "Screenshot Tools",
+    "template": "native_alternative",
+    "app_name": "Flameshot",
+    "app_id": "org.flameshot.Flameshot",
+    "store_aliases": [
+      "sharex",
+      "greenshot",
+      "snipaste"
+    ]
+  },
+  {
+    "pattern": "^.*flash.*player.*\\.exe$",
+    "target": "Adobe Flash Player",
+    "template": "creative_drm",
+    "app_name": "Ruffle",
+    "app_id": "rs.ruffle.Ruffle"
+  },
+  {
+    "pattern": "^(windows.*(setup|install)|mediacreationtool).*\\.exe$",
+    "target": "Microsoft Windows",
+    "template": "virtualization",
+    "app_name": "GNOME Boxes",
+    "app_id": "org.gnome.Boxes"
+  },
+  {
+    "pattern": "^operagxsetup.*\\.exe$",
+    "target": "Opera GX",
+    "template": "native_app",
+    "app_name": "Opera GX",
+    "app_id": "com.opera.opera-gx"
+  },
+  {
+    "pattern": "^opera(.*|)setup.*\\.(exe|msi)$",
+    "target": "Opera",
+    "template": "native_app",
+    "app_name": "Opera",
+    "app_id": "com.opera.Opera"
+  },
+  {
+    "pattern": "^zen.installer.*\\.exe$",
+    "target": "Zen Browser",
+    "template": "native_app",
+    "app_name": "Zen Browser",
+    "app_id": "app.zen_browser.zen"
+  },
+  {
+    "pattern": "^arcinstaller.*\\.exe$",
+    "target": "Arc Browser",
+    "template": "native_alternative",
+    "app_name": "Zen Browser",
+    "app_id": "app.zen_browser.zen"
+  },
+  {
+    "pattern": "^.*samsungbrowsersetup.*\\.exe$",
+    "target": "Samsung Browser",
+    "template": "native_alternative",
+    "app_name": "Brave Browser",
+    "app_id": "com.brave.Browser"
+  },
+  {
+    "pattern": "^comet_installer_latest.*\\.exe$",
+    "target": "Comet Browser",
+    "template": "native_alternative",
+    "app_name": "Brave Browser",
+    "app_id": "com.brave.Browser"
+  },
+  {
+    "pattern": "^waterfox.*setup.*\\.exe$",
+    "target": "Waterfox",
+    "template": "native_app",
+    "app_name": "Waterfox",
+    "app_id": "net.waterfox.waterfox"
+  },
+  {
+    "pattern": "^ungoogled-chromium.*installer.*\\.exe$",
+    "target": "Ungoogled Chromium",
+    "template": "native_app",
+    "app_name": "Ungoogled Chromium",
+    "app_id": "io.github.ungoogled_software.ungoogled_chromium"
+  },
+  {
+    "pattern": "^floorp.*installer.*\\.exe$",
+    "target": "Floorp",
+    "template": "native_app",
+    "app_name": "Floorp",
+    "app_id": "one.ablaze.floorp"
+  },
+  {
+    "pattern": "^mullvad-browser-windows.*\\.exe$",
+    "target": "Mullvad Browser",
+    "template": "native_app",
+    "app_name": "Mullvad Browser",
+    "app_id": "net.mullvad.MullvadBrowser"
+  },
+  {
+    "pattern": "^dropbox.*\\.exe$",
+    "target": "Dropbox",
+    "template": "linux_download",
+    "app_name": "Dropbox",
+    "docs_url": "https://www.dropbox.com/install?os=lnx"
+  },
+  {
+    "pattern": "^skype.*\\.exe$",
+    "target": "Skype (Microsoft Teams)",
+    "template": "web_app",
+    "app_name": "Microsoft Teams",
+    "docs_url": "https://teams.microsoft.com/"
+  },
+  {
+    "pattern": "^foobar2000.*\\.exe$",
+    "target": "foobar2000",
+    "template": "native_alternative",
+    "app_name": "Strawberry Music Player",
+    "app_id": "org.strawberrymusicplayer.strawberry"
+  },
+  {
+    "pattern": "^winamp.*\\.exe$",
+    "target": "Winamp",
+    "template": "native_alternative",
+    "app_name": "Audacious",
+    "app_id": "org.atheme.audacious"
+  },
+  {
+    "pattern": "^(spotifysetup|spotify.*installer).*\\.exe$",
+    "target": "Spotify",
+    "template": "native_app",
+    "app_name": "Spotify",
+    "app_id": "com.spotify.Client"
+  },
+  {
+    "pattern": "^apple.*music.*installer.*\\.exe$",
+    "target": "Apple Music",
+    "template": "web_app",
+    "app_name": "Apple Music",
+    "docs_url": "https://music.apple.com/"
+  },
+  {
+    "pattern": "^(itunes.*setup|itunes.*installer).*\\.exe$",
+    "target": "Apple iTunes",
+    "template": "native_alternative",
+    "app_name": "Strawberry Music Player",
+    "app_id": "org.strawberrymusicplayer.strawberry"
+  },
+  {
+    "pattern": "^amazonmusicinstaller.*\\.exe$",
+    "target": "Amazon Music",
+    "template": "web_app",
+    "app_name": "Amazon Music",
+    "docs_url": "https://music.amazon.com/"
+  },
+  {
+    "pattern": "^picard-setup.*\\.exe$",
+    "target": " MusicBrainz Picard",
+    "template": "native_app",
+    "app_name": " MusicBrainz Picard",
+    "app_id": "org.musicbrainz.Picard"
+  },
+  {
+    "pattern": "^notion.*setup.*\\.exe$",
+    "target": "Notion",
+    "template": "web_app",
+    "app_name": "Notion",
+    "docs_url": "https://www.notion.so/login",
+    "store_alternatives": [
+      {
+        "app_id": "md.obsidian.Obsidian",
+        "app_name": "Obsidian"
+      },
+      {
+        "app_id": "io.appflowy.AppFlowy",
+        "app_name": "AppFlowy"
+      }
+    ]
+  },
+  {
+    "pattern": "^grammarlyinstaller.*\\.exe$",
+    "target": "Grammarly",
+    "template": "web_app",
+    "app_name": "Grammarly",
+    "docs_url": "https://www.grammarly.com/"
+  },
+  {
+    "pattern": "^trello.*installer.*\\.exe$",
+    "target": "Trello",
+    "template": "web_app",
+    "app_name": "Trello",
+    "docs_url": "https://trello.com/"
+  },
+  {
+    "pattern": "^evernote-latest.*\\.exe$",
+    "target": "Evernote",
+    "template": "web_app",
+    "app_name": "Evernote",
+    "docs_url": "https://accounts.evernote.com/login",
+    "store_alternatives": [
+      {
+        "app_id": "net.cozic.joplin_desktop",
+        "app_name": "Joplin"
+      },
+      {
+        "app_id": "md.obsidian.Obsidian",
+        "app_name": "Obsidian"
+      }
+    ]
+  },
+  {
+    "pattern": "^standard-notes.*\\.exe$",
+    "target": "Standard Notes",
+    "template": "native_app",
+    "app_name": "Standard Notes",
+    "app_id": "org.standardnotes.standardnotes"
+  },
+  {
+    "pattern": "^simplenote.*(win|installer).*\\.exe$",
+    "target": "Simplenote",
+    "template": "native_app",
+    "app_name": "Simplenote",
+    "app_id": "com.simplenote.Simplenote"
+  },
+  {
+    "pattern": "^xmind-for-windows.*\\.exe$",
+    "target": "Xmind",
+    "template": "native_app",
+    "app_name": "Xmind",
+    "app_id": "net.xmind.XMind"
+  },
+  {
+    "pattern": "^canva.*setup.*\\.exe$",
+    "target": "Canva",
+    "template": "web_app",
+    "app_name": "Canva",
+    "docs_url": "https://www.canva.com/"
+  },
+  {
+    "pattern": "^vlc.*\\.(exe|msi)$",
+    "target": "VLC",
+    "template": "native_app",
+    "app_name": "VLC",
+    "app_id": "org.videolan.VLC"
+  },
+  {
+    "pattern": "^1passwordsetup.*\\.exe$",
+    "target": "1Password",
+    "template": "password_manager",
+    "app_name": "1Password",
+    "docs_url": "https://1password.com/downloads/linux/",
+    "store_alternatives": [
+      {
+        "app_id": "com.bitwarden.desktop",
+        "app_name": "Bitwarden"
+      },
+      {
+        "app_id": "org.keepassxc.KeePassXC",
+        "app_name": "KeePassXC"
+      }
+    ]
+  },
+  {
+    "pattern": "^lastpassinstaller.*\\.exe$",
+    "target": "LastPass",
+    "template": "web_app",
+    "app_name": "LastPass",
+    "docs_url": "https://lastpass.com/",
+    "store_alternatives": [
+      {
+        "app_id": "com.bitwarden.desktop",
+        "app_name": "Bitwarden"
+      },
+      {
+        "app_id": "org.keepassxc.KeePassXC",
+        "app_name": "KeePassXC"
+      }
+    ]
+  },
+  {
+    "pattern": "^kodi.*\\.exe$",
+    "target": "Kodi",
+    "template": "native_app",
+    "app_name": "Kodi",
+    "app_id": "tv.kodi.Kodi"
+  },
+  {
+    "pattern": "^stremiosetup.*\\.exe$",
+    "target": "Stremio",
+    "template": "native_app",
+    "app_name": "Stremio",
+    "app_id": "com.stremio.Stremio"
+  },
+  {
+    "pattern": "^(utorrent|utweb).*\\.exe$",
+    "target": "µTorrent",
+    "template": "native_alternative",
+    "app_name": "Transmission",
+    "app_id": "com.transmissionbt.Transmission"
+  },
+  {
+    "pattern": "^(bittorrent|btweb).*\\.exe$",
+    "target": "BitTorrent",
+    "template": "native_alternative",
+    "app_name": "Transmission",
+    "app_id": "com.transmissionbt.Transmission"
+  },
+  {
+    "pattern": "^qbittorrent.*setup.*\\.exe$",
+    "target": "qBittorrent",
+    "template": "native_app",
+    "app_name": "qBittorrent",
+    "app_id": "org.qbittorrent.qBittorrent"
+  },
+  {
+    "pattern": "^teamviewer_setup.*\\.exe$",
+    "target": "TeamViewer",
+    "template": "linux_download",
+    "app_name": "TeamViewer",
+    "docs_url": "https://www.teamviewer.com/download/linux/",
+    "store_alternatives": [
+      {
+        "app_id": "com.rustdesk.RustDesk",
+        "app_name": "RustDesk"
+      },
+      {
+        "app_id": "com.anydesk.Anydesk",
+        "app_name": "AnyDesk"
+      }
+    ]
+  },
+  {
+    "pattern": "^anydesk.*\\.(exe|msi)$",
+    "target": "AnyDesk",
+    "template": "native_app",
+    "app_name": "AnyDesk",
+    "app_id": "com.anydesk.Anydesk"
+  },
+  {
+    "pattern": "^bluestacks.*\\.exe$",
+    "target": "BlueStacks",
+    "template": "emulator",
+    "app_name": "Genymotion Desktop",
+    "docs_url": "https://www.genymotion.com/product-desktop/download/"
+  },
+  {
+    "pattern": "^scratch.*setup.*\\.(exe|msi)$",
+    "target": "Scratch",
+    "template": "native_alternative",
+    "app_name": "TurboWarp",
+    "app_id": "org.turbowarp.TurboWarp"
+  },
+  {
+    "pattern": "^antigravity.*\\.exe$",
+    "target": "Google Antigravity",
+    "template": "linux_download",
+    "app_name": "Google Antigravity",
+    "docs_url": "https://antigravity.google/download/linux"
+  },
+  {
+    "pattern": "^obs-studio-.*\\.exe$",
+    "target": "OBS Studio",
+    "template": "media_comms",
+    "app_name": "OBS Studio",
+    "app_id": "com.obsproject.Studio"
+  },
+  {
+    "pattern": "^bdcamsetup.*\\.exe$",
+    "target": "Bandicam",
+    "template": "native_alternative",
+    "app_name": "OBS Studio",
+    "app_id": "com.obsproject.Studio"
+  },
+  {
+    "pattern": "^blender-.*\\.msi$",
+    "target": "Blender",
+    "template": "media_comms",
+    "app_name": "Blender",
+    "app_id": "org.blender.Blender"
+  },
+  {
+    "pattern": "^bitcoin-.*-setup.*\\.exe$",
+    "target": "Bitcoin Core",
+    "template": "native_app",
+    "app_name": "Bitcoin Core",
+    "app_id": "org.bitcoincore.bitcoin-qt"
+  },
+  {
+    "pattern": "^audacity-win-.*\\.exe$",
+    "target": "Audacity",
+    "template": "native_app",
+    "app_name": "Audacity",
+    "app_id": "org.audacityteam.Audacity"
+  },
+  {
+    "pattern": "^pcsx2.*\\.exe$",
+    "target": "PCSX2",
+    "template": "emulator",
+    "app_name": "PCSX2",
+    "app_id": "net.pcsx2.PCSX2"
+  },
+  {
+    "pattern": "^yuzu.*\\.exe$",
+    "target": "yuzu",
+    "template": "emulator",
+    "app_name": "Ryujinx",
+    "app_id": "app.ryujinx.Ryujinx"
+  },
+  {
+    "pattern": "^rpcs3.*\\.exe$",
+    "target": "RPCS3",
+    "template": "emulator",
+    "app_name": "RPCS3",
+    "app_id": "net.rpcs3.RPCS3"
+  },
+  {
+    "pattern": "^citra-setup-windows.*\\.exe$",
+    "target": "Citra",
+    "template": "emulator",
+    "app_name": "Azahar",
+    "app_id": "org.azahar_emu.Azahar"
+  },
+  {
+    "pattern": "^duckstation-qt.*\\.exe$",
+    "target": "DuckStation",
+    "template": "native_app",
+    "app_name": "DuckStation",
+    "app_id": "org.duckstation.DuckStation"
+  },
+  {
+    "pattern": "^mame.*\\.exe$",
+    "target": "MAME",
+    "template": "emulator",
+    "app_name": "MAME",
+    "app_id": "org.mamedev.MAME"
+  },
+  {
+    "pattern": "^snes9x.*\\.exe$",
+    "target": "Snes9x",
+    "template": "native_app",
+    "app_name": "Snes9x",
+    "app_id": "com.snes9x.Snes9x"
+  },
+  {
+    "pattern": "^xemu.*\\.exe$",
+    "target": "Xemu",
+    "template": "emulator",
+    "app_name": "Xemu",
+    "app_id": "app.xemu.xemu"
+  },
+  {
+    "pattern": "^jdownloader2setup.*\\.exe$",
+    "target": "JDownloader",
+    "template": "native_app",
+    "app_name": "JDownloader",
+    "app_id": "org.jdownloader.JDownloader"
+  },
+  {
+    "pattern": "^tor-browser.*\\.(exe|msi)$",
+    "target": "Tor Browser",
+    "template": "native_app",
+    "app_name": "Tor Browser",
+    "app_id": "org.torproject.torbrowser-launcher"
+  },
+  {
+    "pattern": "^ultimaker-cura.*\\.exe$",
+    "target": "UltiMaker Cura",
+    "template": "native_app",
+    "app_name": "UltiMaker Cura",
+    "app_id": "com.ultimaker.cura"
+  },
+  {
+    "pattern": "^musescore.*\\.(exe|msi)$",
+    "target": "MuseScore",
+    "template": "native_app",
+    "app_name": "MuseScore",
+    "app_id": "org.musescore.MuseScore"
+  },
+  {
+    "pattern": "^protonmail.*\\.exe$",
+    "target": "Proton Mail",
+    "template": "native_app",
+    "app_name": "Proton Mail",
+    "app_id": "me.proton.Mail"
+  },
+  {
+    "pattern": "^protonvpn.*\\.exe$",
+    "target": "Proton VPN",
+    "template": "vpn_network",
+    "app_name": "Proton VPN",
+    "app_id": "com.protonvpn.www"
+  },
+  {
+    "pattern": "^protonpass.*setup.*\\.exe$",
+    "target": "Proton Pass",
+    "template": "native_app",
+    "app_name": "Proton Pass",
+    "app_id": "me.proton.Pass"
+  },
+  {
+    "pattern": "^surfsharksetup.*\\.exe$",
+    "target": "Surfshark VPN",
+    "template": "vpn_network",
+    "app_name": "Surfshark VPN",
+    "app_id": "com.surfshark.Surfshark"
+  },
+  {
+    "pattern": "^expressvpn.*windows.*release.*\\.exe$",
+    "target": "ExpressVPN",
+    "template": "vpn_network",
+    "app_name": "ExpressVPN",
+    "docs_url": "https://www.expressvpn.com/support/vpn-setup/app-for-linux/"
+  },
+  {
+    "pattern": "^mullvadvpn.*\\.exe$",
+    "target": "Mullvad VPN",
+    "template": "vpn_network",
+    "app_name": "Mullvad VPN",
+    "docs_url": "https://mullvad.net/download/vpn/linux"
+  },
+  {
+    "pattern": "^tunnelbear-installer.*\\.exe$",
+    "target": "TunnelBear VPN",
+    "template": "vpn_network",
+    "app_name": "TunnelBear (OpenVPN)",
+    "docs_url": "https://www.tunnelbear.com/blog/setting-up-tunnelbear-on-linux/"
+  },
+  {
+    "pattern": "^pia-windows.*\\.exe$",
+    "target": "Private Internet Access",
+    "template": "linux_download",
+    "app_name": "Private Internet Access",
+    "docs_url": "https://www.privateinternetaccess.com/download/linux-vpn"
+  },
+  {
+    "pattern": "^ipvanish-setup.*\\.exe$",
+    "target": "IPVanish VPN",
+    "template": "vpn_network",
+    "app_name": "IPVanish VPN",
+    "docs_url": "https://support.ipvanish.com/hc/en-us/articles/31805500046235-OpenVPN-setup-in-Ubuntu"
+  },
+  {
+    "pattern": "^cyberghostvpnsetup.*\\.exe$",
+    "target": "CyberGhost VPN",
+    "template": "vpn_network",
+    "app_name": "CyberGhost VPN",
+    "docs_url": "https://www.cyberghostvpn.com/download/linux-vpn"
+  },
+  {
+    "pattern": "^(msteamssetup|teams.*windows).*\\.(exe|msi)$",
+    "target": "Microsoft Teams",
+    "template": "web_app",
+    "app_name": "Microsoft Teams",
+    "docs_url": "https://teams.microsoft.com/"
+  },
+  {
+    "pattern": "^claude.*setup.*\\.exe$",
+    "target": "Claude",
+    "template": "web_app",
+    "app_name": "Claude",
+    "docs_url": "https://claude.ai"
+  },
+  {
+    "pattern": "^chatgpt.*installer.*\\.exe$",
+    "target": "ChatGPT",
+    "template": "web_app",
+    "app_name": "ChatGPT",
+    "docs_url": "https://chatgpt.com/"
+  },
+  {
+    "pattern": "^microsoft.*copilot.*installer.*\\.exe$",
+    "target": "Microsoft Copilot",
+    "template": "web_app",
+    "app_name": "Microsoft Copilot",
+    "docs_url": "https://copilot.microsoft.com/"
+  },
+  {
+    "pattern": "^perplexity.*setup.*\\.exe$",
+    "target": "Perplexity",
+    "template": "web_app",
+    "app_name": "Perplexity",
+    "docs_url": "https://www.perplexity.ai/"
+  },
+  {
+    "pattern": "^bambu[_-]?studio.*\\.(exe|msi)$",
+    "target": "Bambu Studio",
+    "template": "native_app",
+    "app_name": "Bambu Studio",
+    "app_id": "com.bambulab.BambuStudio"
+  },
+  {
+    "pattern": "^orcaslicer.*\\.(exe|msi)$",
+    "target": "OrcaSlicer",
+    "template": "native_app",
+    "app_name": "OrcaSlicer",
+    "app_id": "com.orcaslicer.OrcaSlicer"
+  },
+  {
+    "pattern": "^prusaslicer.*\\.(exe|msi)$",
+    "target": "PrusaSlicer",
+    "template": "native_app",
+    "app_name": "PrusaSlicer",
+    "app_id": "com.prusa3d.PrusaSlicer"
+  },
+  {
+    "pattern": "^kicad.*\\.(exe|msi)$",
+    "target": "KiCad",
+    "template": "native_app",
+    "app_name": "KiCad",
+    "app_id": "org.kicad.KiCad"
+  },
+  {
+    "pattern": "^(autocad|autodesk.*autocad|draftsight).*\\.(exe|msi)$",
+    "target": "AutoCAD",
+    "template": "native_alternative",
+    "app_name": "LibreCAD",
+    "app_id": "org.librecad.librecad"
+  },
+  {
+    "pattern": "^librecad.*\\.(exe|msi)$",
+    "target": "LibreCAD",
+    "template": "native_app",
+    "app_name": "LibreCAD",
+    "app_id": "org.librecad.librecad"
+  },
+  {
+    "pattern": "^(solidworks|sketchup|rhino[0-9_-]|autodesk.*inventor|catia|creo).*\\.(exe|msi)$",
+    "target": "SolidWorks / SketchUp",
+    "template": "native_alternative",
+    "app_name": "FreeCAD",
+    "app_id": "org.freecad.FreeCAD"
+  },
+  {
+    "pattern": "^sweethome3d.*\\.(exe|msi)$",
+    "target": "Sweet Home 3D",
+    "template": "native_app",
+    "app_name": "Sweet Home 3D",
+    "app_id": "com.sweethome3d.Sweethome3d"
+  },
+  {
+    "pattern": "^meshlab.*\\.(exe|msi)$",
+    "target": "MeshLab",
+    "template": "native_app",
+    "app_name": "MeshLab",
+    "app_id": "net.meshlab.MeshLab"
+  },
+  {
+    "pattern": "^openscad.*\\.(exe|msi)$",
+    "target": "OpenSCAD",
+    "template": "native_app",
+    "app_name": "OpenSCAD",
+    "app_id": "org.openscad.OpenSCAD"
+  },
+  {
+    "pattern": "^blockbench.*\\.(exe|msi)$",
+    "target": "Blockbench",
+    "template": "native_app",
+    "app_name": "Blockbench",
+    "app_id": "net.blockbench.Blockbench"
+  },
+  {
+    "pattern": "^cloudcompare.*\\.(exe|msi)$",
+    "target": "CloudCompare",
+    "template": "native_app",
+    "app_name": "CloudCompare",
+    "app_id": "org.cloudcompare.CloudCompare"
+  },
+  {
+    "pattern": "^paraview.*\\.(exe|msi)$",
+    "target": "ParaView",
+    "template": "native_app",
+    "app_name": "ParaView",
+    "app_id": "org.paraview.ParaView"
+  },
+  {
+    "pattern": "^stellarium.*\\.(exe|msi)$",
+    "target": "Stellarium",
+    "template": "native_app",
+    "app_name": "Stellarium",
+    "app_id": "org.stellarium.Stellarium"
+  },
+  {
+    "pattern": "^geogebra.*\\.(exe|msi)$",
+    "target": "GeoGebra",
+    "template": "native_app",
+    "app_name": "GeoGebra",
+    "app_id": "org.geogebra.GeoGebra"
+  },
+  {
+    "pattern": "^tenacity.*\\.(exe|msi)$",
+    "target": "Tenacity",
+    "template": "native_app",
+    "app_name": "Tenacity",
+    "app_id": "org.tenacityaudio.Tenacity"
+  },
+  {
+    "pattern": "^reaper[0-9_.-].*\\.(exe|msi)$",
+    "target": "REAPER",
+    "template": "native_app",
+    "app_name": "REAPER",
+    "app_id": "fm.reaper.Reaper"
+  },
+  {
+    "pattern": "^lmms.*\\.(exe|msi)$",
+    "target": "LMMS",
+    "template": "native_app",
+    "app_name": "LMMS",
+    "app_id": "io.lmms.LMMS"
+  },
+  {
+    "pattern": "^mixxx.*\\.(exe|msi)$",
+    "target": "Mixxx",
+    "template": "native_app",
+    "app_name": "Mixxx",
+    "app_id": "org.mixxx.Mixxx"
+  },
+  {
+    "pattern": "^(virtualdj|serato|rekordbox|traktor).*\\.(exe|msi)$",
+    "target": "VirtualDJ / Serato / Rekordbox",
+    "template": "native_alternative",
+    "app_name": "Mixxx",
+    "app_id": "org.mixxx.Mixxx"
+  },
+  {
+    "pattern": "^guitar[-_]?pro.*\\.(exe|msi)$",
+    "target": "Guitar Pro",
+    "template": "native_alternative",
+    "app_name": "TuxGuitar",
+    "app_id": "ar.com.tuxguitar.TuxGuitar"
+  },
+  {
+    "pattern": "^tuxguitar.*\\.(exe|msi)$",
+    "target": "TuxGuitar",
+    "template": "native_app",
+    "app_name": "TuxGuitar",
+    "app_id": "ar.com.tuxguitar.TuxGuitar"
+  },
+  {
+    "pattern": "^hydrogen.*\\.(exe|msi)$",
+    "target": "Hydrogen",
+    "template": "native_app",
+    "app_name": "Hydrogen",
+    "app_id": "org.hydrogenmusic.Hydrogen"
+  },
+  {
+    "pattern": "^(voicemeeter|equalizerapo|peace.*setup).*\\.(exe|msi)$",
+    "target": "VoiceMeeter / Equalizer APO",
+    "template": "native_alternative",
+    "app_name": "Easy Effects",
+    "app_id": "com.github.wwmm.easyeffects"
+  },
+  {
+    "pattern": "^shotcut.*\\.(exe|msi)$",
+    "target": "Shotcut",
+    "template": "native_app",
+    "app_name": "Shotcut",
+    "app_id": "org.shotcut.Shotcut"
+  },
+  {
+    "pattern": "^openshot.*\\.(exe|msi)$",
+    "target": "OpenShot",
+    "template": "native_app",
+    "app_name": "OpenShot",
+    "app_id": "org.openshot.OpenShot"
+  },
+  {
+    "pattern": "^(filmora|wondershare.*filmora|powerdirector|camtasia|movavi|clipchamp).*\\.(exe|msi)$",
+    "target": "Filmora / Camtasia / PowerDirector",
+    "template": "native_alternative",
+    "app_name": "Kdenlive",
+    "app_id": "org.kde.kdenlive"
+  },
+  {
+    "pattern": "^(bandicam|fraps|action[_-]?setup|streamlabs).*\\.(exe|msi)$",
+    "target": "Bandicam / Fraps / Streamlabs",
+    "template": "media_comms",
+    "app_name": "OBS Studio",
+    "app_id": "com.obsproject.Studio"
+  },
+  {
+    "pattern": "^losslesscut.*\\.(exe|msi)$",
+    "target": "LosslessCut",
+    "template": "native_app",
+    "app_name": "LosslessCut",
+    "app_id": "no.mifi.losslesscut"
+  },
+  {
+    "pattern": "^avidemux.*\\.(exe|msi)$",
+    "target": "Avidemux",
+    "template": "native_app",
+    "app_name": "Avidemux",
+    "app_id": "org.avidemux.Avidemux"
+  },
+  {
+    "pattern": "^makemkv.*\\.(exe|msi)$",
+    "target": "MakeMKV",
+    "template": "native_app",
+    "app_name": "MakeMKV",
+    "app_id": "com.makemkv.MakeMKV"
+  },
+  {
+    "pattern": "^mkvtoolnix.*\\.(exe|msi)$",
+    "target": "MKVToolNix",
+    "template": "native_app",
+    "app_name": "MKVToolNix",
+    "app_id": "org.bunkus.mkvtoolnix-gui"
+  },
+  {
+    "pattern": "^subtitle[-_]?edit.*\\.(exe|msi)$",
+    "target": "Subtitle Edit",
+    "template": "native_alternative",
+    "app_name": "Subtitle Composer",
+    "app_id": "org.kde.subtitlecomposer"
+  },
+  {
+    "pattern": "^darktable.*\\.(exe|msi)$",
+    "target": "darktable",
+    "template": "native_app",
+    "app_name": "darktable",
+    "app_id": "org.darktable.Darktable"
+  },
+  {
+    "pattern": "^rawtherapee.*\\.(exe|msi)$",
+    "target": "RawTherapee",
+    "template": "native_app",
+    "app_name": "RawTherapee",
+    "app_id": "com.rawtherapee.RawTherapee"
+  },
+  {
+    "pattern": "^digikam.*\\.(exe|msi)$",
+    "target": "digiKam",
+    "template": "native_app",
+    "app_name": "digiKam",
+    "app_id": "org.kde.digikam"
+  },
+  {
+    "pattern": "^scribus.*\\.(exe|msi)$",
+    "target": "Scribus",
+    "template": "native_app",
+    "app_name": "Scribus",
+    "app_id": "net.scribus.Scribus"
+  },
+  {
+    "pattern": "^(indesign|adobe.*indesign|quarkxpress).*\\.(exe|msi)$",
+    "target": "Adobe InDesign",
+    "template": "native_alternative",
+    "app_name": "Scribus",
+    "app_id": "net.scribus.Scribus"
+  },
+  {
+    "pattern": "^fontforge.*\\.(exe|msi)$",
+    "target": "FontForge",
+    "template": "native_app",
+    "app_name": "FontForge",
+    "app_id": "org.fontforge.FontForge"
+  },
+  {
+    "pattern": "^(coreldraw|corel.*graphics).*\\.(exe|msi)$",
+    "target": "CorelDRAW",
+    "template": "native_alternative",
+    "app_name": "Inkscape",
+    "app_id": "org.inkscape.Inkscape"
+  },
+  {
+    "pattern": "^(clip[-_]?studio|csp[-_]?setup|painttool[-_]?sai|sai2?[-_.\\s]|medibang|firealpaca|corel.*painter).*\\.(exe|msi)$",
+    "target": "Clip Studio Paint / PaintTool SAI",
+    "template": "native_alternative",
+    "app_name": "Krita",
+    "app_id": "org.kde.krita",
+    "store_aliases": [
+      "sai",
+      "sai2",
+      "csp"
+    ]
+  },
+  {
+    "pattern": "^aseprite.*\\.(exe|msi)$",
+    "target": "Aseprite",
+    "template": "native_alternative",
+    "app_name": "LibreSprite",
+    "app_id": "com.github.libresprite.LibreSprite"
+  },
+  {
+    "pattern": "^pixelorama.*\\.(exe|msi)$",
+    "target": "Pixelorama",
+    "template": "native_app",
+    "app_name": "Pixelorama",
+    "app_id": "com.orama_interactive.Pixelorama"
+  },
+  {
+    "pattern": "^opentoonz.*\\.(exe|msi)$",
+    "target": "OpenToonz",
+    "template": "native_app",
+    "app_name": "OpenToonz",
+    "app_id": "io.github.OpenToonz"
+  },
+  {
+    "pattern": "^synfig.*\\.(exe|msi)$",
+    "target": "Synfig Studio",
+    "template": "native_app",
+    "app_name": "Synfig Studio",
+    "app_id": "org.synfig.SynfigStudio"
+  },
+  {
+    "pattern": "^upscayl.*\\.(exe|msi)$",
+    "target": "Upscayl",
+    "template": "native_app",
+    "app_name": "Upscayl",
+    "app_id": "org.upscayl.Upscayl"
+  },
+  {
+    "pattern": "^(topaz.*photo|topaz.*gigapixel|waifu2x).*\\.(exe|msi)$",
+    "target": "Topaz Photo AI / Gigapixel",
+    "template": "native_alternative",
+    "app_name": "Upscayl",
+    "app_id": "org.upscayl.Upscayl"
+  },
+  {
+    "pattern": "^tuxpaint.*\\.(exe|msi)$",
+    "target": "Tux Paint",
+    "template": "native_app",
+    "app_name": "Tux Paint",
+    "app_id": "org.tuxpaint.Tuxpaint"
+  },
+  {
+    "pattern": "^(faststone|fsviewer|fscapture|nomacs|honeyview|acdsee).*\\.(exe|msi)$",
+    "target": "FastStone / ACDSee / Honeyview",
+    "template": "native_alternative",
+    "app_name": "nomacs",
+    "app_id": "org.nomacs.ImageLounge"
+  },
+  {
+    "pattern": "^(potplayer|kmplayer|gomplayer|bsplayer|zoomplayer).*\\.(exe|msi)$",
+    "target": "PotPlayer / KMPlayer / GOM Player",
+    "template": "preinstalled",
+    "app_name": "Celluloid",
+    "app_id": "io.github.celluloid_player.Celluloid"
+  },
+  {
+    "pattern": "^smplayer.*\\.(exe|msi)$",
+    "target": "SMPlayer",
+    "template": "native_app",
+    "app_name": "SMPlayer",
+    "app_id": "info.smplayer.SMPlayer"
+  },
+  {
+    "pattern": "^(mp3tag|picard[-_]?setup).*\\.(exe|msi)$",
+    "target": "Mp3tag / MusicBrainz Picard",
+    "template": "native_alternative",
+    "app_name": "MusicBrainz Picard",
+    "app_id": "org.musicbrainz.Picard"
+  },
+  {
+    "pattern": "^freetube.*\\.(exe|msi)$",
+    "target": "FreeTube",
+    "template": "native_app",
+    "app_name": "FreeTube",
+    "app_id": "io.freetubeapp.FreeTube"
+  },
+  {
+    "pattern": "^plexamp.*\\.(exe|msi)$",
+    "target": "Plexamp",
+    "template": "native_app",
+    "app_name": "Plexamp",
+    "app_id": "com.plexamp.Plexamp"
+  },
+  {
+    "pattern": "^tidal.*\\.(exe|msi)$",
+    "target": "TIDAL",
+    "template": "native_alternative",
+    "app_name": "TIDAL Hi-Fi",
+    "app_id": "com.mastermindzh.tidal-hifi"
+  },
+  {
+    "pattern": "^anki.*\\.(exe|msi)$",
+    "target": "Anki",
+    "template": "native_app",
+    "app_name": "Anki",
+    "app_id": "net.ankiweb.Anki"
+  },
+  {
+    "pattern": "^zotero.*\\.(exe|msi)$",
+    "target": "Zotero",
+    "template": "native_app",
+    "app_name": "Zotero",
+    "app_id": "org.zotero.Zotero"
+  },
+  {
+    "pattern": "^mendeley.*\\.(exe|msi)$",
+    "target": "Mendeley",
+    "template": "native_alternative",
+    "app_name": "Zotero",
+    "app_id": "org.zotero.Zotero"
+  },
+  {
+    "pattern": "^jabref.*\\.(exe|msi)$",
+    "target": "JabRef",
+    "template": "native_app",
+    "app_name": "JabRef",
+    "app_id": "org.jabref.jabref"
+  },
+  {
+    "pattern": "^logseq.*\\.(exe|msi)$",
+    "target": "Logseq",
+    "template": "native_app",
+    "app_name": "Logseq",
+    "app_id": "com.logseq.Logseq"
+  },
+  {
+    "pattern": "^typora.*\\.(exe|msi)$",
+    "target": "Typora",
+    "template": "native_app",
+    "app_name": "Typora",
+    "app_id": "io.typora.Typora"
+  },
+  {
+    "pattern": "^marktext.*\\.(exe|msi)$",
+    "target": "MarkText",
+    "template": "native_app",
+    "app_name": "MarkText",
+    "app_id": "com.github.marktext.marktext"
+  },
+  {
+    "pattern": "^zettlr.*\\.(exe|msi)$",
+    "target": "Zettlr",
+    "template": "native_app",
+    "app_name": "Zettlr",
+    "app_id": "com.zettlr.Zettlr"
+  },
+  {
+    "pattern": "^siyuan.*\\.(exe|msi)$",
+    "target": "SiYuan",
+    "template": "native_app",
+    "app_name": "SiYuan",
+    "app_id": "org.b3log.siyuan"
+  },
+  {
+    "pattern": "^trilium.*\\.(exe|msi)$",
+    "target": "Trilium Notes",
+    "template": "native_app",
+    "app_name": "Trilium Notes",
+    "app_id": "org.triliumnotes.Trilium"
+  },
+  {
+    "pattern": "^appflowy.*\\.(exe|msi)$",
+    "target": "AppFlowy",
+    "template": "native_app",
+    "app_name": "AppFlowy",
+    "app_id": "io.appflowy.AppFlowy"
+  },
+  {
+    "pattern": "^ticktick.*\\.(exe|msi)$",
+    "target": "TickTick",
+    "template": "native_app",
+    "app_name": "TickTick",
+    "app_id": "com.ticktick.TickTick"
+  },
+  {
+    "pattern": "^freeplane.*\\.(exe|msi)$",
+    "target": "Freeplane",
+    "template": "native_app",
+    "app_name": "Freeplane",
+    "app_id": "org.freeplane.App"
+  },
+  {
+    "pattern": "^cherrytree.*\\.(exe|msi)$",
+    "target": "CherryTree",
+    "template": "native_app",
+    "app_name": "CherryTree",
+    "app_id": "net.giuspen.cherrytree"
+  },
+  {
+    "pattern": "^texstudio.*\\.(exe|msi)$",
+    "target": "TeXstudio",
+    "template": "native_app",
+    "app_name": "TeXstudio",
+    "app_id": "org.texstudio.TeXstudio"
+  },
+  {
+    "pattern": "^lyx([-_.0-9].*)?\\.(exe|msi)$",
+    "target": "LyX",
+    "template": "native_app",
+    "app_name": "LyX",
+    "app_id": "org.lyx.LyX"
+  },
+  {
+    "pattern": "^(scrivener|ulysses).*\\.(exe|msi)$",
+    "target": "Scrivener",
+    "template": "native_alternative",
+    "app_name": "Manuskript",
+    "app_id": "ch.theologeek.Manuskript"
+  },
+  {
+    "pattern": "^(onenote|goodnotes|notability|drawboard).*\\.(exe|msi)$",
+    "target": "OneNote / GoodNotes",
+    "template": "native_alternative",
+    "app_name": "Xournal++",
+    "app_id": "com.github.xournalpp.xournalpp"
+  },
+  {
+    "pattern": "^xournalpp.*\\.(exe|msi)$",
+    "target": "Xournal++",
+    "template": "native_app",
+    "app_name": "Xournal++",
+    "app_id": "com.github.xournalpp.xournalpp"
+  },
+  {
+    "pattern": "^(pdf24|pdf-?xchange|pdfelement|pdfsam|sejda).*\\.(exe|msi)$",
+    "target": "PDF24 / PDF-XChange / PDFsam",
+    "template": "native_alternative",
+    "app_name": "PDF Arranger",
+    "app_id": "com.github.jeromerobert.pdfarranger"
+  },
+  {
+    "pattern": "^cryptomator.*\\.(exe|msi)$",
+    "target": "Cryptomator",
+    "template": "native_app",
+    "app_name": "Cryptomator",
+    "app_id": "org.cryptomator.Cryptomator"
+  },
+  {
+    "pattern": "^veracrypt.*\\.(exe|msi)$",
+    "target": "VeraCrypt",
+    "template": "linux_download",
+    "app_name": "VeraCrypt",
+    "docs_url": "https://www.veracrypt.fr/en/Downloads.html"
+  },
+  {
+    "pattern": "^(quicken|quickbooks|moneydance|ynab).*\\.(exe|msi)$",
+    "target": "Quicken / QuickBooks",
+    "template": "native_alternative",
+    "app_name": "GnuCash",
+    "app_id": "org.gnucash.GnuCash"
+  },
+  {
+    "pattern": "^gnucash.*\\.(exe|msi)$",
+    "target": "GnuCash",
+    "template": "native_app",
+    "app_name": "GnuCash",
+    "app_id": "org.gnucash.GnuCash"
+  },
+  {
+    "pattern": "^kmymoney.*\\.(exe|msi)$",
+    "target": "KMyMoney",
+    "template": "native_app",
+    "app_name": "KMyMoney",
+    "app_id": "org.kde.kmymoney"
+  },
+  {
+    "pattern": "^homebank.*\\.(exe|msi)$",
+    "target": "HomeBank",
+    "template": "native_app",
+    "app_name": "HomeBank",
+    "app_id": "fr.free.Homebank"
+  },
+  {
+    "pattern": "^actual[-_]?budget.*\\.(exe|msi)$",
+    "target": "Actual Budget",
+    "template": "native_app",
+    "app_name": "Actual",
+    "app_id": "com.actualbudget.actual"
+  },
+  {
+    "pattern": "^electrum.*\\.(exe|msi)$",
+    "target": "Electrum",
+    "template": "native_app",
+    "app_name": "Electrum",
+    "app_id": "org.electrum.electrum"
+  },
+  {
+    "pattern": "^exodus.*\\.(exe|msi)$",
+    "target": "Exodus",
+    "template": "native_app",
+    "app_name": "Exodus",
+    "app_id": "io.exodus.Exodus"
+  },
+  {
+    "pattern": "^trezor[-_]?suite.*\\.(exe|msi)$",
+    "target": "Trezor Suite",
+    "template": "native_app",
+    "app_name": "Trezor Suite",
+    "app_id": "io.trezor.suite"
+  },
+  {
+    "pattern": "^dbeaver.*\\.(exe|msi)$",
+    "target": "DBeaver",
+    "template": "native_app",
+    "app_name": "DBeaver Community",
+    "app_id": "io.dbeaver.DBeaverCommunity"
+  },
+  {
+    "pattern": "^(navicat|heidisql|tableplus|sqlyog|mysql-workbench|dbvisualizer).*\\.(exe|msi)$",
+    "target": "Navicat / HeidiSQL / TablePlus",
+    "template": "native_alternative",
+    "app_name": "DBeaver Community",
+    "app_id": "io.dbeaver.DBeaverCommunity"
+  },
+  {
+    "pattern": "^beekeeper[-_]?studio.*\\.(exe|msi)$",
+    "target": "Beekeeper Studio",
+    "template": "native_app",
+    "app_name": "Beekeeper Studio",
+    "app_id": "io.beekeeperstudio.Studio"
+  },
+  {
+    "pattern": "^pgadmin.*\\.(exe|msi)$",
+    "target": "pgAdmin",
+    "template": "native_app",
+    "app_name": "pgAdmin 4",
+    "app_id": "org.pgadmin.pgadmin4"
+  },
+  {
+    "pattern": "^mongodb[-_]?compass.*\\.(exe|msi)$",
+    "target": "MongoDB Compass",
+    "template": "native_app",
+    "app_name": "MongoDB Compass",
+    "app_id": "com.mongodb.Compass"
+  },
+  {
+    "pattern": "^(mobaxterm|xshell|finalshell|securecrt|teraterm|mremoteng|royalts).*\\.(exe|msi)$",
+    "target": "MobaXterm / Xshell / FinalShell",
+    "template": "native_alternative",
+    "app_name": "Remmina",
+    "app_id": "org.remmina.Remmina"
+  },
+  {
+    "pattern": "^termius.*\\.(exe|msi)$",
+    "target": "Termius",
+    "template": "native_app",
+    "app_name": "Termius",
+    "app_id": "com.termius.Termius"
+  },
+  {
+    "pattern": "^wezterm.*\\.(exe|msi)$",
+    "target": "WezTerm",
+    "template": "native_app",
+    "app_name": "WezTerm",
+    "app_id": "org.wezfurlong.wezterm"
+  },
+  {
+    "pattern": "^(cmder|conemu|windows[-_]?terminal|alacritty|tabby|hyper).*\\.(exe|msi)$",
+    "target": "Windows Terminal / Cmder / Tabby",
+    "template": "native_alternative",
+    "app_name": "WezTerm",
+    "app_id": "org.wezfurlong.wezterm"
+  },
+  {
+    "pattern": "^gitkraken.*\\.(exe|msi)$",
+    "target": "GitKraken",
+    "template": "native_app",
+    "app_name": "GitKraken",
+    "app_id": "com.axosoft.GitKraken"
+  },
+  {
+    "pattern": "^(sourcetree|tortoisegit|smartgit|fork-?installer).*\\.(exe|msi)$",
+    "target": "SourceTree / TortoiseGit / Fork",
+    "template": "native_alternative",
+    "app_name": "GitKraken",
+    "app_id": "com.axosoft.GitKraken"
+  },
+  {
+    "pattern": "^kdiff3.*\\.(exe|msi)$",
+    "target": "KDiff3",
+    "template": "native_app",
+    "app_name": "KDiff3",
+    "app_id": "org.kde.kdiff3"
+  },
+  {
+    "pattern": "^bruno.*\\.(exe|msi)$",
+    "target": "Bruno",
+    "template": "native_app",
+    "app_name": "Bruno",
+    "app_id": "com.usebruno.Bruno"
+  },
+  {
+    "pattern": "^soapui.*\\.(exe|msi)$",
+    "target": "SoapUI",
+    "template": "native_app",
+    "app_name": "SoapUI",
+    "app_id": "org.soapui.SoapUI"
+  },
+  {
+    "pattern": "^ghidra.*\\.(exe|msi)$",
+    "target": "Ghidra",
+    "template": "native_app",
+    "app_name": "Ghidra",
+    "app_id": "org.ghidra_sre.Ghidra"
+  },
+  {
+    "pattern": "^zed([-_.0-9].*)?\\.(exe|msi)$",
+    "target": "Zed",
+    "template": "native_app",
+    "app_name": "Zed",
+    "app_id": "dev.zed.Zed"
+  },
+  {
+    "pattern": "^nvim.*\\.(exe|msi)$",
+    "target": "Neovim",
+    "template": "native_app",
+    "app_name": "Neovim",
+    "app_id": "io.neovim.nvim"
+  },
+  {
+    "pattern": "^kate[-_]?[0-9].*\\.(exe|msi)$",
+    "target": "Kate",
+    "template": "native_app",
+    "app_name": "Kate",
+    "app_id": "org.kde.kate"
+  },
+  {
+    "pattern": "^netbeans.*\\.(exe|msi)$",
+    "target": "Apache NetBeans",
+    "template": "native_app",
+    "app_name": "Apache NetBeans",
+    "app_id": "org.apache.netbeans"
+  },
+  {
+    "pattern": "^codeblocks.*\\.(exe|msi)$",
+    "target": "Code::Blocks",
+    "template": "native_app",
+    "app_name": "Code::Blocks",
+    "app_id": "org.codeblocks.codeblocks"
+  },
+  {
+    "pattern": "^qt[-_]?creator.*\\.(exe|msi)$",
+    "target": "Qt Creator",
+    "template": "native_app",
+    "app_name": "Qt Creator",
+    "app_id": "io.qt.QtCreator"
+  },
+  {
+    "pattern": "^godot.*\\.(exe|msi)$",
+    "target": "Godot Engine",
+    "template": "native_app",
+    "app_name": "Godot",
+    "app_id": "org.godotengine.Godot"
+  },
+  {
+    "pattern": "^unityhub.*\\.(exe|msi)$",
+    "target": "Unity Hub",
+    "template": "native_app",
+    "app_name": "Unity Hub",
+    "app_id": "com.unity.UnityHub"
+  },
+  {
+    "pattern": "^octave.*\\.(exe|msi)$",
+    "target": "GNU Octave",
+    "template": "native_app",
+    "app_name": "GNU Octave",
+    "app_id": "org.octave.Octave"
+  },
+  {
+    "pattern": "^matlab.*\\.(exe|msi)$",
+    "target": "MATLAB",
+    "template": "native_alternative",
+    "app_name": "GNU Octave",
+    "app_id": "org.octave.Octave"
+  },
+  {
+    "pattern": "^rstudio.*\\.(exe|msi)$",
+    "target": "RStudio",
+    "template": "linux_download",
+    "app_name": "RStudio",
+    "docs_url": "https://posit.co/download/rstudio-desktop/"
+  },
+  {
+    "pattern": "^(anaconda|miniconda).*\\.(exe|msi)$",
+    "target": "Anaconda / Miniconda",
+    "template": "linux_download",
+    "app_name": "Anaconda",
+    "docs_url": "https://www.anaconda.com/download"
+  },
+  {
+    "pattern": "^python-[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
+    "target": "Python",
+    "template": "preinstalled",
+    "app_name": "Python 3"
+  },
+  {
+    "pattern": "^rustup-init.*\\.(exe|msi)$",
+    "target": "Rust (rustup)",
+    "template": "sdk_runtime",
+    "app_name": "Rust",
+    "docs_url": "https://www.rust-lang.org/tools/install"
+  },
+  {
+    "pattern": "^lm[-_]?studio.*\\.(exe|msi)$",
+    "target": "LM Studio",
+    "template": "linux_download",
+    "app_name": "LM Studio",
+    "docs_url": "https://lmstudio.ai/download"
+  },
+  {
+    "pattern": "^cherry[-_]?studio.*\\.(exe|msi)$",
+    "target": "Cherry Studio",
+    "template": "linux_download",
+    "app_name": "Cherry Studio",
+    "docs_url": "https://github.com/CherryHQ/cherry-studio/releases"
+  },
+  {
+    "pattern": "^jan[-_]?v?[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
+    "target": "Jan AI",
+    "template": "linux_download",
+    "app_name": "Jan",
+    "docs_url": "https://jan.ai/download"
+  },
+  {
+    "pattern": "^flameshot.*\\.(exe|msi)$",
+    "target": "Flameshot",
+    "template": "native_app",
+    "app_name": "Flameshot",
+    "app_id": "org.flameshot.Flameshot"
+  },
+  {
+    "pattern": "^everything-[0-9].*\\.(exe|msi)$",
+    "target": "Everything Search",
+    "template": "native_alternative",
+    "app_name": "FSearch",
+    "app_id": "io.github.cboxdoerfer.FSearch"
+  },
+  {
+    "pattern": "^(bandizip|nanazip|izarc|alzip).*\\.(exe|msi)$",
+    "target": "Bandizip / NanaZip",
+    "template": "native_alternative",
+    "app_name": "PeaZip",
+    "app_id": "io.github.peazip.PeaZip"
+  },
+  {
+    "pattern": "^peazip.*\\.(exe|msi)$",
+    "target": "PeaZip",
+    "template": "native_app",
+    "app_name": "PeaZip",
+    "app_id": "io.github.peazip.PeaZip"
+  },
+  {
+    "pattern": "^rpi-imager.*\\.(exe|msi)$",
+    "target": "Raspberry Pi Imager",
+    "template": "native_app",
+    "app_name": "Raspberry Pi Imager",
+    "app_id": "org.raspberrypi.rpi-imager"
+  },
+  {
+    "pattern": "^ventoy.*\\.(exe|msi)$",
+    "target": "Ventoy",
+    "template": "linux_download",
+    "app_name": "Ventoy",
+    "docs_url": "https://www.ventoy.net/en/download.html"
+  },
+  {
+    "pattern": "^(ccleaner|glary|advanced.*systemcare|wise.*care|privazer).*\\.(exe|msi)$",
+    "target": "CCleaner",
+    "template": "native_alternative",
+    "app_name": "BleachBit",
+    "app_id": "org.bleachbit.BleachBit"
+  },
+  {
+    "pattern": "^bleachbit.*\\.(exe|msi)$",
+    "target": "BleachBit",
+    "template": "native_app",
+    "app_name": "BleachBit",
+    "app_id": "org.bleachbit.BleachBit"
+  },
+  {
+    "pattern": "^(ditto|clipx|clipdiary).*\\.(exe|msi)$",
+    "target": "Ditto Clipboard",
+    "template": "native_alternative",
+    "app_name": "CopyQ",
+    "app_id": "com.github.hluk.copyq"
+  },
+  {
+    "pattern": "^copyq.*\\.(exe|msi)$",
+    "target": "CopyQ",
+    "template": "native_app",
+    "app_name": "CopyQ",
+    "app_id": "com.github.hluk.copyq"
+  },
+  {
+    "pattern": "^(synergy|barrier|input-?leap|mouse.*without.*borders).*\\.(exe|msi)$",
+    "target": "Synergy / Barrier / Input Leap",
+    "template": "native_alternative",
+    "app_name": "Deskflow",
+    "app_id": "org.deskflow.deskflow"
+  },
+  {
+    "pattern": "^deskflow.*\\.(exe|msi)$",
+    "target": "Deskflow",
+    "template": "native_app",
+    "app_name": "Deskflow",
+    "app_id": "org.deskflow.deskflow"
+  },
+  {
+    "pattern": "^freefilesync.*\\.(exe|msi)$",
+    "target": "FreeFileSync",
+    "template": "native_app",
+    "app_name": "FreeFileSync",
+    "app_id": "org.freefilesync.FreeFileSync"
+  },
+  {
+    "pattern": "^(wiztree|spacesniffer|folder[-_]?size).*\\.(exe|msi)$",
+    "target": "WizTree / SpaceSniffer",
+    "template": "hardware_tool",
+    "app_name": "Baobab (Disk Usage Analyzer)",
+    "app_id": "org.gnome.baobab"
+  },
+  {
+    "pattern": "^(msi[-_]?afterburner|rivatuner|evga.*precision|fancontrol).*\\.(exe|msi)$",
+    "target": "MSI Afterburner / FanControl",
+    "template": "hardware_tool",
+    "app_name": "LACT",
+    "app_id": "io.github.ilya_zlobintsev.LACT"
+  },
+  {
+    "pattern": "^(signalrgb|icue|armoury[-_]?crate|aura[-_]?sync|mystic[-_]?light|rgb[-_]?fusion).*\\.(exe|msi)$",
+    "target": "SignalRGB / Corsair iCUE / Armoury Crate",
+    "template": "hardware_tool",
+    "app_name": "OpenRGB",
+    "app_id": "org.openrgb.OpenRGB"
+  },
+  {
+    "pattern": "^openrgb.*\\.(exe|msi)$",
+    "target": "OpenRGB",
+    "template": "native_app",
+    "app_name": "OpenRGB",
+    "app_id": "org.openrgb.OpenRGB"
+  },
+  {
+    "pattern": "^(logioptions|logitech.*options|setpoint|unifying).*\\.(exe|msi)$",
+    "target": "Logitech Options+",
+    "template": "hardware_tool",
+    "app_name": "Solaar",
+    "app_id": "io.github.pwr_solaar.solaar"
+  },
+  {
+    "pattern": "^(lghub|logitech.*g.*hub|steelseries[-_]?gg|roccat[-_]?swarm).*\\.(exe|msi)$",
+    "target": "Logitech G HUB / SteelSeries GG",
+    "template": "hardware_tool",
+    "app_name": "Piper",
+    "app_id": "org.freedesktop.Piper"
+  },
+  {
+    "pattern": "^(stream[-_]?deck|elgato.*stream).*\\.(exe|msi)$",
+    "target": "Elgato Stream Deck",
+    "template": "hardware_tool",
+    "app_name": "StreamController",
+    "app_id": "com.core447.StreamController"
+  },
+  {
+    "pattern": "^(hwinfo|speccy|core[-_]?temp|realtemp|throttlestop|process[-_]?explorer|process[-_]?hacker).*\\.(exe|msi)$",
+    "target": "HWiNFO / Core Temp / Process Explorer",
+    "template": "hardware_tool",
+    "app_name": "Mission Center",
+    "app_id": "io.missioncenter.MissionCenter"
+  },
+  {
+    "pattern": "^(yubico[-_]?authenticator|yubikey[-_]?manager).*\\.(exe|msi)$",
+    "target": "Yubico Authenticator",
+    "template": "native_app",
+    "app_name": "Yubico Authenticator",
+    "app_id": "com.yubico.yubioath"
+  },
+  {
+    "pattern": "^(daemon[-_]?tools|poweriso|ultraiso|magiciso|virtual[-_]?clonedrive).*\\.(exe|msi)$",
+    "target": "DAEMON Tools / PowerISO / UltraISO",
+    "template": "preinstalled",
+    "app_name": "GNOME Disk Image Mounter"
+  },
+  {
+    "pattern": "^(minitool.*partition|easeus.*partition|aomei.*partition|diskgenius).*\\.(exe|msi)$",
+    "target": "MiniTool / EaseUS Partition Manager",
+    "template": "preinstalled",
+    "app_name": "GNOME Disks"
+  },
+  {
+    "pattern": "^localsend.*\\.(exe|msi)$",
+    "target": "LocalSend",
+    "template": "native_app",
+    "app_name": "LocalSend",
+    "app_id": "org.localsend.localsend_app"
+  },
+  {
+    "pattern": "^(teracopy|ultracopier|fastcopy|totalcmd|tcmd[0-9]|dopus|freecommander).*\\.(exe|msi)$",
+    "target": "Total Commander / TeraCopy / FastCopy",
+    "template": "preinstalled",
+    "app_name": "Files (Nautilus)"
+  },
+  {
+    "pattern": "^(prismlauncher|multimc|atlauncher|curseforge|lunar.*client|badlion).*\\.(exe|msi)$",
+    "target": "Prism / MultiMC / CurseForge",
+    "template": "game_launcher",
+    "app_name": "Prism Launcher",
+    "app_id": "org.prismlauncher.PrismLauncher"
+  },
+  {
+    "pattern": "^modrinth.*\\.(exe|msi)$",
+    "target": "Modrinth App",
+    "template": "native_app",
+    "app_name": "Modrinth App",
+    "app_id": "com.modrinth.ModrinthApp"
+  },
+  {
+    "pattern": "^moonlight.*\\.(exe|msi)$",
+    "target": "Moonlight",
+    "template": "native_app",
+    "app_name": "Moonlight",
+    "app_id": "com.moonlight_stream.Moonlight"
+  },
+  {
+    "pattern": "^parsec.*\\.(exe|msi)$",
+    "target": "Parsec",
+    "template": "native_app",
+    "app_name": "Parsec",
+    "app_id": "com.parsecgaming.parsec"
+  },
+  {
+    "pattern": "^chiaki.*\\.(exe|msi)$",
+    "target": "Chiaki (PS Remote Play)",
+    "template": "native_app",
+    "app_name": "Chiaki-ng",
+    "app_id": "io.github.streetpea.Chiaki4deck"
+  },
+  {
+    "pattern": "^ps[-_]?remote[-_]?play.*\\.(exe|msi)$",
+    "target": "PlayStation Remote Play",
+    "template": "native_alternative",
+    "app_name": "Chiaki-ng",
+    "app_id": "io.github.streetpea.Chiaki4deck"
+  },
+  {
+    "pattern": "^teamspeak.*\\.(exe|msi)$",
+    "target": "TeamSpeak",
+    "template": "media_comms",
+    "app_name": "TeamSpeak",
+    "app_id": "com.teamspeak.TeamSpeak"
+  },
+  {
+    "pattern": "^mumble.*\\.(exe|msi)$",
+    "target": "Mumble",
+    "template": "media_comms",
+    "app_name": "Mumble",
+    "app_id": "info.mumble.Mumble"
+  },
+  {
+    "pattern": "^cemu.*\\.(exe|msi)$",
+    "target": "Cemu",
+    "template": "emulator",
+    "app_name": "Cemu",
+    "app_id": "info.cemu.Cemu"
+  },
+  {
+    "pattern": "^melonds.*\\.(exe|msi)$",
+    "target": "melonDS",
+    "template": "emulator",
+    "app_name": "melonDS",
+    "app_id": "net.kuribo64.melonDS"
+  },
+  {
+    "pattern": "^mgba.*\\.(exe|msi)$",
+    "target": "mGBA",
+    "template": "emulator",
+    "app_name": "mGBA",
+    "app_id": "io.mgba.mGBA"
+  },
+  {
+    "pattern": "^desmume.*\\.(exe|msi)$",
+    "target": "DeSmuME",
+    "template": "emulator",
+    "app_name": "DeSmuME",
+    "app_id": "org.desmume.DeSmuME"
+  },
+  {
+    "pattern": "^flycast.*\\.(exe|msi)$",
+    "target": "Flycast",
+    "template": "emulator",
+    "app_name": "Flycast",
+    "app_id": "org.flycast.Flycast"
+  },
+  {
+    "pattern": "^scummvm.*\\.(exe|msi)$",
+    "target": "ScummVM",
+    "template": "emulator",
+    "app_name": "ScummVM",
+    "app_id": "org.scummvm.ScummVM"
+  },
+  {
+    "pattern": "^dosbox.*\\.(exe|msi)$",
+    "target": "DOSBox",
+    "template": "emulator",
+    "app_name": "DOSBox-X",
+    "app_id": "com.dosbox_x.DOSBox-X"
+  },
+  {
+    "pattern": "^openttd.*\\.(exe|msi)$",
+    "target": "OpenTTD",
+    "template": "native_app",
+    "app_name": "OpenTTD",
+    "app_id": "org.openttd.OpenTTD"
+  },
+  {
+    "pattern": "^osu!?.*(install|setup).*\\.(exe|msi)$",
+    "target": "osu!",
+    "template": "native_app",
+    "app_name": "osu!",
+    "app_id": "sh.ppy.osu"
+  },
+  {
+    "pattern": "^chatterino.*\\.(exe|msi)$",
+    "target": "Chatterino",
+    "template": "native_app",
+    "app_name": "Chatterino",
+    "app_id": "com.chatterino.chatterino"
+  },
+  {
+    "pattern": "^enpass.*\\.(exe|msi)$",
+    "target": "Enpass",
+    "template": "password_manager",
+    "app_name": "Enpass",
+    "app_id": "io.enpass.Enpass"
+  },
+  {
+    "pattern": "^(ente[-_]?auth|authy).*\\.(exe|msi)$",
+    "target": "Ente Auth / Authy",
+    "template": "password_manager",
+    "app_name": "Ente Auth",
+    "app_id": "io.ente.auth"
+  },
+  {
+    "pattern": "^(tuta[-_]?desktop|tutanota).*\\.(exe|msi)$",
+    "target": "Tuta Mail",
+    "template": "native_app",
+    "app_name": "Tuta Mail",
+    "app_id": "com.tutanota.Tutanota"
+  },
+  {
+    "pattern": "^onedrivesetup.*\\.(exe|msi)$",
+    "target": "Microsoft OneDrive",
+    "template": "web_app",
+    "app_name": "OneDrive",
+    "docs_url": "https://onedrive.live.com/"
+  },
+  {
+    "pattern": "^icloudsetup.*\\.(exe|msi)$",
+    "target": "Apple iCloud",
+    "template": "web_app",
+    "app_name": "iCloud",
+    "docs_url": "https://www.icloud.com/"
+  },
+  {
+    "pattern": "^seafile.*\\.(exe|msi)$",
+    "target": "Seafile",
+    "template": "native_app",
+    "app_name": "Seafile",
+    "app_id": "com.seafile.Client"
+  },
+  {
+    "pattern": "^megasync.*\\.(exe|msi)$",
+    "target": "MEGA Sync",
+    "template": "linux_download",
+    "app_name": "MEGA",
+    "docs_url": "https://mega.io/desktop"
+  },
+  {
+    "pattern": "^pcloud.*\\.(exe|msi)$",
+    "target": "pCloud Drive",
+    "template": "linux_download",
+    "app_name": "pCloud",
+    "docs_url": "https://www.pcloud.com/download-free-online-cloud-file-storage.html"
+  },
+  {
+    "pattern": "^rustdesk.*\\.(exe|msi)$",
+    "target": "RustDesk",
+    "template": "native_app",
+    "app_name": "RustDesk",
+    "app_id": "com.rustdesk.RustDesk"
+  },
+  {
+    "pattern": "^nomachine.*\\.(exe|msi)$",
+    "target": "NoMachine",
+    "template": "native_app",
+    "app_name": "NoMachine",
+    "app_id": "com.nomachine.nxplayer"
+  },
+  {
+    "pattern": "^(tigervnc|realvnc|vnc[-_]?viewer).*\\.(exe|msi)$",
+    "target": "VNC Viewer",
+    "template": "native_alternative",
+    "app_name": "TigerVNC",
+    "app_id": "org.tigervnc.vncviewer"
+  },
+  {
+    "pattern": "^cloudflare[-_]?warp.*\\.(exe|msi)$",
+    "target": "Cloudflare WARP",
+    "template": "vpn_network",
+    "app_name": "Cloudflare WARP",
+    "docs_url": "https://developers.cloudflare.com/warp-client/get-started/linux/"
+  },
+  {
+    "pattern": "^zerotier.*\\.(exe|msi)$",
+    "target": "ZeroTier",
+    "template": "vpn_network",
+    "app_name": "ZeroTier",
+    "docs_url": "https://www.zerotier.com/download/"
+  },
+  {
+    "pattern": "^deluge.*\\.(exe|msi)$",
+    "target": "Deluge",
+    "template": "native_app",
+    "app_name": "Deluge",
+    "app_id": "org.deluge_torrent.deluge"
+  },
+  {
+    "pattern": "^(soulseek|nicotine).*\\.(exe|msi)$",
+    "target": "Soulseek / Nicotine+",
+    "template": "native_app",
+    "app_name": "Nicotine+",
+    "app_id": "org.nicotine_plus.Nicotine"
+  },
+  {
+    "pattern": "^(4kvideodownloader|yt-?dlp|stacher).*\\.(exe|msi)$",
+    "target": "4K Video Downloader / yt-dlp",
+    "template": "native_alternative",
+    "app_name": "Parabolic",
+    "app_id": "org.nickvision.tubeconverter"
+  },
+  {
+    "pattern": "^ferdium.*\\.(exe|msi)$",
+    "target": "Ferdium",
+    "template": "native_app",
+    "app_name": "Ferdium",
+    "app_id": "org.ferdium.Ferdium"
+  },
+  {
+    "pattern": "^dingtalk.*\\.(exe|msi)$",
+    "target": "DingTalk",
+    "template": "native_app",
+    "app_name": "DingTalk",
+    "app_id": "com.dingtalk.DingTalk"
+  },
+  {
+    "pattern": "^(feishu|lark[-_]?setup|lark[-_]?win).*\\.(exe|msi)$",
+    "target": "Feishu / Lark",
+    "template": "native_app",
+    "app_name": "Feishu",
+    "app_id": "cn.feishu.Feishu"
+  },
+  {
+    "pattern": "^(wemeet|tencent[-_]?meeting).*\\.(exe|msi)$",
+    "target": "Tencent Meeting",
+    "template": "media_comms",
+    "app_name": "Tencent Meeting",
+    "app_id": "com.tencent.wemeet"
+  },
+  {
+    "pattern": "^(cloudmusic|netease.*music).*\\.(exe|msi)$",
+    "target": "NetEase Cloud Music",
+    "template": "native_alternative",
+    "app_name": "NetEase Cloud Music GTK (Community)",
+    "app_id": "com.github.gmg137.netease-cloud-music-gtk"
+  },
+  {
+    "pattern": "^qqmusic.*\\.(exe|msi)$",
+    "target": "QQ Music",
+    "template": "native_app",
+    "app_name": "QQ Music",
+    "app_id": "com.qq.QQmusic"
+  },
+  {
+    "pattern": "^bilibili.*\\.(exe|msi)$",
+    "target": "Bilibili",
+    "template": "web_app",
+    "app_name": "Bilibili",
+    "docs_url": "https://www.bilibili.com/"
+  },
+  {
+    "pattern": "^baidunetdisk.*\\.(exe|msi)$",
+    "target": "Baidu Netdisk",
+    "template": "linux_download",
+    "app_name": "Baidu Netdisk",
+    "docs_url": "https://pan.baidu.com/download"
+  },
+  {
+    "pattern": "^(aliyundrive|alipan).*\\.(exe|msi)$",
+    "target": "Aliyun Drive",
+    "template": "web_app",
+    "app_name": "Aliyun Drive",
+    "docs_url": "https://www.alipan.com/"
+  },
+  {
+    "pattern": "^(clash[-_.]?verge|clash\\.for\\.windows|mihomo[-_.]?party|flclash).*\\.(exe|msi)$",
+    "target": "Clash Verge / Mihomo",
+    "template": "vpn_network",
+    "app_name": "Clash Verge Rev",
+    "docs_url": "https://github.com/clash-verge-rev/clash-verge-rev/releases"
+  },
+  {
+    "pattern": "^(todesk|sunloginclient|oray).*\\.(exe|msi)$",
+    "target": "ToDesk / Sunlogin",
+    "template": "native_alternative",
+    "app_name": "RustDesk",
+    "app_id": "com.rustdesk.RustDesk"
+  }
 ]
