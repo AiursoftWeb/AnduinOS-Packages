@@ -291,11 +291,22 @@ class HardwareDevice:
 
 
 @dataclass(frozen=True)
+class SoftwareRenderingState:
+    """High-confidence detection of bare-metal GPU llvmpipe software rendering."""
+
+    active: bool = False
+    renderer: str | None = None
+    virtualized: bool = False
+    virtualization: str | None = None
+
+
+@dataclass(frozen=True)
 class GraphicsScan:
     devices: tuple[HardwareDevice, ...] = field(default_factory=tuple)
     error: str | None = None
     intel: IntelSnapshot | None = None
     intel_acceleration_packages: tuple[PackageState, ...] = ()
+    software_rendering: SoftwareRenderingState = field(default_factory=SoftwareRenderingState)
 
     @property
     def successful(self) -> bool:
@@ -1211,6 +1222,122 @@ def enrich_graphics_diagnostics(
     return replace(graphics, devices=tuple(updated))
 
 
+_GL_RENDERER_LINE_RE = re.compile(
+    r"^\s*OpenGL(?: (?:core|ES) profile)? renderer(?: string)?\s*:\s*(.+?)\s*$",
+    re.IGNORECASE,
+)
+_LLVMPIPE_RE = re.compile(r"\bllvmpipe\b", re.IGNORECASE)
+
+_EGL_RENDERER_PROBE_SCRIPT = (
+    "import ctypes, ctypes.util, sys\n"
+    "try:\n"
+    "    egl = ctypes.CDLL(ctypes.util.find_library('EGL') or 'libEGL.so.1')\n"
+    "    gles = ctypes.CDLL(ctypes.util.find_library('GLESv2') or 'libGLESv2.so.2')\n"
+    "    egl.eglGetDisplay.restype = ctypes.c_void_p\n"
+    "    egl.eglGetDisplay.argtypes = [ctypes.c_void_p]\n"
+    "    egl.eglInitialize.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]\n"
+    "    egl.eglChooseConfig.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.POINTER(ctypes.c_int)]\n"
+    "    egl.eglBindAPI.argtypes = [ctypes.c_uint]\n"
+    "    egl.eglCreatePbufferSurface.restype = ctypes.c_void_p\n"
+    "    egl.eglCreatePbufferSurface.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]\n"
+    "    egl.eglCreateContext.restype = ctypes.c_void_p\n"
+    "    egl.eglCreateContext.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]\n"
+    "    egl.eglMakeCurrent.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]\n"
+    "    egl.eglTerminate.argtypes = [ctypes.c_void_p]\n"
+    "    gles.glGetString.restype = ctypes.c_char_p\n"
+    "    gles.glGetString.argtypes = [ctypes.c_uint]\n"
+    "    dpy = egl.eglGetDisplay(None)\n"
+    "    if not dpy:\n"
+    "        sys.exit(1)\n"
+    "    maj, minv = ctypes.c_int(), ctypes.c_int()\n"
+    "    if not egl.eglInitialize(dpy, ctypes.byref(maj), ctypes.byref(minv)):\n"
+    "        sys.exit(1)\n"
+    "    try:\n"
+    "        egl.eglBindAPI(0x30A0)\n"
+    "        attrs = (ctypes.c_int * 5)(0x3033, 0x0001, 0x3040, 0x0004, 0x3038)\n"
+    "        cfg, n = ctypes.c_void_p(), ctypes.c_int()\n"
+    "        if not egl.eglChooseConfig(dpy, attrs, ctypes.byref(cfg), 1, ctypes.byref(n)) or n.value < 1:\n"
+    "            sys.exit(1)\n"
+    "        pbuf = egl.eglCreatePbufferSurface(dpy, cfg, (ctypes.c_int * 5)(0x3057, 1, 0x3056, 1, 0x3038))\n"
+    "        ctx = egl.eglCreateContext(dpy, cfg, None, (ctypes.c_int * 3)(0x3098, 2, 0x3038))\n"
+    "        if not ctx or not egl.eglMakeCurrent(dpy, pbuf, pbuf, ctx):\n"
+    "            sys.exit(1)\n"
+    "        raw = gles.glGetString(0x1F01)\n"
+    "        if not raw:\n"
+    "            sys.exit(1)\n"
+    "        print(raw.decode('utf-8', errors='replace').strip())\n"
+    "    finally:\n"
+    "        egl.eglTerminate(dpy)\n"
+    "except Exception:\n"
+    "    sys.exit(1)\n"
+)
+
+
+def parse_gl_renderer(output: str) -> str | None:
+    """Extract the OpenGL renderer string from `glxinfo -B` / `eglinfo -B` output."""
+    for line in output.splitlines():
+        match = _GL_RENDERER_LINE_RE.match(line)
+        if match:
+            value = match.group(1).strip()
+            if value:
+                return value
+    return None
+
+
+def is_llvmpipe_renderer(renderer: str | None) -> bool:
+    """Return True iff `renderer` identifies Mesa's llvmpipe software rasterizer."""
+    return bool(renderer and _LLVMPIPE_RE.search(renderer))
+
+
+def detect_software_rendering(runner: Runner | None = None) -> SoftwareRenderingState:
+    """Detect high-confidence bare-metal `llvmpipe` software rendering, skipping VMs/containers.
+
+    Uses `systemd-detect-virt` first so virtual machines and containers are skipped without
+    false positives, and only probes the active GL renderer when confirmed bare metal (`none`).
+    """
+    active_runner = SubprocessRunner() if runner is None else runner
+    virt_res = active_runner.run(["systemd-detect-virt"], timeout=3)
+    virt_name = (virt_res.stdout or "").strip()
+    if virt_res.returncode == 0:
+        return SoftwareRenderingState(
+            active=False,
+            renderer=None,
+            virtualized=True,
+            virtualization=virt_name or "unknown",
+        )
+    if virt_res.returncode != 1 or virt_name.lower() != "none":
+        # Fail closed when virtualization status cannot be confirmed
+        return SoftwareRenderingState(
+            active=False,
+            renderer=None,
+            virtualized=False,
+            virtualization=None,
+        )
+
+    renderer: str | None = None
+    for cmd in (["glxinfo", "-B"], ["eglinfo", "-B"]):
+        res = active_runner.run(cmd, timeout=3)
+        if res.returncode == 0 and res.stdout:
+            parsed = parse_gl_renderer(res.stdout)
+            if parsed:
+                renderer = parsed
+                break
+
+    if renderer is None:
+        egl_res = active_runner.run([sys.executable, "-c", _EGL_RENDERER_PROBE_SCRIPT], timeout=3)
+        if egl_res.returncode == 0 and egl_res.stdout:
+            lines = [ln.strip() for ln in egl_res.stdout.splitlines() if ln.strip()]
+            if lines:
+                renderer = lines[-1]
+
+    return SoftwareRenderingState(
+        active=is_llvmpipe_renderer(renderer),
+        renderer=renderer,
+        virtualized=False,
+        virtualization=None,
+    )
+
+
 def scan_system(
     runner: Runner | None = None,
 ) -> tuple[
@@ -1223,15 +1350,17 @@ def scan_system(
 ]:
     if runner is None:
         default_runner = SubprocessRunner()
-        with ThreadPoolExecutor(max_workers=5) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             f_sb = pool.submit(secure_boot_state, default_runner)
             f_gfx = pool.submit(graphics_scan, default_runner)
             f_intel = pool.submit(inspect_intel, runner=default_runner.run)
+            f_sw = pool.submit(detect_software_rendering, default_runner)
             f_audio = pool.submit(audio_state, default_runner)
             f_print = pool.submit(printing_state, default_runner)
             secure_boot = f_sb.result()
             graphics = f_gfx.result()
             intel = f_intel.result()
+            software_rendering = f_sw.result()
             audio = f_audio.result()
             printing = f_print.result()
         intel_packages = ()
@@ -1242,7 +1371,12 @@ def scan_system(
             )
         dkms = dkms_state(secure_boot, default_runner)
         graphics = enrich_graphics_diagnostics(
-            replace(graphics, intel=intel, intel_acceleration_packages=intel_packages),
+            replace(
+                graphics,
+                intel=intel,
+                intel_acceleration_packages=intel_packages,
+                software_rendering=software_rendering,
+            ),
             secure_boot,
             dkms,
             default_runner,
@@ -1259,6 +1393,7 @@ def scan_system(
     secure_boot = secure_boot_state(runner)
     graphics = graphics_scan(runner)
     intel = inspect_intel(runner=runner.run)
+    software_rendering = detect_software_rendering(runner)
     intel_packages = ()
     if supports_acceleration_packages(intel.devices):
         intel_packages = tuple(
@@ -1267,7 +1402,12 @@ def scan_system(
         )
     dkms = dkms_state(secure_boot, runner)
     graphics = enrich_graphics_diagnostics(
-        replace(graphics, intel=intel, intel_acceleration_packages=intel_packages),
+        replace(
+            graphics,
+            intel=intel,
+            intel_acceleration_packages=intel_packages,
+            software_rendering=software_rendering,
+        ),
         secure_boot,
         dkms,
         runner,
