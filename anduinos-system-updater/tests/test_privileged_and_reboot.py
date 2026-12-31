@@ -230,6 +230,7 @@ class PrivilegedHelperTests(unittest.TestCase):
     def test_main_refresh_30s_cooldown_empty_lists_and_symlink_protection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             stamp_path = pathlib.Path(tmp) / "run-dir" / "last-refresh.stamp"
+            lock_path = pathlib.Path(tmp) / "run-dir" / "refresh.lock"
             lists_dir = pathlib.Path(tmp) / "apt-lists"
             lists_dir.mkdir()
             (lists_dir / "lock").write_text("", encoding="utf-8")
@@ -252,6 +253,7 @@ class PrivilegedHelperTests(unittest.TestCase):
                     rc = privileged.main_refresh(
                         [],
                         stamp_path=stamp_path,
+                        refresh_lock_path=lock_path,
                         lists_dir=lists_dir,
                         now_fn=lambda: now_val[0],
                     )
@@ -266,6 +268,7 @@ class PrivilegedHelperTests(unittest.TestCase):
             self.assertTrue(stamp_path.is_file())
             self.assertEqual(stat.S_IMODE(os.stat(stamp_path).st_mode), 0o600)
             self.assertEqual(stat.S_IMODE(os.stat(stamp_path.parent).st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE(os.stat(lock_path).st_mode), 0o600)
 
             # 2. 10s later (< 30s) with non-empty apt lists: skips network apt-get update, recomputes status.json
             now_val[0] = 1_010.0
@@ -282,6 +285,7 @@ class PrivilegedHelperTests(unittest.TestCase):
                     rc = privileged.main_refresh(
                         [],
                         stamp_path=stamp_path,
+                        refresh_lock_path=lock_path,
                         lists_dir=lists_dir,
                         now_fn=lambda: now_val[0],
                     )
@@ -309,6 +313,7 @@ class PrivilegedHelperTests(unittest.TestCase):
                     rc = privileged.main_refresh(
                         [],
                         stamp_path=stamp_path,
+                        refresh_lock_path=lock_path,
                         lists_dir=lists_dir,
                         now_fn=lambda: now_val[0],
                     )
@@ -330,34 +335,122 @@ class PrivilegedHelperTests(unittest.TestCase):
                     rc = privileged.main_refresh(
                         [],
                         stamp_path=stamp_path,
+                        refresh_lock_path=lock_path,
                         lists_dir=lists_dir,
                         now_fn=lambda: now_val[0],
                     )
             self.assertEqual(rc, 1)
             self.assertEqual(stamp_path.read_text(encoding="utf-8"), prev_stamp_text)
 
-            # 5. Symlink stamp attack must be rejected
+            # 5. Symlink stamp & mutex lock attacks must both be rejected
             evil = pathlib.Path(tmp) / "evil"
             evil.write_text("untouched", encoding="utf-8")
             sym = pathlib.Path(tmp) / "sym.stamp"
             sym.symlink_to(evil)
             with self.assertRaises(ValueError):
                 privileged._write_refresh_stamp(sym)
+            with self.assertRaises(ValueError):
+                with privileged._acquire_refresh_mutex(sym):
+                    pass
             self.assertEqual(evil.read_text(encoding="utf-8"), "untouched")
 
-    def test_apt_update_streamed_enforces_timeout_and_sigterm_cancel(self) -> None:
+    def test_main_refresh_concurrent_flock_prevents_toctou_double_update(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir = pathlib.Path(tmp) / "run-dir"
+            run_dir.mkdir(mode=0o700)
+            lock_path = run_dir / "refresh.lock"
+            stamp_path = run_dir / "last-refresh.stamp"
+            lists_dir = pathlib.Path(tmp) / "apt-lists"
+            lists_dir.mkdir()
+            (lists_dir / "mirror_InRelease").write_text("Origin: Ubuntu\n", encoding="utf-8")
+
+            # Child process simulates concurrent caller #1 holding refresh.lock, then writing monotonic stamp
+            holder = subprocess.Popen(
+                [
+                    sys.executable,
+                    "-c",
+                    (
+                        "import fcntl, pathlib, sys, time; "
+                        "f = open(sys.argv[1], 'a+b'); "
+                        "fcntl.flock(f.fileno(), fcntl.LOCK_EX); "
+                        "print('LOCKED', flush=True); "
+                        "time.sleep(0.5); "
+                        "pathlib.Path(sys.argv[2]).write_text(f'{time.monotonic():.3f}\\n', encoding='utf-8'); "
+                        "fcntl.flock(f.fileno(), fcntl.LOCK_UN); "
+                        "f.close()"
+                    ),
+                    str(lock_path),
+                    str(stamp_path),
+                ],
+                stdout=subprocess.PIPE,
+                text=True,
+            )
+            try:
+                assert holder.stdout is not None
+                self.assertEqual(holder.stdout.readline().strip(), "LOCKED")
+                buf = io.StringIO()
+                with (
+                    mock.patch.object(privileged, "sanitize_environment"),
+                    mock.patch("os.geteuid", return_value=0),
+                    mock.patch.object(privileged, "wait_for_package_locks", return_value=True) as mock_wait,
+                    mock.patch.object(privileged, "_run_apt_update_streamed", return_value=(0, "")) as mock_upd,
+                    mock.patch.object(privileged, "_refresh_cached_status", return_value=(3, 1)) as mock_stat,
+                    mock.patch.object(privileged, "get_reboot_status", return_value=(False, ())),
+                ):
+                    with contextlib.redirect_stdout(buf):
+                        rc = privileged.main_refresh(
+                            [],
+                            stamp_path=stamp_path,
+                            refresh_lock_path=lock_path,
+                            lists_dir=lists_dir,
+                        )
+                self.assertEqual(rc, 0)
+                # Caller #2 waited on refresh.lock and immediately hit throttled=True (0 redundant apt-get update!)
+                mock_wait.assert_not_called()
+                mock_upd.assert_not_called()
+                mock_stat.assert_called_once()
+                done = json.loads(buf.getvalue().splitlines()[-1])
+                self.assertTrue(done["ok"])
+                self.assertTrue(done["throttled"])
+            finally:
+                if holder.stdout is not None:
+                    holder.stdout.close()
+                holder.wait(timeout=5)
+
+    def test_apt_update_streamed_enforces_timeout_killpg_and_sigterm_cancel(self) -> None:
         real_popen = subprocess.Popen
+
+        # Child spawns a grandchild inheriting stdout pipe (simulating apt http/gpgv method) and sleeps
+        grandchild_script = (
+            "import subprocess, sys, time; "
+            "gc = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']); "
+            "print(f'GRANDCHILD_PID={gc.pid}', flush=True); "
+            "time.sleep(30)"
+        )
+
+        def fake_pg_popen(cmd, **kwargs):
+            return real_popen([sys.executable, "-c", grandchild_script], **kwargs)
+
+        logs: list[str] = []
+        privileged._CANCELLED = False
+        with mock.patch("subprocess.Popen", side_effect=fake_pg_popen):
+            rc, err = privileged._run_apt_update_streamed(
+                emit_fn=lambda e: logs.append(str(e.get("line", ""))),
+                timeout_seconds=1,
+            )
+        self.assertEqual(rc, 124)
+        self.assertIn("timed out", err)
+        pid_lines = [ln for ln in logs if ln.startswith("GRANDCHILD_PID=")]
+        self.assertEqual(len(pid_lines), 1)
+        gc_pid = int(pid_lines[0].split("=", 1)[1])
+        # Process group killpg MUST have reaped/killed the grandchild so no orphan holds stdout
+        with self.assertRaises(ProcessLookupError):
+            os.kill(gc_pid, 0)
 
         def fake_hanging_popen(cmd, **kwargs):
             return real_popen([sys.executable, "-c", "import time; time.sleep(15)"], **kwargs)
 
-        privileged._CANCELLED = False
-        with mock.patch("subprocess.Popen", side_effect=fake_hanging_popen):
-            rc, err = privileged._run_apt_update_streamed(emit_fn=lambda _e: None, timeout_seconds=1)
-        self.assertEqual(rc, 124)
-        self.assertIn("timed out", err)
-
-        # SIGTERM cancellation sets _CANCELLED and terminates child promptly
+        # SIGTERM cancellation sets _CANCELLED and terminates process group promptly
         privileged._CANCELLED = True
         try:
             with mock.patch("subprocess.Popen", side_effect=fake_hanging_popen):
@@ -378,6 +471,7 @@ class PrivilegedHelperTests(unittest.TestCase):
                     rc_lock = privileged.main_refresh(
                         [],
                         stamp_path=pathlib.Path(tmp) / "stamp",
+                        refresh_lock_path=pathlib.Path(tmp) / "refresh.lock",
                         lists_dir=pathlib.Path(tmp) / "lists",
                     )
             self.assertEqual(rc_lock, 130)
