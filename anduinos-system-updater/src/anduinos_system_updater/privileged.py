@@ -45,6 +45,12 @@ _SNAPSHOT_RE = re.compile(
 )
 _SNAPSHOT_HISTORY_DIR = pathlib.Path("/.snapshots/anduinos-btrfs-snapshots-manager/transactions/package-history")
 
+REFRESH_STAMP_PATH = pathlib.Path("/run/anduinos-system-updater/last-refresh.stamp")
+APT_LISTS_DIR = pathlib.Path("/var/lib/apt/lists")
+REFRESH_COOLDOWN_SECONDS = 30
+REFRESH_LOCK_TIMEOUT_SECONDS = 60
+REFRESH_SUBPROCESS_TIMEOUT_SECONDS = 180
+
 _CANCELLED = False
 
 
@@ -259,13 +265,89 @@ def write_unattended_override(
     return override_path
 
 
-def _run_apt_update_streamed(emit_fn: Any = _emit) -> tuple[int, str]:
-    """Run `/usr/bin/apt-get update` streaming log lines (cancellable)."""
+def _apt_lists_non_empty(lists_dir: pathlib.Path = APT_LISTS_DIR) -> bool:
+    """Return True iff `lists_dir` contains at least one non-lock package list file."""
+    if not lists_dir.is_dir():
+        return False
+    try:
+        for entry in lists_dir.iterdir():
+            if entry.name == "lock" or entry.name.startswith("."):
+                continue
+            if not entry.is_symlink() and entry.is_file():
+                return True
+    except OSError:
+        return False
+    return False
+
+
+def _is_refresh_cooldown_active(
+    *,
+    stamp_path: pathlib.Path = REFRESH_STAMP_PATH,
+    lists_dir: pathlib.Path = APT_LISTS_DIR,
+    cooldown_seconds: int = REFRESH_COOLDOWN_SECONDS,
+    now_fn: Any = time.time,
+) -> bool:
+    """Return True when root refresh stamp is fresher than `cooldown_seconds` and APT lists exist."""
+    if cooldown_seconds <= 0:
+        return False
+    if stamp_path.is_symlink() or stamp_path.parent.is_symlink():
+        return False
+    if not stamp_path.is_file():
+        return False
+    try:
+        raw = stamp_path.read_text(encoding="utf-8").strip()
+        last_ts = float(raw) if raw else stamp_path.stat().st_mtime
+    except (OSError, ValueError):
+        try:
+            last_ts = stamp_path.stat().st_mtime
+        except OSError:
+            return False
+    elapsed = float(now_fn()) - last_ts
+    return 0.0 <= elapsed < float(cooldown_seconds) and _apt_lists_non_empty(lists_dir)
+
+
+def _write_refresh_stamp(
+    stamp_path: pathlib.Path = REFRESH_STAMP_PATH,
+    *,
+    now_fn: Any = time.time,
+) -> pathlib.Path:
+    """Atomically persist root anti-spam refresh timestamp (`0600`) with symlink protection."""
+    if stamp_path.is_symlink() or stamp_path.parent.is_symlink():
+        raise ValueError(f"Refusing to write refresh stamp through symlink: {stamp_path}")
+    stamp_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.chmod(stamp_path.parent, 0o700)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=".last-refresh-",
+        suffix=".tmp",
+        dir=str(stamp_path.parent),
+    )
+    tmp_path = pathlib.Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(f"{float(now_fn()):.3f}\n")
+        os.chmod(tmp_path, 0o600)
+        os.replace(tmp_path, stamp_path)
+    except Exception:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+    return stamp_path
+
+
+def _run_apt_update_streamed(
+    emit_fn: Any = _emit,
+    *,
+    timeout_seconds: int | None = None,
+    lock_timeout_seconds: int = 120,
+) -> tuple[int, str]:
+    """Run `/usr/bin/apt-get update` streaming log lines (cancellable + bounded timeout)."""
     cmd = [
         "/usr/bin/apt-get",
         "update",
         "-o",
-        "DPkg::Lock::Timeout=120",
+        f"DPkg::Lock::Timeout={max(1, int(lock_timeout_seconds))}",
         "-o",
         "Acquire::http::Timeout=15",
         "-o",
@@ -278,24 +360,75 @@ def _run_apt_update_streamed(emit_fn: Any = _emit) -> tuple[int, str]:
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
-        text=True,
-        bufsize=1,
     )
     assert proc.stdout is not None
+    out_fd = proc.stdout.fileno()
+    os.set_blocking(out_fd, False)
+
+    sel = selectors.DefaultSelector()
+    sel.register(out_fd, selectors.EVENT_READ)
+
+    buf = b""
     error_lines: list[str] = []
+    started = time.monotonic()
+    timed_out = False
+    term_sent = False
+    term_at = 0.0
+
     try:
-        for raw in proc.stdout:
-            if _CANCELLED and proc.poll() is None:
+        while sel.get_map():
+            now = time.monotonic()
+            if _CANCELLED and not term_sent and proc.poll() is None:
                 proc.terminate()
-            line = raw.strip()
-            if not line:
-                continue
-            emit_fn({"type": "log", "line": line})
-            if line.startswith("E:"):
-                error_lines.append(line[2:].strip())
+                term_sent = True
+                term_at = now
+            if timeout_seconds is not None and not timed_out and (now - started) >= timeout_seconds:
+                timed_out = True
+                if proc.poll() is None:
+                    proc.terminate()
+                    term_sent = True
+                    term_at = now
+            if term_sent and proc.poll() is None and (now - term_at) >= 3.0:
+                proc.kill()
+
+            events = sel.select(timeout=0.25)
+            for key, _mask in events:
+                try:
+                    chunk = os.read(key.fd, 4096)
+                except BlockingIOError:
+                    continue
+                if not chunk:
+                    sel.unregister(key.fd)
+                    continue
+                buf += chunk
+                while b"\n" in buf:
+                    raw_line, buf = buf.split(b"\n", 1)
+                    if b"\r" in raw_line:
+                        raw_line = raw_line.rsplit(b"\r", 1)[-1]
+                    line = raw_line.decode("utf-8", errors="replace").strip()
+                    if not line:
+                        continue
+                    emit_fn({"type": "log", "line": line})
+                    if line.startswith("E:"):
+                        error_lines.append(line[2:].strip())
+        if buf:
+            line = buf.decode("utf-8", errors="replace").strip()
+            if line:
+                emit_fn({"type": "log", "line": line})
+                if line.startswith("E:"):
+                    error_lines.append(line[2:].strip())
     finally:
+        sel.close()
         proc.stdout.close()
-    rc = proc.wait()
+
+    try:
+        rc = proc.wait(timeout=5.0)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        rc = proc.wait()
+
+    if timed_out:
+        return 124, f"apt-get update timed out after {timeout_seconds}s."
     err = "; ".join(dict.fromkeys(e for e in error_lines if e))[:400]
     if rc != 0 and not err:
         err = f"apt-get update exited with status {rc}."
@@ -453,6 +586,113 @@ def build_parser() -> argparse.ArgumentParser:
     p_un = sub.add_parser("set-unattended", help="Toggle automatic system updates override file.")
     p_un.add_argument("state", choices=("on", "off"))
     return parser
+
+
+def main_refresh(
+    argv: list[str] | None = None,
+    *,
+    stamp_path: pathlib.Path = REFRESH_STAMP_PATH,
+    lists_dir: pathlib.Path = APT_LISTS_DIR,
+    cooldown_seconds: int = REFRESH_COOLDOWN_SECONDS,
+    lock_timeout_seconds: int = REFRESH_LOCK_TIMEOUT_SECONDS,
+    subprocess_timeout_seconds: int = REFRESH_SUBPROCESS_TIMEOUT_SECONDS,
+    now_fn: Any = time.time,
+) -> int:
+    """Zero-argument passwordless Polkit refresh entry point (`com.anduinos.SystemUpdater.refresh`)."""
+    global _CANCELLED
+    _CANCELLED = False
+    sanitize_environment()
+    signal.signal(signal.SIGTERM, _on_cancel_signal)
+    signal.signal(signal.SIGINT, _on_cancel_signal)
+
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv:
+        _emit(
+            {
+                "type": "done",
+                "ok": False,
+                "returncode": 2,
+                "error": "anduinos-system-updater-refresh-helper accepts no arguments.",
+            }
+        )
+        return 2
+
+    if os.geteuid() != 0:
+        _emit({"type": "done", "ok": False, "returncode": 1, "error": "Administrator authorization is required."})
+        return 1
+
+    def _emit_throttled_refresh() -> int:
+        _emit({"type": "phase", "phase": "refreshing", "percent": 50.0, "cancellable": True})
+        upd_count, sec_count = _refresh_cached_status()
+        reboot_req, reboot_pkgs = get_reboot_status()
+        _emit(
+            {
+                "type": "done",
+                "ok": True,
+                "returncode": 0,
+                "update_count": upd_count,
+                "security_count": sec_count,
+                "reboot_required": reboot_req,
+                "reboot_packages": list(reboot_pkgs),
+                "throttled": True,
+                "error": "",
+            }
+        )
+        return 0
+
+    try:
+        if _is_refresh_cooldown_active(
+            stamp_path=stamp_path,
+            lists_dir=lists_dir,
+            cooldown_seconds=cooldown_seconds,
+            now_fn=now_fn,
+        ):
+            return _emit_throttled_refresh()
+
+        if not wait_for_package_locks(timeout_seconds=max(1, int(lock_timeout_seconds))):
+            _emit({"type": "done", "ok": False, "cancelled": True, "returncode": 130, "error": ""})
+            return 130
+
+        # Re-check stamp after lock wait so concurrent refresh clicks don't trigger duplicate network fetches
+        if _is_refresh_cooldown_active(
+            stamp_path=stamp_path,
+            lists_dir=lists_dir,
+            cooldown_seconds=cooldown_seconds,
+            now_fn=now_fn,
+        ):
+            return _emit_throttled_refresh()
+
+        _emit({"type": "phase", "phase": "refreshing", "percent": 15.0, "cancellable": True})
+        rc, err = _run_apt_update_streamed(
+            timeout_seconds=subprocess_timeout_seconds,
+            lock_timeout_seconds=lock_timeout_seconds,
+        )
+        if _CANCELLED and rc != 0:
+            _emit({"type": "done", "ok": False, "cancelled": True, "returncode": 130, "error": ""})
+            return 130
+        if rc != 0:
+            _emit({"type": "done", "ok": False, "returncode": rc, "error": err})
+            return 1
+
+        _write_refresh_stamp(stamp_path, now_fn=now_fn)
+        upd_count, sec_count = _refresh_cached_status()
+        reboot_req, reboot_pkgs = get_reboot_status()
+        _emit(
+            {
+                "type": "done",
+                "ok": True,
+                "returncode": 0,
+                "update_count": upd_count,
+                "security_count": sec_count,
+                "reboot_required": reboot_req,
+                "reboot_packages": list(reboot_pkgs),
+                "error": "",
+            }
+        )
+        return 0
+    except Exception as exc:
+        _emit({"type": "done", "ok": False, "returncode": 1, "error": str(exc)})
+        return 1
 
 
 def main(argv: list[str] | None = None) -> int:

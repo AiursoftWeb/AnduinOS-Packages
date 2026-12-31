@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-updater</PackageName>
-    <PackageVersion>0.2.0-5+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.2.0-6+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS System Updater — lightweight zero-daemon headless APT update checker, Polkit online upgrader, JSON IPC contract, and 29-language desktop notifier.</PackageDescription>
     <Section>admin</Section>
@@ -40,6 +40,7 @@
   <ItemGroup>
     <IncludeScript Include="src/anduinos-system-updater" Target="/usr/bin/anduinos-system-updater" />
     <IncludeScript Include="scripts/anduinos-system-updater-helper" Target="/usr/libexec/anduinos-system-updater-helper" />
+    <IncludeScript Include="scripts/anduinos-system-updater-refresh-helper" Target="/usr/libexec/anduinos-system-updater-refresh-helper" />
     <IncludeFile Include="src/anduinos_system_updater/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/__init__.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/i18n.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/models.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/models.py" Mode="644" />

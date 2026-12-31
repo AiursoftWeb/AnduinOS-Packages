@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import os
 import pathlib
 import re
+import stat
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -46,21 +48,58 @@ class PackageContractTests(unittest.TestCase):
         helper_path = PKG_ROOT / "scripts" / "anduinos-system-updater-helper"
         first_line = helper_path.read_text(encoding="utf-8").splitlines()[0]
         self.assertEqual(first_line.strip(), "#!/usr/bin/python3 -I")
+        self.assertTrue(bool(os.stat(helper_path).st_mode & stat.S_IXUSR))
+
+        refresh_helper_path = PKG_ROOT / "scripts" / "anduinos-system-updater-refresh-helper"
+        refresh_lines = refresh_helper_path.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(refresh_lines[0].strip(), "#!/usr/bin/python3 -I")
+        self.assertLessEqual(len(refresh_lines), 10)
+        self.assertIn("main_refresh", "\n".join(refresh_lines))
+        self.assertTrue(bool(os.stat(refresh_helper_path).st_mode & stat.S_IXUSR))
+
+        # Both helpers must be packaged via IncludeScript into /usr/libexec/
+        aos_root = ET.parse(AOSPROJ).getroot()
+        scripts = {
+            el.attrib.get("Include"): el.attrib.get("Target")
+            for el in aos_root.findall(".//IncludeScript")
+        }
+        self.assertEqual(
+            scripts.get("scripts/anduinos-system-updater-helper"),
+            "/usr/libexec/anduinos-system-updater-helper",
+        )
+        self.assertEqual(
+            scripts.get("scripts/anduinos-system-updater-refresh-helper"),
+            "/usr/libexec/anduinos-system-updater-refresh-helper",
+        )
 
         policy_path = DATA_DIR / "com.anduinos.SystemUpdater.policy"
         tree = ET.parse(policy_path)
         root = tree.getroot()
-        action = root.find("./action")
-        self.assertIsNotNone(action)
-        assert action is not None
-        self.assertEqual(action.attrib.get("id"), "com.anduinos.SystemUpdater.manage")
-        self.assertEqual(action.findtext("./defaults/allow_any"), "no")
-        self.assertEqual(action.findtext("./defaults/allow_inactive"), "no")
-        self.assertEqual(action.findtext("./defaults/allow_active"), "auth_admin_keep")
-        ann = action.find("./annotate[@key='org.freedesktop.policykit.exec.path']")
-        self.assertIsNotNone(ann)
-        assert ann is not None
-        self.assertEqual((ann.text or "").strip(), "/usr/libexec/anduinos-system-updater-helper")
+        actions = {a.attrib.get("id"): a for a in root.findall("./action")}
+        self.assertEqual(
+            set(actions.keys()),
+            {"com.anduinos.SystemUpdater.manage", "com.anduinos.SystemUpdater.refresh"},
+        )
+
+        manage = actions["com.anduinos.SystemUpdater.manage"]
+        self.assertEqual(manage.findtext("./defaults/allow_any"), "no")
+        self.assertEqual(manage.findtext("./defaults/allow_inactive"), "no")
+        self.assertEqual(manage.findtext("./defaults/allow_active"), "auth_admin_keep")
+        ann_m = manage.find("./annotate[@key='org.freedesktop.policykit.exec.path']")
+        self.assertIsNotNone(ann_m)
+        assert ann_m is not None
+        self.assertEqual((ann_m.text or "").strip(), "/usr/libexec/anduinos-system-updater-helper")
+        self.assertIsNone(manage.find("./annotate[@key='org.freedesktop.policykit.exec.allow_gui']"))
+
+        refresh = actions["com.anduinos.SystemUpdater.refresh"]
+        self.assertEqual(refresh.findtext("./defaults/allow_any"), "no")
+        self.assertEqual(refresh.findtext("./defaults/allow_inactive"), "no")
+        self.assertEqual(refresh.findtext("./defaults/allow_active"), "yes")
+        ann_r = refresh.find("./annotate[@key='org.freedesktop.policykit.exec.path']")
+        self.assertIsNotNone(ann_r)
+        assert ann_r is not None
+        self.assertEqual((ann_r.text or "").strip(), "/usr/libexec/anduinos-system-updater-refresh-helper")
+        self.assertIsNone(refresh.find("./annotate[@key='org.freedesktop.policykit.exec.allow_gui']"))
 
     def test_systemd_units_are_oneshot_zero_daemon_and_valid_condition_syntax(self) -> None:
         refresh_svc = (DATA_DIR / "anduinos-system-updater-refresh.service").read_text(encoding="utf-8")
