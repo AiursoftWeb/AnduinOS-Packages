@@ -75,6 +75,18 @@ class GlassCardViewsUiTests(unittest.TestCase):
                     for i in range(len(cat_cards))
                 ]
                 self.assertEqual(actual_titles, expected_titles)
+                # System and Security omits the duplicate About AnduinOS item (kept in top banner)
+                sec_titles = [
+                    str(rec["title"])
+                    for rec in window._all_item_records
+                    if str(rec["category_title"]) == "System and Security"
+                ]
+                self.assertNotIn("About AnduinOS", sec_titles)
+                self.assertEqual(sec_titles[0], "System Settings")
+                self.assertEqual(len(sec_titles), 6)
+                with patch.object(window, "_launch") as launch:
+                    window._activate_topic("system.about")
+                launch.assert_called_once_with(["aosver"])
                 # Search and every detail clamp align to 790px (matching Home)
                 self.assertEqual(window.search_clamp.get_maximum_size(), 790)
                 for i in range(len(cat_cards)):

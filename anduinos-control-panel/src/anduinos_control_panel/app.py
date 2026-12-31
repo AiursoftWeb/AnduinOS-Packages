@@ -855,7 +855,6 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         # 10 balanced Windows 7-inspired categories paired by item count across 5 rows (2x5)
         system_security_actions = [
-            action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
             action("security.secure-boot"),
