@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-app-center</PackageName>
-    <PackageVersion>0.8.1-11+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.8.1-12+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -19,9 +19,8 @@
          Companion Recommends are added progressively once each package lands in
          the repository (Step 11: anduinos-deb-installer; Step 13:
          anduinos-apt-apps-manager; Step 16: anduinos-system-updater). -->
-    <Conflicts>gnome-software, anduinos-store</Conflicts>
-    <Replaces>gnome-software, anduinos-store</Replaces>
-    <Provides>anduinos-store</Provides>
+    <Conflicts>gnome-software</Conflicts>
+    <Replaces>gnome-software</Replaces>
   </PropertyGroup>
 
   <ItemGroup>

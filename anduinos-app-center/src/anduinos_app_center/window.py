@@ -17,7 +17,7 @@ gi.require_version("Gio", "2.0")
 gi.require_version("GLib", "2.0")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
-from . import APP_ID, APP_NAME
+from . import APP_ID, APP_NAME, __version__, resolve_package_version
 from .charts_page import ChartsPageBuilder
 from .detail_drawer import DetailDrawerController
 from .discover import DiscoverFeedBuilder
@@ -47,6 +47,21 @@ from .widgets import (
     ellipsize_label,
     make_brand_emblem,
 )
+
+
+def build_about_dialog(*, version: str | None = None) -> Adw.AboutDialog:
+    """Build the standard Libadwaita About dialog matching AnduinOS Control Panel."""
+    dialog = Adw.AboutDialog()
+    dialog.set_application_name(_(APP_NAME))
+    dialog.set_application_icon(APP_ID)
+    dialog.set_developer_name(_("AnduinOS Team"))
+    dialog.set_version(version if version else resolve_package_version())
+    dialog.set_comments(_("Discover, install, and manage applications on AnduinOS."))
+    dialog.set_website("https://www.anduinos.com")
+    dialog.set_issue_url("https://github.com/AiursoftWeb/AnduinOS-Packages/issues")
+    dialog.set_license_type(Gtk.License.GPL_3_0)
+    dialog.set_copyright("© 2026 AnduinOS Team")
+    return dialog
 
 
 class StoreWindow(Adw.ApplicationWindow):
@@ -544,6 +559,16 @@ class StoreWindow(Adw.ApplicationWindow):
         self.search_entry.set_placeholder_text(placeholder)
         self.search_entry.connect("search-changed", self._on_search_changed)
         hb.set_title_widget(self.search_entry)
+
+        main_menu = Gio.Menu()
+        main_menu.append(_("About App Center"), "app.about")
+        self.main_menu = main_menu
+        self.menu_button = Gtk.MenuButton(
+            icon_name="open-menu-symbolic",
+            tooltip_text=_("Main Menu"),
+        )
+        self.menu_button.set_menu_model(main_menu)
+        hb.pack_end(self.menu_button)
 
         tb.add_top_bar(hb)
 
@@ -1929,12 +1954,27 @@ class StoreApplication(Adw.Application):
         self._initial_notice = initial_notice
         self._engine = engine
         self.window: StoreWindow | None = None
+        self.about_dialog: Adw.AboutDialog | None = None
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
         open_updates_act = Gio.SimpleAction.new("open-updates", None)
         open_updates_act.connect("activate", self._on_action_open_updates)
         self.add_action(open_updates_act)
+        about_act = Gio.SimpleAction.new("about", None)
+        about_act.connect("activate", self._on_action_about)
+        self.add_action(about_act)
+
+    def show_about_dialog(self, *, version: str | None = None) -> Adw.AboutDialog:
+        """Present the standard Libadwaita About dialog on the active window."""
+        dialog = build_about_dialog(version=version)
+        self.about_dialog = dialog
+        parent = self.get_active_window() or (self.window if self._has_live_window() else None)
+        dialog.present(parent)
+        return dialog
+
+    def _on_action_about(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
+        self.show_about_dialog()
 
     def _on_action_open_updates(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
         """Handle GNOME persistent `org.gtk.Notifications` click (`app.open-updates`)."""
