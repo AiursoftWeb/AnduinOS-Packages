@@ -3027,3 +3027,41 @@ msgstr "Este computador está usando renderização por software (%(renderer)s).
 
 msgid "Open graphics drivers"
 msgstr "Abrir drivers gráficos"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Atualizar compatibilidade do teclado na inicialização"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Permitir desbloquear com o layout de teclado atual na inicialização sem alterar sua senha."
+
+msgid "Upgrade"
+msgstr "Atualizar"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "A compatibilidade do teclado na inicialização já está atualizada."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Digite sua senha de disco atual para ativar o desbloqueio na inicialização com seu layout de teclado atual."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Compatibilidade do teclado na inicialização atualizada."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Senha do disco alterada e compatibilidade do teclado na inicialização atualizada."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Sua senha atual contém caracteres (%s) que não podem ser mapeados entre layouts de teclado. Escolha uma nova senha de disco abaixo."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Estes caracteres não podem ser usados com seu layout de teclado na inicialização: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Use de 8 a 128 caracteres ASCII imprimíveis. Você pode digitar sua senha com seu layout de teclado atual na inicialização."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "A credencial interna de inicialização permanece inalterada. A credencial antiga deixa de funcionar após a conclusão. Substituir a chave de recuperação legada também facilita digitá-la em teclados diferentes do padrão americano."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Esta senha contém caracteres que não podem ser mapeados entre layouts de teclado. Escolha outros caracteres."

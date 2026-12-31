@@ -2085,12 +2085,6 @@ msgstr "Oricine are acces fizic la acest computer va putea accesa datele dvs. Se
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Lăsați câmpul gol pentru a păstra discul necriptat. Folosiți de la 8 la 128 de caractere ASCII imprimabile."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "La deblocarea în timpul pornirii puteți folosi aranjamentul selectat sau cel al firmware-ului."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Deblocarea la pornire folosește aranjamentul tastaturii din firmware, de obicei SUA."
-
 msgid "Emergency recovery environment"
 msgstr "Mediu de recuperare de urgență"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Numai spațiul nealocat selectat va fi partiționat și formatat. Pa
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Orice redimensionare Windows selectată va micșora acea partiție păstrând fișierele Windows, iar noile partiții AnduinOS vor fi formatate. Faceți mai întâi o copie de rezervă a datelor importante; aceste operațiuni de partiționare nu pot fi anulate."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Poți introduce parola discului cu aranjamentul de tastatură selectat la pornire."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Aceste caractere nu pot fi folosite cu aranjamentul tău de tastatură la pornire: %s"

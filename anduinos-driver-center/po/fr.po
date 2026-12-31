@@ -3051,3 +3051,41 @@ msgstr "Cet ordinateur utilise actuellement le rendu logiciel (%(renderer)s). In
 
 msgid "Open graphics drivers"
 msgstr "Ouvrir les pilotes graphiques"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Mettre à niveau la compatibilité clavier au démarrage"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Permettre le déverrouillage avec votre disposition de clavier actuelle au démarrage sans changer de mot de passe."
+
+msgid "Upgrade"
+msgstr "Mettre à niveau"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "La compatibilité clavier au démarrage est déjà à jour."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Saisissez votre mot de passe de disque actuel pour activer le déverrouillage au démarrage avec votre disposition de clavier actuelle."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Compatibilité clavier au démarrage mise à niveau."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Mot de passe du disque modifié et compatibilité clavier au démarrage mise à niveau."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Votre mot de passe actuel contient des caractères (%s) qui ne peuvent pas être mis en correspondance entre les dispositions de clavier. Choisissez un nouveau mot de passe de disque ci-dessous."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Ces caractères ne peuvent pas être utilisés avec votre disposition de clavier au démarrage : %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Utilisez entre 8 et 128 caractères ASCII imprimables. Vous pourrez saisir votre mot de passe avec votre disposition de clavier actuelle au démarrage."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "L'identifiant interne de démarrage reste inchangé. L'ancien identifiant cesse de fonctionner après réussite. Le remplacement de votre ancienne clé de récupération la rend également plus facile à saisir sur les claviers non américains."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Ce mot de passe contient des caractères qui ne peuvent pas être mis en correspondance entre les dispositions de clavier. Choisissez d'autres caractères."

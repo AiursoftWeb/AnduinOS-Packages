@@ -1012,7 +1012,7 @@ class DiskCredentialWizardTests(unittest.TestCase):
         values = state()
         values.update(development_mode=True, has_pro_entitlement=True, disk_password="disk-example-only",
                       disk_password_confirmation="disk-example-only",
-                      disk_recovery_key="1234567890abcdef" * 3, disk_recovery_key_saved=True,
+                      disk_recovery_key="bcdefghjknprstuv" * 3, disk_recovery_key_saved=True,
                       swap_encryption="plain")
         return values
 
@@ -1062,7 +1062,7 @@ class DiskCredentialWizardTests(unittest.TestCase):
         values = self.encrypted_state()
         self.make_plan(values, clear_passwords=False)
         self.assertEqual(values["disk_password"], "disk-example-only")
-        self.assertEqual(values["disk_recovery_key"], "1234567890abcdef" * 3)
+        self.assertEqual(values["disk_recovery_key"], "bcdefghjknprstuv" * 3)
         self.assertTrue(values["disk_recovery_key_saved"])
 
     def test_invalid_or_unacknowledged_disk_credentials_never_become_plain_installation(self):
@@ -1095,7 +1095,7 @@ class DiskCredentialWizardTests(unittest.TestCase):
         from installer_core.encryption import EncryptionCredentials
         values = self.encrypted_state()
         plan = self.make_plan(values, clear_passwords=False)
-        credential = EncryptionCredentials("disk-example-only", "1234567890abcdef" * 3)
+        credential = EncryptionCredentials("disk-example-only", "bcdefghjknprstuv" * 3)
         stream = io.StringIO()
         stream.close = lambda: None
         class Process:
@@ -1114,9 +1114,9 @@ class DiskCredentialWizardTests(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         self.assertNotIn("passphrase", json.loads(lines[0]))
         self.assertEqual(json.loads(lines[1]), {
-            "passphrase": "disk-example-only", "recovery_key": "1234567890abcdef" * 3})
+            "passphrase": "disk-example-only", "recovery_key": "bcdefghjknprstuv" * 3})
         self.assertNotIn("disk-example-only", str(spawn.call_args))
-        self.assertNotIn("1234567890abcdef" * 3, "\n".join(logs))
+        self.assertNotIn("bcdefghjknprstuv" * 3, "\n".join(logs))
         self.assertEqual(credential.passphrase, "")
         self.assertEqual(credential.recovery_key, "")
 

@@ -2988,3 +2988,41 @@ msgstr "คอมพิวเตอร์นี้กำลังใช้กา
 
 msgid "Open graphics drivers"
 msgstr "เปิดไดรเวอร์กราฟิก"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "อัปเกรดความเข้ากันได้ของแป้นพิมพ์ตอนเริ่มระบบ"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "อนุญาตให้ปลดล็อกด้วยผังแป้นพิมพ์ปัจจุบันตอนเริ่มระบบโดยไม่ต้องเปลี่ยนรหัสผ่าน"
+
+msgid "Upgrade"
+msgstr "อัปเกรด"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "ความเข้ากันได้ของแป้นพิมพ์ตอนเริ่มระบบเป็นเวอร์ชันล่าสุดแล้ว"
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "ป้อนรหัสผ่านดิสก์ปัจจุบันของคุณเพื่อเปิดใช้งานการปลดล็อกตอนเริ่มระบบด้วยผังแป้นพิมพ์ปัจจุบัน"
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "อัปเกรดความเข้ากันได้ของแป้นพิมพ์ตอนเริ่มระบบแล้ว"
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "เปลี่ยนรหัสผ่านดิสก์และอัปเกรดความเข้ากันได้ของแป้นพิมพ์ตอนเริ่มระบบแล้ว"
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "รหัสผ่านปัจจุบันของคุณมีอักขระ (%s) ที่ไม่สามารถจับคู่ข้ามผังแป้นพิมพ์ได้ โปรดตั้งรหัสผ่านดิสก์ใหม่ด้านล่าง"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "อักขระเหล่านี้ไม่สามารถใช้กับผังแป้นพิมพ์ของคุณตอนเริ่มระบบได้: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "ใช้อักขระ ASCII ที่พิมพ์ได้ 8 ถึง 128 ตัว คุณสามารถพิมพ์รหัสผ่านด้วยผังแป้นพิมพ์ปัจจุบันตอนเริ่มระบบได้"
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "ข้อมูลรับรองการเริ่มระบบภายในยังคงเดิม ข้อมูลรับรองเดิมจะหยุดทำงานหลังดำเนินการสำเร็จ การเปลี่ยนคีย์กู้คืนแบบเดิมยังช่วยให้พิมพ์บนแป้นพิมพ์ที่ไม่ใช่แบบสหรัฐฯ ได้ง่ายขึ้นด้วย"
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "รหัสผ่านนี้มีอักขระที่ไม่สามารถจับคู่ข้ามผังแป้นพิมพ์ได้ โปรดเลือกอักขระอื่น"

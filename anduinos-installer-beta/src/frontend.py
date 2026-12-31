@@ -402,7 +402,10 @@ def prepare_encryption_credentials(state: dict[str, object]) -> EncryptionCreden
         raise FrontendPlanError("The disk passwords do not match")
     credentials = EncryptionCredentials(password, str(state.get("disk_recovery_key") or ""))
     try:
-        credentials.validate()
+        credentials.validate(
+            keyboard_layout=str(state.get("keyboard") or "us"),
+            keyboard_variant=str(state.get("keyboard_variant") or ""),
+        )
         if not state.get("disk_recovery_key_saved"):
             raise FrontendPlanError("Save the emergency recovery key before continuing")
     except Exception:
@@ -416,7 +419,11 @@ def _validate_executor_credentials(plan: InstallPlan, credentials: EncryptionCre
     if encrypted != (credentials is not None):
         raise ValueError("Disk credentials do not match the installation plan")
     if credentials is not None:
-        credentials.validate()
+        keyboard = plan.regional.keyboard
+        credentials.validate(
+            keyboard_layout=keyboard.layout,
+            keyboard_variant=keyboard.variant,
+        )
 
 
 def clear_plaintext_passwords(state: dict[str, object]) -> None:

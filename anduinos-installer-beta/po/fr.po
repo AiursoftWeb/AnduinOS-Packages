@@ -2085,12 +2085,6 @@ msgstr "Toute personne ayant un accès physique à cet ordinateur pourra accéde
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Laissez ce champ vide pour garder le disque non chiffré. Utilisez de 8 à 128 caractères ASCII imprimables."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Au démarrage, vous pourrez déverrouiller le disque avec la disposition sélectionnée ou celle du micrologiciel."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Au démarrage, le déverrouillage utilise la disposition du micrologiciel, généralement la disposition américaine."
-
 msgid "Emergency recovery environment"
 msgstr "Environnement de récupération d'urgence"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Seul l’espace non alloué sélectionné sera partitionné et forma
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Toute réduction sélectionnée de Windows rétrécira cette partition tout en préservant vos fichiers Windows, et les nouvelles partitions AnduinOS seront formatées. Sauvegardez d’abord vos données importantes ; ces opérations de partitionnement sont irréversibles."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Vous pourrez saisir votre mot de passe de disque avec la disposition de clavier sélectionnée au démarrage."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Ces caractères ne peuvent pas être utilisés avec votre disposition de clavier au démarrage : %s"

@@ -3,12 +3,18 @@
 import gettext
 import json
 import re
-import secrets
 import subprocess
 import threading
 
 from gi.repository import Adw, GLib, Gtk
-from anduinos_secureboot.boot_chain import unlock_keyboards
+from anduinos_secureboot.grub import read_legacy_unlock_keyboard
+from anduinos_secureboot.unlock_keymap import (
+    detect_system_xkb_layout,
+    generate_recovery_key,
+    inspect_passphrase_keymap,
+    layout_differs_from_us,
+    parse_layout_id,
+)
 
 from .encryption import EncryptionState
 from .operation_ui import OperationWindow
@@ -18,6 +24,30 @@ HELPER = "/usr/libexec/anduinos-driver-center/encryption-helper"
 AUTO_DECRYPTION_DOC_URL = (
     "https://docs.anduinos.com/Skills/System-Management/Why-No-Automatic-Disk-Decryption.html"
 )
+
+
+def _legacy_boot_keyboard() -> str:
+    try:
+        return read_legacy_unlock_keyboard()
+    except OSError:
+        return ""
+
+
+def _should_show_keymap_upgrade() -> bool:
+    if _legacy_boot_keyboard():
+        return True
+    layout, variant = detect_system_xkb_layout()
+    try:
+        return layout_differs_from_us(layout, variant)
+    except ValueError:
+        return False
+
+
+def _safe_inspect_passphrase(value: str, target_layout: tuple[str, str]):
+    try:
+        return inspect_passphrase_keymap(value, *target_layout)
+    except ValueError:
+        return inspect_passphrase_keymap(value, "us", "")
 
 
 def _open_uri(window, url: str) -> None:
@@ -173,10 +203,13 @@ def create_encryption_page(window, state: EncryptionState, recovery):
             "key in an emergency. Keep it outside this computer."
         ))
         content.append(management)
-        if unlock_keyboards():
-            row = Adw.ActionRow(title=_("Boot unlock keyboard layout"))
-            button = Gtk.Button(label=_("Open"), valign=Gtk.Align.CENTER)
-            button.connect("clicked", lambda *_: BootKeyboardDialog(window).present())
+        if _should_show_keymap_upgrade():
+            row = Adw.ActionRow(
+                title=_("Upgrade boot keyboard compatibility"),
+                subtitle=_("Allow unlocking with your current keyboard layout at startup without changing your password."),
+            )
+            button = Gtk.Button(label=_("Upgrade"), valign=Gtk.Align.CENTER)
+            button.connect("clicked", lambda *_: KeymapMigrationDialog(window).present())
             row.add_suffix(button)
             management.add(row)
         for role, authentication, label in (
@@ -220,14 +253,25 @@ def _bypass_payment_enabled(window) -> bool:
     return app_obj is not None and getattr(app_obj, "_bypass_payment", False) is True
 
 
-class BootKeyboardDialog(Adw.Window):
+class KeymapMigrationDialog(Adw.Window):
+    """Upgrade existing encrypted installations to layout-equivalent boot unlock."""
+
     def __init__(self, window):
-        super().__init__(transient_for=window, modal=True, default_width=480,
-                         title=_("Boot unlock keyboard layout"))
+        super().__init__(
+            transient_for=window,
+            modal=True,
+            default_width=540,
+            title=_("Upgrade boot keyboard compatibility"),
+        )
         self.window = window
         self.busy = False
-        self.selected = ""
-        self.layouts = []
+        self.operation = None
+        self.legacy = False
+        self.ready = False
+        self.needs_migration = False
+        self.needs_new_password = False
+        self.target_layout = detect_system_xkb_layout()
+        self.entries = {}
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         for edge in ("top", "bottom", "start", "end"):
             getattr(box, "set_margin_" + edge)(24)
@@ -235,85 +279,192 @@ class BootKeyboardDialog(Adw.Window):
         heading = Gtk.Label(label=self.get_title(), xalign=0)
         heading.add_css_class("title-2")
         box.append(heading)
-        self.message = Gtk.Label(wrap=True, xalign=0)
+        self.message = Gtk.Label(label=_("Checking credential configuration…"), wrap=True, xalign=0)
         box.append(self.message)
-        group = Adw.PreferencesGroup()
-        self.combo = Adw.ComboRow(title=_("Keyboard"))
-        group.add(self.combo)
-        box.append(group)
+        self.form = Adw.PreferencesGroup()
+        box.append(self.form)
+        self.current = self.entry("current", _("Current disk password"))
+        self.recovery = self.entry("legacy_recovery", _("Current emergency recovery key"))
+        self.recovery.set_visible(False)
+        self.replacement = self.entry("replacement", _("New disk password"))
+        self.replacement.set_visible(False)
+        self.confirmation = self.entry("confirmation", _("Confirm new disk password"))
+        self.confirmation.set_visible(False)
+        self.validation_note = Gtk.Label(wrap=True, xalign=0)
+        self.validation_note.add_css_class("error")
+        self.validation_note.set_visible(False)
+        box.append(self.validation_note)
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, halign=Gtk.Align.END)
         box.append(footer)
-        cancel = Gtk.Button(label=_("Close"))
-        cancel.connect("clicked", lambda *_: self.close())
-        footer.append(cancel)
-        self.apply = Gtk.Button(label=_("Apply"), sensitive=False)
+        self.cancel = Gtk.Button(label=_("Close"))
+        self.cancel.connect("clicked", lambda *_: self.close())
+        footer.append(self.cancel)
+        self.apply = Gtk.Button(label=_("Upgrade"), sensitive=False)
         self.apply.add_css_class("suggested-action")
-        self.apply.connect("clicked", lambda *_: self.request(self.layouts[self.combo.get_selected()]))
+        self.apply.connect("clicked", self.submit)
         footer.append(self.apply)
-        self.combo.connect("notify::selected", lambda *_: self.update_apply())
-        self.connect("close-request", lambda *_: self.busy)
-        self.request()
+        self.connect("close-request", self.close_requested)
+        self.request("inspect")
 
-    def update_apply(self):
-        index = self.combo.get_selected()
-        self.apply.set_sensitive(not self.busy and index < len(self.layouts)
-                                 and self.layouts[index] != self.selected)
+    def entry(self, key, title):
+        row = Adw.PasswordEntryRow(title=title)
+        self.entries[key] = row
+        self.form.add(row)
+        row.connect("changed", lambda *_: self.validate())
+        return row
 
-    def request(self, layout=None):
+    def validate(self):
+        if not hasattr(self, "apply"):
+            return
+        self.validation_note.set_visible(False)
+        current = self.current.get_text()
+        valid = self.ready and self.needs_migration and bool(re.fullmatch(r"[ -~]{8,128}", current))
+        if self.legacy:
+            valid = valid and bool(self.recovery.get_text())
+        if self.needs_new_password:
+            value = self.replacement.get_text()
+            if value:
+                analysis = _safe_inspect_passphrase(value, self.target_layout)
+                if analysis.unmappable_chars:
+                    self.validation_note.set_label(
+                        _("These characters cannot be used with your keyboard layout at startup: %s")
+                        % " ".join(analysis.unmappable_chars)
+                    )
+                    self.validation_note.set_visible(True)
+                    valid = False
+            valid = valid and bool(re.fullmatch(r"[ -~]{8,128}", value)) and value == self.confirmation.get_text()
+        self.apply.set_sensitive(valid and not self.busy)
+
+    def submit(self, _button):
+        if self.needs_new_password:
+            self.request("change", {
+                "role": "password",
+                "authentication": "password",
+                "current": self.current.get_text(),
+                "replacement": self.replacement.get_text(),
+                "legacy_recovery": self.recovery.get_text() if self.legacy else "",
+            })
+        else:
+            self.request("migrate-keymap", {
+                "current": self.current.get_text(),
+                "legacy_recovery": self.recovery.get_text() if self.legacy else "",
+            })
+
+    def request(self, operation, payload=None):
         if self.busy or getattr(self.window, "_operation_running", False):
+            self.message.set_label(credential_error("busy"))
             return
         self.busy = True
         self.window._operation_running = True
-        self.combo.set_sensitive(False)
-        self.update_apply()
-        self.message.set_label(_("Waiting for authentication…") if layout is None
-                               else _("Please wait. Do not restart while this operation is running."))
-        args = ["pkexec", HELPER]
-        if layout is not None and _bypass_payment_enabled(self.window):
-            args.append("--bypass-payment")
-        args.append("encryption-keyboard")
-        if layout is not None:
-            args.append(layout)
+        self.guard = self.window.connect("close-request", lambda *_: self.busy)
+        self.form.set_sensitive(False)
+        self.cancel.set_sensitive(False)
+        self.apply.set_sensitive(False)
+        self.message.set_label(
+            _("Checking credential configuration…")
+            if operation == "inspect"
+            else _("Updating the disk credential. Keep the computer powered on.")
+        )
+        self.operation = OperationWindow(
+            self, title=self.get_title(), message=self.message.get_label(), show_log=False,
+        )
+        self.operation.present()
+        data = None if payload is None else json.dumps(payload) + "\n"
 
         def worker():
-            error_code = None
             try:
-                result = subprocess.run(args, capture_output=True, text=True, check=False)
-                if result.returncode == 0:
-                    data = json.loads(result.stdout)
+                cmd = ["pkexec", HELPER]
+                if operation in {"migrate-keymap", "change"} and _bypass_payment_enabled(self.window):
+                    cmd.append("--bypass-payment")
+                cmd.append("encryption-" + operation)
+                result = subprocess.run(
+                    cmd,
+                    input=data, capture_output=True, text=True, check=False,
+                )
+                if result.returncode in (126, 127):
+                    response = {"error": "authentication-cancelled"}
+                elif result.returncode != 0 and isinstance(result.stderr, str) and "Pro activation is required" in result.stderr:
+                    response = {"error": "pro-license-required"}
                 else:
-                    data = None
-                    if isinstance(result.stderr, str) and "Pro activation is required" in result.stderr:
-                        error_code = "pro-license-required"
-            except (OSError, ValueError):
-                data = None
-            GLib.idle_add(self.done, data, error_code)
+                    response = json.loads(result.stdout)
+                    if not isinstance(response, dict) or (result.returncode != 0 and "error" not in response):
+                        response = {"error": "operation-failed"}
+            except Exception:
+                response = {"error": "operation-failed"}
+            GLib.idle_add(self.done, operation, response)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def done(self, data, error_code=None):
+    def done(self, operation, result):
+        self.operation.finish(
+            1 if "error" in result else 0, "", title=self.get_title(),
+        )
+        self.operation.destroy()
+        self.operation = None
         self.busy = False
         self.window._operation_running = False
-        if not data:
-            self.message.set_label(
-                credential_error("pro-license-required")
-                if error_code == "pro-license-required"
-                else _("Operation Failed")
-            )
-            self.combo.set_sensitive(bool(self.layouts))
-            self.update_apply()
+        self.window.disconnect(self.guard)
+        self.form.set_sensitive(True)
+        self.cancel.set_sensitive(True)
+        if "error" in result:
+            if result["error"] == "unmappable-characters":
+                chars = result.get("unmappable_chars") or []
+                self.needs_new_password = True
+                self.replacement.set_visible(True)
+                self.confirmation.set_visible(True)
+                if chars:
+                    self.message.set_label(
+                        _("Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below.")
+                        % " ".join(chars)
+                    )
+                else:
+                    self.message.set_label(credential_error("unmappable-characters"))
+            else:
+                self.message.set_label(credential_error(result["error"]))
+                if result["error"] == "setup-required":
+                    self.legacy = True
+                    self.recovery.set_visible(True)
+            self.validate()
             return GLib.SOURCE_REMOVE
-        translations = {"de": _("German"), "fr": _("French"), "gb": _("English (UK)"), "it": _("Italian")}
-        labels = {"": _("Firmware default (usually US)"),
-                  **{key: translations.get(key, name) for key, name in data["layouts"].items()}}
-        self.selected = data["selected"]
-        self.layouts = list(labels)
-        self.combo.set_model(Gtk.StringList.new(list(labels.values())))
-        self.combo.set_selected(self.layouts.index(self.selected) if self.selected in self.layouts else 0)
-        self.combo.set_sensitive(True)
-        self.update_apply()
-        self.message.set_label(_("Boot unlock will offer the selected keyboard layout and the firmware keyboard."))
+        if operation == "inspect":
+            self.ready = True
+            target = result.get("target_layout") or ""
+            if target:
+                self.target_layout = parse_layout_id(target)
+            self.needs_migration = bool(result.get("needs_keymap_migration"))
+            if not self.needs_migration:
+                self.form.set_visible(False)
+                self.message.set_label(_("Boot keyboard compatibility is already up to date."))
+                self.validate()
+                return GLib.SOURCE_REMOVE
+            self.legacy = not result["managed"]
+            self.recovery.set_visible(self.legacy)
+            self.message.set_label(
+                _("This earlier preview needs the current emergency recovery key once to identify its credential roles.")
+                if self.legacy else
+                _("Enter your current disk password to enable startup unlock with your current keyboard layout.")
+            )
+            self.validate()
+        else:
+            self.window._toast(
+                _("Disk password changed and boot keyboard compatibility upgraded.")
+                if operation == "change"
+                else _("Boot keyboard compatibility upgraded.")
+            )
+            self.clear()
+            self.close()
+            self.window.refresh()
         return GLib.SOURCE_REMOVE
+
+    def clear(self):
+        for entry in self.entries.values():
+            entry.set_text("")
+
+    def close_requested(self, *_):
+        if self.busy:
+            return True
+        self.clear()
+        return False
 
 
 class CredentialDialog(Adw.Window):
@@ -328,6 +479,7 @@ class CredentialDialog(Adw.Window):
         self.operation = None
         self.legacy = False
         self.ready = False
+        self.target_layout = detect_system_xkb_layout()
         self.entries = {}
         self.set_title(
             _("Reset forgotten disk password") if authentication == "recovery"
@@ -351,15 +503,20 @@ class CredentialDialog(Adw.Window):
         )
         self.recovery = self.entry("legacy_recovery", _("Current emergency recovery key"))
         self.recovery.set_visible(False)
+        self.validation_note = None
         if role == "password":
             self.replacement = self.entry("replacement", _("New disk password"))
             self.confirmation = self.entry("confirmation", _("Confirm new disk password"))
-            box.append(Gtk.Label(label=_("Use 8 to 128 printable ASCII characters. The unlock screen shows the keyboard layout in use."), wrap=True, xalign=0))
+            box.append(Gtk.Label(label=_("Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."), wrap=True, xalign=0))
+            self.validation_note = Gtk.Label(wrap=True, xalign=0)
+            self.validation_note.add_css_class("error")
+            self.validation_note.set_visible(False)
+            box.append(self.validation_note)
         else:
             # Show the generated key before changing the disk, so the user can
             # save it even if the machine stops before the success response.
             self.replacement = Adw.EntryRow(title=_("New emergency recovery key"))
-            self.replacement.set_text(secrets.token_hex(24))
+            self.replacement.set_text(generate_recovery_key())
             self.replacement.set_editable(False)
             self.form.add(self.replacement)
             self.saved = Gtk.CheckButton(label=_("I have saved the new emergency recovery key outside this computer."))
@@ -387,12 +544,23 @@ class CredentialDialog(Adw.Window):
     def validate(self):
         if not hasattr(self, "apply"):
             return
+        if self.validation_note is not None:
+            self.validation_note.set_visible(False)
         current = self.current.get_text()
         valid = self.ready and bool(re.fullmatch(r"[ -~]{8,128}", current))
         if self.legacy:
             valid = valid and bool(self.recovery.get_text())
         if self.role == "password":
             value = self.replacement.get_text()
+            if value:
+                analysis = _safe_inspect_passphrase(value, self.target_layout)
+                if analysis.unmappable_chars:
+                    self.validation_note.set_label(
+                        _("These characters cannot be used with your keyboard layout at startup: %s")
+                        % " ".join(analysis.unmappable_chars)
+                    )
+                    self.validation_note.set_visible(True)
+                    valid = False
             valid = valid and bool(re.fullmatch(r"[ -~]{8,128}", value)) and value == self.confirmation.get_text()
         else:
             valid = valid and self.saved.get_active()
@@ -474,15 +642,31 @@ class CredentialDialog(Adw.Window):
             return GLib.SOURCE_REMOVE
         if operation == "inspect":
             self.ready = True
+            target = result.get("target_layout") or ""
+            if target:
+                self.target_layout = parse_layout_id(target)
             self.legacy = not result["managed"] and self.authentication == "password"
             self.recovery.set_visible(self.legacy)
-            self.message.set_label(
-                _("This earlier preview needs the current emergency recovery key once to identify its credential roles.")
-                if self.legacy else
-                _("Enter your emergency recovery key to set a new disk password. You do not need the forgotten password. Your emergency recovery key stays valid.")
-                if self.authentication == "recovery" else
-                _("The internal startup credential stays unchanged. The old credential stops working after success.")
-            )
+            if self.legacy:
+                self.message.set_label(
+                    _("This earlier preview needs the current emergency recovery key once to identify its credential roles.")
+                )
+            elif self.authentication == "recovery":
+                self.message.set_label(
+                    _("Enter your emergency recovery key to set a new disk password. You do not need the forgotten password. Your emergency recovery key stays valid.")
+                )
+            elif (
+                self.role == "recovery"
+                and result.get("recovery_format") == "hex48"
+                and result.get("layout_differs_from_us")
+            ):
+                self.message.set_label(
+                    _("The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards.")
+                )
+            else:
+                self.message.set_label(
+                    _("The internal startup credential stays unchanged. The old credential stops working after success.")
+                )
             self.validate()
         else:
             self.window._toast(_("Disk password changed.") if self.role == "password" else _("Emergency recovery key replaced."))
@@ -509,6 +693,7 @@ def credential_error(code):
         "wrong-recovery-key": _("The emergency recovery key is incorrect. No credential was changed."),
         "setup-required": _("Enter the current emergency recovery key once to identify this preview's credential roles."),
         "credential-reused": _("Choose a new credential that is not already used by this disk."),
+        "unmappable-characters": _("This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."),
         "invalid-request": _("Check the password length, characters and confirmation."),
         "machine-unavailable": _("The internal startup credential could not be verified. Use Rescue Center from the Live USB."),
         "unsupported-layout": _("This credential layout cannot be managed automatically. No existing credential was removed."),

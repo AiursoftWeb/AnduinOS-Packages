@@ -2085,12 +2085,6 @@ msgstr "Iedereen met fysieke toegang tot deze computer kan uw gegevens bekijken.
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Laat leeg om de schijf onversleuteld te houden. Gebruik 8–128 afdrukbare ASCII-tekens."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Bij het ontgrendelen tijdens het opstarten kunt u de gekozen indeling of die van de firmware gebruiken."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Ontgrendelen bij het opstarten gebruikt de toetsenbordindeling van de firmware, meestal VS."
-
 msgid "Emergency recovery environment"
 msgstr "Noodherstelomgeving"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Alleen de geselecteerde niet-toegewezen ruimte wordt gepartitioneerd
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Elke geselecteerde verkleining van Windows verkleint die partitie met behoud van uw Windows-bestanden en formatteert nieuwe AnduinOS-partities. Maak eerst een back-up van belangrijke gegevens; deze partitiebewerkingen kunnen niet ongedaan worden gemaakt."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "U kunt uw schijfwachtwoord bij het opstarten met de geselecteerde toetsenbordindeling typen."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Deze tekens kunnen bij het opstarten niet worden gebruikt met uw toetsenbordindeling: %s"

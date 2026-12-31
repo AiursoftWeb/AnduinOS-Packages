@@ -156,6 +156,38 @@ class DiskEncryptionPageTests(unittest.TestCase):
                     self.assertFalse(saved.get_active())
                     self.assertEqual(shared["disk_recovery_key"], "")
 
+    def test_german_unmappable_disk_password_blocks_next_and_names_character(self):
+        shared = state()
+        shared.update(
+            development_mode=True,
+            has_pro_entitlement=True,
+            keyboard="de",
+            keyboard_variant="",
+            filesystem="btrfs",
+            swap_size_mib=4096,
+            _platform_probe_result=PlatformProbe(
+                Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED,
+            ),
+        )
+        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
+            page = pages.build_disk_layout_page(shared, Mock())
+            widgets = list(descendants(page))
+            entries = [w for w in widgets if isinstance(w, Adw.PasswordEntryRow)]
+            saved = next(w for w in widgets if isinstance(w, Gtk.CheckButton))
+            footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
+            entries[0].set_text("Pass<Word>1")
+            entries[1].set_text("Pass<Word>1")
+            saved.set_active(True)
+            self.assertFalse(footer.next_button.get_sensitive())
+            error_labels = [
+                w.get_text() for w in widgets
+                if isinstance(w, Gtk.Label) and w.get_visible() and w.has_css_class("error")
+            ]
+            self.assertTrue(any("< >" in text for text in error_labels), error_labels)
+            entries[0].set_text("Yolo-Zebra1!")
+            entries[1].set_text("Yolo-Zebra1!")
+            self.assertTrue(footer.next_button.get_sensitive())
+
     def test_non_pro_and_bios_hide_encryption_controls_while_pro_manual_exposes_them(self):
         for updates in (
             {"has_pro_entitlement": False},
@@ -290,7 +322,7 @@ class DiskEncryptionPageTests(unittest.TestCase):
         shared.update(development_mode=True, has_pro_entitlement=True, include_recovery=True,
             disk_password="example-disk-password",
             disk_password_confirmation="example-disk-password",
-            disk_recovery_key="1234567890abcdef" * 3, disk_recovery_key_saved=True,
+            disk_recovery_key="bcdefghjknprstuv" * 3, disk_recovery_key_saved=True,
             swap_size_mib=4096, _platform_probe_result=PlatformProbe(
                 Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED))
         with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
@@ -328,7 +360,7 @@ class DiskEncryptionPageTests(unittest.TestCase):
             swap_size_mib=4096,
             disk_password="example-disk-password",
             disk_password_confirmation="example-disk-password",
-            disk_recovery_key="1234567890abcdef" * 3,
+            disk_recovery_key="bcdefghjknprstuv" * 3,
             disk_recovery_key_saved=True,
             _platform_probe_result=platform,
         )

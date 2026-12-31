@@ -5,11 +5,14 @@ import unittest
 from unittest.mock import patch
 
 from anduinos_driver_center.encryption_credentials import (
-    CredentialError, TOKEN_TYPE, change, managed_token,
+    CredentialError, HUMAN_PBKDF, TOKEN_TYPE, change,
+    inspect_volume, managed_token, migrate_keymap,
 )
+from anduinos_secureboot.unlock_keymap import MODERN_RECOVERY_KEY_RE
 
 PASSWORD = "old-password"
 RECOVERY = "a" * 48
+ALPHA_RECOVERY = "b" * 48
 MACHINE = b"test-machine-key" * 4
 
 
@@ -24,6 +27,7 @@ class MemoryVolume:
         self.tokens = {}
         self.events = []
         self.stop_after = None
+        self.slot_pbkdf = {}
 
     def header(self):
         return copy.deepcopy({"keyslots": {key: {} for key in self.keys}, "tokens": self.tokens})
@@ -42,9 +46,10 @@ class MemoryVolume:
         self.tokens[number] = copy.deepcopy(token)
         self.event("token-" + (token["pending"]["phase"] if token["pending"] else "complete"))
 
-    def add(self, slot, password_slot, current, replacement):
+    def add(self, slot, password_slot, current, replacement, *, pbkdf=HUMAN_PBKDF):
         assert slot not in self.keys and self.test(password_slot, current)
         self.keys[slot] = replacement
+        self.slot_pbkdf[slot] = pbkdf
         self.event("add")
 
     def remove(self, slot):
@@ -60,6 +65,20 @@ def request(role="password", current=PASSWORD, replacement="new-password"):
 
 
 class CredentialTests(unittest.TestCase):
+    def setUp(self):
+        self.patchers = [
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("us", "")),
+            patch("anduinos_driver_center.encryption_credentials.clear_legacy_unlock_keyboard",
+                  return_value={"had_legacy_keyboard": False, "cleared": False}),
+        ]
+        for patcher in self.patchers:
+            patcher.start()
+
+    def tearDown(self):
+        for patcher in reversed(self.patchers):
+            patcher.stop()
+
     def test_password_and_recovery_changes_preserve_other_credentials(self):
         volume = MemoryVolume()
         change(volume, request())
@@ -166,7 +185,8 @@ class CredentialTests(unittest.TestCase):
         volume = MemoryVolume()
         change(volume, request())
         for alter in (
-            lambda token: token.update(version=2),
+            lambda token: token.update(version=3),
+            lambda token: token.update(recovery_format="bogus"),
             lambda token: token["roles"].update(password="2"),
             lambda token: token.update(pending={"role": "machine"}),
             lambda token: token.update(keyslots=[]),
@@ -177,7 +197,180 @@ class CredentialTests(unittest.TestCase):
                 managed_token(header)
 
 
+class PlanCKeymapTests(unittest.TestCase):
+    def test_german_password_change_adds_keymap_slot_and_clears_legacy_esp(self):
+        volume = MemoryVolume()
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value="de"),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("de", "")),
+            patch("anduinos_driver_center.encryption_credentials.clear_legacy_unlock_keyboard",
+                  return_value={"had_legacy_keyboard": True, "cleared": True}) as clear_legacy,
+        ):
+            change(volume, request(replacement="Yolo-Zebra1!"))
+            clear_legacy.assert_called_once_with()
+        token = managed_token(volume.header())[1]
+        self.assertEqual(token["version"], 2)
+        self.assertEqual(token["keymap_layout"], "de")
+        self.assertEqual(token["recovery_format"], "hex48")
+        self.assertIn("password_keymap", token["roles"])
+        keymap_slot = token["roles"]["password_keymap"]
+        self.assertTrue(volume.test(token["roles"]["password"], "Yolo-Zebra1!"))
+        self.assertTrue(volume.test(keymap_slot, "Zolo/Yebra1!"))
+        self.assertEqual(volume.slot_pbkdf[keymap_slot], HUMAN_PBKDF)
+        self.assertNotIn("pbkdf2", volume.slot_pbkdf[keymap_slot])
+        self.assertEqual(volume.slot_pbkdf[token["roles"]["password"]], HUMAN_PBKDF)
+
+        # Changing to a password that needs no keymap slot retires password_keymap cleanly.
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("de", "")),
+        ):
+            change(volume, request(current="Yolo-Zebra1!", replacement="abcdefgh1234"))
+        token = managed_token(volume.header())[1]
+        self.assertNotIn("password_keymap", token["roles"])
+        self.assertEqual(len(volume.keys), 3)
+        self.assertIsNone(token["pending"])
+
+    def test_french_in_place_migration_adds_keymap_slot_without_changing_password(self):
+        volume = MemoryVolume()
+        volume.keys["0"] = "azerty123!"
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value="fr"),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("fr", "")),
+            patch("anduinos_driver_center.encryption_credentials.clear_legacy_unlock_keyboard",
+                  return_value={"had_legacy_keyboard": True, "cleared": True}) as clear_legacy,
+        ):
+            before = inspect_volume(volume)
+            self.assertTrue(before["needs_keymap_migration"])
+            self.assertTrue(before["has_legacy_boot_keyboard"])
+            self.assertEqual(before["recovery_format"], "hex48")
+            result = migrate_keymap(volume, {"current": "azerty123!", "legacy_recovery": RECOVERY})
+            self.assertTrue(result["migrated"])
+            self.assertEqual(result["layout"], "fr")
+            self.assertTrue(result["legacy_keyboard_cleared"])
+            clear_legacy.assert_called_once_with()
+
+        token = managed_token(volume.header())[1]
+        self.assertEqual(token["version"], 2)
+        self.assertEqual(token["keymap_layout"], "fr")
+        self.assertEqual(token["roles"]["password"], "0")
+        self.assertTrue(volume.test("0", "azerty123!"))
+        keymap_slot = token["roles"]["password_keymap"]
+        self.assertTrue(volume.test(keymap_slot, "qwerty!@#/"))
+        self.assertEqual(volume.slot_pbkdf[keymap_slot], HUMAN_PBKDF)
+        self.assertNotIn("pbkdf2", volume.slot_pbkdf[keymap_slot])
+
+        # Once legacy ESP is cleared, inspect reports migration complete.
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("fr", "")),
+        ):
+            after = inspect_volume(volume)
+            self.assertFalse(after["needs_keymap_migration"])
+
+    def test_migration_rejects_unmappable_characters_without_mutating_disk(self):
+        volume = MemoryVolume()
+        volume.keys["0"] = "Pass<Word>1"
+        before = volume.header()
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value="de"),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("de", "")),
+        ):
+            # Wrong password reports wrong-password even if it contains unmappable chars.
+            with self.assertRaises(CredentialError) as wrong:
+                migrate_keymap(volume, {"current": "Wrong<Word>1", "legacy_recovery": RECOVERY})
+            self.assertEqual(wrong.exception.code, "wrong-password")
+
+            # Correct password with unmappable chars reports exact chars without adding slots.
+            with self.assertRaises(CredentialError) as unmappable:
+                migrate_keymap(volume, {"current": "Pass<Word>1", "legacy_recovery": RECOVERY})
+            self.assertEqual(unmappable.exception.code, "unmappable-characters")
+            self.assertEqual(unmappable.exception.extra["unmappable_chars"], ["<", ">"])
+        self.assertEqual(set(volume.keys), {"0", "1", "2"})
+
+    def test_keymap_slot_power_loss_recovery_for_add_replace_and_remove(self):
+        for scenario in ("add", "replace", "remove"):
+            for boundary in range(1, 6):
+                with self.subTest(scenario=scenario, boundary=boundary):
+                    volume = MemoryVolume()
+                    volume.keys["0"] = "Yolo-Zebra1!"
+                    with (
+                        patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+                        patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("de", "")),
+                    ):
+                        if scenario in {"replace", "remove"}:
+                            migrate_keymap(volume, {"current": "Yolo-Zebra1!", "legacy_recovery": RECOVERY})
+                        start_events = len(volume.events)
+                        volume.stop_after = start_events + boundary
+                        try:
+                            if scenario == "add":
+                                migrate_keymap(volume, {"current": "Yolo-Zebra1!", "legacy_recovery": RECOVERY})
+                            elif scenario == "replace":
+                                change(volume, request(current="Yolo-Zebra1!", replacement="Zebra-Yolo2!"))
+                            else:
+                                change(volume, request(current="Yolo-Zebra1!", replacement="abcdefgh1234"))
+                        except PowerLoss:
+                            pass
+                        volume.stop_after = None
+                        token = managed_token(volume.header())[1]
+                        current = volume.keys[token["roles"]["password"]]
+                        if scenario == "add":
+                            migrate_keymap(volume, {"current": current, "legacy_recovery": RECOVERY})
+                            token = managed_token(volume.header())[1]
+                            self.assertIsNone(token["pending"])
+                            self.assertTrue(volume.test(token["roles"]["password_keymap"], "Zolo/Yebra1!"))
+                        elif scenario == "replace":
+                            change(volume, request(current=current, replacement="Zebra-Yolo3!"))
+                            token = managed_token(volume.header())[1]
+                            self.assertIsNone(token["pending"])
+                            self.assertTrue(volume.test(token["roles"]["password_keymap"], "Yebra/Zolo3!"))
+                            self.assertEqual(len(volume.keys), 4)
+                        else:
+                            change(volume, request(current=current, replacement="abcdefgh5678"))
+                            token = managed_token(volume.header())[1]
+                            self.assertIsNone(token["pending"])
+                            self.assertNotIn("password_keymap", token["roles"])
+                            self.assertEqual(len(volume.keys), 3)
+
+    def test_recovery_replacement_requires_alpha48_and_sets_recovery_format(self):
+        volume = MemoryVolume()
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("us", "")),
+        ):
+            with self.assertRaisesRegex(CredentialError, "invalid-request"):
+                change(volume, request("recovery", PASSWORD, "0123456789abcdef" * 3))
+            change(volume, request("recovery", PASSWORD, ALPHA_RECOVERY))
+        token = managed_token(volume.header())[1]
+        self.assertEqual(token["version"], 2)
+        self.assertEqual(token["recovery_format"], "alpha48")
+        self.assertRegex(ALPHA_RECOVERY, MODERN_RECOVERY_KEY_RE)
+
+    def test_inspect_tolerates_corrupted_system_xkb_layout(self):
+        volume = MemoryVolume()
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
+        ):
+            result = inspect_volume(volume)
+        self.assertFalse(result["layout_differs_from_us"])
+        self.assertFalse(result["needs_keymap_migration"])
+
+
 class EmergencyResetTests(unittest.TestCase):
+    def setUp(self):
+        self.patchers = [
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("us", "")),
+            patch("anduinos_driver_center.encryption_credentials.clear_legacy_unlock_keyboard",
+                  return_value={"had_legacy_keyboard": False, "cleared": False}),
+        ]
+        for patcher in self.patchers:
+            patcher.start()
+
+    def tearDown(self):
+        for patcher in reversed(self.patchers):
+            patcher.stop()
     def reset(self, replacement="reset-password", current=RECOVERY):
         return dict(request(current=current, replacement=replacement),
                     authentication="recovery", legacy_recovery="")

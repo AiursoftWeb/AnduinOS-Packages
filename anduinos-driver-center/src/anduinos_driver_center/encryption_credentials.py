@@ -16,10 +16,27 @@ import re
 import stat
 import subprocess
 
+from anduinos_secureboot.grub import (
+    clear_legacy_unlock_keyboard,
+    read_legacy_unlock_keyboard,
+)
+from anduinos_secureboot.unlock_keymap import (
+    MODERN_RECOVERY_KEY_RE,
+    detect_system_xkb_layout,
+    format_layout_id,
+    inspect_passphrase_keymap,
+    layout_differs_from_us,
+    parse_layout_id,
+)
+
 from .encryption import encryption_state
 
 TOKEN_TYPE = "anduinos-credentials"
 ROLES = {"password", "recovery", "machine"}
+OPTIONAL_ROLES = {"password_keymap"}
+ALL_ROLES = ROLES | OPTIONAL_ROLES
+RECOVERY_FORMATS = {"hex48", "alpha48"}
+SLOT_RE = re.compile(r"[0-9]|[12][0-9]|3[01]")
 HUMAN_PBKDF = (
     "--pbkdf", "argon2id", "--pbkdf-memory", "65536",
     "--pbkdf-parallel", "1", "--iter-time", "1000",
@@ -28,6 +45,11 @@ HUMAN_PBKDF = (
 
 class CredentialError(RuntimeError):
     """Only fixed public codes cross the privileged boundary."""
+
+    def __init__(self, code: str, extra: dict | None = None):
+        super().__init__(code)
+        self.code = code
+        self.extra = dict(extra) if extra else {}
 
 
 @contextmanager
@@ -86,12 +108,12 @@ class Volume:
             data=json.dumps(token).encode(),
         )
 
-    def add(self, slot, authentication_slot, current, replacement):
+    def add(self, slot, authentication_slot, current, replacement, *, pbkdf=HUMAN_PBKDF):
         with key_file(replacement) as (descriptor, name):
             self.run(
                 ["luksAddKey", "--batch-mode", "--key-file", "-",
                  "--key-slot", str(authentication_slot), "--new-key-slot", str(slot),
-                 *HUMAN_PBKDF, self.device, name],
+                 *pbkdf, self.device, name],
                 data=current.encode("ascii"), pass_fds=(descriptor,),
             )
 
@@ -135,6 +157,45 @@ def current_volume():
     return volume
 
 
+def _valid_slot(value):
+    return type(value) is str and bool(SLOT_RE.fullmatch(value))
+
+
+def _read_legacy_keyboard() -> str:
+    try:
+        return read_legacy_unlock_keyboard()
+    except OSError:
+        return ""
+
+
+def _clear_legacy_keyboard() -> bool:
+    if not _read_legacy_keyboard():
+        return False
+    result = clear_legacy_unlock_keyboard()
+    return bool(result.get("cleared"))
+
+
+def _safe_layout_differs_from_us(layout: str, variant: str = "") -> bool:
+    try:
+        return layout_differs_from_us(layout, variant)
+    except ValueError:
+        return False
+
+
+def _resolve_target_layout():
+    legacy_keyboard = _read_legacy_keyboard()
+    system_layout, system_variant = detect_system_xkb_layout()
+    system_layout_id = format_layout_id(system_layout, system_variant)
+    if _safe_layout_differs_from_us(system_layout, system_variant):
+        target_layout, target_variant = system_layout, system_variant
+    elif legacy_keyboard:
+        target_layout, target_variant = parse_layout_id(legacy_keyboard)
+    else:
+        target_layout, target_variant = system_layout, system_variant
+    target_layout_id = format_layout_id(target_layout, target_variant)
+    return legacy_keyboard, system_layout_id, target_layout, target_variant, target_layout_id
+
+
 def managed_token(header):
     tokens = header.get("tokens", {})
     found = [(number, token) for number, token in tokens.items() if token.get("type") == TOKEN_TYPE]
@@ -145,30 +206,57 @@ def managed_token(header):
     if len(found) != 1 or len(tokens) != 1:
         raise CredentialError("unsupported-layout")
     token_id, token = found[0]
+    version = token.get("version")
     roles, pending = token.get("roles"), token.get("pending")
-    if token.get("version") != 1 or not isinstance(roles, dict) or set(roles) != ROLES:
+    if version == 1:
+        if not isinstance(roles, dict) or set(roles) != ROLES:
+            raise CredentialError("unsupported-layout")
+    elif version == 2:
+        if not isinstance(roles, dict) or not (ROLES <= set(roles) <= ALL_ROLES):
+            raise CredentialError("unsupported-layout")
+        if not isinstance(token.get("keymap_layout", ""), str):
+            raise CredentialError("unsupported-layout")
+        if token.get("recovery_format") not in RECOVERY_FORMATS:
+            raise CredentialError("unsupported-layout")
+    else:
         raise CredentialError("unsupported-layout")
     slots = header["keyslots"]
     values = list(roles.values())
-    if (any(type(value) is not str or not re.fullmatch(r"[0-9]|[12][0-9]|3[01]", value) for value in values)
-            or len(set(values)) != 3 or not set(values) <= set(slots)):
+    if (any(not _valid_slot(value) for value in values)
+            or len(set(values)) != len(values) or not set(values) <= set(slots)):
         raise CredentialError("unsupported-layout")
     allowed = set(values)
     if pending is not None:
         if not isinstance(pending, dict) or set(pending) != {"role", "old", "new", "phase"}:
             raise CredentialError("unsupported-layout")
         role, phase = pending["role"], pending["phase"]
-        if role not in {"password", "recovery"} or phase not in {"prepare", "promote"}:
+        valid_roles = {"password", "recovery"} if version == 1 else {"password", "recovery", "password_keymap"}
+        if role not in valid_roles or phase not in {"prepare", "promote"}:
             raise CredentialError("unsupported-layout")
         old, new = pending["old"], pending["new"]
-        if any(type(value) is not str or not re.fullmatch(r"[0-9]|[12][0-9]|3[01]", value)
-               for value in (old, new)):
-            raise CredentialError("unsupported-layout")
-        protected = set(values) - {roles[role]}
-        if (old == new or roles[role] != (old if phase == "prepare" else new)
-                or {old, new} & protected):
-            raise CredentialError("unsupported-layout")
-        allowed.update((pending["old"], pending["new"]))
+        if role == "password_keymap":
+            if (old is not None and not _valid_slot(old)) or (new is not None and not _valid_slot(new)):
+                raise CredentialError("unsupported-layout")
+            if (old is None and new is None) or old == new:
+                raise CredentialError("unsupported-layout")
+            current_role_slot = roles.get("password_keymap")
+            protected = set(values) - ({current_role_slot} if current_role_slot is not None else set())
+            touched = {slot for slot in (old, new) if slot is not None}
+            if touched & protected:
+                raise CredentialError("unsupported-layout")
+            if phase == "prepare" and (new is None or current_role_slot != old):
+                raise CredentialError("unsupported-layout")
+            if phase == "promote" and current_role_slot != new:
+                raise CredentialError("unsupported-layout")
+            allowed.update(touched)
+        else:
+            if not _valid_slot(old) or not _valid_slot(new):
+                raise CredentialError("unsupported-layout")
+            protected = set(values) - {roles[role]}
+            if (old == new or roles[role] != (old if phase == "prepare" else new)
+                    or {old, new} & protected):
+                raise CredentialError("unsupported-layout")
+            allowed.update((old, new))
     if not set(slots) <= allowed or set(token.get("keyslots", [])) != set(values):
         raise CredentialError("unsupported-layout")
     return token_id, copy.deepcopy(token)
@@ -238,9 +326,146 @@ def resume(volume, token_id, token):
     # prepare: the original role is intact; discard only the unfinished new
     # slot. promote: the new role was tested before the durable promotion.
     obsolete = pending["new"] if pending["phase"] == "prepare" else pending["old"]
-    retire(volume, token_id, token, obsolete)
+    if obsolete is not None:
+        retire(volume, token_id, token, obsolete)
     token["pending"] = None
     save(volume, token_id, token, previous)
+
+
+def _upgrade_token_v2(token, *, keymap_layout=None, recovery_format=None):
+    token["version"] = 2
+    if keymap_layout is not None:
+        token["keymap_layout"] = keymap_layout
+    elif "keymap_layout" not in token:
+        token["keymap_layout"] = ""
+    if recovery_format is not None:
+        token["recovery_format"] = recovery_format
+    elif "recovery_format" not in token:
+        token["recovery_format"] = "hex48"
+
+
+def _sync_keymap_slot(volume, token_id, token, auth_slot, auth_secret, analysis, layout_id):
+    """Add, replace, or remove the Argon2id keymap slot across power-loss boundaries."""
+    existing = token["roles"].get("password_keymap")
+    if analysis.needs_keymap_slot:
+        if existing is not None and volume.test(existing, analysis.us_equivalent):
+            previous = copy.deepcopy(token)
+            _upgrade_token_v2(token, keymap_layout=layout_id)
+            if token != previous:
+                save(volume, token_id, token, previous)
+            return
+        header = volume.header()
+        if managed_token(header)[1] != token:
+            raise CredentialError("layout-changed")
+        for slot in header["keyslots"]:
+            if slot != existing and volume.test(slot, analysis.us_equivalent):
+                raise CredentialError("credential-reused")
+        free = next((str(number) for number in range(32) if str(number) not in header["keyslots"]), None)
+        if free is None:
+            raise CredentialError("no-free-slot")
+        previous = copy.deepcopy(token)
+        _upgrade_token_v2(token)
+        token["pending"] = dict(role="password_keymap", old=existing, new=free, phase="prepare")
+        save(volume, token_id, token, previous)
+        previous = copy.deepcopy(token)
+        # The keymap slot carries the exact same human-passphrase entropy as the
+        # primary password slot, so it must keep full HUMAN_PBKDF (Argon2id).
+        volume.add(free, auth_slot, auth_secret, analysis.us_equivalent, pbkdf=HUMAN_PBKDF)
+        if not volume.test(free, analysis.us_equivalent):
+            raise CredentialError("verification-failed")
+        token["roles"]["password_keymap"] = free
+        token["keymap_layout"] = layout_id
+        token["pending"]["phase"] = "promote"
+        save(volume, token_id, token, previous)
+        previous = copy.deepcopy(token)
+        if existing is not None:
+            retire(volume, token_id, token, existing)
+        token["pending"] = None
+        save(volume, token_id, token, previous)
+    else:
+        if existing is not None:
+            previous = copy.deepcopy(token)
+            _upgrade_token_v2(token, keymap_layout=layout_id)
+            token["roles"].pop("password_keymap")
+            token["pending"] = dict(role="password_keymap", old=existing, new=None, phase="promote")
+            save(volume, token_id, token, previous)
+            previous = copy.deepcopy(token)
+            retire(volume, token_id, token, existing)
+            token["pending"] = None
+            save(volume, token_id, token, previous)
+        else:
+            previous = copy.deepcopy(token)
+            _upgrade_token_v2(token, keymap_layout=layout_id)
+            if token != previous:
+                save(volume, token_id, token, previous)
+
+
+def inspect_volume(volume):
+    header = volume.header()
+    _, token = managed_token(header)
+    if token is None and set(header["keyslots"]) != {"0", "1", "2"}:
+        raise CredentialError("unsupported-layout")
+    legacy_keyboard, system_layout_id, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+    token_keymap_layout = token.get("keymap_layout", "") if token is not None else ""
+    recovery_format = token.get("recovery_format", "hex48") if token is not None else "hex48"
+    differs = _safe_layout_differs_from_us(target_layout, target_variant)
+    needs_migration = bool(legacy_keyboard) or (
+        differs and token_keymap_layout != target_layout_id
+    )
+    return {
+        "managed": token is not None,
+        "pending": token is not None and token["pending"] is not None,
+        "has_legacy_boot_keyboard": bool(legacy_keyboard),
+        "legacy_boot_keyboard": legacy_keyboard,
+        "system_layout": system_layout_id,
+        "target_layout": target_layout_id,
+        "token_keymap_layout": token_keymap_layout,
+        "recovery_format": recovery_format,
+        "layout_differs_from_us": differs,
+        "needs_keymap_migration": needs_migration,
+    }
+
+
+def migrate_keymap(volume, request):
+    required = {"current", "legacy_recovery"}
+    if not isinstance(request, dict) or set(request) != required:
+        raise CredentialError("invalid-request")
+    if any(not isinstance(request[key], str) for key in required):
+        raise CredentialError("invalid-request")
+    current = request["current"]
+    if not re.fullmatch(r"[ -~]{8,128}", current) or len(request["legacy_recovery"]) > 128:
+        raise CredentialError("invalid-request")
+    token_id, token = initialize(volume, current, request["legacy_recovery"], "password")
+    if not volume.test(token["roles"]["password"], current):
+        raise CredentialError("wrong-password")
+    if not volume.test(token["roles"]["machine"], volume.machine):
+        raise CredentialError("machine-unavailable")
+    for slot in volume.header()["keyslots"]:
+        if slot != token["roles"]["password"] and volume.test(slot, current):
+            raise CredentialError("unsupported-layout")
+    legacy_keyboard, _, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+    analysis = inspect_passphrase_keymap(current, target_layout, target_variant)
+    if analysis.unmappable_chars:
+        raise CredentialError(
+            "unmappable-characters",
+            {"unmappable_chars": list(analysis.unmappable_chars)},
+        )
+    resume(volume, token_id, token)
+    _sync_keymap_slot(
+        volume, token_id, token, token["roles"]["password"], current,
+        analysis, target_layout_id,
+    )
+    if managed_token(volume.header())[1] != token:
+        raise CredentialError("verification-failed")
+    cleared = _clear_legacy_keyboard()
+    if legacy_keyboard and not cleared:
+        raise CredentialError("operation-failed")
+    return {
+        "migrated": True,
+        "layout": target_layout_id,
+        "keymap_slot": token["roles"].get("password_keymap"),
+        "legacy_keyboard_cleared": cleared,
+    }
 
 
 def change(volume, request):
@@ -256,10 +481,25 @@ def change(volume, request):
             or (authentication == "recovery" and role != "password")):
         raise CredentialError("invalid-request")
     current, replacement = request["current"], request["replacement"]
+    replacement_ok = (
+        bool(re.fullmatch(r"[ -~]{8,128}", replacement))
+        if role == "password"
+        else bool(MODERN_RECOVERY_KEY_RE.fullmatch(replacement))
+    )
     if (not re.fullmatch(r"[ -~]{8,128}", current)
-            or not re.fullmatch(r"[ -~]{8,128}" if role == "password" else r"[0-9a-f]{48}", replacement)
+            or not replacement_ok
             or len(request["legacy_recovery"]) > 128):
         raise CredentialError("invalid-request")
+    analysis = None
+    target_layout_id = ""
+    if role == "password":
+        _, _, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+        analysis = inspect_passphrase_keymap(replacement, target_layout, target_variant)
+        if analysis.unmappable_chars:
+            raise CredentialError(
+                "unmappable-characters",
+                {"unmappable_chars": list(analysis.unmappable_chars)},
+            )
     token_id, token = initialize(volume, current, request["legacy_recovery"], authentication)
     if not volume.test(token["roles"][authentication], current):
         raise CredentialError("wrong-recovery-key" if authentication == "recovery" else "wrong-password")
@@ -269,11 +509,15 @@ def change(volume, request):
         if slot != token["roles"][authentication] and volume.test(slot, current):
             raise CredentialError("unsupported-layout")
     # Reject credential reuse before any recovery of an interrupted operation.
+    existing_keymap = token["roles"].get("password_keymap")
     for slot in volume.header()["keyslots"]:
         if token["pending"] and token["pending"]["phase"] == "prepare" and slot == token["pending"]["new"]:
             continue
         if volume.test(slot, replacement):
             raise CredentialError("credential-reused")
+        if analysis is not None and analysis.needs_keymap_slot and slot != existing_keymap:
+            if volume.test(slot, analysis.us_equivalent):
+                raise CredentialError("credential-reused")
     resume(volume, token_id, token)
     header = volume.header()
     if managed_token(header)[1] != token:
@@ -292,12 +536,23 @@ def change(volume, request):
     if not volume.test(free, replacement):
         raise CredentialError("verification-failed")
     token["roles"][role] = free
+    if role == "recovery":
+        _upgrade_token_v2(token, recovery_format="alpha48")
     token["pending"]["phase"] = "promote"
     save(volume, token_id, token, previous)
     previous = copy.deepcopy(token)
     retire(volume, token_id, token, old)
     token["pending"] = None
     save(volume, token_id, token, previous)
+    if role == "password":
+        _sync_keymap_slot(
+            volume, token_id, token, token["roles"]["password"], replacement,
+            analysis, target_layout_id,
+        )
+        try:
+            _clear_legacy_keyboard()
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            pass
     if managed_token(volume.header())[1] != token:
         raise CredentialError("verification-failed")
     return {"changed": role}
@@ -306,7 +561,7 @@ def change(volume, request):
 def main(operation, stream):
     """Reuse the existing polkit helper; secrets arrive only via bounded stdin."""
     try:
-        if operation not in {"inspect", "change"}:
+        if operation not in {"inspect", "change", "migrate-keymap"}:
             raise CredentialError("invalid-request")
         descriptor = os.open("/run/lock/anduinos-encryption-credentials.lock",
                              os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
@@ -317,20 +572,19 @@ def main(operation, stream):
                 raise CredentialError("busy") from None
             volume = current_volume()
             if operation == "inspect":
-                header = volume.header()
-                _, token = managed_token(header)
-                if token is None and set(header["keyslots"]) != {"0", "1", "2"}:
-                    raise CredentialError("unsupported-layout")
-                result = {"managed": token is not None, "pending": token is not None and token["pending"] is not None}
+                result = inspect_volume(volume)
             else:
                 raw = stream.readline(8193)
                 if not raw or len(raw) > 8192:
                     raise CredentialError("invalid-request")
-                result = change(volume, json.loads(raw))
+                payload = json.loads(raw)
+                result = change(volume, payload) if operation == "change" else migrate_keymap(volume, payload)
         print(json.dumps(result), flush=True)
         return 0
     except CredentialError as error:
-        code = str(error)
+        payload = {"error": error.code, **error.extra}
+        print(json.dumps(payload), flush=True)
+        return 1
     except Exception:
         code = "operation-failed"
     print(json.dumps({"error": code}), flush=True)

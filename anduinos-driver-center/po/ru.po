@@ -3040,3 +3040,41 @@ msgstr "Этот компьютер сейчас использует прогр
 
 msgid "Open graphics drivers"
 msgstr "Открыть графические драйверы"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Обновить совместимость клавиатуры при загрузке"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Разрешить разблокировку с текущей раскладкой клавиатуры при запуске без смены пароля."
+
+msgid "Upgrade"
+msgstr "Обновить"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Совместимость клавиатуры при загрузке уже актуальна."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Введите текущий пароль диска, чтобы включить разблокировку при запуске с вашей текущей раскладкой клавиатуры."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Совместимость клавиатуры при загрузке обновлена."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Пароль диска изменён, а совместимость клавиатуры при загрузке обновлена."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Ваш текущий пароль содержит символы (%s), которые нельзя сопоставить между раскладками клавиатуры. Выберите новый пароль диска ниже."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Эти символы нельзя использовать с вашей раскладкой клавиатуры при запуске: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Используйте от 8 до 128 печатных символов ASCII. Вы сможете вводить пароль с текущей раскладкой клавиатуры при запуске."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Внутренние учётные данные запуска остаются без изменений. Старые учётные данные перестают работать после успешного завершения. Замена прежнего ключа восстановления также упрощает его ввод на клавиатурах с раскладкой, отличной от US."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Этот пароль содержит символы, которые нельзя сопоставить между раскладками клавиатуры. Выберите другие символы."

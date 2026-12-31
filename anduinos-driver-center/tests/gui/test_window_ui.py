@@ -123,7 +123,7 @@ class WindowScanTests(unittest.TestCase):
                     with self.subTest(state=state):
                         with (
                             patch.object(window, "_add_state_row", wraps=window._add_state_row) as add_row,
-                            patch("anduinos_driver_center.encryption_ui.unlock_keyboards", return_value={"it": "Italian"}),
+                            patch("anduinos_driver_center.encryption_ui._should_show_keymap_upgrade", return_value=True),
                         ):
                             page = create_encryption_page(window, state, recovery)
                         self.assertEqual([call.args[2] for call in add_row.call_args_list], expected)
@@ -141,7 +141,7 @@ class WindowScanTests(unittest.TestCase):
                         visit(page)
                         self.assertEqual([button.get_label() for button in buttons],
                                          (["Recovery Environment"] if navigation else [])
-                                         + (["Open", "Open", "Open", "Open"] if state.root.encrypted is True else []))
+                                         + (["Upgrade", "Open", "Open", "Open"] if state.root.encrypted is True else []))
                         labels = []
                         def collect_labels(widget):
                             if isinstance(widget, Gtk.Label):
@@ -162,35 +162,65 @@ class WindowScanTests(unittest.TestCase):
             finally:
                 window.destroy()
 
-    def test_boot_keyboard_dialog_applies_only_the_selected_id(self):
+    def test_keymap_migration_dialog_handles_in_place_and_unmappable_fallback(self):
         import json
-        from anduinos_driver_center.encryption_ui import BootKeyboardDialog, HELPER
+        from anduinos_driver_center.encryption_ui import HELPER, KeymapMigrationDialog
 
-        def result(arguments, **kwargs):
-            selected = arguments[3] if len(arguments) == 4 else ""
-            return Mock(returncode=0, stdout=json.dumps({
-                "selected": selected, "layouts": {"it": "Italian"},
-            }))
-
-        window = Adw.ApplicationWindow(application=self.application)
-        with (
-            patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
-            patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
-            patch("anduinos_driver_center.encryption_ui.subprocess.run", side_effect=result) as run,
-        ):
-            thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
-            dialog = BootKeyboardDialog(window)
+        with patch.object(app.DriverCenterWindow, "refresh"), patch.object(app.FirmwareManager, "start"):
+            window = app.DriverCenterWindow(self.application)
             try:
-                self.assertFalse(dialog.apply.get_sensitive())
-                dialog.combo.set_selected(1)
-                self.assertTrue(dialog.apply.get_sensitive())
-                dialog.apply.emit("clicked")
-                self.assertEqual(run.call_args.args[0], ["pkexec", HELPER, "encryption-keyboard", "it"])
-                self.assertEqual(dialog.selected, "it")
-                self.assertFalse(dialog.apply.get_sensitive())
+                responses = iter([
+                    Mock(returncode=0, stdout=json.dumps({
+                        "managed": True,
+                        "pending": False,
+                        "needs_keymap_migration": True,
+                        "target_layout": "de",
+                    })),
+                    Mock(returncode=1, stdout=json.dumps({
+                        "error": "unmappable-characters",
+                        "unmappable_chars": ["<", ">"],
+                    }), stderr=""),
+                    Mock(returncode=0, stdout=json.dumps({"changed": "password"})),
+                ])
+                with (
+                    patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
+                    patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
+                    patch("anduinos_driver_center.encryption_ui.subprocess.run", side_effect=lambda *a, **kw: next(responses)) as run,
+                ):
+                    thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                    dialog = KeymapMigrationDialog(window)
+                    try:
+                        self.assertFalse(dialog.apply.get_sensitive())
+                        dialog.current.set_text("Pass<Word>1")
+                        self.assertTrue(dialog.apply.get_sensitive())
+                        dialog.apply.emit("clicked")
+                        self.assertEqual(run.call_args.args[0], ["pkexec", HELPER, "encryption-migrate-keymap"])
+                        # Fallback expands new password fields and names exact unmappable chars.
+                        self.assertTrue(dialog.needs_new_password)
+                        self.assertTrue(dialog.replacement.get_visible())
+                        self.assertIn("< >", dialog.message.get_label())
+                        dialog.replacement.set_text("Bad<New1")
+                        dialog.confirmation.set_text("Bad<New1")
+                        self.assertFalse(dialog.apply.get_sensitive())
+                        self.assertTrue(dialog.validation_note.get_visible())
+                        dialog.replacement.set_text("Yolo-Zebra1!")
+                        dialog.confirmation.set_text("Yolo-Zebra1!")
+                        self.assertTrue(dialog.apply.get_sensitive())
+                        dialog.apply.emit("clicked")
+                        self.assertEqual(run.call_args.args[0], ["pkexec", HELPER, "encryption-change"])
+                    finally:
+                        dialog.clear()
+                        dialog.destroy()
             finally:
-                dialog.destroy()
                 window.destroy()
+
+    def test_should_show_keymap_upgrade_tolerates_corrupted_xkb_layout(self):
+        from anduinos_driver_center.encryption_ui import _should_show_keymap_upgrade
+        with (
+            patch("anduinos_driver_center.encryption_ui.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_ui.detect_system_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
+        ):
+            self.assertFalse(_should_show_keymap_upgrade())
 
     def test_password_and_recovery_forms_validate_before_sending_secrets(self):
         from anduinos_driver_center.encryption_ui import CredentialDialog

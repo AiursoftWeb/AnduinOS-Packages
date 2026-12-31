@@ -11,8 +11,10 @@ from unittest.mock import patch
 
 from fakes import FakeRunner
 from helpers import valid_plan
+from anduinos_secureboot.unlock_keymap import MODERN_RECOVERY_KEY_RE
 from installer_core.encryption import (
-    EncryptionCredentials, MACHINE_KEY_PATH, close_encrypted_volumes,
+    EncryptionCredentials, HUMAN_PBKDF, MACHINE_KEY_PATH,
+    UnmappablePassphraseError, close_encrypted_volumes,
     generate_recovery_key, install_machine_key, is_non_rotational_device,
     preflight_encryption, prepare_encrypted_volume,
     read_encryption_credentials, root_crypttab_options,
@@ -40,7 +42,7 @@ from installer_core.validation import ExecutionPolicy, PlanValidationError, vali
 
 
 PASSPHRASE = "disposable test password"
-RECOVERY = "abcdef0123456789" * 3
+RECOVERY = "bcdefghjknprstuv" * 3
 LUKS_UUID = "f2b6c8d0-1234-4321-9876-112233445566"
 SWAP_PARTUUID = "e3c6d8f0-1234-4321-9876-112233445566"
 
@@ -205,7 +207,7 @@ class EncryptedStorageTests(unittest.TestCase):
                 self.assertEqual(stub.read_text().split(), [
                     "anduinos_unlock", LUKS_UUID.replace("-", ""),
                     inner_uuid, prefix + "/boot/grub",
-                ] + (["-", "it"] if filesystem is Filesystem.EXT4 else []))
+                ])
                 _verify_encrypted_boot_output(context, target, menu)
                 if filesystem is Filesystem.BTRFS:
                     recovery = "87654321-1234-1234-1234-123456789abc"
@@ -366,8 +368,11 @@ class EncryptedStorageTests(unittest.TestCase):
     def test_machine_setup_records_verified_credential_roles_in_the_luks_header(self):
         plan = encrypted_plan()
         volume = build_erase_disk_execution_plan(plan).commands.encrypted_volumes[0]
-        token = dict(type="anduinos-credentials", version=1, keyslots=["0", "1", "2"],
-                     roles=dict(password="0", recovery="1", machine="2"), pending=None)
+        token = dict(
+            type="anduinos-credentials", version=2, keyslots=["0", "1", "2"],
+            roles=dict(password="0", recovery="1", machine="2"),
+            keymap_layout="us", recovery_format="alpha48", pending=None,
+        )
         for readback_ok in (True, False):
             with self.subTest(readback_ok=readback_ok), tempfile.TemporaryDirectory() as temporary:
                 target = Path(temporary)
@@ -393,6 +398,45 @@ class EncryptedStorageTests(unittest.TestCase):
                 imported = next(options["input_text"] for command, options in runner.commands
                                 if command[:3] == ("cryptsetup", "token", "import"))
                 self.assertEqual(json.loads(imported), token)
+
+    def test_non_us_layout_adds_keymap_slot_3_and_rejects_unmappable_chars(self):
+        base = encrypted_plan()
+        de_keyboard = replace(base.regional.keyboard, layout="de", variant="")
+        plan = replace(base, regional=replace(base.regional, keyboard=de_keyboard))
+        volume = build_erase_disk_execution_plan(plan).commands.encrypted_volumes[0]
+
+        with self.assertRaises(UnmappablePassphraseError) as err:
+            EncryptionCredentials("Pass<Word>1", RECOVERY).validate(keyboard_layout="de")
+        self.assertEqual(err.exception.unmappable_chars, ("<", ">"))
+
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            runner = RecordingCryptsetup()
+            context = InstallContext(
+                plan, lambda _: None,
+                encryption_credentials=EncryptionCredentials("Yolo-Zebra1!", RECOVERY),
+            )
+            context.values["opened_encrypted_volumes"] = [volume]
+            install_machine_key(context, runner, target)
+            self.assertEqual(len(runner.new_keys), 2)
+            self.assertEqual(runner.new_keys[1], b"Zolo/Yebra1!")
+            slot3_add = [cmd for cmd, _ in runner.commands
+                         if cmd[:2] == ("cryptsetup", "luksAddKey") and "3" in cmd]
+            self.assertEqual(len(slot3_add), 1)
+            for flag in HUMAN_PBKDF:
+                self.assertIn(flag, slot3_add[0])
+            self.assertNotIn("pbkdf2", slot3_add[0])
+            imported = next(json.loads(options["input_text"]) for command, options in runner.commands
+                            if command[:3] == ("cryptsetup", "token", "import"))
+            self.assertEqual(imported, {
+                "type": "anduinos-credentials",
+                "version": 2,
+                "keyslots": ["0", "1", "2", "3"],
+                "roles": {"password": "0", "recovery": "1", "machine": "2", "password_keymap": "3"},
+                "keymap_layout": "de",
+                "recovery_format": "alpha48",
+                "pending": None,
+            })
 
     def test_target_config_distinguishes_luks_filesystem_and_random_swap(self):
         for filesystem in (Filesystem.BTRFS, Filesystem.EXT4):
@@ -492,7 +536,7 @@ class EncryptedStorageTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid or missing") as error:
                 read_encryption_credentials(io.StringIO(line))
             self.assertNotIn("not complete", str(error.exception))
-        self.assertRegex(generate_recovery_key(), r"^[a-f0-9]{48}$")
+        self.assertRegex(generate_recovery_key(), MODERN_RECOVERY_KEY_RE)
 
 
 if __name__ == "__main__":

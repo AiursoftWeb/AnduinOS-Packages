@@ -2085,12 +2085,6 @@ msgstr "इस कंप्यूटर तक भौतिक पहुँच �
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "डिस्क को एन्क्रिप्ट न करने के लिए खाली छोड़ें। 8 से 128 प्रिंट करने योग्य ASCII वर्ण इस्तेमाल करें।"
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "स्टार्टअप पर अनलॉक करते समय चुना गया और फ़र्मवेयर का कीबोर्ड लेआउट उपलब्ध होगा।"
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "स्टार्टअप पर डिस्क अनलॉक के लिए फ़र्मवेयर का कीबोर्ड लेआउट इस्तेमाल होता है, जो आमतौर पर US है।"
-
 msgid "Emergency recovery environment"
 msgstr "आपातकालीन रिकवरी वातावरण"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ केवल चुने गए अनआवंटित स्थ�
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ कोई भी चुना गया Windows आकार परिवर्तन आपकी Windows फ़ाइलों को सुरक्षित रखते हुए उस विभाजन को छोटा करेगा, और नए AnduinOS विभाजन फ़ॉर्मेट किए जाएंगे। पहले महत्वपूर्ण डेटा का बैकअप लें; इन विभाजन क्रियाओं को पूर्ववत नहीं किया जा सकता।"
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "आप स्टार्टअप पर अपने चयनित कीबोर्ड लेआउट से अपना डिस्क पासवर्ड टाइप कर सकते हैं।"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "इन वर्णों का उपयोग स्टार्टअप पर आपके कीबोर्ड लेआउट के साथ नहीं किया जा सकता: %s"

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-secureboot-toolkit</PackageName>
-    <PackageVersion>2.1.2-4+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-5+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Shared Secure Boot, MOK, and DKMS signing toolkit for AnduinOS applications</PackageDescription>
     <Section>admin</Section>
@@ -34,6 +34,7 @@
     <Dependency Include="kmod" />
     <Suggest Include="dkms" />
     <Dependency Include="pkexec" />
+    <Dependency Include="libxkbcommon0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -58,6 +59,7 @@
     <IncludeFile Include="data/com.anduinos.FirmwareProbe.policy" Target="/usr/share/polkit-1/actions/com.anduinos.FirmwareProbe.policy" />
     <IncludeFile Include="src/anduinos_secureboot/client.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/client.py" />
     <IncludeFile Include="src/anduinos_secureboot/boot_chain.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/boot_chain.py" />
+    <IncludeFile Include="src/anduinos_secureboot/unlock_keymap.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/unlock_keymap.py" />
     <IncludeFile Include="src/anduinos_secureboot/inspect.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/inspect.py" />
     <IncludeFile Include="src/anduinos_secureboot/model.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/model.py" />
     <IncludeFile Include="src/anduinos_secureboot/decision.py" Target="/usr/lib/python3/dist-packages/anduinos_secureboot/decision.py" />

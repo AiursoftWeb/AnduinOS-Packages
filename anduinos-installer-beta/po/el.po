@@ -2085,12 +2085,6 @@ msgstr "Οποιοσδήποτε έχει φυσική πρόσβαση σε α�
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Αφήστε το πεδίο κενό για να παραμείνει ο δίσκος χωρίς κρυπτογράφηση. Χρησιμοποιήστε 8–128 εκτυπώσιμους χαρακτήρες ASCII."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Στο ξεκλείδωμα κατά την εκκίνηση διατίθενται η επιλεγμένη διάταξη πληκτρολογίου και η διάταξη υλικολογισμικού."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Το ξεκλείδωμα κατά την εκκίνηση χρησιμοποιεί τη διάταξη του υλικολογισμικού, συνήθως των ΗΠΑ."
-
 msgid "Emergency recovery environment"
 msgstr "Περιβάλλον έκτακτης ανάκτησης"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Μόνο ο επιλεγμένος μη εκχωρημένος χώ�
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Οποιαδήποτε επιλεγμένη συρρίκνωση των Windows θα μειώσει αυτό το διαμέρισμα διατηρώντας τα αρχεία Windows, ενώ τα νέα διαμερίσματα του AnduinOS θα διαμορφωθούν. Δημιουργήστε πρώτα αντίγραφα ασφαλείας σημαντικών δεδομένων· αυτές οι ενέργειες διαμερισμού δεν μπορούν να αναιρεθούν."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Μπορείτε να πληκτρολογήσετε τον κωδικό πρόσβασης δίσκου με την επιλεγμένη διάταξη πληκτρολογίου κατά την εκκίνηση."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Αυτοί οι χαρακτήρες δεν μπορούν να χρησιμοποιηθούν με τη διάταξη πληκτρολογίου σας κατά την εκκίνηση: %s"

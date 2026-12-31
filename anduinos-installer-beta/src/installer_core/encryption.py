@@ -17,6 +17,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, TextIO
 
+from anduinos_secureboot.unlock_keymap import (
+    MODERN_RECOVERY_KEY_RE,
+    format_layout_id,
+    generate_recovery_key as _generate_recovery_key,
+    inspect_passphrase_keymap,
+)
+
 from .command import CommandRunner
 from .storage_graph import EncryptedVolumeType
 
@@ -120,23 +127,39 @@ def root_crypttab_options(
     return ",".join(options)
 
 
+class UnmappablePassphraseError(ValueError):
+    """Raised when a passphrase contains characters that cannot be mapped across layouts."""
+
+    def __init__(self, unmappable_chars: tuple[str, ...]):
+        self.unmappable_chars = tuple(unmappable_chars)
+        joined = " ".join(self.unmappable_chars)
+        super().__init__(
+            f"Disk password contains characters that cannot be typed at startup with this keyboard layout: {joined}"
+        )
+
+
 @dataclass
 class EncryptionCredentials:
     passphrase: str = field(repr=False)
     recovery_key: str = field(repr=False)
 
-    def validate(self) -> None:
-        # This backend currently qualifies printable ASCII only, matching the
-        # GRUB input POC. The eventual password page must state that limit;
-        # accepting Unicode here before its boot input works would lock users out.
+    def validate(self, *, keyboard_layout: str = "", keyboard_variant: str = "") -> None:
         if (not isinstance(self.passphrase, str)
                 or not re.fullmatch(r"[ -~]{8,128}", self.passphrase)):
             raise ValueError("Disk password must contain 8 to 128 printable ASCII characters")
         if (not isinstance(self.recovery_key, str)
-                or not re.fullmatch(r"[0-9a-f]{48}", self.recovery_key)):
+                or not MODERN_RECOVERY_KEY_RE.fullmatch(self.recovery_key)):
             raise ValueError("A generated 48-character recovery key is required")
         if self.passphrase == self.recovery_key:
             raise ValueError("Disk password and recovery key must differ")
+        if keyboard_layout:
+            analysis = inspect_passphrase_keymap(
+                self.passphrase, keyboard_layout, keyboard_variant,
+            )
+            if analysis.unmappable_chars:
+                raise UnmappablePassphraseError(analysis.unmappable_chars)
+            if analysis.needs_keymap_slot and analysis.us_equivalent == self.recovery_key:
+                raise ValueError("Disk password and recovery key must differ")
 
     def clear(self) -> None:
         # Drop retained references; Python cannot promise physical memory erasure.
@@ -145,7 +168,7 @@ class EncryptionCredentials:
 
 
 def generate_recovery_key() -> str:
-    return secrets.token_hex(24)
+    return _generate_recovery_key()
 
 
 def read_encryption_credentials(stream: TextIO) -> EncryptionCredentials:
@@ -215,7 +238,8 @@ def preflight_encryption(
     credentials = context.encryption_credentials
     if not isinstance(credentials, EncryptionCredentials):
         raise ValueError("Disk encryption credentials are required before writing the disk")
-    credentials.validate()
+    keyboard = context.plan.regional.keyboard
+    credentials.validate(keyboard_layout=keyboard.layout, keyboard_variant=keyboard.variant)
     runner.require_commands(("cryptsetup", "blkid"))
     for volume in volumes:
         if os.path.lexists(volume.device):
@@ -294,11 +318,35 @@ def install_machine_key(
             output.flush()
             os.fsync(output.fileno())
         _add_key(runner, volume.source, credentials.passphrase, key, MACHINE_PBKDF, 2)
+        keyboard = context.plan.regional.keyboard
+        layout_id = format_layout_id(keyboard.layout, keyboard.variant)
+        analysis = inspect_passphrase_keymap(
+            credentials.passphrase, keyboard.layout, keyboard.variant,
+        )
+        if analysis.unmappable_chars:
+            raise UnmappablePassphraseError(analysis.unmappable_chars)
+        roles = dict(password="0", recovery="1", machine="2")
+        keyslots = ["0", "1", "2"]
+        if analysis.needs_keymap_slot:
+            # The keymap slot carries the same human-passphrase entropy as slot 0,
+            # so it must keep full HUMAN_PBKDF (Argon2id) rather than PBKDF2.
+            _add_key(
+                runner, volume.source, credentials.passphrase,
+                analysis.us_equivalent.encode("ascii"), HUMAN_PBKDF, 3,
+            )
+            roles["password_keymap"] = "3"
+            keyslots.append("3")
         # LUKS2 owns credential roles, so rolling root back cannot resurrect an
         # obsolete password policy. No secret is stored in this token.
-        token = dict(type="anduinos-credentials", version=1,
-                     keyslots=["0", "1", "2"],
-                     roles=dict(password="0", recovery="1", machine="2"), pending=None)
+        token = dict(
+            type="anduinos-credentials",
+            version=2,
+            keyslots=keyslots,
+            roles=roles,
+            keymap_layout=layout_id,
+            recovery_format="alpha48",
+            pending=None,
+        )
         runner.run(
             ("cryptsetup", "token", "import", "--token-id", "0", "--json-file", "-", volume.source),
             input_text=json.dumps(token), log_output=False, timeout=30,

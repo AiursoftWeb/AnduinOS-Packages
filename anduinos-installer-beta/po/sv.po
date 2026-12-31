@@ -2085,12 +2085,6 @@ msgstr "Alla med fysisk tillgång till den här datorn kommer att kunna komma å
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Lämna tomt för att behålla disken okrypterad. Använd 8–128 utskrivbara ASCII-tecken."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Vid upplåsning under start kan du använda den valda layouten eller den fasta programvarans layout."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Upplåsning vid start använder den fasta programvarans tangentbordslayout, oftast USA."
-
 msgid "Emergency recovery environment"
 msgstr "Nödåterställningsmiljö"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Endast det valda oallokerade utrymmet partitioneras och formateras. 
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ En vald krympning av Windows minskar den partitionen samtidigt som dina Windows-filer bevaras, och nya AnduinOS-partitioner formateras. Säkerhetskopiera viktiga data först; dessa partitioneringsåtgärder kan inte ångras."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Du kan skriva ditt disklösenord med den valda tangentbordslayouten vid start."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Dessa tecken kan inte användas med din tangentbordslayout vid start: %s"

@@ -3013,3 +3013,41 @@ msgstr "Máy tính này hiện đang dùng kết xuất bằng phần mềm (%(r
 
 msgid "Open graphics drivers"
 msgstr "Mở trình điều khiển đồ họa"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Nâng cấp khả năng tương thích bàn phím khi khởi động"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Cho phép mở khóa bằng bố cục bàn phím hiện tại khi khởi động mà không cần đổi mật khẩu."
+
+msgid "Upgrade"
+msgstr "Nâng cấp"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Khả năng tương thích bàn phím khi khởi động đã ở phiên bản mới nhất."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Nhập mật khẩu ổ đĩa hiện tại để bật tính năng mở khóa khi khởi động bằng bố cục bàn phím hiện tại."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Đã nâng cấp khả năng tương thích bàn phím khi khởi động."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Đã đổi mật khẩu ổ đĩa và nâng cấp khả năng tương thích bàn phím khi khởi động."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Mật khẩu hiện tại của bạn chứa các ký tự (%s) không thể ánh xạ giữa các bố cục bàn phím. Hãy chọn mật khẩu ổ đĩa mới bên dưới."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Không thể dùng các ký tự này với bố cục bàn phím của bạn khi khởi động: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Sử dụng từ 8 đến 128 ký tự ASCII in được. Bạn có thể nhập mật khẩu bằng bố cục bàn phím hiện tại khi khởi động."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Thông tin xác thực khởi động nội bộ vẫn giữ nguyên. Thông tin cũ sẽ ngừng hoạt động sau khi thành công. Việc thay thế khóa khôi phục cũ cũng giúp dễ nhập hơn trên các bàn phím không phải chuẩn Mỹ."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Mật khẩu này chứa các ký tự không thể ánh xạ giữa các bố cục bàn phím. Hãy chọn ký tự khác."

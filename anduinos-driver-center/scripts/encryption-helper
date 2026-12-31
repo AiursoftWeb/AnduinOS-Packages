@@ -45,6 +45,11 @@ def main(arguments: list[str]) -> int:
                     require_pro_license_exact()
                 from anduinos_driver_center.encryption_credentials import main as credentials
                 return credentials("change", sys.stdin)
+            case ["encryption-migrate-keymap"]:
+                if not bypass_payment:
+                    require_pro_license_exact()
+                from anduinos_driver_center.encryption_credentials import main as credentials
+                return credentials("migrate-keymap", sys.stdin)
             case ["encryption-keyboard"] | ["encryption-keyboard", _]:
                 if len(arguments) == 2 and not bypass_payment:
                     require_pro_license_exact()

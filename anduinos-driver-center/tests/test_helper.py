@@ -143,7 +143,8 @@ class HelperTests(unittest.TestCase):
     def test_pro_mutations_require_exact_offline_hardware_license(self):
         for argv in (
             ["encryption-change"],
-            ["encryption-keyboard", "us"],
+            ["encryption-migrate-keymap"],
+            ["encryption-keyboard", ""],
             ["recovery-prepare"],
             ["recovery-install", "anduinos-recovery-env"],
             ["recovery-boot"],
@@ -1039,7 +1040,7 @@ class HelperTests(unittest.TestCase):
                 self.assertEqual(mod.main(["--bypass-payment"]), 64)
                 self.assertEqual(mod.main(["--bypass-payment", "unknown-op"]), 64)
 
-        # driver-helper & encryption-helper: encryption-change and encryption-keyboard <layout>
+        # driver-helper & encryption-helper: encryption-change, encryption-migrate-keymap and encryption-keyboard
         for mod in (driver_helper, enc_mod):
             with (
                 patch.object(mod.os, "geteuid", return_value=0),
@@ -1052,11 +1053,19 @@ class HelperTests(unittest.TestCase):
             with (
                 patch.object(mod.os, "geteuid", return_value=0),
                 patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
-                patch("anduinos_secureboot.grub.unlock_keyboard_settings", return_value={"selected": "de", "layouts": {}}) as kb,
+                patch("anduinos_driver_center.encryption_credentials.main", return_value=0) as cred_main,
+            ):
+                self.assertEqual(mod.main(["--bypass-payment", "encryption-migrate-keymap"]), 0)
+                cred_main.assert_called_once()
+
+            with (
+                patch.object(mod.os, "geteuid", return_value=0),
+                patch.object(mod, "require_pro_license_exact", side_effect=AssertionError("must be skipped")),
+                patch("anduinos_secureboot.grub.unlock_keyboard_settings", return_value={"selected": "", "layouts": {}}) as kb,
                 contextlib.redirect_stdout(io.StringIO()),
             ):
-                self.assertEqual(mod.main(["--bypass-payment", "encryption-keyboard", "de"]), 0)
-                kb.assert_called_once_with("de")
+                self.assertEqual(mod.main(["--bypass-payment", "encryption-keyboard", ""]), 0)
+                kb.assert_called_once_with("")
 
         # driver-helper & recovery-helper: recovery-prepare, recovery-install, recovery-boot
         for mod in (driver_helper, rec_mod):

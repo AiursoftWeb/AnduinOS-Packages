@@ -2085,12 +2085,6 @@ msgstr "Siapa pun yang memiliki akses fisik ke komputer ini akan dapat mengakses
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Biarkan kosong agar disk tetap tidak terenkripsi. Gunakan 8–128 karakter ASCII yang dapat dicetak."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Saat membuka kunci disk, Anda dapat memilih tata letak papan ketik yang dipilih atau bawaan firmware."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Pembukaan kunci saat mulai menggunakan tata letak papan ketik firmware, biasanya AS."
-
 msgid "Emergency recovery environment"
 msgstr "Lingkungan pemulihan darurat"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Hanya ruang belum teralokasi yang dipilih yang akan dipartisi dan di
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Setiap pengubahan ukuran Windows yang dipilih akan mengecilkan partisi tersebut sambil mempertahankan berkas Windows Anda, dan partisi AnduinOS baru akan diformat. Cadangkan data penting terlebih dahulu; operasi partisi ini tidak dapat dibatalkan."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Anda dapat mengetik kata sandi disk dengan tata letak papan ketik yang dipilih saat mulai."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Karakter ini tidak dapat digunakan dengan tata letak papan ketik Anda saat mulai: %s"

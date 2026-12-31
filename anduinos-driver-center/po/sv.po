@@ -3022,3 +3022,41 @@ msgstr "Denna dator använder för närvarande mjukvarurendering (%(renderer)s).
 
 msgid "Open graphics drivers"
 msgstr "Öppna grafikdrivrutiner"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Uppgradera tangentbordskompatibilitet vid start"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Tillåt upplåsning med din nuvarande tangentbordslayout vid start utan att byta lösenord."
+
+msgid "Upgrade"
+msgstr "Uppgradera"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Tangentbordskompatibiliteten vid start är redan uppdaterad."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Ange ditt nuvarande disklösenord för att aktivera upplåsning vid start med din nuvarande tangentbordslayout."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Tangentbordskompatibilitet vid start uppgraderad."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Disklösenordet har ändrats och tangentbordskompatibiliteten vid start har uppgraderats."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Ditt nuvarande lösenord innehåller tecken (%s) som inte kan mappas mellan tangentbordslayouter. Välj ett nytt disklösenord nedan."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Dessa tecken kan inte användas med din tangentbordslayout vid start: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Använd 8 till 128 skrivbara ASCII-tecken. Du kan skriva lösenordet med din nuvarande tangentbordslayout vid start."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Den interna startinloggningen förblir oförändrad. Den gamla inloggningen slutar fungera efter att ändringen slutförts. Att byta ut din äldre återställningsnyckel gör den också enklare att skriva på icke-amerikanska tangentbord."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Detta lösenord innehåller tecken som inte kan mappas mellan tangentbordslayouter. Välj andra tecken."

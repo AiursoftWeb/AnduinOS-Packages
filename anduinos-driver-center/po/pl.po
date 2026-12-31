@@ -3051,3 +3051,41 @@ msgstr "Ten komputer używa obecnie renderowania programowego (%(renderer)s). Za
 
 msgid "Open graphics drivers"
 msgstr "Otwórz sterowniki graficzne"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Zaktualizuj zgodność klawiatury podczas rozruchu"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Zezwól na odblokowywanie przy użyciu bieżącego układu klawiatury podczas uruchamiania bez zmiany hasła."
+
+msgid "Upgrade"
+msgstr "Zaktualizuj"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Zgodność klawiatury podczas rozruchu jest już aktualna."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Wprowadź bieżące hasło dysku, aby włączyć odblokowywanie podczas uruchamiania przy użyciu bieżącego układu klawiatury."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Zgodność klawiatury podczas rozruchu została zaktualizowana."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Zmieniono hasło dysku i zaktualizowano zgodność klawiatury podczas rozruchu."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Bieżące hasło zawiera znaki (%s), których nie można odwzorować między układami klawiatury. Wybierz nowe hasło dysku poniżej."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Tych znaków nie można używać z bieżącym układem klawiatury podczas uruchamiania: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Użyj od 8 do 128 drukowalnych znaków ASCII. Możesz wpisać hasło przy użyciu bieżącego układu klawiatury podczas uruchamiania."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Wewnętrzne poświadczenie rozruchowe pozostaje bez zmian. Stare poświadczenie przestaje działać po zakończeniu operacji. Zastąpienie starszego klucza odzyskiwania ułatwia też jego wpisywanie na klawiaturach innych niż amerykańskie."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "To hasło zawiera znaki, których nie można odwzorować między układami klawiatury. Wybierz inne znaki."
