@@ -110,15 +110,17 @@ class BootChainTests(unittest.TestCase):
                   patch.object(boot, "open", side_effect=lambda *a: (root / "lock").open("a+"))):
                 yield firmware, esp, vendor
 
-    def test_keyboard_setting_updates_both_local_boot_stubs_and_preserves_loaders(self):
+    def test_clear_legacy_unlock_keyboard_clears_both_esp_copies_and_seals_new_writes(self):
         with self.fixture() as (firmware, esp, vendor):
-            original = f"anduinos_unlock {firmware.crypt_uuid.replace('-', '')} {firmware.boot_uuid} /boot/grub\n"
+            clean = f"anduinos_unlock {firmware.crypt_uuid.replace('-', '')} {firmware.boot_uuid} /boot/grub\n"
+            legacy = f"anduinos_unlock {firmware.crypt_uuid.replace('-', '')} {firmware.boot_uuid} /boot/grub - it\n"
             fallback = esp / "EFI/BOOT"
-            binary = b"set anduinos_unlock_keyboard=$5"
+            binary = b"unlock-grubenv"
             for path in (vendor, fallback):
-                (path / "grub.cfg").write_text(original)
+                (path / "grub.cfg").write_text(legacy)
                 (path / "grubx64.efi").write_bytes(binary)
             shutil.copyfile(vendor / "shimx64.efi", fallback / "BOOTX64.EFI")
+            self.assertEqual(grub.read_legacy_unlock_keyboard(esp=esp), "it")
             with (
                 patch.object(grub.os, "geteuid", return_value=0),
                 patch.object(operations, "LOCK_FILE", esp.parent / "operation-lock"),
@@ -126,17 +128,20 @@ class BootChainTests(unittest.TestCase):
                 patch.object(grub, "safe_path"),
                 patch.object(grub, "signing_material", return_value=(None, esp.parent / "public-cert")),
                 patch.object(grub, "verify_signature") as verify,
-                patch.object(boot, "unlock_keyboards", return_value={"it": "Italian"}),
             ):
-                self.assertEqual(grub.unlock_keyboard_settings("it", firmware, esp)["selected"], "it")
+                with self.assertRaisesRegex(ValueError, "no longer supported"):
+                    grub.unlock_keyboard_settings("it", firmware, esp)
                 self.assertEqual(grub.unlock_keyboard_settings(runner=firmware, esp=esp)["selected"], "it")
+                cleared = grub.clear_legacy_unlock_keyboard(firmware, esp)
+                self.assertEqual(cleared, {"had_legacy_keyboard": True, "cleared": True})
                 verify.assert_called_once()
                 for path in (vendor, fallback):
-                    self.assertEqual((path / "grub.cfg").read_text(), original.rstrip() + " - it\n")
+                    self.assertEqual((path / "grub.cfg").read_text(), clean)
                     self.assertEqual((path / "grubx64.efi").read_bytes(), binary)
+                self.assertEqual(grub.read_legacy_unlock_keyboard(esp=esp), "")
+                second = grub.clear_legacy_unlock_keyboard(firmware, esp)
+                self.assertEqual(second, {"had_legacy_keyboard": False, "cleared": False})
                 self.assertEqual(grub.unlock_keyboard_settings("", firmware, esp)["selected"], "")
-                for path in (vendor, fallback):
-                    self.assertEqual((path / "grub.cfg").read_text(), original)
 
     def test_unlock_display_setting_updates_both_esp_grubenv_files_and_validates(self):
         with self.fixture() as (firmware, esp, vendor):

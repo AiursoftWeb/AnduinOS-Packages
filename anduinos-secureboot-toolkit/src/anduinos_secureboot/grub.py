@@ -344,23 +344,36 @@ def verify_first_install(runner, esp=boot_chain.ESP):
         boot_chain.verify_image(deployed, machine, runner)
 
 
-def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
-    """Read or update only the verified local encrypted EFI configuration."""
+def read_legacy_unlock_keyboard(esp=boot_chain.ESP) -> str:
+    """Return the legacy 5th-argument GRUB keyboard ID on ESP, or '' if absent."""
+    stub_path = esp / "EFI/AnduinOS/grub.cfg"
+    try:
+        if stub_path.is_symlink() or not stub_path.is_file():
+            return ""
+        lines = [line.strip() for line in stub_path.read_text(encoding="utf-8", errors="ignore").splitlines() if line.strip()]
+    except OSError:
+        return ""
+    if len(lines) != 1:
+        return ""
+    parts = lines[0].split()
+    if len(parts) == 6 and parts[0] == "anduinos_unlock" and re.fullmatch(r"[a-z]{2}", parts[5]):
+        return parts[5]
+    return ""
+
+
+def clear_legacy_unlock_keyboard(runner=None, esp=boot_chain.ESP):
+    """Remove any legacy $5 GRUB keyboard argument from the local ESP stubs."""
     from .operations import LOCK_FILE
 
     if os.geteuid() != 0:
         raise PermissionError("Boot keyboard settings require authorization")
-    layouts = boot_chain.unlock_keyboards()
-    if not layouts or (layout is not None and layout not in {"", *layouts}):
-        raise ValueError("Unsupported boot keyboard layout")
     runner = runner or SubprocessRunner()
     with ExitStack() as stack:
         lock = stack.enter_context(LOCK_FILE.open("a+"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if layout is not None:
-            for name in ("lock-frontend", "lock"):
-                package_lock = stack.enter_context(open(f"/var/lib/dpkg/{name}", "r+"))
-                fcntl.lockf(package_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for name in ("lock-frontend", "lock"):
+            package_lock = stack.enter_context(open(f"/var/lib/dpkg/{name}", "r+"))
+            fcntl.lockf(package_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         target = boot_chain.resolve_target(runner, esp)
         vendor = boot_chain.vendor_path(esp, target.entry)
         path = vendor / "grub.cfg"
@@ -369,14 +382,12 @@ def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
             runner, esp, target.device, path,
         )
         if not outer or not path.read_text().lstrip().startswith("anduinos_unlock "):
-            raise ValueError("This system does not use the graphical encrypted GRUB")
+            return {"had_legacy_keyboard": False, "cleared": False}
+        if not current:
+            return {"had_legacy_keyboard": False, "cleared": False}
         suffix, _, _ = boot_chain.efi_architecture(runner)
         deployed = vendor / f"grub{suffix}.efi"
         safe_path(deployed)
-        if b"set anduinos_unlock_keyboard=$5" not in deployed.read_bytes():
-            raise ValueError("Install the GRUB update before changing the keyboard layout")
-        if layout is None or layout == current:
-            return {"selected": current, "layouts": layouts}
         _, certificate = signing_material(runner)
         verify_signature(deployed, certificate, runner)
         fallback = boot_chain.owned_fallback(
@@ -392,13 +403,13 @@ def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
             safe_path(fallback_config)
             updates[fallback_config] = fallback_config.read_bytes()
         replacement = boot_chain.graphical_grub_configuration(
-            updates[path].decode(), uuid, prefix, outer, recovery, keyboard=layout,
+            updates[path].decode(), uuid, prefix, outer, recovery, keyboard="",
         ).encode()
         written = []
         try:
             for destination in updates:
                 if destination.read_bytes() != updates[destination]:
-                    raise ValueError("EFI configuration changed during keyboard setup")
+                    raise ValueError("EFI configuration changed during keyboard migration")
                 written.append(destination)
                 atomic_write(destination, replacement, 0o644)
             boot_chain.command(runner, ["sync", "-f", str(esp)])
@@ -407,7 +418,19 @@ def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
                 atomic_write(destination, updates[destination], 0o644)
             boot_chain.command(runner, ["sync", "-f", str(esp)])
             raise
-        return {"selected": layout, "layouts": layouts}
+        return {"had_legacy_keyboard": True, "cleared": True}
+
+
+def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
+    """Legacy entrypoint: only reading or clearing $5 is permitted; new $5 writes are refused."""
+    if os.geteuid() != 0:
+        raise PermissionError("Boot keyboard settings require authorization")
+    if layout is not None:
+        if layout != "":
+            raise ValueError("Legacy GRUB keyboard layout selection is no longer supported")
+        clear_legacy_unlock_keyboard(runner=runner, esp=esp)
+        return {"selected": "", "layouts": {}}
+    return {"selected": read_legacy_unlock_keyboard(esp=esp), "layouts": {}}
 
 
 def _ensure_unlock_env(directories, runner, esp):
