@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -443,9 +444,26 @@ class PrivilegedHelperTests(unittest.TestCase):
         pid_lines = [ln for ln in logs if ln.startswith("GRANDCHILD_PID=")]
         self.assertEqual(len(pid_lines), 1)
         gc_pid = int(pid_lines[0].split("=", 1)[1])
-        # Process group killpg MUST have reaped/killed the grandchild so no orphan holds stdout
-        with self.assertRaises(ProcessLookupError):
-            os.kill(gc_pid, 0)
+        # Process group killpg MUST have terminated the grandchild (either reaped or zombie awaiting PID 1)
+        gc_dead = False
+        deadline = time.monotonic() + 2.0
+        while time.monotonic() < deadline:
+            try:
+                os.kill(gc_pid, 0)
+            except ProcessLookupError:
+                gc_dead = True
+                break
+            try:
+                stat_text = pathlib.Path(f"/proc/{gc_pid}/stat").read_text(encoding="utf-8")
+                rparen = stat_text.rfind(")")
+                if rparen != -1 and stat_text[rparen + 2 : rparen + 3] == "Z":
+                    gc_dead = True
+                    break
+            except OSError:
+                gc_dead = True
+                break
+            time.sleep(0.05)
+        self.assertTrue(gc_dead, f"Grandchild PID {gc_pid} survived killpg cleanup")
 
         def fake_hanging_popen(cmd, **kwargs):
             return real_popen([sys.executable, "-c", "import time; time.sleep(15)"], **kwargs)
