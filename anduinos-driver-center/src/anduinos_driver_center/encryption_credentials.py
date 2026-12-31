@@ -41,7 +41,6 @@ HUMAN_PBKDF = (
     "--pbkdf", "argon2id", "--pbkdf-memory", "65536",
     "--pbkdf-parallel", "1", "--iter-time", "1000",
 )
-KEYMAP_PBKDF = ("--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000")
 
 
 class CredentialError(RuntimeError):
@@ -176,11 +175,18 @@ def _clear_legacy_keyboard() -> bool:
     return bool(result.get("cleared"))
 
 
+def _safe_layout_differs_from_us(layout: str, variant: str = "") -> bool:
+    try:
+        return layout_differs_from_us(layout, variant)
+    except ValueError:
+        return False
+
+
 def _resolve_target_layout():
     legacy_keyboard = _read_legacy_keyboard()
     system_layout, system_variant = detect_system_xkb_layout()
     system_layout_id = format_layout_id(system_layout, system_variant)
-    if layout_differs_from_us(system_layout, system_variant):
+    if _safe_layout_differs_from_us(system_layout, system_variant):
         target_layout, target_variant = system_layout, system_variant
     elif legacy_keyboard:
         target_layout, target_variant = parse_layout_id(legacy_keyboard)
@@ -339,7 +345,7 @@ def _upgrade_token_v2(token, *, keymap_layout=None, recovery_format=None):
 
 
 def _sync_keymap_slot(volume, token_id, token, auth_slot, auth_secret, analysis, layout_id):
-    """Add, replace, or remove the fast PBKDF2 keymap slot across power-loss boundaries."""
+    """Add, replace, or remove the Argon2id keymap slot across power-loss boundaries."""
     existing = token["roles"].get("password_keymap")
     if analysis.needs_keymap_slot:
         if existing is not None and volume.test(existing, analysis.us_equivalent):
@@ -362,7 +368,9 @@ def _sync_keymap_slot(volume, token_id, token, auth_slot, auth_secret, analysis,
         token["pending"] = dict(role="password_keymap", old=existing, new=free, phase="prepare")
         save(volume, token_id, token, previous)
         previous = copy.deepcopy(token)
-        volume.add(free, auth_slot, auth_secret, analysis.us_equivalent, pbkdf=KEYMAP_PBKDF)
+        # The keymap slot carries the exact same human-passphrase entropy as the
+        # primary password slot, so it must keep full HUMAN_PBKDF (Argon2id).
+        volume.add(free, auth_slot, auth_secret, analysis.us_equivalent, pbkdf=HUMAN_PBKDF)
         if not volume.test(free, analysis.us_equivalent):
             raise CredentialError("verification-failed")
         token["roles"]["password_keymap"] = free
@@ -400,7 +408,7 @@ def inspect_volume(volume):
     legacy_keyboard, system_layout_id, target_layout, target_variant, target_layout_id = _resolve_target_layout()
     token_keymap_layout = token.get("keymap_layout", "") if token is not None else ""
     recovery_format = token.get("recovery_format", "hex48") if token is not None else "hex48"
-    differs = layout_differs_from_us(target_layout, target_variant)
+    differs = _safe_layout_differs_from_us(target_layout, target_variant)
     needs_migration = bool(legacy_keyboard) or (
         differs and token_keymap_layout != target_layout_id
     )

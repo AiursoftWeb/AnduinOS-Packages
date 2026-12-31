@@ -13,7 +13,7 @@ from fakes import FakeRunner
 from helpers import valid_plan
 from anduinos_secureboot.unlock_keymap import MODERN_RECOVERY_KEY_RE
 from installer_core.encryption import (
-    EncryptionCredentials, KEYMAP_PBKDF, MACHINE_KEY_PATH,
+    EncryptionCredentials, HUMAN_PBKDF, MACHINE_KEY_PATH,
     UnmappablePassphraseError, close_encrypted_volumes,
     generate_recovery_key, install_machine_key, is_non_rotational_device,
     preflight_encryption, prepare_encrypted_volume,
@@ -423,8 +423,9 @@ class EncryptedStorageTests(unittest.TestCase):
             slot3_add = [cmd for cmd, _ in runner.commands
                          if cmd[:2] == ("cryptsetup", "luksAddKey") and "3" in cmd]
             self.assertEqual(len(slot3_add), 1)
-            for flag in KEYMAP_PBKDF:
+            for flag in HUMAN_PBKDF:
                 self.assertIn(flag, slot3_add[0])
+            self.assertNotIn("pbkdf2", slot3_add[0])
             imported = next(json.loads(options["input_text"]) for command, options in runner.commands
                             if command[:3] == ("cryptsetup", "token", "import"))
             self.assertEqual(imported, {

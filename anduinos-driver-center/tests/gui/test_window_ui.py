@@ -214,6 +214,14 @@ class WindowScanTests(unittest.TestCase):
             finally:
                 window.destroy()
 
+    def test_should_show_keymap_upgrade_tolerates_corrupted_xkb_layout(self):
+        from anduinos_driver_center.encryption_ui import _should_show_keymap_upgrade
+        with (
+            patch("anduinos_driver_center.encryption_ui.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_ui.detect_system_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
+        ):
+            self.assertFalse(_should_show_keymap_upgrade())
+
     def test_password_and_recovery_forms_validate_before_sending_secrets(self):
         from anduinos_driver_center.encryption_ui import CredentialDialog
         import json

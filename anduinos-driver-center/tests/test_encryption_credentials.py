@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from anduinos_driver_center.encryption_credentials import (
-    CredentialError, HUMAN_PBKDF, KEYMAP_PBKDF, TOKEN_TYPE, change,
+    CredentialError, HUMAN_PBKDF, TOKEN_TYPE, change,
     inspect_volume, managed_token, migrate_keymap,
 )
 from anduinos_secureboot.unlock_keymap import MODERN_RECOVERY_KEY_RE
@@ -216,7 +216,8 @@ class PlanCKeymapTests(unittest.TestCase):
         keymap_slot = token["roles"]["password_keymap"]
         self.assertTrue(volume.test(token["roles"]["password"], "Yolo-Zebra1!"))
         self.assertTrue(volume.test(keymap_slot, "Zolo/Yebra1!"))
-        self.assertEqual(volume.slot_pbkdf[keymap_slot], KEYMAP_PBKDF)
+        self.assertEqual(volume.slot_pbkdf[keymap_slot], HUMAN_PBKDF)
+        self.assertNotIn("pbkdf2", volume.slot_pbkdf[keymap_slot])
         self.assertEqual(volume.slot_pbkdf[token["roles"]["password"]], HUMAN_PBKDF)
 
         # Changing to a password that needs no keymap slot retires password_keymap cleanly.
@@ -256,7 +257,8 @@ class PlanCKeymapTests(unittest.TestCase):
         self.assertTrue(volume.test("0", "azerty123!"))
         keymap_slot = token["roles"]["password_keymap"]
         self.assertTrue(volume.test(keymap_slot, "qwerty!@#/"))
-        self.assertEqual(volume.slot_pbkdf[keymap_slot], KEYMAP_PBKDF)
+        self.assertEqual(volume.slot_pbkdf[keymap_slot], HUMAN_PBKDF)
+        self.assertNotIn("pbkdf2", volume.slot_pbkdf[keymap_slot])
 
         # Once legacy ESP is cleared, inspect reports migration complete.
         with (
@@ -343,6 +345,16 @@ class PlanCKeymapTests(unittest.TestCase):
         self.assertEqual(token["version"], 2)
         self.assertEqual(token["recovery_format"], "alpha48")
         self.assertRegex(ALPHA_RECOVERY, MODERN_RECOVERY_KEY_RE)
+
+    def test_inspect_tolerates_corrupted_system_xkb_layout(self):
+        volume = MemoryVolume()
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
+        ):
+            result = inspect_volume(volume)
+        self.assertFalse(result["layout_differs_from_us"])
+        self.assertFalse(result["needs_keymap_migration"])
 
 
 class EmergencyResetTests(unittest.TestCase):

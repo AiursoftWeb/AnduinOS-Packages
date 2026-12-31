@@ -37,7 +37,17 @@ def _should_show_keymap_upgrade() -> bool:
     if _legacy_boot_keyboard():
         return True
     layout, variant = detect_system_xkb_layout()
-    return layout_differs_from_us(layout, variant)
+    try:
+        return layout_differs_from_us(layout, variant)
+    except ValueError:
+        return False
+
+
+def _safe_inspect_passphrase(value: str, target_layout: tuple[str, str]):
+    try:
+        return inspect_passphrase_keymap(value, *target_layout)
+    except ValueError:
+        return inspect_passphrase_keymap(value, "us", "")
 
 
 def _open_uri(window, url: str) -> None:
@@ -314,7 +324,7 @@ class KeymapMigrationDialog(Adw.Window):
         if self.needs_new_password:
             value = self.replacement.get_text()
             if value:
-                analysis = inspect_passphrase_keymap(value, *self.target_layout)
+                analysis = _safe_inspect_passphrase(value, self.target_layout)
                 if analysis.unmappable_chars:
                     self.validation_note.set_label(
                         _("These characters cannot be used with your keyboard layout at startup: %s")
@@ -543,7 +553,7 @@ class CredentialDialog(Adw.Window):
         if self.role == "password":
             value = self.replacement.get_text()
             if value:
-                analysis = inspect_passphrase_keymap(value, *self.target_layout)
+                analysis = _safe_inspect_passphrase(value, self.target_layout)
                 if analysis.unmappable_chars:
                     self.validation_note.set_label(
                         _("These characters cannot be used with your keyboard layout at startup: %s")

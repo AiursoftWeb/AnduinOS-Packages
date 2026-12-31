@@ -40,7 +40,6 @@ HUMAN_PBKDF = (
     "--pbkdf-parallel", "1", "--iter-time", "1000",
 )
 MACHINE_PBKDF = ("--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000")
-KEYMAP_PBKDF = ("--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000")
 MACHINE_KEY_PATH = Path("etc/anduinos-luks/machine.key")
 ROOT_BOOT_MAPPING = "anduinos-root"
 SWAP_BOOT_MAPPING = "anduinos-swap"
@@ -329,9 +328,11 @@ def install_machine_key(
         roles = dict(password="0", recovery="1", machine="2")
         keyslots = ["0", "1", "2"]
         if analysis.needs_keymap_slot:
+            # The keymap slot carries the same human-passphrase entropy as slot 0,
+            # so it must keep full HUMAN_PBKDF (Argon2id) rather than PBKDF2.
             _add_key(
                 runner, volume.source, credentials.passphrase,
-                analysis.us_equivalent.encode("ascii"), KEYMAP_PBKDF, 3,
+                analysis.us_equivalent.encode("ascii"), HUMAN_PBKDF, 3,
             )
             roles["password_keymap"] = "3"
             keyslots.append("3")
