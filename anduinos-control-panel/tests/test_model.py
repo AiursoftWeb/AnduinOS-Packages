@@ -226,7 +226,7 @@ class ProbeTests(unittest.TestCase):
 
             # Encrypted UEFI: ESP=text wins; 99-cfg keeps resolution preference cleanly.
             (vendor / "unlock-grubenv").write_bytes(
-                format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
+                format_grubenv({"anduinos_unlock_mode": "text"})
             )
             text_state = read_boot_display_state(defaults, drop_ins, esp)
             self.assertEqual(text_state["configured_mode"], GRUB_DISPLAY_LARGE_TEXT)
@@ -235,7 +235,7 @@ class ProbeTests(unittest.TestCase):
 
             # Switching back to graphical on ESP restores the preserved Large text resolution immediately.
             (vendor / "unlock-grubenv").write_bytes(
-                format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"})
+                format_grubenv({"anduinos_unlock_mode": "graphical"})
             )
             gfx_state = read_boot_display_state(defaults, drop_ins, esp)
             self.assertEqual(gfx_state["effective_mode"], GRUB_DISPLAY_LARGE_TEXT)

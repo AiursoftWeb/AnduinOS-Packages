@@ -158,10 +158,10 @@ class BootChainTests(unittest.TestCase):
                 initial = grub.unlock_display_settings(runner=firmware, esp=esp)
                 self.assertEqual(initial["mode"], "graphical")
                 self.assertTrue(initial["supported"])
-                self.assertFalse(initial["legacy_stub"])
+                self.assertNotIn("legacy_stub", initial)
 
-                # Seed a stale pending=1 flag on both ESP copies to verify
-                # unlock_display_settings clears it alongside updating mode.
+                # Seed a stale pre-Phase-1B pending key on both ESP copies to verify
+                # unlock_display_settings rewrites unlock-grubenv with anduinos_unlock_mode only.
                 dirty = boot.format_grubenv({
                     "anduinos_unlock_mode": "graphical",
                     "anduinos_unlock_gfx_pending": "1",
@@ -171,13 +171,18 @@ class BootChainTests(unittest.TestCase):
 
                 updated = grub.unlock_display_settings("text", firmware, esp)
                 self.assertEqual(updated["mode"], "text")
+                self.assertNotIn("legacy_stub", updated)
                 verify.assert_called_once()
                 for path in (vendor, fallback):
                     env_file = path / boot.UNLOCK_ENV_NAME
                     self.assertEqual(len(env_file.read_bytes()), 1024)
                     self.assertEqual(
+                        boot.parse_grubenv(env_file.read_bytes()),
+                        {"anduinos_unlock_mode": "text"},
+                    )
+                    self.assertEqual(
                         boot.read_unlock_env(env_file),
-                        {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"},
+                        {"anduinos_unlock_mode": "text"},
                     )
                 self.assertEqual(grub.unlock_display_settings(runner=firmware, esp=esp)["mode"], "text")
 
@@ -185,34 +190,12 @@ class BootChainTests(unittest.TestCase):
                 self.assertEqual(restored["mode"], "graphical")
                 for path in (vendor, fallback):
                     self.assertEqual(
-                        boot.read_unlock_env(path / boot.UNLOCK_ENV_NAME),
-                        {"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"},
+                        boot.parse_grubenv((path / boot.UNLOCK_ENV_NAME).read_bytes()),
+                        {"anduinos_unlock_mode": "graphical"},
                     )
 
                 with self.assertRaisesRegex(ValueError, "Unsupported"):
                     grub.unlock_display_settings("invalid", firmware, esp)
-
-    def test_unlock_display_setting_handles_legacy_text_stub_safely(self):
-        with self.fixture() as (firmware, esp, vendor):
-            legacy = (
-                f"cryptomount -u {firmware.crypt_uuid.replace('-', '')}\n"
-                f"search.fs_uuid {firmware.boot_uuid} root cryptouuid/{firmware.crypt_uuid.replace('-', '')}\n"
-                "set prefix=($root)/boot/grub\n"
-                "configfile $prefix/grub.cfg\n"
-            )
-            (vendor / "grub.cfg").write_text(legacy)
-            with (
-                patch.object(grub.os, "geteuid", return_value=0),
-                patch.object(operations, "LOCK_FILE", esp.parent / "operation-lock"),
-                patch.object(grub, "open", side_effect=lambda *_: (esp.parent / "dpkg-lock").open("a+"), create=True),
-                patch.object(grub, "safe_path"),
-            ):
-                info = grub.unlock_display_settings(runner=firmware, esp=esp)
-                self.assertEqual(info["mode"], "text")
-                self.assertFalse(info["supported"])
-                self.assertTrue(info["legacy_stub"])
-                with self.assertRaisesRegex(ValueError, "legacy"):
-                    grub.unlock_display_settings("graphical", firmware, esp)
 
     def test_grubenv_roundtrip_and_allowlist_filtering(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -226,7 +209,7 @@ class BootChainTests(unittest.TestCase):
             env_path.write_bytes(raw)
             self.assertEqual(
                 boot.read_unlock_env(env_path),
-                {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "1"},
+                {"anduinos_unlock_mode": "text"},
             )
             env_path.write_bytes(b"short")
             with self.assertRaisesRegex(ValueError, "Invalid GRUB environment"):
@@ -250,6 +233,7 @@ class BootChainTests(unittest.TestCase):
             self.assertEqual(unenc["configured_mode"], "automatic")
             self.assertEqual(unenc["effective_mode"], "automatic")
             self.assertFalse(unenc["encrypted_unlock"])
+            self.assertNotIn("legacy_stub", unenc)
             self.assertNotIn("out_of_band", unenc)
 
             (defaults_dir / "99-anduinos-control-panel.cfg").write_text(
@@ -268,17 +252,18 @@ class BootChainTests(unittest.TestCase):
                 'GRUB_GFXMODE="1440x900,1280x800,1280x720,1024x768,auto"\n', encoding="utf-8"
             )
             (vendor / boot.UNLOCK_ENV_NAME).write_bytes(
-                boot.format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
+                boot.format_grubenv({"anduinos_unlock_mode": "text"})
             )
             enc_text = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
             self.assertEqual(enc_text["configured_mode"], "large-text")
             self.assertEqual(enc_text["effective_mode"], "text-console")
             self.assertEqual(enc_text["effective_unlock_mode"], "text")
             self.assertTrue(enc_text["encrypted_unlock"])
+            self.assertNotIn("legacy_stub", enc_text)
 
             # 3. Switching back to graphical on ESP immediately restores the preserved resolution.
             (vendor / boot.UNLOCK_ENV_NAME).write_bytes(
-                boot.format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"})
+                boot.format_grubenv({"anduinos_unlock_mode": "graphical"})
             )
             enc_gfx = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
             self.assertEqual(enc_gfx["effective_mode"], "large-text")
@@ -291,12 +276,6 @@ class BootChainTests(unittest.TestCase):
             leftover = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
             self.assertEqual(leftover["effective_mode"], "automatic")
             self.assertEqual(leftover["effective_unlock_mode"], "graphical")
-
-            # 5. Legacy cryptomount stub: always reports legacy text mode.
-            (vendor / "grub.cfg").write_text("cryptomount -u aaaa\n", encoding="utf-8")
-            legacy = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
-            self.assertTrue(legacy["legacy_stub"])
-            self.assertEqual(legacy["effective_mode"], "text-console")
 
     def test_both_architectures_deploy_update_and_preserve_other_loaders(self):
         for suffix in ("x64", "aa64"):

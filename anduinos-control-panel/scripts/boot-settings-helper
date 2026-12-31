@@ -399,7 +399,7 @@ def _unlock_display_supported() -> bool:
 
 
 def _write_unlock_display_mode(display_mode: str) -> None:
-    """Write text/graphical mode to both ESP unlock-grubenv copies and clear pending."""
+    """Write text/graphical mode to both ESP unlock-grubenv copies."""
     from anduinos_secureboot.grub import unlock_display_settings
 
     target = "text" if display_mode == DISPLAY_TEXT_CONSOLE else "graphical"
@@ -440,8 +440,8 @@ def set_settings(
     )
     # On encrypted UEFI systems, ESP unlock-grubenv is the sole source of truth
     # for text vs. graphical mode. Never write GRUB_TERMINAL_OUTPUT="console" to
-    # 99-cfg (and strip any legacy occurrence so GRUB Switch back restores both
-    # stages cleanly), while preserving the user's graphical GRUB_GFXMODE.
+    # 99-cfg (and strip any leftover occurrence so switching back to graphical
+    # restores both stages cleanly), while preserving the user's graphical GRUB_GFXMODE.
     preserved_gfx_lines = (
         b"".join(line for line in previous_lines if MANAGED_GFX_LINE_PATTERN.match(line))
         if unlock_supported and display_mode == DISPLAY_TEXT_CONSOLE

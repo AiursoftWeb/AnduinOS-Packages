@@ -452,16 +452,6 @@ def unlock_display_settings(mode=None, runner=None, esp=boot_chain.ESP):
         )
         if not outer:
             raise ValueError("This system does not use encrypted GRUB")
-        uses_native_unlock = path.read_text().lstrip().startswith("anduinos_unlock ")
-        if not uses_native_unlock:
-            if mode is not None:
-                raise ValueError("This system uses a legacy text-only boot stub")
-            return {
-                "mode": "text",
-                "supported": False,
-                "legacy_stub": True,
-                "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
-            }
         suffix, _, _ = boot_chain.efi_architecture(runner)
         deployed = vendor / f"grub{suffix}.efi"
         safe_path(deployed)
@@ -477,7 +467,6 @@ def unlock_display_settings(mode=None, runner=None, esp=boot_chain.ESP):
             return {
                 "mode": current,
                 "supported": has_env_support,
-                "legacy_stub": False,
                 "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
             }
         if not has_env_support:
@@ -500,10 +489,7 @@ def unlock_display_settings(mode=None, runner=None, esp=boot_chain.ESP):
             destination: (destination.read_bytes() if destination.exists() else None)
             for destination in targets
         }
-        replacement = boot_chain.format_grubenv({
-            "anduinos_unlock_mode": mode,
-            "anduinos_unlock_gfx_pending": "0",
-        })
+        replacement = boot_chain.format_grubenv({"anduinos_unlock_mode": mode})
         written = []
         try:
             for destination in targets:
@@ -524,7 +510,6 @@ def unlock_display_settings(mode=None, runner=None, esp=boot_chain.ESP):
         return {
             "mode": mode,
             "supported": True,
-            "legacy_stub": False,
             "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
         }
 

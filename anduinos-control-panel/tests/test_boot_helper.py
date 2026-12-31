@@ -492,7 +492,7 @@ class BootSettingsHelperTests(unittest.TestCase):
                 self.assertEqual(update_grub.call_count, before_calls + 1)
                 self.assertIn('GRUB_TERMINAL_OUTPUT="console"\n', configuration.read_text())
 
-    def test_encrypted_uefi_fast_path_clears_pending_on_both_esp_copies(self):
+    def test_encrypted_uefi_fast_path_updates_both_esp_copies(self):
         from anduinos_secureboot import boot_chain, grub
 
         with tempfile.TemporaryDirectory() as directory:
@@ -503,21 +503,15 @@ class BootSettingsHelperTests(unittest.TestCase):
             fallback = esp / "EFI/BOOT"
             vendor.mkdir(parents=True)
             fallback.mkdir(parents=True)
-            dirty_env = boot_chain.format_grubenv({
-                "anduinos_unlock_mode": "graphical",
-                "anduinos_unlock_gfx_pending": "1",
-            })
+            initial_env = boot_chain.format_grubenv({"anduinos_unlock_mode": "graphical"})
             for directory_path in (vendor, fallback):
-                (directory_path / boot_chain.UNLOCK_ENV_NAME).write_bytes(dirty_env)
+                (directory_path / boot_chain.UNLOCK_ENV_NAME).write_bytes(initial_env)
 
             def fake_unlock(mode=None):
                 if mode is None:
                     current = boot_chain.read_unlock_env(vendor / boot_chain.UNLOCK_ENV_NAME)
                     return {"supported": True, "mode": current.get("anduinos_unlock_mode", "graphical")}
-                encoded = boot_chain.format_grubenv({
-                    "anduinos_unlock_mode": mode,
-                    "anduinos_unlock_gfx_pending": "0",
-                })
+                encoded = boot_chain.format_grubenv({"anduinos_unlock_mode": mode})
                 for directory_path in (vendor, fallback):
                     (directory_path / boot_chain.UNLOCK_ENV_NAME).write_bytes(encoded)
                 return {"supported": True, "mode": mode}
@@ -531,7 +525,7 @@ class BootSettingsHelperTests(unittest.TestCase):
             ):
                 boot_settings_helper.set_settings("automatic", "text-console")
                 update_grub.assert_not_called()
-                expected = {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"}
+                expected = {"anduinos_unlock_mode": "text"}
                 self.assertEqual(boot_chain.read_unlock_env(vendor / boot_chain.UNLOCK_ENV_NAME), expected)
                 self.assertEqual(boot_chain.read_unlock_env(fallback / boot_chain.UNLOCK_ENV_NAME), expected)
 
@@ -751,7 +745,6 @@ class BootSettingsHelperTests(unittest.TestCase):
             "effective_unlock_mode": "text",
             "esp_mode": "text",
             "encrypted_unlock": True,
-            "legacy_stub": False,
         }
         with (
             patch.object(boot_settings_helper.os, "geteuid", return_value=0),
