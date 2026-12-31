@@ -7,13 +7,16 @@ import subprocess
 import tempfile
 import unittest
 
+from anduinos_system_updater import notifier as notifier_mod
 from anduinos_system_updater.i18n import reload_translations
 from anduinos_system_updater.models import EnvironmentStatus, SystemUpdateStatus, UpgradablePackage
 from anduinos_system_updater.notifier import (
-    DEFAULT_COOLDOWN_SECONDS,
+    NORMAL_COOLDOWN_SECONDS,
+    URGENT_COOLDOWN_SECONDS,
     dispatch_update_notification,
     evaluate_notification,
     load_notify_state,
+    reset_notify_state,
 )
 
 REPO_PKG_ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -91,10 +94,14 @@ class NotifierTests(unittest.TestCase):
         d_store_m = evaluate_notification(multi_sec, {}, has_store=True, now_ts=1000)
         self.assertIn("2 system updates are ready (1 security · 4.0 MB)", d_store_m.body)
 
-    def test_24h_dedup_cooldown_and_security_escalation(self) -> None:
+    def test_tiered_72h_normal_cooldown(self) -> None:
+        self.assertEqual(NORMAL_COOLDOWN_SECONDS, 72 * 3600)
+        self.assertEqual(URGENT_COOLDOWN_SECONDS, 24 * 3600)
+        self.assertFalse(hasattr(notifier_mod, "DEFAULT_COOLDOWN_SECONDS"))
+
         base_status = SystemUpdateStatus(upgradable=(_make_pkg("curl"),))
         first = evaluate_notification(base_status, {}, has_store=True, now_ts=10_000)
-        self.assertEqual(first.action, "notify")
+        self.assertEqual((first.action, first.reason), ("notify", "updates_ready"))
 
         prev = {
             "active": True,
@@ -103,25 +110,201 @@ class NotifierTests(unittest.TestCase):
             "security_count": 0,
             "reboot_required": False,
         }
-        # Within 24h, same fingerprint => skip
-        within = evaluate_notification(base_status, prev, has_store=True, now_ts=10_000 + 3600)
-        self.assertEqual((within.action, within.reason), ("skip", "deduplicated_cooldown"))
+        # Within 72h (including past 24h), same fingerprint => deduplicated_cooldown
+        at_25h = evaluate_notification(base_status, prev, has_store=True, now_ts=10_000 + 25 * 3600)
+        self.assertEqual((at_25h.action, at_25h.reason), ("skip", "deduplicated_cooldown"))
 
-        # Within 24h, extra non-security package => still suppressed by 24h cooldown
+        just_before_72h = evaluate_notification(
+            base_status, prev, has_store=True, now_ts=10_000 + NORMAL_COOLDOWN_SECONDS - 1
+        )
+        self.assertEqual((just_before_72h.action, just_before_72h.reason), ("skip", "deduplicated_cooldown"))
+
+        # Within 72h, extra non-security package => cooldown_active
         extra_nonsec = SystemUpdateStatus(upgradable=(_make_pkg("curl"), _make_pkg("wget")))
-        within_extra = evaluate_notification(extra_nonsec, prev, has_store=True, now_ts=10_000 + 7200)
+        within_extra = evaluate_notification(
+            extra_nonsec, prev, has_store=True, now_ts=10_000 + NORMAL_COOLDOWN_SECONDS - 1
+        )
         self.assertEqual((within_extra.action, within_extra.reason), ("skip", "cooldown_active"))
 
-        # Within 24h, new security update arrives => instant escalation!
-        sec_status = SystemUpdateStatus(upgradable=(_make_pkg("curl"), _make_pkg("openssl", security=True)))
-        escalated = evaluate_notification(sec_status, prev, has_store=True, now_ts=10_000 + 7200)
-        self.assertEqual((escalated.action, escalated.reason), ("notify", "escalated"))
-
-        # After 24h cooldown expires => notify again
-        after = evaluate_notification(
-            base_status, prev, has_store=True, now_ts=10_000 + DEFAULT_COOLDOWN_SECONDS + 1
+        # At/after 72h normal cooldown expires => notify again
+        after_72h = evaluate_notification(
+            base_status, prev, has_store=True, now_ts=10_000 + NORMAL_COOLDOWN_SECONDS
         )
-        self.assertEqual(after.action, "notify")
+        self.assertEqual((after_72h.action, after_72h.reason), ("notify", "updates_ready"))
+
+    def test_tiered_24h_urgent_cooldown_and_no_6h_repeat_spam(self) -> None:
+        sec_status = SystemUpdateStatus(upgradable=(_make_pkg("openssl", security=True),))
+        prev_sec = {
+            "active": True,
+            "fingerprint": sec_status.fingerprint(),
+            "last_sent_at": 10_000,
+            "security_count": 1,
+            "reboot_required": False,
+        }
+        # Within 24h, same security fingerprint => deduplicated_cooldown
+        within_24h = evaluate_notification(
+            sec_status, prev_sec, has_store=True, now_ts=10_000 + URGENT_COOLDOWN_SECONDS - 1
+        )
+        self.assertEqual((within_24h.action, within_24h.reason), ("skip", "deduplicated_cooldown"))
+
+        # Pending security update + new non-security package 6h later => throttled (no 6h spam!)
+        sec_plus_normal = SystemUpdateStatus(
+            upgradable=(_make_pkg("openssl", security=True), _make_pkg("curl"))
+        )
+        at_6h = evaluate_notification(sec_plus_normal, prev_sec, has_store=True, now_ts=10_000 + 6 * 3600)
+        self.assertEqual((at_6h.action, at_6h.reason), ("skip", "cooldown_active"))
+
+        # After 24h urgent cooldown expires => notifies again
+        after_24h = evaluate_notification(
+            sec_plus_normal, prev_sec, has_store=True, now_ts=10_000 + URGENT_COOLDOWN_SECONDS
+        )
+        self.assertEqual((after_24h.action, after_24h.reason), ("notify", "updates_ready"))
+
+        # Reboot-required also uses 24h urgent cooldown
+        reboot_status = SystemUpdateStatus(upgradable=(), environment=EnvironmentStatus(reboot_required=True))
+        prev_reboot = {
+            "active": True,
+            "fingerprint": reboot_status.fingerprint(),
+            "last_sent_at": 20_000,
+            "security_count": 0,
+            "reboot_required": True,
+        }
+        reb_within = evaluate_notification(
+            reboot_status, prev_reboot, has_store=True, now_ts=20_000 + URGENT_COOLDOWN_SECONDS - 1
+        )
+        self.assertEqual((reb_within.action, reb_within.reason), ("skip", "deduplicated_cooldown"))
+        reb_after = evaluate_notification(
+            reboot_status, prev_reboot, has_store=True, now_ts=20_000 + URGENT_COOLDOWN_SECONDS
+        )
+        self.assertEqual((reb_after.action, reb_after.kind, reb_after.reason), ("notify", "reboot", "updates_ready"))
+
+    def test_security_and_reboot_escalation_break_cooldown_immediately(self) -> None:
+        base_status = SystemUpdateStatus(upgradable=(_make_pkg("curl"),))
+        prev_normal = {
+            "active": True,
+            "fingerprint": base_status.fingerprint(),
+            "last_sent_at": 10_000,
+            "security_count": 0,
+            "reboot_required": False,
+        }
+        # New security update arrives 1h later => instant escalation!
+        sec_status = SystemUpdateStatus(upgradable=(_make_pkg("curl"), _make_pkg("openssl", security=True)))
+        esc_sec = evaluate_notification(sec_status, prev_normal, has_store=True, now_ts=10_000 + 3600)
+        self.assertEqual((esc_sec.action, esc_sec.reason), ("notify", "escalated"))
+
+        # Higher security count (2 > 1) also escalates immediately
+        prev_one_sec = {
+            "active": True,
+            "fingerprint": sec_status.fingerprint(),
+            "last_sent_at": 13_600,
+            "security_count": 1,
+            "reboot_required": False,
+        }
+        two_sec = SystemUpdateStatus(
+            upgradable=(_make_pkg("openssl", security=True), _make_pkg("gnutls", security=True))
+        )
+        esc_sec2 = evaluate_notification(two_sec, prev_one_sec, has_store=True, now_ts=13_600 + 1800)
+        self.assertEqual((esc_sec2.action, esc_sec2.reason), ("notify", "escalated"))
+
+        # Newly appearing reboot_required breaks cooldown immediately!
+        reboot_status = SystemUpdateStatus(
+            upgradable=(_make_pkg("curl"),),
+            environment=EnvironmentStatus(reboot_required=True),
+        )
+        esc_reb = evaluate_notification(reboot_status, prev_normal, has_store=True, now_ts=10_000 + 1800)
+        self.assertEqual((esc_reb.action, esc_reb.kind, esc_reb.reason), ("notify", "reboot", "escalated"))
+
+    def test_clear_and_reset_notify_state_zero_cooldown_for_next_update(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = pathlib.Path(tmp) / "notify-state.json"
+            first_normal = SystemUpdateStatus(upgradable=(_make_pkg("curl"),))
+            sent: list[str] = []
+
+            # 1. Notify initial normal update at t=50_000
+            r1 = dispatch_update_notification(
+                first_normal,
+                state_path=state_path,
+                which_fn=lambda name: "/usr/bin/anduinos-store",
+                gtk_sender=lambda t, b, u: sent.append(b) or True,
+                now_fn=lambda: 50_000,
+            )
+            self.assertEqual(r1["action"], "notify")
+            self.assertEqual(load_notify_state(state_path)["last_sent_at"], 50_000)
+
+            # 2. All updates cleared => clear branch zeroes last_sent_at
+            r_clear = dispatch_update_notification(
+                SystemUpdateStatus(upgradable=()),
+                state_path=state_path,
+                which_fn=lambda name: "/usr/bin/anduinos-store",
+                gtk_clearer=lambda: True,
+                now_fn=lambda: 50_200,
+            )
+            self.assertEqual(r_clear["action"], "clear")
+            cleared_state = load_notify_state(state_path)
+            self.assertFalse(cleared_state["active"])
+            self.assertEqual(cleared_state["last_sent_at"], 0)
+            self.assertEqual(cleared_state["security_count"], 0)
+            self.assertFalse(cleared_state["reboot_required"])
+
+            # 3. 1h later, a new normal update arrives => notifies immediately!
+            next_normal = SystemUpdateStatus(upgradable=(_make_pkg("wget"),))
+            r_next = dispatch_update_notification(
+                next_normal,
+                state_path=state_path,
+                which_fn=lambda name: "/usr/bin/anduinos-store",
+                gtk_sender=lambda t, b, u: sent.append(b) or True,
+                now_fn=lambda: 50_200 + 3600,
+            )
+            self.assertEqual((r_next["action"], r_next["reason"]), ("notify", "updates_ready"))
+            self.assertEqual(len(sent), 2)
+
+            # 4. reset_notify_state() after --upgrade resets cooldown and clears active banner
+            cleared_calls: list[bool] = []
+            st_reset = reset_notify_state(
+                reboot_required=False,
+                state_path=state_path,
+                gtk_clearer=lambda: cleared_calls.append(True) or True,
+            )
+            self.assertEqual(cleared_calls, [True])
+            self.assertEqual(
+                st_reset,
+                {
+                    "active": False,
+                    "fingerprint": "",
+                    "last_sent_at": 0,
+                    "security_count": 0,
+                    "reboot_required": False,
+                },
+            )
+            self.assertEqual(load_notify_state(state_path), st_reset)
+
+            # 1h after reset, new normal update notifies immediately
+            r_after_reset = dispatch_update_notification(
+                SystemUpdateStatus(upgradable=(_make_pkg("git"),)),
+                state_path=state_path,
+                which_fn=lambda name: "/usr/bin/anduinos-store",
+                gtk_sender=lambda t, b, u: sent.append(b) or True,
+                now_fn=lambda: 50_200 + 7200,
+            )
+            self.assertEqual((r_after_reset["action"], r_after_reset["reason"]), ("notify", "updates_ready"))
+
+            # 5. reset_notify_state(reboot_required=True) preserves reboot_required=True while zeroing cooldown
+            st_reboot = reset_notify_state(
+                reboot_required=True,
+                state_path=state_path,
+                gtk_clearer=lambda: True,
+            )
+            self.assertTrue(st_reboot["reboot_required"])
+            self.assertFalse(st_reboot["active"])
+            self.assertEqual(st_reboot["last_sent_at"], 0)
+            self.assertEqual(st_reboot["security_count"], 0)
+            d_reb = evaluate_notification(
+                SystemUpdateStatus(upgradable=(), environment=EnvironmentStatus(reboot_required=True)),
+                st_reboot,
+                has_store=True,
+                now_ts=50_200 + 7300,
+            )
+            self.assertEqual((d_reb.action, d_reb.kind, d_reb.reason), ("notify", "reboot", "updates_ready"))
 
     def test_dispatch_store_gtk_fallback_and_clear_persistence(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
