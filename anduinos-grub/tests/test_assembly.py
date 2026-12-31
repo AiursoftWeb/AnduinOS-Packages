@@ -216,13 +216,15 @@ done
         self.assertNotIn("try_graphics", menu)
         self.assertNotIn("text mode fallback", menu)
 
-        # Frozen legacy $5 path: isolated, zero ESP writes, gfxmode=auto, keeps compatibility probes.
-        self.assertTrue(legacy_keyboard.startswith("# FROZEN LEGACY"))
-        self.assertTrue(legacy_menu.startswith("# FROZEN LEGACY"))
+        # Isolated legacy $5 path: zero ESP writes, gfxmode=auto, keeps compatibility probes.
+        self.assertTrue(legacy_keyboard.startswith("# ISOLATED LEGACY"))
+        self.assertTrue(legacy_menu.startswith("# ISOLATED LEGACY"))
         self.assertIn("set anduinos_unlock_keyboard=$5", legacy_keyboard)
         self.assertIn("anduinos_keyboard_us_tip", legacy_keyboard)
         self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', legacy_keyboard)
         self.assertIn("set gfxmode=auto", legacy_keyboard)
+        self.assertIn('if [ "$anduinos_unlock_in_text" != "1" ]; then', functions)
+        self.assertNotIn("Hold Shift", legacy_keyboard)
         for removed in ("save_env", "gfx_pending", "auto_fallback", "commit_gfx", "try_graphics", "1280x800"):
             self.assertNotIn(removed, legacy_keyboard, f"Unexpected removed symbol in legacy-keyboard.cfg: {removed}")
             self.assertNotIn(removed, legacy_menu, f"Unexpected removed symbol in legacy-menu.cfg: {removed}")
