@@ -186,26 +186,67 @@ done
     def test_unlock_scripts_pass_grub_syntax_and_guard_esp_env(self):
         functions = (ROOT / "unlock/functions.cfg").read_text()
         menu = (ROOT / "unlock/menu.cfg").read_text()
-        self.assertIn("load_env -f \"$anduinos_unlock_env\" anduinos_unlock_mode anduinos_unlock_gfx_pending", functions)
+        legacy_keyboard = (ROOT / "unlock/legacy-keyboard.cfg").read_text()
+        legacy_menu = (ROOT / "unlock/legacy-menu.cfg").read_text()
+
+        # Primary unlock path: zero ESP writes, native GOP resolution, $5 sentinel only.
+        self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', functions)
         self.assertIn("keystatus --shift", functions)
-        self.assertIn("anduinos_unlock_try_graphics", functions)
-        self.assertIn("anduinos_unlock_try_graphics", menu)
-        self.assertIn("anduinos_unlock_commit_gfx", functions)
-        self.assertIn("text mode fallback", menu)
-        self.assertIn("anduinos_keyboard_us_tip", functions)
-        # Commit-on-success: trying graphics must not persist graphical before cryptomount.
-        try_gfx_body = functions.split("function anduinos_unlock_try_graphics {", 1)[1].split("\n}\n", 1)[0]
-        self.assertNotIn("anduinos_unlock_mode=graphical", try_gfx_body)
-        # Never run bare load_env without an explicit variable allowlist.
-        for line in functions.splitlines():
-            stripped = line.strip()
-            if stripped.startswith("load_env "):
-                self.assertIn("anduinos_unlock_mode anduinos_unlock_gfx_pending", stripped)
+        self.assertIn("set gfxmode=auto", functions)
+        self.assertIn("source (memdisk)/anduinos-unlock/legacy-keyboard.cfg", functions)
+        self.assertIn('anduinos_unlock_legacy "$1" "$2" "$3" "$4" "$5"', functions)
+        for removed in (
+            "save_env",
+            "gfx_pending",
+            "auto_fallback",
+            "commit_gfx",
+            "try_graphics",
+            "1280x800",
+            "anduinos_unlock_keyboard",
+            "anduinos_keyboard_name",
+            "anduinos_keyboard_us_tip",
+            "anduinos_native_keyboard",
+        ):
+            self.assertNotIn(removed, functions, f"Unexpected removed symbol in functions.cfg: {removed}")
+
+        # Primary menu.cfg has a single minimal 'Unlock disk' entry.
+        self.assertEqual(menu.count("menuentry "), 1)
+        self.assertIn("menuentry 'Unlock disk'", menu)
+        self.assertIn("anduinos_unlock_root", menu)
+        self.assertNotIn("try_graphics", menu)
+        self.assertNotIn("text mode fallback", menu)
+
+        # Frozen legacy $5 path: isolated, zero ESP writes, gfxmode=auto, keeps compatibility probes.
+        self.assertTrue(legacy_keyboard.startswith("# FROZEN LEGACY"))
+        self.assertTrue(legacy_menu.startswith("# FROZEN LEGACY"))
+        self.assertIn("set anduinos_unlock_keyboard=$5", legacy_keyboard)
+        self.assertIn("anduinos_keyboard_us_tip", legacy_keyboard)
+        self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', legacy_keyboard)
+        self.assertIn("set gfxmode=auto", legacy_keyboard)
+        for removed in ("save_env", "gfx_pending", "auto_fallback", "commit_gfx", "try_graphics", "1280x800"):
+            self.assertNotIn(removed, legacy_keyboard, f"Unexpected removed symbol in legacy-keyboard.cfg: {removed}")
+            self.assertNotIn(removed, legacy_menu, f"Unexpected removed symbol in legacy-menu.cfg: {removed}")
+
+        # Never run bare load_env without the explicit single-variable allowlist.
+        for name, text in (("functions.cfg", functions), ("legacy-keyboard.cfg", legacy_keyboard)):
+            load_lines = [line.strip() for line in text.splitlines() if line.strip().startswith("load_env ")]
+            self.assertEqual(
+                load_lines,
+                ['load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode'],
+                f"Unexpected load_env in {name}: {load_lines}",
+            )
+
         if shutil.which("grub-script-check"):
-            for script in (ROOT / "bootstrap.cfg", ROOT / "unlock/functions.cfg",
-                           ROOT / "unlock/menu.cfg", ROOT / "unlock/recovery-menu.cfg"):
-                if script.name == "functions.cfg":
-                    # functions.cfg defines functions only; append a no-op command
+            for script in (
+                ROOT / "bootstrap.cfg",
+                ROOT / "unlock/functions.cfg",
+                ROOT / "unlock/menu.cfg",
+                ROOT / "unlock/legacy-keyboard.cfg",
+                ROOT / "unlock/legacy-menu.cfg",
+                ROOT / "unlock/recovery-menu.cfg",
+            ):
+                if script.name in ("functions.cfg", "legacy-keyboard.cfg"):
+                    # Function-library files define functions only; append a no-op command
                     # so grub-script-check still validates every function body.
                     result = subprocess.run(
                         ["grub-script-check"],
