@@ -37,7 +37,10 @@ OPTIONAL_ROLES = {"password_keymap"}
 ALL_ROLES = ROLES | OPTIONAL_ROLES
 RECOVERY_FORMATS = {"hex48", "alpha48"}
 SLOT_RE = re.compile(r"[0-9]|[12][0-9]|3[01]")
-LAYOUT_ID_RE = re.compile(r"^[A-Za-z0-9_]{1,32}(?:\+[A-Za-z0-9_-]{1,32})?$")
+LAYOUT_ID_RE = re.compile(
+    r"^[A-Za-z0-9_][A-Za-z0-9_-]{0,31}"
+    r"(?:\([A-Za-z0-9_][A-Za-z0-9_-]{0,31}\)|\+[A-Za-z0-9_][A-Za-z0-9_-]{0,31})?$"
+)
 HUMAN_PBKDF = (
     "--pbkdf", "argon2id", "--pbkdf-memory", "65536",
     "--pbkdf-parallel", "1", "--iter-time", "1000",
@@ -194,7 +197,10 @@ def _parse_requested_layout(request):
         return None
     if not isinstance(raw, str) or not LAYOUT_ID_RE.fullmatch(raw):
         raise CredentialError("invalid-request")
-    layout, variant = parse_layout_id(raw)
+    if "+" in raw and "(" not in raw:
+        layout, variant = raw.split("+", 1)
+    else:
+        layout, variant = parse_layout_id(raw)
     try:
         # Verify the requested layout compiles against installed XKB data.
         layout_differs_from_us(layout, variant)

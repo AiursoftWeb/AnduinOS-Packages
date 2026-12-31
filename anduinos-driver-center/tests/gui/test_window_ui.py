@@ -248,30 +248,69 @@ class WindowScanTests(unittest.TestCase):
             self.assertEqual(_gnome_input_source_layout(), ("fr", ""))
             self.assertEqual(detect_user_xkb_layout(), ("fr", ""))
 
-        # Verify CredentialDialog forwards the GNOME layout to both inspect and change.
+        # GNOME '+' variants parse cleanly into (layout, variant) and ibus-only sources ignore stale MRU.
+        for gnome_id, expected in (
+            ("de+nodeadkeys", ("de", "nodeadkeys")),
+            ("fr+oss", ("fr", "oss")),
+            ("us+intl", ("us", "intl")),
+        ):
+            with (
+                self.subTest(gnome_id=gnome_id),
+                patch("anduinos_driver_center.encryption_ui.Gio.SettingsSchemaSource.get_default", return_value=fake_schema_source),
+                patch("anduinos_driver_center.encryption_ui.Gio.Settings.new", return_value=FakeSettings([("xkb", gnome_id)])),
+            ):
+                self.assertEqual(_gnome_input_source_layout(), expected)
+
+        with (
+            patch("anduinos_driver_center.encryption_ui.Gio.SettingsSchemaSource.get_default", return_value=fake_schema_source),
+            patch("anduinos_driver_center.encryption_ui.Gio.Settings.new", return_value=FakeSettings([("ibus", "rime")], [("xkb", "fr")])),
+            patch("anduinos_driver_center.encryption_ui.detect_system_xkb_layout", return_value=("us", "")),
+        ):
+            self.assertIsNone(_gnome_input_source_layout())
+            self.assertEqual(detect_user_xkb_layout(), ("us", ""))
+
+        # Verify CredentialDialog forwards canonical layout(variant) and passes closed stdin "" when payload is None.
         with patch.object(app.DriverCenterWindow, "refresh"), patch.object(app.FirmwareManager, "start"):
             window = app.DriverCenterWindow(self.application)
             try:
                 with (
-                    patch("anduinos_driver_center.encryption_ui.detect_user_xkb_layout", return_value=("fr", "")),
+                    patch("anduinos_driver_center.encryption_ui.detect_user_xkb_layout", return_value=("de", "nodeadkeys")),
                     patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
                     patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
                     patch("anduinos_driver_center.encryption_ui.subprocess.run", return_value=Mock(
                         returncode=0,
-                        stdout=json.dumps({"managed": True, "pending": False, "target_layout": "fr"}),
+                        stdout=json.dumps({"managed": True, "pending": False, "target_layout": "de(nodeadkeys)"}),
                     )) as run,
                 ):
                     thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
                     dialog = CredentialDialog(window, "password")
                     try:
                         inspect_payload = json.loads(run.call_args.kwargs["input"])
-                        self.assertEqual(inspect_payload, {"keyboard_layout": "fr"})
+                        self.assertEqual(inspect_payload, {"keyboard_layout": "de(nodeadkeys)"})
                         dialog.current.set_text("old-password")
-                        dialog.replacement.set_text("azerty123!")
-                        dialog.confirmation.set_text("azerty123!")
+                        dialog.replacement.set_text("Yolo-Zebra1!")
+                        dialog.confirmation.set_text("Yolo-Zebra1!")
                         dialog.apply.emit("clicked")
                         change_payload = json.loads(run.call_args.kwargs["input"])
-                        self.assertEqual(change_payload["keyboard_layout"], "fr")
+                        self.assertEqual(change_payload["keyboard_layout"], "de(nodeadkeys)")
+                    finally:
+                        dialog.clear()
+                        dialog.destroy()
+
+                # When desktop layout is invalid/empty, inspect sends input="" (never None) so stdin closes cleanly.
+                with (
+                    patch("anduinos_driver_center.encryption_ui.detect_user_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
+                    patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
+                    patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
+                    patch("anduinos_driver_center.encryption_ui.subprocess.run", return_value=Mock(
+                        returncode=0,
+                        stdout=json.dumps({"managed": True, "pending": False}),
+                    )) as run,
+                ):
+                    thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                    dialog = CredentialDialog(window, "password")
+                    try:
+                        self.assertEqual(run.call_args.kwargs["input"], "")
                     finally:
                         dialog.clear()
                         dialog.destroy()

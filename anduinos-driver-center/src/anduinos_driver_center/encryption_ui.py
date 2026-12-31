@@ -34,6 +34,24 @@ def _legacy_boot_keyboard() -> str:
         return ""
 
 
+def _parse_gnome_xkb_source(value: str) -> tuple[str, str] | None:
+    """Parse GNOME input-sources XKB id ('fr', 'de+nodeadkeys', or 'de(nodeadkeys)')."""
+    if not isinstance(value, str) or not value:
+        return None
+    if "(" in value:
+        layout, variant = parse_layout_id(value)
+    elif "+" in value:
+        parts = value.split("+")
+        if len(parts) != 2 or not parts[0] or not parts[1]:
+            return None
+        layout, variant = parts[0].strip(), parts[1].strip()
+    else:
+        layout, variant = value.strip(), ""
+    if not layout:
+        return None
+    return layout, variant
+
+
 def _gnome_input_source_layout() -> tuple[str, str] | None:
     """Read the user's active/primary XKB layout from GNOME Settings if available."""
     try:
@@ -49,14 +67,15 @@ def _gnome_input_source_layout() -> tuple[str, str] | None:
     xkb_sources = [value for kind, value in sources if kind == "xkb" and isinstance(value, str) and value]
     candidates: list[str] = []
     for kind, value in mru:
-        if kind == "xkb" and isinstance(value, str) and value and (not xkb_sources or value in xkb_sources):
+        if kind == "xkb" and isinstance(value, str) and value and (not sources or value in xkb_sources):
             candidates.append(value)
     candidates.extend(xkb_sources)
 
     for candidate in candidates:
-        layout, variant = parse_layout_id(candidate)
-        if not layout:
+        parsed = _parse_gnome_xkb_source(candidate)
+        if parsed is None:
             continue
+        layout, variant = parsed
         try:
             layout_differs_from_us(layout, variant)
         except ValueError:
@@ -443,7 +462,8 @@ class KeymapMigrationDialog(Adw.Window):
             self, title=self.get_title(), message=self.message.get_label(), show_log=False,
         )
         self.operation.present()
-        data = None if payload is None else json.dumps(payload) + "\n"
+        # Always close child stdin (never inherit parent stdin on inspect).
+        data = "" if payload is None else json.dumps(payload) + "\n"
 
         def worker():
             try:
@@ -682,8 +702,9 @@ class CredentialDialog(Adw.Window):
         )
         self.operation.present()
         # Serialized input is never put in argv, environment, an operation log,
-        # an exception dialog or a persistent file.
-        data = None if payload is None else json.dumps(payload) + "\n"
+        # an exception dialog or a persistent file. Always pass a closed stdin
+        # pipe ("" when empty) so inspect never blocks on an inherited TTY.
+        data = "" if payload is None else json.dumps(payload) + "\n"
 
         def worker():
             try:

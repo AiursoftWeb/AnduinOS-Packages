@@ -390,22 +390,46 @@ class PlanCKeymapTests(unittest.TestCase):
             self.assertEqual(token["keymap_layout"], "fr")
             self.assertTrue(volume.test(token["roles"]["password_keymap"], "qwerty$%^/"))
 
+            # Canonical layout(variant) and GNOME layout+variant both work and normalize.
+            for raw_variant, expected_id in (
+                ("de(nodeadkeys)", "de(nodeadkeys)"),
+                ("de+nodeadkeys", "de(nodeadkeys)"),
+                ("fr(oss)", "fr(oss)"),
+                ("fr+oss", "fr(oss)"),
+                ("us(intl)", "us(intl)"),
+                ("us+intl", "us(intl)"),
+            ):
+                with self.subTest(raw_variant=raw_variant):
+                    v_insp = inspect_volume(volume, {"keyboard_layout": raw_variant})
+                    self.assertEqual(v_insp["target_layout"], expected_id)
+
+            change(volume, {
+                "role": "password",
+                "current": "azerty456!",
+                "replacement": "Yolo-Zebra1!",
+                "legacy_recovery": "",
+                "keyboard_layout": "de(nodeadkeys)",
+            })
+            token = managed_token(volume.header())[1]
+            self.assertEqual(token["keymap_layout"], "de(nodeadkeys)")
+            self.assertTrue(volume.test(token["roles"]["password_keymap"], "Zolo/Yebra1!"))
+
             # Malicious / unknown keyboard_layout values are rejected fail-closed with zero writes.
             before = volume.header()
-            for bad_layout in ("fr;id", "../de", "a" * 40, "nonexistent_layout_xyz", 123):
+            for bad_layout in ("fr;id", "../de", "-de", "de(bad+var)", "a" * 40, "nonexistent_layout_xyz", 123):
                 with self.subTest(bad_layout=bad_layout):
                     with self.assertRaisesRegex(CredentialError, "invalid-request"):
                         inspect_volume(volume, {"keyboard_layout": bad_layout})
                     with self.assertRaisesRegex(CredentialError, "invalid-request"):
                         migrate_keymap(volume, {
-                            "current": "azerty456!",
+                            "current": "Yolo-Zebra1!",
                             "legacy_recovery": "",
                             "keyboard_layout": bad_layout,
                         })
                     with self.assertRaisesRegex(CredentialError, "invalid-request"):
                         change(volume, {
                             "role": "password",
-                            "current": "azerty456!",
+                            "current": "Yolo-Zebra1!",
                             "replacement": "azerty789!",
                             "legacy_recovery": "",
                             "keyboard_layout": bad_layout,
