@@ -215,16 +215,19 @@ class ShowcasePageBuilder:
         cat_sub = _(cat_info[3]) if cat_info else ""
         tint_key = cat_key if cat_key in TINT_KEYS else None
 
-        # 1. Compact Tinted Category Masthead
+        # 1. Compact Category Masthead (Adw.Bin ensures 22px icon stays dead-center in 44x44 plate)
         masthead = Gtk.Box(spacing=14)
-        icon_plate = Gtk.Box(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        icon_plate = Adw.Bin(halign=Gtk.Align.START, valign=Gtk.Align.CENTER)
+        icon_plate.set_size_request(44, 44)
+        icon_plate.set_hexpand(False)
+        icon_plate.set_vexpand(False)
         icon_plate.add_css_class(f"cat-portal-{tint_key}" if tint_key else "glass-card")
         icon_plate.add_css_class("showcase-masthead-icon")
         ic = Gtk.Image.new_from_icon_name(cat_icon)
         ic.set_pixel_size(22)
         ic.set_halign(Gtk.Align.CENTER)
         ic.set_valign(Gtk.Align.CENTER)
-        icon_plate.append(ic)
+        icon_plate.set_child(ic)
         masthead.append(icon_plate)
 
         title_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)

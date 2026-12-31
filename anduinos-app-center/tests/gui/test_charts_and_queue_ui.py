@@ -152,7 +152,8 @@ class ChartsAndQueueGuiTests(unittest.TestCase):
             full_btn.emit("clicked")
             _pump()
             self.assertEqual(win.current_nav, "charts")
-            self.assertEqual(win.page_title_lbl.get_text(), "Top Charts")
+            self.assertEqual(win.get_title(), "App Center")
+            self.assertFalse(hasattr(win, "page_title_lbl"))
             self.assertIn(("popular", 1), engine.chart_requests)
 
             grid_labels = [w.get_text() for w in _walk(win.content_box) if isinstance(w, Gtk.Label)]
