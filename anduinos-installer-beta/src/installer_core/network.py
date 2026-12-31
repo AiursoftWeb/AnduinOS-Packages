@@ -18,6 +18,9 @@ CONNECTIVITY_ENDPOINTS = (
     "http://archive.ubuntu.com/ubuntu/",
     "http://mirror.aiursoft.com/ubuntu/",
     "http://ports.ubuntu.com/ubuntu-ports/",
+    "https://ftp.acc.umu.se/ubuntu/",
+    "https://mirror.fcix.net/ubuntu/",
+    "https://mirrors.bfsu.edu.cn/ubuntu/",
 )
 
 

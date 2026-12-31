@@ -6,6 +6,7 @@ from pathlib import Path
 
 from helpers import valid_plan
 from installer_core.network import (
+    CONNECTIVITY_ENDPOINTS,
     DetectNetworkConnectivityStep,
     RecheckNetworkConnectivityStep,
     probe_ubuntu_archive,
@@ -178,6 +179,61 @@ class NetworkDetectionTests(unittest.TestCase):
 
         self.assertIs(context.values["network_online"], False)
         self.assertIsNone(context.values["network_endpoint"])
+
+    def test_default_candidates_succeed_via_independent_https_mirror_when_canonical_endpoints_time_out(self):
+        canonical_hosts = (
+            "archive.ubuntu.com",
+            "mirror.aiursoft.com",
+            "ports.ubuntu.com",
+        )
+        independent = [
+            uri for uri in CONNECTIVITY_ENDPOINTS
+            if not any(host in uri for host in canonical_hosts)
+        ]
+        self.assertGreaterEqual(len(independent), 3)
+        self.assertTrue(all(uri.startswith("https://") for uri in independent))
+
+        target_mirror = independent[-1]
+        seen_headers = {}
+        logs = []
+
+        def opener(request, timeout):
+            seen_headers[request.full_url] = (request.get_header("Range"), timeout)
+            if request.full_url.startswith(target_mirror):
+                return FakeResponse(b"Origin: Ubuntu\nCodename: stonking\n")
+            raise TimeoutError("upstream timed out")
+
+        endpoint = probe_ubuntu_archive("stonking", opener=opener, log=logs.append)
+        self.assertEqual(endpoint, target_mirror)
+        self.assertEqual(len(logs), len(CONNECTIVITY_ENDPOINTS))
+        self.assertEqual(
+            seen_headers[f"{target_mirror}dists/stonking/Release"],
+            ("bytes=0-8191", 4),
+        )
+        self.assertTrue(any("HTTP 206; verified codename stonking" in msg for msg in logs))
+
+    def test_default_candidates_return_none_when_all_unreachable_or_codename_mismatches(self):
+        with self.subTest(case="all_unreachable"):
+            logs = []
+
+            def all_timeout(_request, timeout):
+                raise TimeoutError("network unreachable")
+
+            endpoint = probe_ubuntu_archive("stonking", opener=all_timeout, log=logs.append)
+            self.assertIsNone(endpoint)
+            self.assertEqual(len(logs), len(CONNECTIVITY_ENDPOINTS))
+            self.assertTrue(all("TimeoutError" in msg for msg in logs))
+
+        with self.subTest(case="codename_mismatch"):
+            logs = []
+
+            def wrong_codename(_request, timeout):
+                return FakeResponse(b"Origin: Ubuntu\nCodename: noble\n")
+
+            endpoint = probe_ubuntu_archive("stonking", opener=wrong_codename, log=logs.append)
+            self.assertIsNone(endpoint)
+            self.assertEqual(len(logs), len(CONNECTIVITY_ENDPOINTS))
+            self.assertTrue(all("codename mismatch" in msg for msg in logs))
 
 
 if __name__ == "__main__":
