@@ -25,10 +25,10 @@ inputs=$APKG_INPUTS_DIR/extracted
 work=$(mktemp -d "$PWD/obj/build.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 curl --fail --location --silent --show-error --retry 3 \
-    https://gitlab.freedesktop.org/benzea/uresourced/-/archive/v0.5.5/uresourced-v0.5.5.tar.bz2 \
+    https://gitlab.freedesktop.org/benzea/uresourced/-/archive/v0.5.6/uresourced-v0.5.6.tar.bz2 \
     --output "$work/source.tar.bz2"
 tar -xjf "$work/source.tar.bz2" -C "$work"
-src=$work/uresourced-v0.5.5
+src=$work/uresourced-v0.5.6
 sysroot=$work/sysroot
 mkdir -p "$sysroot"
 for package in systemd-dev libsystemd-dev libsystemd0 libpipewire-0.3-dev libpipewire-0.3-0t64 libspa-0.2-dev; do

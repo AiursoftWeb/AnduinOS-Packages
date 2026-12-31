@@ -1,6 +1,6 @@
 # Desktop resource policy
 
-The package builds unmodified upstream uresourced 0.5.5 with application management
+The package builds unmodified upstream uresourced 0.5.6 with application management
 and without cgroupify. `anduinos-desktop` recommends it. Control Panel provides a
 switch and two adjustments through a small Polkit helper.
 
