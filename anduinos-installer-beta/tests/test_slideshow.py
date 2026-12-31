@@ -55,6 +55,29 @@ class SlideshowTests(unittest.TestCase):
         pro_slides = {s.key: s for s in load_slides("en_US", include_pro=True)}
         self.assertIn("once activated online", pro_slides["pro_offline"].body.lower())
         self.assertIn("online pro setup", pro_slides["pro_wallpapers"].body.lower())
+        self.assertNotIn("in seconds", pro_slides["pro_recovery"].body.lower())
+
+    def test_pro_slides_respect_encryption_and_recovery_flags(self):
+        no_enc = [
+            s.key
+            for s in load_slides("en_US", include_pro=True, include_encryption=False, include_recovery=True)
+        ]
+        self.assertNotIn("pro_encryption", no_enc)
+        self.assertIn("pro_recovery", no_enc)
+
+        no_rec = [
+            s.key
+            for s in load_slides("en_US", include_pro=True, include_encryption=True, include_recovery=False)
+        ]
+        self.assertIn("pro_encryption", no_rec)
+        self.assertNotIn("pro_recovery", no_rec)
+
+        neither = [
+            s.key
+            for s in load_slides("en_US", include_pro=True, include_encryption=False, include_recovery=False)
+        ]
+        self.assertNotIn("pro_encryption", neither)
+        self.assertNotIn("pro_recovery", neither)
 
 
 if __name__ == "__main__":

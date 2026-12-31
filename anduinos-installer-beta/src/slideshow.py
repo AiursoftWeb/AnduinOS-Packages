@@ -101,14 +101,21 @@ def load_slides(
     root: Path | None = None,
     *,
     include_pro: bool = False,
+    include_encryption: bool = True,
+    include_recovery: bool = True,
 ) -> tuple[Slide, ...]:
     root = root or slideshow_root()
     localized = root / "l10n" / language
-    order = (
-        ("welcome", *PRO_SLIDE_KEYS, *SLIDE_ORDER[1:])
-        if include_pro
-        else SLIDE_ORDER
-    )
+    if include_pro:
+        pro_keys = tuple(
+            key
+            for key in PRO_SLIDE_KEYS
+            if (key != "pro_encryption" or include_encryption)
+            and (key != "pro_recovery" or include_recovery)
+        )
+        order = ("welcome", *pro_keys, *SLIDE_ORDER[1:])
+    else:
+        order = SLIDE_ORDER
     slides = []
     for key in order:
         source = localized / f"{key}.html"
