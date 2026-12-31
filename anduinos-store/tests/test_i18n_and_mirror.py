@@ -141,6 +141,16 @@ class LocalizationMatrixTests(unittest.TestCase):
         self.assertEqual(detect_locale_tag({"LANGUAGE": "de_DE:de", "LANG": "en_US.UTF-8"}), "de_DE")
         self.assertEqual(detect_locale_tag({"LC_ALL": "C"}), "en_US")
 
+    def test_updates_page_checks_flatpak_state_and_reports_errors(self) -> None:
+        upd_src = (PKG_ROOT / "src" / "anduinos_store" / "updates_page.py").read_text(encoding="utf-8")
+        win_src = (PKG_ROOT / "src" / "anduinos_store" / "window.py").read_text(encoding="utf-8")
+        self.assertIn("System is up to date. Check for Flatpak app updates.", upd_src)
+        self.assertIn("Could not check for Flatpak updates.", upd_src)
+        self.assertIn("self._has_checked_fp()", upd_src)
+        self.assertIn("self._has_fp_error()", upd_src)
+        self.assertIn("report_errors=True", win_src)
+        self.assertIn("Could not check for Flatpak updates.", win_src)
+
 
 if __name__ == "__main__":
     unittest.main()

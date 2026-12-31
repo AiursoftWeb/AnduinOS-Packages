@@ -106,6 +106,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self._appstream_sync_error: str = ""
         self._checking_updates: bool = False
         self._updates_checked: bool = False
+        self._flatpak_updates_error: bool = False
         self._system_updates: SystemUpdateSnapshot | None = None
         self._system_updates_loading: bool = False
         self._system_updates_error: bool = False
@@ -206,6 +207,7 @@ class StoreWindow(Adw.ApplicationWindow):
             is_flatpak_update_all_active=lambda: self.tx_queue.is_update_all_active,
             is_checking_flatpaks=lambda: self._checking_updates,
             has_checked_flatpaks=lambda: self._updates_checked,
+            has_flatpak_error=lambda: self._flatpak_updates_error,
         )
 
         self.toast_overlay = Adw.ToastOverlay()
@@ -1257,7 +1259,7 @@ class StoreWindow(Adw.ApplicationWindow):
         """Refresh both APT package indexes (via Polkit) and Flatpak updates on user click."""
         if self._system_upgrade_progress.active:
             return
-        self.check_flatpak_updates_async(quiet=True)
+        self.check_flatpak_updates_async(quiet=True, report_errors=True)
         if not self.companions.system_updater or self._system_updates_loading:
             return
         self._system_updates_loading = True
@@ -1602,30 +1604,40 @@ class StoreWindow(Adw.ApplicationWindow):
         dlg.present(self)
         return dlg
 
-    def check_flatpak_updates_async(self, *, quiet: bool = False) -> None:
+    def check_flatpak_updates_async(self, *, quiet: bool = False, report_errors: bool = False) -> None:
         """Run on-demand Flatpak update check on a worker thread (0 background daemon)."""
         if self._checking_updates or self.tx_queue.is_update_all_active:
             return
         self._checking_updates = True
+        self._flatpak_updates_error = False
         if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():
             self._render_current()
 
         def _worker() -> None:
             updates, ok = self.engine.refresh_updates_with_status()
-            GLib.idle_add(self._on_updates_checked, len(updates), ok, quiet)
+            GLib.idle_add(self._on_updates_checked, len(updates), ok, quiet, report_errors)
 
         threading.Thread(target=_worker, daemon=True, name="store-check-updates").start()
 
-    def _on_updates_checked(self, count: int, ok: bool = True, quiet: bool = False) -> bool:
+    def _on_updates_checked(
+        self,
+        count: int,
+        ok: bool = True,
+        quiet: bool = False,
+        report_errors: bool = False,
+    ) -> bool:
         if self._destroyed:
             return False
         self._checking_updates = False
         if not ok:
+            self._flatpak_updates_error = True
+            self._updates_checked = False
             if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():
                 self._render_current()
-            if not quiet:
-                self.show_toast(_("Could not check for updates — check your network"), timeout=5)
+            if not quiet or report_errors:
+                self.show_toast(_("Could not check for Flatpak updates."), timeout=5)
             return False
+        self._flatpak_updates_error = False
         self._updates_checked = True
         self._sync_updates_badge()
         if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():

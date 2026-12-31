@@ -66,6 +66,7 @@ class UpdatesPageBuilder:
         is_flatpak_update_all_active: Callable[[], bool],
         is_checking_flatpaks: Callable[[], bool],
         has_checked_flatpaks: Callable[[], bool],
+        has_flatpak_error: Callable[[], bool] = lambda: False,
     ) -> None:
         self.engine = engine
         self.on_check_all = on_check_all
@@ -88,6 +89,7 @@ class UpdatesPageBuilder:
         self._is_fp_updating_all = is_flatpak_update_all_active
         self._is_checking_fp = is_checking_flatpaks
         self._has_checked_fp = has_checked_flatpaks
+        self._has_fp_error = has_flatpak_error
 
         self._expanded_packages: bool = False
         self._log_expanded: bool = False
@@ -326,10 +328,18 @@ class UpdatesPageBuilder:
                     else _("%d app updates are ready to install.") % fp_count
                 )
         elif sys_status is not None:
-            sub = _("Your system and apps are up to date.")
-            checked_str = format_last_checked(sys_status.last_refresh_timestamp)
-            if checked_str:
-                sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": _ltr(checked_str)}
+            if self._has_fp_error():
+                sub = _("Could not check for Flatpak updates.")
+            elif self._has_checked_fp():
+                sub = _("Your system and apps are up to date.")
+                checked_str = format_last_checked(sys_status.last_refresh_timestamp)
+                if checked_str:
+                    sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": _ltr(checked_str)}
+            else:
+                sub = _("System is up to date. Check for Flatpak app updates.")
+                checked_str = format_last_checked(sys_status.last_refresh_timestamp)
+                if checked_str:
+                    sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": _ltr(checked_str)}
         else:
             sub = _("Keep your AnduinOS system and Flatpak apps safe and up to date.")
 
@@ -858,6 +868,8 @@ class UpdatesPageBuilder:
             )
         elif installed_count == 0:
             sub = _("No Flatpak apps installed yet.")
+        elif self._has_fp_error():
+            sub = _("Could not check for Flatpak updates.")
         elif checked:
             sub = _("All installed Flatpak apps are up to date.")
         else:
