@@ -3030,3 +3030,41 @@ msgstr "Questo computer sta usando il rendering software (%(renderer)s). Install
 
 msgid "Open graphics drivers"
 msgstr "Apri driver grafici"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Aggiorna la compatibilità della tastiera all'avvio"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Consenti lo sblocco con il layout di tastiera attuale all'avvio senza cambiare la password."
+
+msgid "Upgrade"
+msgstr "Aggiorna"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "La compatibilità della tastiera all'avvio è già aggiornata."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Inserisci la password attuale del disco per abilitare lo sblocco all'avvio con il tuo layout di tastiera attuale."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Compatibilità della tastiera all'avvio aggiornata."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Password del disco modificata e compatibilità della tastiera all'avvio aggiornata."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "La password attuale contiene caratteri (%s) che non possono essere mappati tra i layout di tastiera. Scegli una nuova password del disco qui sotto."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Questi caratteri non possono essere utilizzati con il tuo layout di tastiera all'avvio: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Usa da 8 a 128 caratteri ASCII stampabili. Puoi digitare la password con il tuo layout di tastiera attuale all'avvio."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Le credenziali interne di avvio restano invariate. Le vecchie credenziali smettono di funzionare dopo l'operazione. Sostituire la chiave di ripristino precedente la rende anche più facile da digitare sulle tastiere non statunitensi."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Questa password contiene caratteri che non possono essere mappati tra i layout di tastiera. Scegli caratteri diversi."

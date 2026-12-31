@@ -3035,3 +3035,41 @@ msgstr "Tämä tietokone käyttää ohjelmistopohjaista renderöintiä (%(render
 
 msgid "Open graphics drivers"
 msgstr "Avaa näytönohjainajurit"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Päivitä käynnistyksen näppäimistöyhteensopivuus"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Salli lukituksen avaaminen nykyisellä näppäimistöasettelulla käynnistyksessä vaihtamatta salasanaa."
+
+msgid "Upgrade"
+msgstr "Päivitä"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Käynnistyksen näppäimistöyhteensopivuus on jo ajan tasalla."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Anna nykyinen levyn salasana ottaaksesi käyttöön lukituksen avaamisen käynnistyksessä nykyisellä näppäimistöasettelullasi."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Käynnistyksen näppäimistöyhteensopivuus päivitetty."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Levyn salasana vaihdettu ja käynnistyksen näppäimistöyhteensopivuus päivitetty."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Nykyinen salasanasi sisältää merkkejä (%s), joita ei voida yhdistää näppäimistöasettelujen välillä. Valitse uusi levyn salasana alta."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Näitä merkkejä ei voi käyttää näppäimistöasettelullasi käynnistyksessä: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Käytä 8–128 tulostettavaa ASCII-merkkiä. Voit kirjoittaa salasanasi nykyisellä näppäimistöasettelullasi käynnistyksessä."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Sisäinen käynnistystunniste pysyy muuttumattomana. Vanha tunniste lakkaa toimimasta onnistumisen jälkeen. Vanhan palautusavaimen korvaaminen tekee sen kirjoittamisesta myös helpompaa muilla kuin yhdysvaltalaisilla näppäimistöillä."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Tämä salasana sisältää merkkejä, joita ei voida yhdistää näppäimistöasettelujen välillä. Valitse muita merkkejä."

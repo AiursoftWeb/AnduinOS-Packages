@@ -2945,3 +2945,41 @@ msgstr "このコンピューターは現在ソフトウェアレンダリング
 
 msgid "Open graphics drivers"
 msgstr "グラフィックドライバーを開く"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "起動時のキーボード互換性をアップグレード"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "パスワードを変更せずに、起動時に現在のキーボードレイアウトでロック解除できるようにします。"
+
+msgid "Upgrade"
+msgstr "アップグレード"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "起動時のキーボード互換性はすでに最新です。"
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "現在のディスクパスワードを入力して、起動時に現在のキーボードレイアウトでロック解除できるようにします。"
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "起動時のキーボード互換性をアップグレードしました。"
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "ディスクパスワードを変更し、起動時のキーボード互換性をアップグレードしました。"
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "現在のパスワードには、キーボードレイアウト間で対応付けできない文字（%s）が含まれています。以下で新しいディスクパスワードを設定してください。"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "これらの文字は起動時に現在のキーボードレイアウトで使用できません: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "8〜128文字の印字可能なASCII文字を使用してください。起動時に現在のキーボードレイアウトでパスワードを入力できます。"
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "内部の起動用認証情報は変更されません。完了後、古い認証情報は使用できなくなります。従来のリカバリーキーを置き換えると、US以外のキーボードでも入力しやすくなります。"
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "このパスワードには、キーボードレイアウト間で対応付けできない文字が含まれています。別の文字を選択してください。"

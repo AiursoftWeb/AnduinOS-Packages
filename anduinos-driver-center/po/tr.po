@@ -3022,3 +3022,41 @@ msgstr "Bu bilgisayar şu anda yazılım oluşturma (%(renderer)s) kullanıyor. 
 
 msgid "Open graphics drivers"
 msgstr "Grafik sürücülerini aç"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Başlangıç klavye uyumluluğunu yükselt"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Parolanızı değiştirmeden başlangıçta mevcut klavye düzeninizle kilidi açmaya izin verin."
+
+msgid "Upgrade"
+msgstr "Yükselt"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Başlangıç klavye uyumluluğu zaten güncel."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Başlangıçta mevcut klavye düzeninizle kilit açmayı etkinleştirmek için mevcut disk parolanızı girin."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Başlangıç klavye uyumluluğu yükseltildi."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Disk parolası değiştirildi ve başlangıç klavye uyumluluğu yükseltildi."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Mevcut parolanız klavye düzenleri arasında eşlenemeyen karakterler (%s) içeriyor. Aşağıdan yeni bir disk parolası seçin."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Bu karakterler başlangıçta klavye düzeninizle kullanılamaz: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "8 ila 128 yazdırılabilir ASCII karakteri kullanın. Parolanızı başlangıçta mevcut klavye düzeninizle yazabilirsiniz."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Dahili başlangıç kimlik bilgisi değişmeden kalır. İşlem başarılı olduktan sonra eski kimlik bilgisi artık çalışmaz. Eski kurtarma anahtarınızı değiştirmek, ABD dışındaki klavyelerde yazmayı da kolaylaştırır."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Bu parola klavye düzenleri arasında eşlenemeyen karakterler içeriyor. Farklı karakterler seçin."

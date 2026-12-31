@@ -3009,3 +3009,41 @@ msgstr "Denne computer bruger i øjeblikket softwaregengivelse (%(renderer)s). I
 
 msgid "Open graphics drivers"
 msgstr "Åbn grafikdrivere"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Opgrader tastaturkompatibilitet ved opstart"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Tillad oplåsning med dit nuværende tastaturlayout ved opstart uden at ændre din adgangskode."
+
+msgid "Upgrade"
+msgstr "Opgrader"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Tastaturkompatibilitet ved opstart er allerede opdateret."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Indtast din nuværende diskadgangskode for at aktivere oplåsning ved opstart med dit nuværende tastaturlayout."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Tastaturkompatibilitet ved opstart opgraderet."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Diskadgangskode ændret og tastaturkompatibilitet ved opstart opgraderet."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Din nuværende adgangskode indeholder tegn (%s), som ikke kan oversættes mellem tastaturlayouts. Vælg en ny diskadgangskode nedenfor."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Disse tegn kan ikke bruges med dit tastaturlayout ved opstart: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Brug 8 til 128 skrivbare ASCII-tegn. Du kan indtaste din adgangskode med dit nuværende tastaturlayout ved opstart."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "De interne opstartsoplysninger forbliver uændrede. De gamle oplysninger holder op med at virke efter gennemførelse. Udskiftning af din ældre gendannelsesnøgle gør den også nemmere at indtaste på ikke-amerikanske tastaturer."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Denne adgangskode indeholder tegn, som ikke kan oversættes mellem tastaturlayouts. Vælg andre tegn."

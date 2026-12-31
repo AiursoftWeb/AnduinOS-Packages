@@ -3279,3 +3279,41 @@ msgstr "Ovo računalo trenutačno koristi softversko iscrtavanje (%(renderer)s).
 
 msgid "Open graphics drivers"
 msgstr "Otvori upravljačke programe za grafiku"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "Nadogradi kompatibilnost tipkovnice pri pokretanju"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "Omogući otključavanje trenutačnim rasporedom tipkovnice pri pokretanju bez promjene lozinke."
+
+msgid "Upgrade"
+msgstr "Nadogradi"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "Kompatibilnost tipkovnice pri pokretanju već je ažurna."
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "Unesite trenutačnu lozinku diska kako biste omogućili otključavanje pri pokretanju trenutačnim rasporedom tipkovnice."
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "Kompatibilnost tipkovnice pri pokretanju je nadograđena."
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "Lozinka diska je promijenjena i kompatibilnost tipkovnice pri pokretanju je nadograđena."
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "Vaša trenutačna lozinka sadrži znakove (%s) koji se ne mogu mapirati između rasporeda tipkovnice. Odaberite novu lozinku diska u nastavku."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Ovi se znakovi ne mogu koristiti s vašim rasporedom tipkovnice pri pokretanju: %s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "Koristite 8 do 128 ispisivih ASCII znakova. Lozinku možete upisati svojim trenutačnim rasporedom tipkovnice pri pokretanju."
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "Unutarnja vjerodajnica za pokretanje ostaje nepromijenjena. Stara vjerodajnica prestaje raditi nakon uspjeha. Zamjena starog ključa za oporavak također olakšava njegov unos na tipkovnicama koje nisu američke."
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "Ova lozinka sadrži znakove koji se ne mogu mapirati između rasporeda tipkovnice. Odaberite druge znakove."

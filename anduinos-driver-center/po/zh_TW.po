@@ -2935,3 +2935,41 @@ msgstr "這台電腦目前正在使用軟體算繪（%(renderer)s）。請安裝
 
 msgid "Open graphics drivers"
 msgstr "開啟顯示卡驅動程式"
+
+msgid "Upgrade boot keyboard compatibility"
+msgstr "升級開機鍵盤相容性"
+
+msgid "Allow unlocking with your current keyboard layout at startup without changing your password."
+msgstr "允許在開機時使用目前的鍵盤配置解鎖，無需變更密碼。"
+
+msgid "Upgrade"
+msgstr "升級"
+
+msgid "Boot keyboard compatibility is already up to date."
+msgstr "開機鍵盤相容性已是最新。"
+
+msgid "Enter your current disk password to enable startup unlock with your current keyboard layout."
+msgstr "輸入目前的磁碟密碼，以啟用開機時使用目前的鍵盤配置解鎖。"
+
+msgid "Boot keyboard compatibility upgraded."
+msgstr "開機鍵盤相容性已升級。"
+
+msgid "Disk password changed and boot keyboard compatibility upgraded."
+msgstr "磁碟密碼已變更，開機鍵盤相容性已升級。"
+
+#, python-format
+msgid "Your current password contains characters (%s) that cannot be mapped across keyboard layouts. Choose a new disk password below."
+msgstr "您目前的密碼包含無法跨鍵盤配置對應的字元（%s）。請在下方選擇新的磁碟密碼。"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "以下字元無法在開機時搭配您的鍵盤配置使用：%s"
+
+msgid "Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."
+msgstr "請使用 8 到 128 個可列印 ASCII 字元。您可以在開機時使用目前的鍵盤配置輸入密碼。"
+
+msgid "The internal startup credential stays unchanged. The old credential stops working after success. Replacing your legacy recovery key also makes it easier to type on non-US keyboards."
+msgstr "內部啟動憑證保持不變，成功後舊憑證將失效。更換舊版復原金鑰也能使其在非美式鍵盤上更容易輸入。"
+
+msgid "This password contains characters that cannot be mapped across keyboard layouts. Choose different characters."
+msgstr "此密碼包含無法跨鍵盤配置對應的字元。請改用其他字元。"
