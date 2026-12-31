@@ -39,8 +39,8 @@ impl HomePage {
             .margin_bottom(32)
             .build();
         let clamp = adw::Clamp::builder()
-            .maximum_size(980)
-            .tightening_threshold(760)
+            .maximum_size(820)
+            .tightening_threshold(640)
             .child(&content)
             .build();
         let root = gtk::ScrolledWindow::builder()

@@ -1286,8 +1286,8 @@ fn build_passkeys_page() -> (gtk::ScrolledWindow, gtk::Box) {
     content.append(&management);
 
     let clamp = adw::Clamp::builder()
-        .maximum_size(900)
-        .tightening_threshold(680)
+        .maximum_size(820)
+        .tightening_threshold(640)
         .child(&content)
         .build();
     let root = gtk::ScrolledWindow::builder()
