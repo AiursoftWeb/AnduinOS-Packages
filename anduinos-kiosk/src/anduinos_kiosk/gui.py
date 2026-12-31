@@ -604,7 +604,7 @@ class KioskWindow(Adw.ApplicationWindow):
     # View 0: Obsidian Pro Gate (Unlicensed Free Edition)
     # ------------------------------------------------------------------
     def _build_pro_gate_view(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=540)
+        clamp = Adw.Clamp(maximum_size=540, tightening_threshold=540)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, valign=Gtk.Align.CENTER)
         box.set_margin_top(36)
         box.set_margin_bottom(36)
@@ -645,7 +645,7 @@ class KioskWindow(Adw.ApplicationWindow):
     # View 1: Active Kiosk Status & Exit View (Same App to Exit!)
     # ------------------------------------------------------------------
     def _build_active_kiosk_view(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=620)
+        clamp = Adw.Clamp(maximum_size=620, tightening_threshold=620)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         box.set_margin_top(10)
         box.set_margin_bottom(20)
@@ -931,7 +931,7 @@ class KioskWindow(Adw.ApplicationWindow):
         return self._split_view
 
     def _build_step1_intro(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=640, tightening_threshold=640)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
         clamp.set_valign(Gtk.Align.CENTER)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER, vexpand=False)
         box.set_margin_top(6)

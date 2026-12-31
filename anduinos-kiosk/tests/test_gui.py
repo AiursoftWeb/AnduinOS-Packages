@@ -443,6 +443,44 @@ class KioskGuiTests(unittest.TestCase):
             self.assertIn("User Data: Wiped on every reboot", win_btrfs._summary_body.get_text())
             win_btrfs.close()
 
+    def test_cross_page_clamp_widths_are_aligned(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.is_btrfs_root", return_value=True), \
+             mock.patch("anduinos_kiosk.gui.has_separate_home_mount", return_value=True):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+
+            pro_scroll = win._build_pro_gate_view()
+            pro_clamp = pro_scroll.get_child()
+            if isinstance(pro_clamp, Gtk.Viewport):
+                pro_clamp = pro_clamp.get_child()
+            self.assertIsInstance(pro_clamp, Adw.Clamp)
+            self.assertEqual((pro_clamp.get_maximum_size(), pro_clamp.get_tightening_threshold()), (540, 540))
+
+            with mock.patch("anduinos_kiosk.gui.is_kiosk_boot", return_value=False), \
+                 mock.patch("anduinos_kiosk.gui.load_public_config", return_value={}), \
+                 mock.patch("anduinos_kiosk.gui.read_grubenv", return_value={}):
+                active_scroll = win._build_active_kiosk_view()
+            active_clamp = active_scroll.get_child()
+            if isinstance(active_clamp, Gtk.Viewport):
+                active_clamp = active_clamp.get_child()
+            self.assertIsInstance(active_clamp, Adw.Clamp)
+            self.assertEqual((active_clamp.get_maximum_size(), active_clamp.get_tightening_threshold()), (620, 620))
+
+            for idx, (stage_key, *_rest) in enumerate(WIZARD_STAGES):
+                page = win._stack.get_child_by_name(stage_key)
+                self.assertIsNotNone(page, f"Missing wizard page {stage_key}")
+                child = page.get_child() if hasattr(page, "get_child") else None
+                if isinstance(child, Gtk.Viewport):
+                    child = child.get_child()
+                self.assertIsInstance(child, Adw.Clamp, f"Step {idx + 1} ({stage_key}) root is not Adw.Clamp")
+                self.assertEqual(
+                    (child.get_maximum_size(), child.get_tightening_threshold()),
+                    (680, 680),
+                    f"Step {idx + 1} ({stage_key}) clamp mismatch",
+                )
+            win.close()
+
 
 if __name__ == "__main__":
     unittest.main()
