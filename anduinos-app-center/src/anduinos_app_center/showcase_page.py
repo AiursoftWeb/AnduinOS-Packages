@@ -24,6 +24,7 @@ from .widgets import (
     make_app_card,
     make_app_icon,
     make_async_media_frame,
+    make_hero_ambient_backdrop,
     make_showcase_card,
     make_status_or_action_widget,
     make_verified_medal,
@@ -375,10 +376,14 @@ class ShowcasePageBuilder:
         self._slide_indices[showcase_id] = idx_cur
         app = slides[idx_cur]
 
-        card = Gtk.Box(spacing=22)
+        card = Gtk.Overlay()
+        card.set_overflow(Gtk.Overflow.HIDDEN)
         hero_css = f"showcase-hero-{tint_key}" if tint_key in TINT_KEYS else "hero-glass-card"
         card.add_css_class(hero_css)
-        card.set_size_request(-1, 260)
+        card.set_size_request(-1, 264)
+        card.set_child(make_hero_ambient_backdrop(app))
+
+        inner = Gtk.Box(spacing=22)
 
         # Left column: Icon + Pill + Title + AppStream Blurb + Actions
         left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -449,19 +454,31 @@ class ShowcasePageBuilder:
                 btn_row.append(lp)
 
         left.append(btn_row)
-        card.append(left)
+        inner.append(left)
 
         # Right column: Live 16:9 AppStream Screenshot
         shot_wrap = Gtk.Box()
-        shot_wrap.set_margin_top(16)
-        shot_wrap.set_margin_bottom(16)
-        shot_wrap.set_margin_end(20)
+        shot_wrap.set_margin_top(14)
+        shot_wrap.set_margin_bottom(14)
+        shot_wrap.set_margin_end(18)
         shot_wrap.set_hexpand(True)
         shot_wrap.set_valign(Gtk.Align.CENTER)
-        media = make_async_media_frame(self.engine, app, app.thumb_url, 432, 226, min_width=190)
+        media = make_async_media_frame(
+            self.engine,
+            app,
+            app.thumb_url,
+            436,
+            228,
+            min_width=190,
+            frameless=True,
+            hero_mode=True,
+            fallback_show_icon=False,
+        )
         attach_card_activation(media, lambda a=app: self.on_open_app(a))
         shot_wrap.append(media)
-        card.append(shot_wrap)
+        inner.append(shot_wrap)
+        card.add_overlay(inner)
+        card.set_measure_overlay(inner, True)
         wrapper.append(card)
 
         # Interactive Slide Controls (Prev + Named App Switcher Chips + Next)

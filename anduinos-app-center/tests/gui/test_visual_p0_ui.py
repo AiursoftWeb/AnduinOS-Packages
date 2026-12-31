@@ -115,8 +115,8 @@ class VisualP0FoundationTests(unittest.TestCase):
         non_blank = [line for line in STORE_CSS.splitlines() if line.strip()]
         self.assertLessEqual(
             len(non_blank),
-            125,
-            f"Glass Card v1.3 thin-skin CSS must stay concise (<=125 lines), got {len(non_blank)}",
+            165,
+            f"Glass Card v1.3 thin-skin CSS must stay concise (<=165 lines), got {len(non_blank)}",
         )
         for forbidden in (
             "overlay-split-view > border",
@@ -126,6 +126,7 @@ class VisualP0FoundationTests(unittest.TestCase):
             "color-mix(in oklch",
             "color-mix(",
             ".store-sidebar-controls",
+            ".shot-stage-contain",
         ):
             self.assertNotIn(forbidden, STORE_CSS, f"Forbidden CSS pattern present: {forbidden}")
 

@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import colorsys
+import hashlib
 import pathlib
 import subprocess
 import tempfile
 import unittest
 
+import cairo
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -24,6 +27,11 @@ from anduinos_app_center.models import (
     SystemAppItem,
     SystemUpdatePackage,
     SystemUpdateSnapshot,
+)
+from anduinos_app_center.widgets import (
+    make_async_media_frame,
+    normalize_brand_rgb,
+    probe_screenshot_traits,
 )
 from anduinos_app_center.window import StoreWindow
 
@@ -322,6 +330,156 @@ class VisualP1SixPageTests(unittest.TestCase):
             self.assertEqual(len(glass_cards), 1, "Only Permissions & Safety should use glass-card in drawer")
             drawer_labels = [w.get_text() for w in drawer_widgets if isinstance(w, Gtk.Label)]
             self.assertIn("~150 / day", drawer_labels)
+        finally:
+            win.close()
+            _pump()
+            engine.close()
+
+    def test_discover_visual_revival_aura_dots_capsule_gallery_and_sidebar_focus(self) -> None:
+        # 1. Brand RGB normalization: grayscale falls back to slate-cobalt; chromatic clamps to [0.38..0.78] / [0.55..0.88]
+        self.assertEqual(normalize_brand_rgb(0.2, 0.2, 0.2), (0.28, 0.50, 0.88))
+        r, g, b = normalize_brand_rgb(1.0, 0.0, 0.0)
+        _h, s, v = colorsys.rgb_to_hsv(r, g, b)
+        self.assertGreaterEqual(s, 0.37)
+        self.assertLessEqual(s, 0.79)
+        self.assertGreaterEqual(v, 0.54)
+        self.assertLessEqual(v, 0.89)
+
+        # 2. Generate realistic test PNGs: (a) transparent-margin white portrait window, (b) opaque bright-white landscape, (c) dark opaque
+        alpha_png = self.tmp_path / "counters-alpha-white.png"
+        surf_a = cairo.ImageSurface(cairo.FORMAT_ARGB32, 320, 420)
+        cr_a = cairo.Context(surf_a)
+        cr_a.set_source_rgba(0, 0, 0, 0)
+        cr_a.paint()
+        cr_a.set_source_rgba(0.98, 0.98, 0.99, 1.0)
+        cr_a.rectangle(48, 36, 224, 348)
+        cr_a.fill()
+        surf_a.write_to_png(str(alpha_png))
+
+        white_png = self.tmp_path / "fractal-opaque-white.png"
+        surf_w = cairo.ImageSurface(cairo.FORMAT_RGB24, 640, 400)
+        cr_w = cairo.Context(surf_w)
+        cr_w.set_source_rgb(0.98, 0.98, 0.99)
+        cr_w.paint()
+        surf_w.write_to_png(str(white_png))
+
+        dark_png = self.tmp_path / "dark-opaque.png"
+        surf_d = cairo.ImageSurface(cairo.FORMAT_RGB24, 640, 400)
+        cr_d = cairo.Context(surf_d)
+        cr_d.set_source_rgb(0.10, 0.14, 0.22)
+        cr_d.paint()
+        surf_d.write_to_png(str(dark_png))
+
+        self.assertEqual(probe_screenshot_traits(str(alpha_png)), (True, True))
+        self.assertEqual(probe_screenshot_traits(str(white_png)), (False, True))
+        self.assertEqual(probe_screenshot_traits(str(dark_png)), (False, False))
+
+        engine = _StubP1Engine(self.tmp_path / "revival")
+        blender = engine.catalog.apps["org.blender.Blender"]
+        obs = engine.catalog.apps["com.obsproject.Studio"]
+        gimp = engine.catalog.apps["org.gimp.GIMP"]
+
+        # Seed screenshot cache directly so fast-path gallery framing renders synchronously
+        for app_obj, png_path, url in (
+            (blender, alpha_png, "https://example.org/counters.png"),
+            (obs, white_png, "https://example.org/fractal.png"),
+            (gimp, dark_png, "https://example.org/dark.png"),
+        ):
+            app_obj.thumb_url = url
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
+            target = engine.api.shot_cache_dir / f"{digest}.png"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(png_path.read_bytes())
+
+        # 3. Verify make_async_media_frame preserves permanent Cairo backdrop and applies alpha/bright framing
+        frame_alpha = make_async_media_frame(
+            engine, blender, blender.thumb_url, 436, 228, frameless=True, hero_mode=True, fallback_show_icon=False
+        )
+        self.assertIsInstance(frame_alpha, Gtk.Overlay)
+        self.assertTrue(frame_alpha.has_css_class("shot-frame-hero"))
+        alpha_walk = _walk(frame_alpha)
+        self.assertTrue(any(isinstance(w, Gtk.DrawingArea) for w in alpha_walk))
+        self.assertTrue(any(w.has_css_class("shot-floating-alpha") for w in alpha_walk))
+        self.assertTrue(any(w.has_css_class("shot-bright-tamed") for w in alpha_walk))
+        self.assertFalse(any(w.has_css_class("shot-window-mount") for w in alpha_walk))
+        self.assertFalse(any(w.has_css_class("shot-stage-contain") for w in alpha_walk))
+
+        frame_white = make_async_media_frame(
+            engine, obs, obs.thumb_url, 260, 164, frameless=True, fallback_show_icon=False
+        )
+        white_walk = _walk(frame_white)
+        self.assertTrue(any(isinstance(w, Gtk.DrawingArea) for w in white_walk))
+        self.assertTrue(any(isinstance(w, Gtk.AspectFrame) for w in white_walk))
+        self.assertTrue(any(w.has_css_class("shot-window-mount") for w in white_walk))
+        self.assertTrue(any(w.has_css_class("shot-window-clip") for w in white_walk))
+        self.assertTrue(any(w.has_css_class("shot-bright-tamed") for w in white_walk))
+
+        frame_dark = make_async_media_frame(
+            engine, gimp, gimp.thumb_url, 260, 164, frameless=True, fallback_show_icon=False
+        )
+        dark_walk = _walk(frame_dark)
+        self.assertTrue(any(w.has_css_class("shot-window-mount") for w in dark_walk))
+        self.assertFalse(any(w.has_css_class("shot-bright-tamed") for w in dark_walk))
+
+        # 4. Full StoreWindow verification: Hero Overlay aura, 6px/22px dot pips, .seg-track click sync, sidebar focus-on-click=False
+        win = StoreWindow(self.app, engine=engine, auto_load=False, initial_page="discover")
+        try:
+            win._catalog_loaded = True
+            win._render_current()
+            _pump()
+
+            # Every sidebar nav row disables click focus to prevent lingering grey hover/focus box
+            for row in win._nav_rows.values():
+                self.assertFalse(row.get_focus_on_click())
+
+            disc_widgets = _walk(win.content_box)
+            # Hero uses Gtk.Overlay with ambient DrawingArea backdrop + transparent hero media stage
+            hero_overlays = [
+                w
+                for w in disc_widgets
+                if isinstance(w, Gtk.Overlay)
+                and (w.has_css_class("hero-glass-aotd") or w.has_css_class("hero-glass-card"))
+            ]
+            self.assertEqual(len(hero_overlays), 1)
+            self.assertIsInstance(hero_overlays[0].get_child(), Gtk.DrawingArea)
+            self.assertTrue(any(w.has_css_class("shot-frame-hero") for w in disc_widgets))
+
+            # Hero carousel dots: zero Unicode ●/○ text, nested .hero-dot-pip, active dot switches on click
+            dot_btns = [
+                w for w in disc_widgets if isinstance(w, Gtk.Button) and w.has_css_class("hero-dot-btn")
+            ]
+            self.assertGreaterEqual(len(dot_btns), 2)
+            for db in dot_btns:
+                self.assertIsNone(db.get_label())
+                child = db.get_child()
+                self.assertIsNotNone(child)
+                assert child is not None
+                self.assertTrue(child.has_css_class("hero-dot-pip"))
+            self.assertEqual(sum(1 for db in dot_btns if db.has_css_class("hero-dot-active")), 1)
+            self.assertTrue(dot_btns[0].has_css_class("hero-dot-active"))
+            dot_btns[1].emit("clicked")
+            _pump()
+            dot_btns_after = [
+                w
+                for w in _walk(win.content_box)
+                if isinstance(w, Gtk.Button) and w.has_css_class("hero-dot-btn")
+            ]
+            self.assertTrue(dot_btns_after[1].has_css_class("hero-dot-active"))
+            self.assertFalse(dot_btns_after[0].has_css_class("hero-dot-active"))
+
+            # Shared capsule track (.seg-track) updates .seg-tab-active on click
+            self.assertTrue(any(w.has_css_class("seg-track") for w in _walk(win.content_box)))
+            seg_tabs = [
+                w
+                for w in _walk(win.content_box)
+                if isinstance(w, Gtk.Button) and w.has_css_class("seg-tab")
+            ]
+            self.assertEqual(len(seg_tabs), 6)
+            self.assertTrue(seg_tabs[0].has_css_class("seg-tab-active"))
+            seg_tabs[1].emit("clicked")
+            _pump()
+            self.assertTrue(seg_tabs[1].has_css_class("seg-tab-active"))
+            self.assertFalse(seg_tabs[0].has_css_class("seg-tab-active"))
         finally:
             win.close()
             _pump()

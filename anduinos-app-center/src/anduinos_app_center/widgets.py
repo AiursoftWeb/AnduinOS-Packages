@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from collections.abc import Callable
+import colorsys
 import math
 import pathlib
 import re
@@ -49,6 +50,8 @@ _DOMINANT_RGB_CACHE: OrderedDict[str, tuple[float, float, float]] = OrderedDict(
 _MAX_DOMINANT_RGB_ENTRIES = 512
 _SCREENSHOT_TEXTURE_CACHE: OrderedDict[str, Gdk.Texture] = OrderedDict()
 _MAX_SCREENSHOT_TEXTURES = 48
+_SCREENSHOT_TRAITS_CACHE: OrderedDict[str, tuple[bool, bool]] = OrderedDict()
+_MAX_SCREENSHOT_TRAITS = 256
 _MEDAL_TEXTURE: Gdk.Texture | None = None
 _DEFAULT_ACCENT_RGB: tuple[float, float, float] = (0.24, 0.51, 0.94)
 
@@ -240,6 +243,233 @@ def extract_dominant_rgb(icon_path: str) -> tuple[float, float, float]:
     return _DEFAULT_ACCENT_RGB
 
 
+def normalize_brand_rgb(r: float, g: float, b: float) -> tuple[float, float, float]:
+    """Clamp extracted brand RGB saturation/value into a lush gallery range (zero Pillow)."""
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if s < 0.08:
+        return (0.28, 0.50, 0.88)
+    s = min(0.78, max(0.38, s))
+    v = min(0.88, max(0.55, v))
+    return colorsys.hsv_to_rgb(h, s, v)
+
+
+def probe_screenshot_traits(local_path: str) -> tuple[bool, bool]:
+    """Inspect a cached screenshot at 16x16 to detect (is_transparent_window, is_bright_white)."""
+    if not local_path:
+        return (False, False)
+    cached = _SCREENSHOT_TRAITS_CACHE.get(local_path)
+    if cached is not None:
+        _SCREENSHOT_TRAITS_CACHE.move_to_end(local_path)
+        return cached
+    if not pathlib.Path(local_path).is_file():
+        return (False, False)
+
+    result = (False, False)
+    try:
+        pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(local_path, 16, 16, False)
+        pixels = pb.get_pixels()
+        n_channels = pb.get_n_channels()
+        rowstride = pb.get_rowstride()
+        w = pb.get_width()
+        h = pb.get_height()
+        if n_channels >= 3 and w > 0 and h > 0:
+            has_alpha = pb.get_has_alpha() and n_channels >= 4
+            transparent_corners = 0
+            if has_alpha:
+                for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+                    if pixels[cy * rowstride + cx * n_channels + 3] < 32:
+                        transparent_corners += 1
+            is_transparent_window = transparent_corners >= 3
+
+            lum_sum = 0.0
+            opaque_count = 0
+            for y in range(h):
+                row_off = y * rowstride
+                for x in range(w):
+                    idx = row_off + x * n_channels
+                    if has_alpha and pixels[idx + 3] < 32:
+                        continue
+                    r = pixels[idx] / 255.0
+                    g = pixels[idx + 1] / 255.0
+                    b = pixels[idx + 2] / 255.0
+                    lum_sum += 0.299 * r + 0.587 * g + 0.114 * b
+                    opaque_count += 1
+            is_bright_white = opaque_count > 0 and (lum_sum / opaque_count) > 0.78
+            result = (is_transparent_window, is_bright_white)
+    except Exception:
+        result = (False, False)
+
+    _SCREENSHOT_TRAITS_CACHE[local_path] = result
+    while len(_SCREENSHOT_TRAITS_CACHE) > _MAX_SCREENSHOT_TRAITS:
+        _SCREENSHOT_TRAITS_CACHE.popitem(last=False)
+    return result
+
+
+def make_hero_ambient_backdrop(app: AppEntry) -> Gtk.DrawingArea:
+    """Full-card Cairo ambient glow backdrop tinted by the app icon's normalized brand color."""
+    r, g, b = normalize_brand_rgb(*extract_dominant_rgb(app.icon_path))
+    style_mgr = Adw.StyleManager.get_default()
+
+    da = Gtk.DrawingArea()
+    da.set_hexpand(True)
+    da.set_vexpand(True)
+    da.set_can_target(False)
+
+    def _draw(_area: Gtk.DrawingArea, cr: cairo.Context, w: int, h: int) -> None:
+        if w <= 2 or h <= 2:
+            return
+        is_dark = bool(style_mgr.get_dark())
+        lin = cairo.LinearGradient(0.0, 0.0, float(w), float(h))
+        if is_dark:
+            lin.add_color_stop_rgba(0.0, r * 0.34 + 0.075, g * 0.34 + 0.090, b * 0.34 + 0.135, 0.96)
+            lin.add_color_stop_rgba(0.52, r * 0.20 + 0.070, g * 0.20 + 0.090, b * 0.20 + 0.140, 0.94)
+            lin.add_color_stop_rgba(1.0, r * 0.14 + 0.055, g * 0.14 + 0.075, b * 0.14 + 0.120, 0.96)
+        else:
+            lin.add_color_stop_rgba(0.0, 0.88 + r * 0.10, 0.90 + g * 0.08, 0.93 + b * 0.06, 0.96)
+            lin.add_color_stop_rgba(0.55, 0.94 + r * 0.04, 0.95 + g * 0.035, 0.97 + b * 0.025, 0.94)
+            lin.add_color_stop_rgba(1.0, 0.96, 0.97, 0.99, 0.96)
+        cr.set_source(lin)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+        # Right-side screenshot stage spotlight
+        rx, ry = w * 0.76, h * 0.46
+        rad_r = max(w, h) * (0.56 if is_dark else 0.54)
+        spot = cairo.RadialGradient(rx, ry, 4.0, rx, ry, rad_r)
+        if is_dark:
+            spot.add_color_stop_rgba(0.0, min(1.0, r * 1.12), min(1.0, g * 1.12), min(1.0, b * 1.12), 0.34)
+            spot.add_color_stop_rgba(0.55, r, g, b, 0.14)
+            spot.add_color_stop_rgba(1.0, r, g, b, 0.0)
+        else:
+            spot.add_color_stop_rgba(0.0, r, g, b, 0.20)
+            spot.add_color_stop_rgba(1.0, r, g, b, 0.0)
+        cr.set_source(spot)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+        # Left-side icon soft ambient halo
+        lx, ly = w * 0.14, h * 0.36
+        rad_l = h * (0.85 if is_dark else 0.80)
+        glow = cairo.RadialGradient(lx, ly, 4.0, lx, ly, rad_l)
+        glow.add_color_stop_rgba(0.0, r, g, b, 0.22 if is_dark else 0.12)
+        glow.add_color_stop_rgba(1.0, r, g, b, 0.0)
+        cr.set_source(glow)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+    da.set_draw_func(_draw)
+    dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
+
+    def _cleanup(*_args: object) -> None:
+        nonlocal dark_hid
+        if dark_hid:
+            try:
+                style_mgr.disconnect(dark_hid)
+            except Exception:
+                pass
+            dark_hid = 0
+
+    da.connect("destroy", _cleanup)
+    return da
+
+
+def _draw_gallery_backdrop(
+    cr: cairo.Context,
+    w: int,
+    h: int,
+    r: float,
+    g: float,
+    b: float,
+    *,
+    is_dark: bool,
+) -> None:
+    """Paint the permanent dominant-color gallery backdrop beneath framed screenshots."""
+    lin = cairo.LinearGradient(0.0, 0.0, float(w), float(h))
+    if is_dark:
+        lin.add_color_stop_rgba(0.0, r * 0.44 + 0.08, g * 0.44 + 0.09, b * 0.44 + 0.13, 1.0)
+        lin.add_color_stop_rgba(0.55, r * 0.24 + 0.06, g * 0.24 + 0.08, b * 0.24 + 0.12, 1.0)
+        lin.add_color_stop_rgba(1.0, 0.075, 0.095, 0.155, 1.0)
+    else:
+        lin.add_color_stop_rgba(0.0, 0.84 + r * 0.13, 0.86 + g * 0.11, 0.90 + b * 0.09, 1.0)
+        lin.add_color_stop_rgba(0.55, 0.91 + r * 0.06, 0.92 + g * 0.05, 0.95 + b * 0.04, 1.0)
+        lin.add_color_stop_rgba(1.0, 0.95, 0.96, 0.98, 1.0)
+    cr.set_source(lin)
+    cr.rectangle(0, 0, w, h)
+    cr.fill()
+
+    cx, cy = w * 0.52, h * 0.44
+    rad = max(w, h) * (0.64 if is_dark else 0.62)
+    halo = cairo.RadialGradient(cx, cy, 4.0, cx, cy, rad)
+    if is_dark:
+        halo.add_color_stop_rgba(0.0, min(1.0, r * 1.12), min(1.0, g * 1.12), min(1.0, b * 1.12), 0.32)
+        halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
+    else:
+        halo.add_color_stop_rgba(0.0, r, g, b, 0.16)
+        halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
+    cr.set_source(halo)
+    cr.rectangle(0, 0, w, h)
+    cr.fill()
+
+    if is_dark:
+        vig = cairo.LinearGradient(0.0, h * 0.62, 0.0, float(h))
+        vig.add_color_stop_rgba(0.0, 0.0, 0.0, 0.0, 0.0)
+        vig.add_color_stop_rgba(1.0, 0.0, 0.0, 0.0, 0.18)
+        cr.set_source(vig)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+
+def _draw_placeholder_ornament(
+    cr: cairo.Context,
+    w: int,
+    h: int,
+    r: float,
+    g: float,
+    b: float,
+    *,
+    is_dark: bool,
+    show_icon: bool,
+) -> None:
+    """Paint either a frosted icon medallion or calm abstract window silhouette while loading."""
+    cx, cy = w * 0.5, h * 0.5
+    if show_icon:
+        plate_r = min(w, h) * 0.28
+        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.09 if is_dark else 0.64)
+        cr.fill()
+        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+        if is_dark:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.18)
+        else:
+            cr.set_source_rgba(r * 0.6, g * 0.6, b * 0.6, 0.22)
+        cr.set_line_width(1.2)
+        cr.stroke()
+        return
+
+    pad_x, pad_y = w * 0.14, h * 0.18
+    rw, rh = max(24.0, w - 2 * pad_x), max(24.0, h - 2 * pad_y)
+    cr.rectangle(pad_x, pad_y, rw, rh)
+    cr.set_source_rgba(1.0, 1.0, 1.0, 0.05 if is_dark else 0.45)
+    cr.fill()
+    cr.rectangle(pad_x, pad_y, rw, rh)
+    if is_dark:
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.11)
+    else:
+        cr.set_source_rgba(r * 0.5, g * 0.5, b * 0.5, 0.18)
+    cr.set_line_width(1.0)
+    cr.stroke()
+    bar_w = rw * 0.44
+    cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.26, bar_w, max(6.0, rh * 0.08))
+    cr.set_source_rgba(r, g, b, 0.42 if is_dark else 0.34)
+    cr.fill()
+    cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.44, rw * 0.68, max(5.0, rh * 0.06))
+    cr.set_source_rgba(1.0, 1.0, 1.0, 0.12 if is_dark else 0.42)
+    cr.fill()
+    cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.58, rw * 0.52, max(5.0, rh * 0.06))
+    cr.set_source_rgba(1.0, 1.0, 1.0, 0.08 if is_dark else 0.32)
+    cr.fill()
+
+
 def make_dominant_fallback_canvas(
     app: AppEntry,
     width: int,
@@ -248,8 +478,8 @@ def make_dominant_fallback_canvas(
     frameless: bool = False,
     show_icon: bool = True,
 ) -> Gtk.Widget:
-    """High-craft frosted gradient canvas tinted by the app icon's dominant color (zero grey boxes)."""
-    r, g, b = extract_dominant_rgb(app.icon_path)
+    """High-craft frosted gradient canvas tinted by the app icon's normalized brand color."""
+    r, g, b = normalize_brand_rgb(*extract_dominant_rgb(app.icon_path))
     style_mgr = Adw.StyleManager.get_default()
 
     overlay = Gtk.Overlay()
@@ -264,80 +494,8 @@ def make_dominant_fallback_canvas(
         if w <= 2 or h <= 2:
             return
         is_dark = bool(style_mgr.get_dark())
-
-        # Base soft diagonal brand gradient
-        lin = cairo.LinearGradient(0.0, 0.0, float(w), float(h))
-        if is_dark:
-            lin.add_color_stop_rgba(0.0, r * 0.42 + 0.06, g * 0.42 + 0.07, b * 0.42 + 0.11, 1.0)
-            lin.add_color_stop_rgba(0.55, r * 0.20 + 0.06, g * 0.20 + 0.08, b * 0.20 + 0.13, 1.0)
-            lin.add_color_stop_rgba(1.0, 0.07, 0.09, 0.15, 1.0)
-        else:
-            lin.add_color_stop_rgba(0.0, 0.82 + r * 0.14, 0.84 + g * 0.12, 0.88 + b * 0.10, 1.0)
-            lin.add_color_stop_rgba(0.6, 0.90 + r * 0.06, 0.91 + g * 0.05, 0.94 + b * 0.04, 1.0)
-            lin.add_color_stop_rgba(1.0, 0.94, 0.95, 0.98, 1.0)
-        cr.set_source(lin)
-        cr.rectangle(0, 0, w, h)
-        cr.fill()
-
-        # Soft radial ambient glow
-        cx, cy = w * 0.5, h * 0.5
-        rad = max(w, h) * 0.52
-        halo = cairo.RadialGradient(cx, cy, 4.0, cx, cy, rad)
-        if is_dark:
-            halo.add_color_stop_rgba(0.0, min(1.0, r * 1.15), min(1.0, g * 1.15), min(1.0, b * 1.15), 0.34)
-            halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
-        else:
-            halo.add_color_stop_rgba(0.0, r, g, b, 0.22)
-            halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
-        cr.set_source(halo)
-        cr.rectangle(0, 0, w, h)
-        cr.fill()
-
-        if show_icon:
-            # Frosted icon medallion plate
-            plate_r = min(w, h) * 0.28
-            cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
-            if is_dark:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.09)
-            else:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.64)
-            cr.fill()
-
-            cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
-            if is_dark:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.18)
-            else:
-                cr.set_source_rgba(r * 0.6, g * 0.6, b * 0.6, 0.22)
-            cr.set_line_width(1.2)
-            cr.stroke()
-        else:
-            # Abstract calm app-window silhouette (avoids duplicating the adjacent app icon)
-            pad_x, pad_y = w * 0.14, h * 0.18
-            rw, rh = max(24.0, w - 2 * pad_x), max(24.0, h - 2 * pad_y)
-            cr.rectangle(pad_x, pad_y, rw, rh)
-            if is_dark:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.05)
-            else:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.45)
-            cr.fill()
-            cr.rectangle(pad_x, pad_y, rw, rh)
-            if is_dark:
-                cr.set_source_rgba(1.0, 1.0, 1.0, 0.11)
-            else:
-                cr.set_source_rgba(r * 0.5, g * 0.5, b * 0.5, 0.18)
-            cr.set_line_width(1.0)
-            cr.stroke()
-            # Subtle abstract inner bar accent
-            bar_w = rw * 0.44
-            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.26, bar_w, max(6.0, rh * 0.08))
-            cr.set_source_rgba(r, g, b, 0.42 if is_dark else 0.34)
-            cr.fill()
-            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.44, rw * 0.68, max(5.0, rh * 0.06))
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.12 if is_dark else 0.42)
-            cr.fill()
-            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.58, rw * 0.52, max(5.0, rh * 0.06))
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.08 if is_dark else 0.32)
-            cr.fill()
+        _draw_gallery_backdrop(cr, w, h, r, g, b, is_dark=is_dark)
+        _draw_placeholder_ornament(cr, w, h, r, g, b, is_dark=is_dark, show_icon=show_icon)
 
     da.set_draw_func(_draw)
     dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
@@ -379,57 +537,141 @@ def make_async_media_frame(
     smart_fit: bool = True,
     content_fit: Gtk.ContentFit | None = None,
     fallback_show_icon: bool = True,
+    hero_mode: bool = False,
 ) -> Gtk.Widget:
-    """Smart aspect-ratio screenshot frame with zero-flicker cache fast-path and dominant-color fallback."""
-    frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-    frame.add_css_class("shot-frame-frameless" if frameless else "shot-frame")
+    """Permanent brand-tinted gallery stage with alpha-aware screenshot framing and zero-flicker cache."""
+    r, g, b = normalize_brand_rgb(*extract_dominant_rgb(app.icon_path))
+    style_mgr = Adw.StyleManager.get_default()
+
+    frame = Gtk.Overlay()
+    if hero_mode:
+        frame.add_css_class("shot-frame-hero")
+    else:
+        frame.add_css_class("shot-frame-frameless" if frameless else "shot-frame")
     frame.set_size_request(min_width, height if min_height is None else min_height)
     frame.set_hexpand(True)
-    frame.set_overflow(Gtk.Overflow.HIDDEN)
+    frame.set_overflow(Gtk.Overflow.VISIBLE if hero_mode else Gtk.Overflow.HIDDEN)
 
-    def _build_picture(local_path: str) -> Gtk.Picture | None:
+    has_image = [False]
+
+    da = Gtk.DrawingArea()
+    da.set_hexpand(True)
+    da.set_vexpand(True)
+
+    def _draw(_area: Gtk.DrawingArea, cr: cairo.Context, w: int, h: int) -> None:
+        if w <= 2 or h <= 2:
+            return
+        is_dark = bool(style_mgr.get_dark())
+        if not hero_mode:
+            _draw_gallery_backdrop(cr, w, h, r, g, b, is_dark=is_dark)
+        if not has_image[0]:
+            _draw_placeholder_ornament(
+                cr, w, h, r, g, b, is_dark=is_dark, show_icon=fallback_show_icon
+            )
+
+    da.set_draw_func(_draw)
+    dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
+
+    def _cleanup(*_args: object) -> None:
+        nonlocal dark_hid
+        if dark_hid:
+            try:
+                style_mgr.disconnect(dark_hid)
+            except Exception:
+                pass
+            dark_hid = 0
+
+    da.connect("destroy", _cleanup)
+    frame.set_child(da)
+
+    icon_overlay: Gtk.Widget | None = None
+    if fallback_show_icon:
+        icon_px = max(40, min(68, int(min(width, height) * 0.38)))
+        icon_overlay = make_app_icon(app, icon_px)
+        icon_overlay.set_halign(Gtk.Align.CENTER)
+        icon_overlay.set_valign(Gtk.Align.CENTER)
+        frame.add_overlay(icon_overlay)
+
+    if hero_mode:
+        mt, mb, ms, me = 8, 8, 10, 10
+    elif height >= 190:
+        mt, mb, ms, me = 14, 14, 20, 20
+    else:
+        mt, mb, ms, me = 12, 12, 16, 16
+
+    def _build_framed_picture(local_path: str) -> Gtk.Widget | None:
         tex = _load_cached_screenshot_texture(local_path)
         if tex is None:
             return None
+        is_transparent_window, is_bright_white = probe_screenshot_traits(local_path)
+        if is_transparent_window or (content_fit == Gtk.ContentFit.CONTAIN and not smart_fit):
+            pic = Gtk.Picture.new_for_paintable(tex)
+            pic.set_can_shrink(True)
+            pic.set_hexpand(True)
+            pic.set_vexpand(True)
+            pic.set_content_fit(Gtk.ContentFit.CONTAIN)
+            pic.add_css_class("shot-floating-alpha")
+            if is_bright_white:
+                pic.add_css_class("shot-bright-tamed")
+            pic.set_margin_top(mt)
+            pic.set_margin_bottom(mb)
+            pic.set_margin_start(ms)
+            pic.set_margin_end(me)
+            return pic
+
+        tw = max(1, tex.get_width())
+        th = max(1, tex.get_height())
+        ratio = max(0.55, min(2.25, tw / th))
+        af = Gtk.AspectFrame(xalign=0.5, yalign=0.5, ratio=ratio, obey_child=False)
+        af.set_hexpand(True)
+        af.set_vexpand(True)
+        af.set_margin_top(mt)
+        af.set_margin_bottom(mb)
+        af.set_margin_start(ms)
+        af.set_margin_end(me)
+
+        mount = Gtk.Box()
+        mount.add_css_class("shot-window-mount-hero" if hero_mode else "shot-window-mount")
+        mount.set_overflow(Gtk.Overflow.VISIBLE)
+        mount.set_hexpand(True)
+        mount.set_vexpand(True)
+
+        clip = Gtk.Box()
+        clip.add_css_class("shot-window-clip-hero" if hero_mode else "shot-window-clip")
+        clip.set_overflow(Gtk.Overflow.HIDDEN)
+        clip.set_hexpand(True)
+        clip.set_vexpand(True)
+
         pic = Gtk.Picture.new_for_paintable(tex)
         pic.set_can_shrink(True)
         pic.set_hexpand(True)
         pic.set_vexpand(True)
-        tw = max(1, tex.get_width())
-        th = max(1, tex.get_height())
-        aspect = tw / th
-        if content_fit is not None:
-            pic.set_content_fit(content_fit)
-            if content_fit == Gtk.ContentFit.CONTAIN:
-                pic.set_margin_top(6)
-                pic.set_margin_bottom(6)
-                pic.set_margin_start(10)
-                pic.set_margin_end(10)
-                frame.add_css_class("shot-stage-contain")
-        elif smart_fit and aspect < 1.28:
-            pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-            pic.set_margin_top(6)
-            pic.set_margin_bottom(6)
-            pic.set_margin_start(10)
-            pic.set_margin_end(10)
-            frame.add_css_class("shot-stage-contain")
-        else:
-            pic.set_content_fit(Gtk.ContentFit.COVER)
-        return pic
+        pic.set_content_fit(Gtk.ContentFit.COVER)
+        if is_bright_white:
+            pic.add_css_class("shot-bright-tamed")
+
+        clip.append(pic)
+        mount.append(clip)
+        af.set_child(mount)
+        return af
+
+    def _attach_mounted(mounted: Gtk.Widget) -> None:
+        nonlocal icon_overlay
+        if icon_overlay is not None and icon_overlay.get_parent() is frame:
+            frame.remove_overlay(icon_overlay)
+            icon_overlay = None
+        has_image[0] = True
+        da.queue_draw()
+        frame.add_overlay(mounted)
 
     # Fast-path: render already-cached screenshots synchronously on frame 0 (zero fallback flicker!)
     if url:
         cached_path = engine.api.get_cached_screenshot_path(url)
         if cached_path:
-            pic_now = _build_picture(cached_path)
-            if pic_now is not None:
-                frame.append(pic_now)
+            mounted_now = _build_framed_picture(cached_path)
+            if mounted_now is not None:
+                _attach_mounted(mounted_now)
                 return frame
-
-    fallback = make_dominant_fallback_canvas(
-        app, width, height, frameless=frameless, show_icon=fallback_show_icon
-    )
-    frame.append(fallback)
 
     if not url or engine.api.screenshot_circuit_open:
         return frame
@@ -443,11 +685,9 @@ def make_async_media_frame(
             if detached[0] or (not frame.get_root() and not frame.get_parent()):
                 return False
             if local_path:
-                pic = _build_picture(local_path)
-                if pic is not None:
-                    if fallback.get_parent() is frame:
-                        frame.remove(fallback)
-                    frame.append(pic)
+                mounted = _build_framed_picture(local_path)
+                if mounted is not None:
+                    _attach_mounted(mounted)
             return False
 
         GLib.idle_add(_apply)
