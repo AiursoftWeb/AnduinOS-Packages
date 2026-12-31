@@ -284,7 +284,6 @@ def read_boot_display_state(
             ),
             "esp_mode": None,
             "encrypted_unlock": False,
-            "legacy_stub": False,
         }
     if esp is None:
         if defaults == GRUB_DEFAULTS and defaults_directory == GRUB_DEFAULTS_DIRECTORY:

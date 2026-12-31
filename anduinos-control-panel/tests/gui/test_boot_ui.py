@@ -101,7 +101,6 @@ class BootUiTests(unittest.TestCase):
             'effective_unlock_mode': 'graphical',
             'esp_mode': None,
             'encrypted_unlock': False,
-            'legacy_stub': False,
         }
         self.patches = [
             patch.object(app.ControlPanelWindow, '_rebuild_categories'),
@@ -438,7 +437,6 @@ class BootUiTests(unittest.TestCase):
                 'effective_unlock_mode': 'text',
                 'esp_mode': 'text',
                 'encrypted_unlock': True,
-                'legacy_stub': False,
             },
         )
         display = self.rows['Display mode']
