@@ -1146,7 +1146,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self, title: str, description: str, illustration: str | None = None
     ) -> tuple[Gtk.ScrolledWindow, Gtk.Box]:
         scroll = _scrolled_window()
-        clamp = Adw.Clamp(maximum_size=800, tightening_threshold=620)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         content.set_margin_top(22); content.set_margin_bottom(28)
         content.set_margin_start(24); content.set_margin_end(24)
@@ -1250,7 +1250,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         content.set_margin_bottom(28)
         content.set_margin_start(24)
         content.set_margin_end(24)
-        clamp = Adw.Clamp(maximum_size=920, tightening_threshold=700)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         clamp.set_child(content)
         scroll.set_child(clamp)
 
@@ -3702,7 +3702,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         secure_boot_page.set_valign(Gtk.Align.START)
         secure_boot_page.set_vexpand(False)
         scroll = _scrolled_window()
-        clamp = Adw.Clamp(maximum_size=880, tightening_threshold=680)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         clamp.set_child(secure_boot_page)
         scroll.set_child(clamp)
         return scroll
