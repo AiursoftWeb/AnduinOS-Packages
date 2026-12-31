@@ -356,6 +356,62 @@ class PlanCKeymapTests(unittest.TestCase):
         self.assertFalse(result["layout_differs_from_us"])
         self.assertFalse(result["needs_keymap_migration"])
 
+    def test_requested_desktop_layout_overrides_etc_default_keyboard_and_validates_whitelist(self):
+        volume = MemoryVolume()
+        volume.keys["0"] = "azerty123!"
+        with (
+            patch("anduinos_driver_center.encryption_credentials.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_credentials.detect_system_xkb_layout", return_value=("de", "")),
+        ):
+            # GNOME session switched de -> fr while /etc/default/keyboard still says de.
+            insp = inspect_volume(volume, {"keyboard_layout": "fr"})
+            self.assertEqual(insp["target_layout"], "fr")
+            self.assertTrue(insp["needs_keymap_migration"])
+
+            mig = migrate_keymap(volume, {
+                "current": "azerty123!",
+                "legacy_recovery": RECOVERY,
+                "keyboard_layout": "fr",
+            })
+            self.assertEqual(mig["layout"], "fr")
+            token = managed_token(volume.header())[1]
+            self.assertEqual(token["keymap_layout"], "fr")
+            self.assertTrue(volume.test(token["roles"]["password_keymap"], "qwerty!@#/"))
+
+            # Subsequent password change honors requested fr layout, not stale de.
+            change(volume, {
+                "role": "password",
+                "current": "azerty123!",
+                "replacement": "azerty456!",
+                "legacy_recovery": "",
+                "keyboard_layout": "fr",
+            })
+            token = managed_token(volume.header())[1]
+            self.assertEqual(token["keymap_layout"], "fr")
+            self.assertTrue(volume.test(token["roles"]["password_keymap"], "qwerty$%^/"))
+
+            # Malicious / unknown keyboard_layout values are rejected fail-closed with zero writes.
+            before = volume.header()
+            for bad_layout in ("fr;id", "../de", "a" * 40, "nonexistent_layout_xyz", 123):
+                with self.subTest(bad_layout=bad_layout):
+                    with self.assertRaisesRegex(CredentialError, "invalid-request"):
+                        inspect_volume(volume, {"keyboard_layout": bad_layout})
+                    with self.assertRaisesRegex(CredentialError, "invalid-request"):
+                        migrate_keymap(volume, {
+                            "current": "azerty456!",
+                            "legacy_recovery": "",
+                            "keyboard_layout": bad_layout,
+                        })
+                    with self.assertRaisesRegex(CredentialError, "invalid-request"):
+                        change(volume, {
+                            "role": "password",
+                            "current": "azerty456!",
+                            "replacement": "azerty789!",
+                            "legacy_recovery": "",
+                            "keyboard_layout": bad_layout,
+                        })
+            self.assertEqual(volume.header(), before)
+
 
 class EmergencyResetTests(unittest.TestCase):
     def setUp(self):

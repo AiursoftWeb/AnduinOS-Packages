@@ -218,9 +218,106 @@ class WindowScanTests(unittest.TestCase):
         from anduinos_driver_center.encryption_ui import _should_show_keymap_upgrade
         with (
             patch("anduinos_driver_center.encryption_ui.read_legacy_unlock_keyboard", return_value=""),
+            patch("anduinos_driver_center.encryption_ui._gnome_input_source_layout", return_value=None),
             patch("anduinos_driver_center.encryption_ui.detect_system_xkb_layout", return_value=("nonexistent_layout_xyz", "")),
         ):
             self.assertFalse(_should_show_keymap_upgrade())
+
+    def test_detect_user_xkb_layout_prefers_gnome_input_sources_and_forwards_to_helper(self):
+        import json
+        from anduinos_driver_center.encryption_ui import (
+            CredentialDialog, _gnome_input_source_layout, detect_user_xkb_layout,
+        )
+
+        class FakeSettings:
+            def __init__(self, sources, mru=()):
+                self._values = {
+                    "sources": GLib.Variant("a(ss)", list(sources)),
+                    "mru-sources": GLib.Variant("a(ss)", list(mru)),
+                }
+
+            def get_value(self, key):
+                return self._values[key]
+
+        fake_schema_source = Mock(lookup=Mock(return_value=object()))
+        with (
+            patch("anduinos_driver_center.encryption_ui.Gio.SettingsSchemaSource.get_default", return_value=fake_schema_source),
+            patch("anduinos_driver_center.encryption_ui.Gio.Settings.new", return_value=FakeSettings([("ibus", "rime"), ("xkb", "de"), ("xkb", "fr")], [("xkb", "fr")])),
+            patch("anduinos_driver_center.encryption_ui.detect_system_xkb_layout", return_value=("de", "")),
+        ):
+            self.assertEqual(_gnome_input_source_layout(), ("fr", ""))
+            self.assertEqual(detect_user_xkb_layout(), ("fr", ""))
+
+        # Verify CredentialDialog forwards the GNOME layout to both inspect and change.
+        with patch.object(app.DriverCenterWindow, "refresh"), patch.object(app.FirmwareManager, "start"):
+            window = app.DriverCenterWindow(self.application)
+            try:
+                with (
+                    patch("anduinos_driver_center.encryption_ui.detect_user_xkb_layout", return_value=("fr", "")),
+                    patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
+                    patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
+                    patch("anduinos_driver_center.encryption_ui.subprocess.run", return_value=Mock(
+                        returncode=0,
+                        stdout=json.dumps({"managed": True, "pending": False, "target_layout": "fr"}),
+                    )) as run,
+                ):
+                    thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                    dialog = CredentialDialog(window, "password")
+                    try:
+                        inspect_payload = json.loads(run.call_args.kwargs["input"])
+                        self.assertEqual(inspect_payload, {"keyboard_layout": "fr"})
+                        dialog.current.set_text("old-password")
+                        dialog.replacement.set_text("azerty123!")
+                        dialog.confirmation.set_text("azerty123!")
+                        dialog.apply.emit("clicked")
+                        change_payload = json.loads(run.call_args.kwargs["input"])
+                        self.assertEqual(change_payload["keyboard_layout"], "fr")
+                    finally:
+                        dialog.clear()
+                        dialog.destroy()
+            finally:
+                window.destroy()
+
+    def test_non_latin_layouts_show_visible_error_for_non_ascii_input(self):
+        import json
+        from anduinos_driver_center.encryption_ui import CredentialDialog, KeymapMigrationDialog
+
+        with patch.object(app.DriverCenterWindow, "refresh"), patch.object(app.FirmwareManager, "start"):
+            window = app.DriverCenterWindow(self.application)
+            try:
+                for layout, sample in (("ru", "привет123"), ("ara", "مرحبا123"), ("ru", "Pass€Word1")):
+                    with self.subTest(layout=layout, sample=sample), \
+                         patch("anduinos_driver_center.encryption_ui.detect_user_xkb_layout", return_value=(layout, "")), \
+                         patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread, \
+                         patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)), \
+                         patch("anduinos_driver_center.encryption_ui.subprocess.run", return_value=Mock(
+                             returncode=0,
+                             stdout=json.dumps({"managed": True, "pending": False, "target_layout": layout, "needs_keymap_migration": True}),
+                         )):
+                        thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                        dialog = CredentialDialog(window, "password")
+                        try:
+                            dialog.current.set_text("old-password")
+                            dialog.replacement.set_text(sample)
+                            dialog.confirmation.set_text(sample)
+                            self.assertFalse(dialog.apply.get_sensitive())
+                            self.assertTrue(dialog.validation_note.get_visible())
+                            self.assertIn("ASCII", dialog.validation_note.get_label())
+                        finally:
+                            dialog.clear()
+                            dialog.destroy()
+
+                        mig = KeymapMigrationDialog(window)
+                        try:
+                            mig.current.set_text(sample)
+                            self.assertFalse(mig.apply.get_sensitive())
+                            self.assertTrue(mig.validation_note.get_visible())
+                            self.assertIn("ASCII", mig.validation_note.get_label())
+                        finally:
+                            mig.clear()
+                            mig.destroy()
+            finally:
+                window.destroy()
 
     def test_password_and_recovery_forms_validate_before_sending_secrets(self):
         from anduinos_driver_center.encryption_ui import CredentialDialog

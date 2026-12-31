@@ -6,10 +6,11 @@ import re
 import subprocess
 import threading
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 from anduinos_secureboot.grub import read_legacy_unlock_keyboard
 from anduinos_secureboot.unlock_keymap import (
     detect_system_xkb_layout,
+    format_layout_id,
     generate_recovery_key,
     inspect_passphrase_keymap,
     layout_differs_from_us,
@@ -33,10 +34,67 @@ def _legacy_boot_keyboard() -> str:
         return ""
 
 
+def _gnome_input_source_layout() -> tuple[str, str] | None:
+    """Read the user's active/primary XKB layout from GNOME Settings if available."""
+    try:
+        schema_source = Gio.SettingsSchemaSource.get_default()
+        if schema_source is None or schema_source.lookup("org.gnome.desktop.input-sources", True) is None:
+            return None
+        settings = Gio.Settings.new("org.gnome.desktop.input-sources")
+        sources = list(settings.get_value("sources").unpack())
+        mru = list(settings.get_value("mru-sources").unpack())
+    except Exception:
+        return None
+
+    xkb_sources = [value for kind, value in sources if kind == "xkb" and isinstance(value, str) and value]
+    candidates: list[str] = []
+    for kind, value in mru:
+        if kind == "xkb" and isinstance(value, str) and value and (not xkb_sources or value in xkb_sources):
+            candidates.append(value)
+    candidates.extend(xkb_sources)
+
+    for candidate in candidates:
+        layout, variant = parse_layout_id(candidate)
+        if not layout:
+            continue
+        try:
+            layout_differs_from_us(layout, variant)
+        except ValueError:
+            continue
+        return layout, variant
+    return None
+
+
+def detect_user_xkb_layout() -> tuple[str, str]:
+    """Prefer GNOME session input-sources over /etc/default/keyboard."""
+    desktop_layout = _gnome_input_source_layout()
+    if desktop_layout is not None:
+        return desktop_layout
+    return detect_system_xkb_layout()
+
+
+def _valid_layout_payload(layout_pair: tuple[str, str]) -> dict[str, str]:
+    layout, variant = layout_pair
+    try:
+        layout_differs_from_us(layout, variant)
+    except ValueError:
+        return {}
+    layout_id = format_layout_id(layout, variant)
+    return {"keyboard_layout": layout_id} if layout_id else {}
+
+
+def _desktop_layout_payload() -> dict[str, str]:
+    return _valid_layout_payload(detect_user_xkb_layout())
+
+
+def _has_non_printable_ascii(text: str) -> bool:
+    return any(ord(ch) < 0x20 or ord(ch) > 0x7E for ch in text)
+
+
 def _should_show_keymap_upgrade() -> bool:
     if _legacy_boot_keyboard():
         return True
-    layout, variant = detect_system_xkb_layout()
+    layout, variant = detect_user_xkb_layout()
     try:
         return layout_differs_from_us(layout, variant)
     except ValueError:
@@ -270,7 +328,7 @@ class KeymapMigrationDialog(Adw.Window):
         self.ready = False
         self.needs_migration = False
         self.needs_new_password = False
-        self.target_layout = detect_system_xkb_layout()
+        self.target_layout = detect_user_xkb_layout()
         self.entries = {}
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         for edge in ("top", "bottom", "start", "end"):
@@ -304,7 +362,7 @@ class KeymapMigrationDialog(Adw.Window):
         self.apply.connect("clicked", self.submit)
         footer.append(self.apply)
         self.connect("close-request", self.close_requested)
-        self.request("inspect")
+        self.request("inspect", _desktop_layout_payload() or None)
 
     def entry(self, key, title):
         row = Adw.PasswordEntryRow(title=title)
@@ -319,23 +377,37 @@ class KeymapMigrationDialog(Adw.Window):
         self.validation_note.set_visible(False)
         current = self.current.get_text()
         valid = self.ready and self.needs_migration and bool(re.fullmatch(r"[ -~]{8,128}", current))
+        if current and _has_non_printable_ascii(current):
+            self.validation_note.set_label(
+                _("Disk password must contain 8 to 128 printable ASCII characters")
+            )
+            self.validation_note.set_visible(True)
+            valid = False
         if self.legacy:
             valid = valid and bool(self.recovery.get_text())
         if self.needs_new_password:
             value = self.replacement.get_text()
             if value:
-                analysis = _safe_inspect_passphrase(value, self.target_layout)
-                if analysis.unmappable_chars:
+                if _has_non_printable_ascii(value):
                     self.validation_note.set_label(
-                        _("These characters cannot be used with your keyboard layout at startup: %s")
-                        % " ".join(analysis.unmappable_chars)
+                        _("Disk password must contain 8 to 128 printable ASCII characters")
                     )
                     self.validation_note.set_visible(True)
                     valid = False
+                else:
+                    analysis = _safe_inspect_passphrase(value, self.target_layout)
+                    if analysis.unmappable_chars:
+                        self.validation_note.set_label(
+                            _("These characters cannot be used with your keyboard layout at startup: %s")
+                            % " ".join(analysis.unmappable_chars)
+                        )
+                        self.validation_note.set_visible(True)
+                        valid = False
             valid = valid and bool(re.fullmatch(r"[ -~]{8,128}", value)) and value == self.confirmation.get_text()
         self.apply.set_sensitive(valid and not self.busy)
 
     def submit(self, _button):
+        layout_extra = _valid_layout_payload(self.target_layout)
         if self.needs_new_password:
             self.request("change", {
                 "role": "password",
@@ -343,11 +415,13 @@ class KeymapMigrationDialog(Adw.Window):
                 "current": self.current.get_text(),
                 "replacement": self.replacement.get_text(),
                 "legacy_recovery": self.recovery.get_text() if self.legacy else "",
+                **layout_extra,
             })
         else:
             self.request("migrate-keymap", {
                 "current": self.current.get_text(),
                 "legacy_recovery": self.recovery.get_text() if self.legacy else "",
+                **layout_extra,
             })
 
     def request(self, operation, payload=None):
@@ -479,7 +553,7 @@ class CredentialDialog(Adw.Window):
         self.operation = None
         self.legacy = False
         self.ready = False
-        self.target_layout = detect_system_xkb_layout()
+        self.target_layout = detect_user_xkb_layout()
         self.entries = {}
         self.set_title(
             _("Reset forgotten disk password") if authentication == "recovery"
@@ -503,14 +577,13 @@ class CredentialDialog(Adw.Window):
         )
         self.recovery = self.entry("legacy_recovery", _("Current emergency recovery key"))
         self.recovery.set_visible(False)
-        self.validation_note = None
+        self.validation_note = Gtk.Label(wrap=True, xalign=0)
+        self.validation_note.add_css_class("error")
+        self.validation_note.set_visible(False)
         if role == "password":
             self.replacement = self.entry("replacement", _("New disk password"))
             self.confirmation = self.entry("confirmation", _("Confirm new disk password"))
             box.append(Gtk.Label(label=_("Use 8 to 128 printable ASCII characters. You can type your password with your current keyboard layout at startup."), wrap=True, xalign=0))
-            self.validation_note = Gtk.Label(wrap=True, xalign=0)
-            self.validation_note.add_css_class("error")
-            self.validation_note.set_visible(False)
             box.append(self.validation_note)
         else:
             # Show the generated key before changing the disk, so the user can
@@ -522,6 +595,7 @@ class CredentialDialog(Adw.Window):
             self.saved = Gtk.CheckButton(label=_("I have saved the new emergency recovery key outside this computer."))
             self.saved.connect("toggled", lambda *_: self.validate())
             box.append(self.saved)
+            box.append(self.validation_note)
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, halign=Gtk.Align.END)
         box.append(footer)
         self.cancel = Gtk.Button(label=_("Cancel"))
@@ -532,7 +606,7 @@ class CredentialDialog(Adw.Window):
         self.apply.connect("clicked", self.submit)
         footer.append(self.apply)
         self.connect("close-request", self.close_requested)
-        self.request("inspect")
+        self.request("inspect", _desktop_layout_payload() or None)
 
     def entry(self, key, title):
         row = Adw.PasswordEntryRow(title=title)
@@ -544,36 +618,51 @@ class CredentialDialog(Adw.Window):
     def validate(self):
         if not hasattr(self, "apply"):
             return
-        if self.validation_note is not None:
-            self.validation_note.set_visible(False)
+        self.validation_note.set_visible(False)
         current = self.current.get_text()
         valid = self.ready and bool(re.fullmatch(r"[ -~]{8,128}", current))
+        if current and _has_non_printable_ascii(current):
+            self.validation_note.set_label(
+                _("Disk password must contain 8 to 128 printable ASCII characters")
+            )
+            self.validation_note.set_visible(True)
+            valid = False
         if self.legacy:
             valid = valid and bool(self.recovery.get_text())
         if self.role == "password":
             value = self.replacement.get_text()
             if value:
-                analysis = _safe_inspect_passphrase(value, self.target_layout)
-                if analysis.unmappable_chars:
+                if _has_non_printable_ascii(value):
                     self.validation_note.set_label(
-                        _("These characters cannot be used with your keyboard layout at startup: %s")
-                        % " ".join(analysis.unmappable_chars)
+                        _("Disk password must contain 8 to 128 printable ASCII characters")
                     )
                     self.validation_note.set_visible(True)
                     valid = False
+                else:
+                    analysis = _safe_inspect_passphrase(value, self.target_layout)
+                    if analysis.unmappable_chars:
+                        self.validation_note.set_label(
+                            _("These characters cannot be used with your keyboard layout at startup: %s")
+                            % " ".join(analysis.unmappable_chars)
+                        )
+                        self.validation_note.set_visible(True)
+                        valid = False
             valid = valid and bool(re.fullmatch(r"[ -~]{8,128}", value)) and value == self.confirmation.get_text()
         else:
             valid = valid and self.saved.get_active()
         self.apply.set_sensitive(valid and not self.busy)
 
     def submit(self, _button):
-        self.request("change", {
+        payload = {
             "role": self.role,
             "authentication": self.authentication,
             "current": self.current.get_text(),
             "replacement": self.replacement.get_text(),
             "legacy_recovery": self.recovery.get_text() if self.legacy else "",
-        })
+        }
+        if self.role == "password":
+            payload.update(_valid_layout_payload(self.target_layout))
+        self.request("change", payload)
 
     def request(self, operation, payload=None):
         if self.busy or getattr(self.window, "_operation_running", False):
