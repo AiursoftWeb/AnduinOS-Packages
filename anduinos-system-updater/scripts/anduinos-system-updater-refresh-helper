@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+"""Zero-argument passwordless Polkit refresh helper for `anduinos-system-updater` (`-I`)."""
+
+from anduinos_system_updater.privileged import main_refresh
+
+if __name__ == "__main__":
+    raise SystemExit(main_refresh())

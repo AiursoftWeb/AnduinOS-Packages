@@ -71,4 +71,70 @@
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-system-updater-helper</annotate>
   </action>
+  <action id="com.anduinos.SystemUpdater.refresh">
+    <description>Check for system updates</description>
+    <description xml:lang="ar">التحقق من تحديثات النظام</description>
+    <description xml:lang="da">Søg efter systemopdateringer</description>
+    <description xml:lang="de">Nach Systemupdates suchen</description>
+    <description xml:lang="el">Έλεγχος για ενημερώσεις συστήματος</description>
+    <description xml:lang="en_GB">Check for system updates</description>
+    <description xml:lang="es">Buscar actualizaciones del sistema</description>
+    <description xml:lang="fi">Tarkista järjestelmäpäivitykset</description>
+    <description xml:lang="fr">Rechercher des mises à jour système</description>
+    <description xml:lang="hi">सिस्टम अपडेट की जाँच करें</description>
+    <description xml:lang="hr">Provjeri ažuriranja sustava</description>
+    <description xml:lang="id">Periksa pembaruan sistem</description>
+    <description xml:lang="it">Controlla gli aggiornamenti di sistema</description>
+    <description xml:lang="ja">システムアップデートを確認</description>
+    <description xml:lang="ko">시스템 업데이트 확인</description>
+    <description xml:lang="nl">Controleren op systeemupdates</description>
+    <description xml:lang="pl">Sprawdź aktualizacje systemu</description>
+    <description xml:lang="pt">Procurar atualizações do sistema</description>
+    <description xml:lang="pt_BR">Verificar atualizações do sistema</description>
+    <description xml:lang="ro">Verifică actualizările de sistem</description>
+    <description xml:lang="ru">Проверить наличие системных обновлений</description>
+    <description xml:lang="sv">Sök efter systemuppdateringar</description>
+    <description xml:lang="th">ตรวจสอบการอัปเดตระบบ</description>
+    <description xml:lang="tr">Sistem güncellemelerini denetle</description>
+    <description xml:lang="uk">Перевірити наявність оновлень системи</description>
+    <description xml:lang="vi">Kiểm tra cập nhật hệ thống</description>
+    <description xml:lang="zh_CN">检查系统更新</description>
+    <description xml:lang="zh_HK">檢查系統更新</description>
+    <description xml:lang="zh_TW">檢查系統更新</description>
+    <message>Authentication is required to check for system updates</message>
+    <message xml:lang="ar">المصادقة مطلوبة للتحقق من تحديثات النظام</message>
+    <message xml:lang="da">Godkendelse kræves for at søge efter systemopdateringer</message>
+    <message xml:lang="de">Zum Suchen nach Systemupdates ist eine Legitimierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για τον έλεγχο ενημερώσεων συστήματος</message>
+    <message xml:lang="en_GB">Authentication is required to check for system updates</message>
+    <message xml:lang="es">Se requiere autenticación para buscar actualizaciones del sistema</message>
+    <message xml:lang="fi">Järjestelmäpäivitysten tarkistaminen vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour rechercher des mises à jour système</message>
+    <message xml:lang="hi">सिस्टम अपडेट की जाँच के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za provjeru ažuriranja sustava potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk memeriksa pembaruan sistem</message>
+    <message xml:lang="it">È richiesta l'autenticazione per controllare gli aggiornamenti di sistema</message>
+    <message xml:lang="ja">システムアップデートの確認には認証が必要です</message>
+    <message xml:lang="ko">시스템 업데이트를 확인하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om te controleren op systeemupdates</message>
+    <message xml:lang="pl">Do sprawdzania aktualizacji systemu wymagane jest uwierzytelnienie</message>
+    <message xml:lang="pt">É necessária autenticação para procurar atualizações do sistema</message>
+    <message xml:lang="pt_BR">É necessária autenticação para verificar atualizações do sistema</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a verifica actualizările de sistem</message>
+    <message xml:lang="ru">Для проверки системных обновлений требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att söka efter systemuppdateringar</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อตรวจสอบการอัปเดตระบบ</message>
+    <message xml:lang="tr">Sistem güncellemelerini denetlemek için kimlik doğrulaması gerekir</message>
+    <message xml:lang="uk">Для перевірки оновлень системи потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để kiểm tra cập nhật hệ thống</message>
+    <message xml:lang="zh_CN">检查系统更新需要管理员身份验证</message>
+    <message xml:lang="zh_HK">檢查系統更新需要管理員身份驗證</message>
+    <message xml:lang="zh_TW">檢查系統更新需要管理員身分驗證</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-system-updater-refresh-helper</annotate>
+  </action>
 </policyconfig>

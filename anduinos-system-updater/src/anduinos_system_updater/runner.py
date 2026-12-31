@@ -13,6 +13,7 @@ import threading
 from typing import Any
 
 HELPER_PATH = "/usr/libexec/anduinos-system-updater-helper"
+REFRESH_HELPER_PATH = "/usr/libexec/anduinos-system-updater-refresh-helper"
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,7 @@ def build_helper_command(
     extra_args: list[str] | None = None,
     *,
     helper_path: str = HELPER_PATH,
+    refresh_helper_path: str = REFRESH_HELPER_PATH,
     use_pkexec: bool | None = None,
 ) -> list[str]:
     """Construct the exact allowlisted command for invoking the privileged helper."""
@@ -107,6 +109,11 @@ def build_helper_command(
     if need_pkexec:
         pkexec_bin = shutil.which("pkexec") or "/usr/bin/pkexec"
         cmd.append(pkexec_bin)
+    if action == "refresh":
+        if extra_args:
+            raise ValueError("refresh action does not accept extra arguments.")
+        cmd.append(refresh_helper_path)
+        return cmd
     cmd.extend([helper_path, action])
     if extra_args:
         cmd.extend(extra_args)
@@ -120,9 +127,11 @@ class SystemUpdaterRunner:
         self,
         *,
         helper_path: str = HELPER_PATH,
+        refresh_helper_path: str = REFRESH_HELPER_PATH,
         command_override: Callable[[str, list[str]], list[str]] | None = None,
     ) -> None:
         self._helper_path = helper_path
+        self._refresh_helper_path = refresh_helper_path
         self._command_override = command_override
         self._lock = threading.Lock()
         self._proc: subprocess.Popen[str] | None = None
@@ -163,7 +172,12 @@ class SystemUpdaterRunner:
         if self._command_override is not None:
             cmd = self._command_override(action, args)
         else:
-            cmd = build_helper_command(action, args, helper_path=self._helper_path)
+            cmd = build_helper_command(
+                action,
+                args,
+                helper_path=self._helper_path,
+                refresh_helper_path=self._refresh_helper_path,
+            )
 
         log_lines: list[str] = []
         stderr_lines: list[str] = []
