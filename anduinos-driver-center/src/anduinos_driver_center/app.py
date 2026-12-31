@@ -3936,6 +3936,24 @@ class DriverCenterApplication(Adw.Application):
         about_action = Gio.SimpleAction.new("about", None)
         about_action.connect("activate", self._show_about)
         self.add_action(about_action)
+        open_firmware_action = Gio.SimpleAction.new("open-firmware", None)
+        open_firmware_action.connect("activate", self._open_firmware)
+        self.add_action(open_firmware_action)
+
+    def _open_firmware(self, _action: Gio.SimpleAction, _parameter) -> None:
+        """Handle GNOME persistent `org.gtk.Notifications` click (`app.open-firmware`)."""
+        window = self.get_active_window()
+        if window is None:
+            window = DriverCenterWindow(
+                self,
+                initial_page="firmware",
+                has_pro_entitlement=self.has_pro_entitlement,
+                license_state=getattr(self, "license_state", None),
+            )
+        else:
+            window._selected_page_name = "firmware"
+            window._select_page("firmware")
+        window.present()
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
         from . import __version__
@@ -3983,7 +4001,7 @@ class DriverCenterApplication(Adw.Application):
                 continue
             command_line.printerr("Unknown option: %s\n" % argument)
             return 2
-        if requested_page not in {"home", "secure-boot", "encryption", "recovery", "computer", "intel-graphics", "xbox"}:
+        if requested_page not in {"home", "firmware", "secure-boot", "encryption", "recovery", "computer", "intel-graphics", "xbox"}:
             command_line.printerr("Unknown Driver Center page: %s\n" % requested_page)
             return 2
 

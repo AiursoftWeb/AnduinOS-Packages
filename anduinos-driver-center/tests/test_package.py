@@ -130,6 +130,16 @@ class PackageTests(unittest.TestCase):
                 f"{rel} is missing from anduinos-driver-center.aosproj",
             )
 
+    def test_dbus_activatable_service_matches_desktop_entry_and_aosproj(self):
+        desktop = (ROOT / "data/com.anduinos.DriverCenter.desktop").read_text(encoding="utf-8")
+        self.assertIn("DBusActivatable=true\n", desktop)
+        service = (ROOT / "data/com.anduinos.DriverCenter.service").read_text(encoding="utf-8")
+        self.assertIn("Name=com.anduinos.DriverCenter\n", service)
+        self.assertIn("Exec=/usr/bin/anduinos-driver-center --gapplication-service\n", service)
+        aosproj = (ROOT / "anduinos-driver-center.aosproj").read_text(encoding="utf-8")
+        self.assertIn('Include="data/com.anduinos.DriverCenter.service"', aosproj)
+        self.assertIn('Target="/usr/share/dbus-1/services/com.anduinos.DriverCenter.service"', aosproj)
+
     def test_desktop_and_po_do_not_mistranslate_hardware_driver_as_vehicle_driver(self):
         forbidden = {
             "ar": ("مركز السائق", "حالة السائق", "بدون سائق", "توقيع السائق"),
