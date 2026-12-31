@@ -45,6 +45,7 @@ from .core import (
     PackageState,
     PrintingState,
     SecureBootState,
+    SoftwareRenderingState,
     XboxState,
     XboxStatus,
     scan_system,
@@ -1426,6 +1427,41 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 on_click=lambda _b, page=page_id: self._select_page(page),
                 suggested=True,
             )
+        sw_render = getattr(graphics_scan, "software_rendering", None)
+        if isinstance(sw_render, SoftwareRenderingState) and sw_render.active:
+            primary_gpu = next(
+                (dev for dev in graphics_scan.devices if dev.device_kind is DeviceKind.GRAPHICS),
+                None,
+            )
+            if primary_gpu is not None:
+                sw_page = graphics_page_name(primary_gpu)
+                sw_btn_label = _("Open graphics drivers")
+                sw_on_click: Callable[[Gtk.Button], None] = lambda _b, page=sw_page: self._select_page(page)
+            elif graphics_scan.intel and graphics_scan.intel.devices:
+                sw_btn_label = _("Open graphics drivers")
+                sw_on_click = lambda _b: self._select_page("intel-graphics")
+            else:
+                sw_btn_label = _("Scan again")
+                sw_on_click = lambda _b: self.refresh()
+            add_issue(
+                tone="warning",
+                icon="graphics-card-symbolic",
+                badge_text=_("Software rendering"),
+                badge_class="warning-pill",
+                title=_("Graphics acceleration unavailable"),
+                description=(
+                    _(
+                        "This computer is currently using software rendering (%(renderer)s). "
+                        "Install a graphics driver for hardware acceleration."
+                    )
+                    % {"renderer": sw_render.renderer or "llvmpipe"}
+                ),
+                chip_label=_("Software rendering"),
+                target="software-rendering",
+                button_label=sw_btn_label,
+                on_click=sw_on_click,
+                suggested=True,
+            )
         sb_gated_actions = any(
             opt.requires_secure_boot and not (opt.free and opt.builtin)
             for _dev, opt in (*missing, *updates)
@@ -2762,6 +2798,23 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         page.append(scroll)
         group = Adw.PreferencesGroup(title=_("Available drivers"))
         content.append(group)
+        sw_render = getattr(self._graphics_scan, "software_rendering", None)
+        if (
+            device.device_kind is DeviceKind.GRAPHICS
+            and isinstance(sw_render, SoftwareRenderingState)
+            and sw_render.active
+        ):
+            sw_banner = Adw.Banner(
+                title=(
+                    _(
+                        "This computer is currently using software rendering (%(renderer)s). "
+                        "Install a graphics driver for hardware acceleration."
+                    )
+                    % {"renderer": sw_render.renderer or "llvmpipe"}
+                )
+            )
+            sw_banner.set_revealed(True)
+            content.append(sw_banner)
         needs_secure_boot = (
             not device.options
             or any(

@@ -1148,6 +1148,109 @@ driver   : bcmwl-kernel-source - distro non-free
         )[0]
         self.assertFalse(bcm_conflict.options[0].active)
 
+    def test_detect_software_rendering_skips_virtual_machines_and_containers(self):
+        from anduinos_driver_center.core import detect_software_rendering
+
+        for virt in ("kvm", "qemu", "vmware", "oracle", "microsoft", "docker"):
+            with self.subTest(virt=virt):
+                called = []
+
+                class TrackingRunner:
+                    def run(self, command, timeout=10):
+                        called.append(tuple(command))
+                        if tuple(command) == ("systemd-detect-virt",):
+                            return subprocess.CompletedProcess(command, 0, f"{virt}\n", "")
+                        raise AssertionError(f"GL probe must not run inside VM: {command}")
+
+                state = detect_software_rendering(TrackingRunner())
+                self.assertFalse(state.active)
+                self.assertTrue(state.virtualized)
+                self.assertEqual(state.virtualization, virt)
+                self.assertIsNone(state.renderer)
+                self.assertEqual(called, [("systemd-detect-virt",)])
+
+    def test_detect_software_rendering_bare_metal_llvmpipe_vs_hardware_and_fail_closed(self):
+        from anduinos_driver_center.core import (
+            _EGL_RENDERER_PROBE_SCRIPT,
+            detect_software_rendering,
+            is_llvmpipe_renderer,
+            parse_gl_renderer,
+        )
+
+        self.assertTrue(is_llvmpipe_renderer("llvmpipe (LLVM 22.1.2, 256 bits)"))
+        self.assertFalse(is_llvmpipe_renderer("NVIDIA GeForce RTX 4090/PCIe/SSE2"))
+        self.assertFalse(is_llvmpipe_renderer(None))
+        self.assertEqual(
+            parse_gl_renderer("Extended renderer info:\n    OpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)\n"),
+            "llvmpipe (LLVM 19.1.7, 256 bits)",
+        )
+
+        bare_metal = {("systemd-detect-virt",): subprocess.CompletedProcess(["systemd-detect-virt"], 1, "none\n", "")}
+
+        # 1. Bare metal + glxinfo reports llvmpipe => active=True
+        st_glx = detect_software_rendering(
+            FakeRunner({
+                **bare_metal,
+                ("glxinfo", "-B"): subprocess.CompletedProcess(
+                    ["glxinfo", "-B"], 0, "OpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)\n", ""
+                ),
+            })
+        )
+        self.assertTrue(st_glx.active)
+        self.assertFalse(st_glx.virtualized)
+        self.assertEqual(st_glx.renderer, "llvmpipe (LLVM 19.1.7, 256 bits)")
+
+        # 2. Bare metal + glxinfo missing + eglinfo reports llvmpipe => active=True
+        st_eglinfo = detect_software_rendering(
+            FakeRunner({
+                **bare_metal,
+                ("glxinfo", "-B"): subprocess.CompletedProcess(["glxinfo", "-B"], 127, "", "not found"),
+                ("eglinfo", "-B"): subprocess.CompletedProcess(
+                    ["eglinfo", "-B"], 0, "OpenGL ES profile renderer: llvmpipe (LLVM 20.1.0, 256 bits)\n", ""
+                ),
+            })
+        )
+        self.assertTrue(st_eglinfo.active)
+        self.assertEqual(st_eglinfo.renderer, "llvmpipe (LLVM 20.1.0, 256 bits)")
+
+        # 3. Bare metal + no mesa-utils + EGL ctypes fallback reports llvmpipe => active=True
+        st_egl_py = detect_software_rendering(
+            FakeRunner({
+                **bare_metal,
+                ("glxinfo", "-B"): subprocess.CompletedProcess(["glxinfo", "-B"], 127, "", ""),
+                ("eglinfo", "-B"): subprocess.CompletedProcess(["eglinfo", "-B"], 127, "", ""),
+                (sys.executable, "-c", _EGL_RENDERER_PROBE_SCRIPT): subprocess.CompletedProcess(
+                    [sys.executable], 0, "llvmpipe (LLVM 22.1.2, 256 bits)\n", ""
+                ),
+            })
+        )
+        self.assertTrue(st_egl_py.active)
+        self.assertEqual(st_egl_py.renderer, "llvmpipe (LLVM 22.1.2, 256 bits)")
+
+        # 4. Bare metal + real hardware GPU => active=False
+        for hw in ("Mesa Intel(R) Xe Graphics (TGL GT2)", "NVIDIA GeForce RTX 4090/PCIe/SSE2", "AMD Radeon RX 7900 XTX"):
+            st_hw = detect_software_rendering(
+                FakeRunner({
+                    **bare_metal,
+                    ("glxinfo", "-B"): subprocess.CompletedProcess(
+                        ["glxinfo", "-B"], 0, f"OpenGL renderer string: {hw}\n", ""
+                    ),
+                })
+            )
+            self.assertFalse(st_hw.active)
+            self.assertEqual(st_hw.renderer, hw)
+
+        # 5. Missing/errored systemd-detect-virt => fail-closed (active=False)
+        st_missing = detect_software_rendering(
+            FakeRunner({
+                ("systemd-detect-virt",): subprocess.CompletedProcess(["systemd-detect-virt"], 127, "", "not found"),
+                ("glxinfo", "-B"): subprocess.CompletedProcess(
+                    ["glxinfo", "-B"], 0, "OpenGL renderer string: llvmpipe (LLVM 19.1.7, 256 bits)\n", ""
+                ),
+            })
+        )
+        self.assertFalse(st_missing.active)
+
 
 if __name__ == "__main__":
     unittest.main()
