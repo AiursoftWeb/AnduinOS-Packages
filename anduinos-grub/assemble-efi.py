@@ -274,6 +274,12 @@ def assemble(mkimage, modules, baseline, config, output, work, inputs, re_pubkey
             raise ValueError("Assembled EFI lost the upstream font")
         if archive.extractfile("anduinos-recovery/re-signing-key.gpg").read() != expected_pubkey:
             raise ValueError("Assembled EFI lost the Recovery Environment signing public key")
+        packed_names = set(archive.getnames())
+        for required_cfg in ("anduinos-unlock/functions.cfg", "anduinos-unlock/menu.cfg",
+                             "anduinos-unlock/legacy-keyboard.cfg", "anduinos-unlock/legacy-menu.cfg",
+                             "anduinos-unlock/recovery-menu.cfg"):
+            if required_cfg not in packed_names:
+                raise ValueError(f"Assembled EFI lost required unlock config: {required_cfg}")
     if [data.rstrip(b"\0") for kind, data in actual_objects if kind == 2] != [config.read_bytes().rstrip(b"\0")]:
         raise ValueError("Assembled EFI lost the AnduinOS bootstrap config")
     if actual[".sbat"].rstrip(b"\0") != sbat.read_bytes():

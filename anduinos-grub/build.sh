@@ -64,7 +64,7 @@ assemble_efi() {
         --output "$work/re-signing-key.gpg"
     # A functions-only file is reported as empty by grub-script-check. Parse
     # the library together with its callers, without executing any GRUB code.
-    cat bootstrap.cfg unlock/functions.cfg unlock/menu.cfg unlock/recovery-menu.cfg > "$work/check.cfg"
+    cat bootstrap.cfg unlock/functions.cfg unlock/menu.cfg unlock/legacy-keyboard.cfg unlock/legacy-menu.cfg unlock/recovery-menu.cfg > "$work/check.cfg"
     "$check" "$work/check.cfg"
     python3 assemble-efi.py "$mkimage" "$modules" "$baseline" bootstrap.cfg \
         "$work/grub$suffix.efi" "$work" "$inputs" "$work/re-signing-key.gpg"
