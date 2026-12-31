@@ -6,7 +6,7 @@ import re
 import subprocess
 import threading
 
-from gi.repository import Adw, Gio, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 from anduinos_secureboot.grub import read_legacy_unlock_keyboard
 from anduinos_secureboot.unlock_keymap import (
     detect_system_xkb_layout,
@@ -330,6 +330,25 @@ def _bypass_payment_enabled(window) -> bool:
     return app_obj is not None and getattr(app_obj, "_bypass_payment", False) is True
 
 
+def _attach_escape_to_close(dialog):
+    """Close a modal Adw.Window dialog on plain Escape unless a privileged operation is running."""
+    controller = Gtk.EventControllerKey()
+    controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+
+    def on_key_pressed(_controller, keyval, _keycode, state):
+        modifiers = state & Gtk.accelerator_get_default_mod_mask()
+        if keyval == Gdk.KEY_Escape and not modifiers:
+            if dialog.busy:
+                return True
+            dialog.close()
+            return True
+        return False
+
+    controller.connect("key-pressed", on_key_pressed)
+    dialog.add_controller(controller)
+    return controller
+
+
 class KeymapMigrationDialog(Adw.Window):
     """Upgrade existing encrypted installations to layout-equivalent boot unlock."""
 
@@ -342,6 +361,7 @@ class KeymapMigrationDialog(Adw.Window):
         )
         self.window = window
         self.busy = False
+        self._dismissed = False
         self.operation = None
         self.legacy = False
         self.ready = False
@@ -381,7 +401,13 @@ class KeymapMigrationDialog(Adw.Window):
         self.apply.connect("clicked", self.submit)
         footer.append(self.apply)
         self.connect("close-request", self.close_requested)
+        self._escape_controller = _attach_escape_to_close(self)
         self.request("inspect", _desktop_layout_payload() or None)
+
+    def present(self):
+        if self._dismissed:
+            return
+        super().present()
 
     def entry(self, key, title):
         row = Adw.PasswordEntryRow(title=title)
@@ -498,6 +524,11 @@ class KeymapMigrationDialog(Adw.Window):
         self.busy = False
         self.window._operation_running = False
         self.window.disconnect(self.guard)
+        if operation == "inspect" and result.get("error") == "authentication-cancelled":
+            self._dismissed = True
+            self.clear()
+            self.close()
+            return GLib.SOURCE_REMOVE
         self.form.set_sensitive(True)
         self.cancel.set_sensitive(True)
         if "error" in result:
@@ -570,6 +601,7 @@ class CredentialDialog(Adw.Window):
         self.role = role
         self.authentication = authentication
         self.busy = False
+        self._dismissed = False
         self.operation = None
         self.legacy = False
         self.ready = False
@@ -626,7 +658,13 @@ class CredentialDialog(Adw.Window):
         self.apply.connect("clicked", self.submit)
         footer.append(self.apply)
         self.connect("close-request", self.close_requested)
+        self._escape_controller = _attach_escape_to_close(self)
         self.request("inspect", _desktop_layout_payload() or None)
+
+    def present(self):
+        if self._dismissed:
+            return
+        super().present()
 
     def entry(self, key, title):
         row = Adw.PasswordEntryRow(title=title)
@@ -741,6 +779,11 @@ class CredentialDialog(Adw.Window):
         self.busy = False
         self.window._operation_running = False
         self.window.disconnect(self.guard)
+        if operation == "inspect" and result.get("error") == "authentication-cancelled":
+            self._dismissed = True
+            self.clear()
+            self.close()
+            return GLib.SOURCE_REMOVE
         self.form.set_sensitive(True)
         self.cancel.set_sensitive(True)
         if "error" in result:
