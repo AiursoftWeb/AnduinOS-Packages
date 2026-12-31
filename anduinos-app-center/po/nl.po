@@ -1,0 +1,1865 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AnduinOS Team
+# This file is distributed under the same license as the anduinos-app-center package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-app-center 0.5.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
+"PO-Revision-Date: 2026-12-28 17:05+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS nl Team <anduin@aiursoft.com>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/anduinos_app_center/__init__.py:8
+msgid "App Center"
+msgstr "Appcentrum"
+
+#: src/anduinos_app_center/charts_page.py:92
+#, python-format
+msgid "Top %d"
+msgstr "Top %d"
+
+#: src/anduinos_app_center/charts_page.py:98
+msgid "Offline Picks"
+msgstr "Offline-selectie"
+
+#: src/anduinos_app_center/charts_page.py:137
+msgid "Loading Flathub rankings..."
+msgstr "Flathub-ranglijsten laden..."
+
+#: src/anduinos_app_center/charts_page.py:144
+msgid "Charts unavailable offline"
+msgstr "Toplijsten offline niet beschikbaar"
+
+#: src/anduinos_app_center/charts_page.py:144
+msgid "No ranked apps available"
+msgstr "Geen gerangschikte apps beschikbaar"
+
+#: src/anduinos_app_center/charts_page.py:145
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
+msgstr ""
+"Maak verbinding met internet om live Flathub-toplijsten te laden, of blader "
+"door lokale categorieën."
+
+#: src/anduinos_app_center/charts_page.py:147
+#: src/anduinos_app_center/system_apps_page.py:166
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+#: src/anduinos_app_center/charts_page.py:164 src/anduinos_app_center/discover.py:410
+#: src/anduinos_app_center/discover.py:607 src/anduinos_app_center/discover.py:671
+#: src/anduinos_app_center/discover.py:805 src/anduinos_app_center/showcase_page.py:436
+#: src/anduinos_app_center/showcase_page.py:585 src/anduinos_app_center/widgets.py:630
+#: src/anduinos_app_center/widgets.py:765
+#, python-format
+msgid "%s/mo"
+msgstr "%s/mnd"
+
+#: src/anduinos_app_center/charts_page.py:169 src/anduinos_app_center/discover.py:903
+msgid "NEW"
+msgstr "NIEUW"
+
+#: src/anduinos_app_center/charts_page.py:210
+#, python-format
+msgid "Showing #1–#%(count)d"
+msgstr "Weergave #1–#%(count)d"
+
+#: src/anduinos_app_center/charts_page.py:221
+msgid "Loading more..."
+msgstr "Meer laden..."
+
+#: src/anduinos_app_center/charts_page.py:223
+msgid "Load More"
+msgstr "Meer laden"
+
+#: src/anduinos_app_center/detail_drawer.py:245
+#, python-format
+msgid "Back to %s"
+msgstr "Terug naar %s"
+
+#: src/anduinos_app_center/detail_drawer.py:249
+msgid "App Details"
+msgstr "App-details"
+
+#: src/anduinos_app_center/detail_drawer.py:252
+msgid "Live Flathub Stats"
+msgstr "Live Flathub-statistieken"
+
+#: src/anduinos_app_center/detail_drawer.py:264
+msgid "Close (Esc)"
+msgstr "Sluiten (Esc)"
+
+#: src/anduinos_app_center/detail_drawer.py:342 src/anduinos_app_center/discover.py:378
+#: src/anduinos_app_center/discover.py:526 src/anduinos_app_center/discover.py:823
+#: src/anduinos_app_center/discover.py:946 src/anduinos_app_center/installed_page.py:232
+#: src/anduinos_app_center/showcase_page.py:403
+#: src/anduinos_app_center/updates_page.py:926 src/anduinos_app_center/widgets.py:624
+#: src/anduinos_app_center/widgets.py:704 src/anduinos_app_center/widgets.py:761
+#: src/anduinos_app_center/widgets.py:922
+msgid "Official Publisher"
+msgstr "Officiële uitgever"
+
+#: src/anduinos_app_center/detail_drawer.py:343
+#: src/anduinos_app_center/detail_drawer.py:684 src/anduinos_app_center/widgets.py:161
+msgid "Verified official publisher"
+msgstr "Geverifieerde officiële uitgever"
+
+#: src/anduinos_app_center/detail_drawer.py:344
+#: src/anduinos_app_center/detail_drawer.py:345 src/anduinos_app_center/discover.py:379
+#: src/anduinos_app_center/discover.py:527 src/anduinos_app_center/discover.py:824
+#: src/anduinos_app_center/discover.py:947 src/anduinos_app_center/installed_page.py:233
+#: src/anduinos_app_center/showcase_page.py:404
+#: src/anduinos_app_center/updates_page.py:927 src/anduinos_app_center/widgets.py:625
+#: src/anduinos_app_center/widgets.py:705 src/anduinos_app_center/widgets.py:762
+#: src/anduinos_app_center/widgets.py:923
+#, python-format
+msgid "Verified by %s"
+msgstr "Geverifieerd door %s"
+
+#: src/anduinos_app_center/detail_drawer.py:348
+msgid "Community packaged on %s"
+msgstr "Door de gemeenschap verpakt op Flathub"
+
+#: src/anduinos_app_center/detail_drawer.py:373
+#: src/anduinos_app_center/installed_page.py:246
+#: src/anduinos_app_center/updates_page.py:939 src/anduinos_app_center/widgets.py:554
+msgid "Queued"
+msgstr "In wachtrij"
+
+#: src/anduinos_app_center/detail_drawer.py:376
+#: src/anduinos_app_center/queue_dialog.py:197
+#: src/anduinos_app_center/updates_page.py:672 src/anduinos_app_center/window.py:1583
+#: src/anduinos_app_center/window.py:1830
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: src/anduinos_app_center/detail_drawer.py:382
+#: src/anduinos_app_center/installed_page.py:251
+#: src/anduinos_app_center/updates_page.py:944
+msgid "Update"
+msgstr "Bijwerken"
+
+#: src/anduinos_app_center/detail_drawer.py:386 src/anduinos_app_center/discover.py:842
+#: src/anduinos_app_center/queue_dialog.py:331 src/anduinos_app_center/widgets.py:568
+msgid "Open"
+msgstr "Openen"
+
+#: src/anduinos_app_center/detail_drawer.py:390 src/anduinos_app_center/window.py:1584
+msgid "Uninstall"
+msgstr "Verwijderen"
+
+#: src/anduinos_app_center/detail_drawer.py:395 src/anduinos_app_center/discover.py:842
+#: src/anduinos_app_center/window.py:1831
+msgid "Install"
+msgstr "Installeren"
+
+#: src/anduinos_app_center/detail_drawer.py:408
+msgid "FLATHUB INSTALLS"
+msgstr "FLATHUB-INSTALLATIES"
+
+#: src/anduinos_app_center/detail_drawer.py:409
+#, python-format
+msgid "%s total"
+msgstr "%s totaal"
+
+#: src/anduinos_app_center/detail_drawer.py:411
+msgid "LICENSE"
+msgstr "LICENTIE"
+
+#: src/anduinos_app_center/detail_drawer.py:412
+msgid "Not specified"
+msgstr "Niet opgegeven"
+
+#: src/anduinos_app_center/detail_drawer.py:417
+#: src/anduinos_app_center/detail_drawer.py:538
+msgid "Latest"
+msgstr "Nieuwste"
+
+#: src/anduinos_app_center/detail_drawer.py:422
+msgid "DOWNLOAD SIZE"
+msgstr "DOWNLOADGROOTTE"
+
+#: src/anduinos_app_center/detail_drawer.py:423
+msgid "INSTALLED SIZE"
+msgstr "GEÏNSTALLEERDE GROOTTE"
+
+#: src/anduinos_app_center/detail_drawer.py:425
+msgid "VERSION"
+msgstr "VERSIE"
+
+#: src/anduinos_app_center/detail_drawer.py:454
+msgid "Install Activity · Last 60 Days"
+msgstr "Installatieactiviteit · Laatste 60 dagen"
+
+#: src/anduinos_app_center/detail_drawer.py:456 src/anduinos_app_center/discover.py:834
+msgid "day"
+msgstr "dag"
+
+#: src/anduinos_app_center/detail_drawer.py:492
+#, python-format
+msgid "Screenshots (%d)"
+msgstr "Schermafbeeldingen (%d)"
+
+#: src/anduinos_app_center/detail_drawer.py:498
+msgid "Click to zoom"
+msgstr "Klik om te vergroten"
+
+#: src/anduinos_app_center/detail_drawer.py:539
+#, python-format
+msgid "What's New in %s"
+msgstr "Nieuw in %s"
+
+#: src/anduinos_app_center/detail_drawer.py:561
+msgid "About"
+msgstr "Over"
+
+#: src/anduinos_app_center/detail_drawer.py:583
+msgid "Visit Project Website →"
+msgstr "Projectwebsite bezoeken →"
+
+#: src/anduinos_app_center/detail_drawer.py:600
+msgid "Permissions & Safety"
+msgstr "Machtigingen en veiligheid"
+
+#: src/anduinos_app_center/detail_drawer.py:608
+msgid "Permissions from Flathub"
+msgstr "Machtigingen van Flathub"
+
+#: src/anduinos_app_center/detail_drawer.py:612
+msgid "Installed Manifest"
+msgstr "Geïnstalleerd manifest"
+
+#: src/anduinos_app_center/detail_drawer.py:618
+msgid "Safe"
+msgstr "Veilig"
+
+#: src/anduinos_app_center/detail_drawer.py:619
+msgid "Standard"
+msgstr "Standaard"
+
+#: src/anduinos_app_center/detail_drawer.py:620
+msgid "Broad"
+msgstr "Ruim"
+
+#: src/anduinos_app_center/detail_drawer.py:660
+msgid "Publisher"
+msgstr "Uitgever"
+
+#: src/anduinos_app_center/detail_drawer.py:661
+#, python-format
+msgid "More by %s"
+msgstr "Meer van %s"
+
+#: src/anduinos_app_center/detail_drawer.py:707
+msgid "Screenshots"
+msgstr "Schermafbeeldingen"
+
+#: src/anduinos_app_center/detail_drawer.py:716
+msgid "Previous Screenshot (Left)"
+msgstr "Vorige schermafbeelding (Links)"
+
+#: src/anduinos_app_center/detail_drawer.py:718
+msgid "Next Screenshot (Right)"
+msgstr "Volgende schermafbeelding (Rechts)"
+
+#: src/anduinos_app_center/discover.py:51
+msgid "Developer Power Tools"
+msgstr "Krachtige ontwikkeltools"
+
+#: src/anduinos_app_center/discover.py:53
+msgid "DEVELOPER PICKS"
+msgstr "VOOR ONTWIKKELAARS"
+
+#: src/anduinos_app_center/discover.py:63
+msgid "Play & Games Highlights"
+msgstr "Uitgelichte games"
+
+#: src/anduinos_app_center/discover.py:65
+msgid "GAMING"
+msgstr "GAMEN"
+
+#: src/anduinos_app_center/discover.py:156
+msgid "Apps of the Week"
+msgstr "Apps van de week"
+
+#: src/anduinos_app_center/discover.py:158
+msgid "WEEKLY PICKS"
+msgstr "WEEKSELECTIE"
+
+#: src/anduinos_app_center/discover.py:161 src/anduinos_app_center/discover.py:663
+msgid "Create & Media →"
+msgstr "Creatie & Media →"
+
+#: src/anduinos_app_center/discover.py:174
+msgid "Recommended Essentials"
+msgstr "Aanbevolen basisapps"
+
+#: src/anduinos_app_center/discover.py:270
+msgid "Keep Exploring · Load More Visual Spotlights ↓"
+msgstr "Blijf ontdekken · Meer uitgelichte apps laden ↓"
+
+#: src/anduinos_app_center/discover.py:370
+msgid "APP OF THE DAY"
+msgstr "APP VAN DE DAG"
+
+#: src/anduinos_app_center/discover.py:373
+msgid "APP OF THE WEEK"
+msgstr "APP VAN DE WEEK"
+
+#: src/anduinos_app_center/discover.py:380 src/anduinos_app_center/showcase_page.py:405
+msgid "Verified"
+msgstr "Geverifieerd"
+
+#: src/anduinos_app_center/discover.py:389
+msgid "Discover on Flathub"
+msgstr "Ontdek op Flathub"
+
+#: src/anduinos_app_center/discover.py:404 src/anduinos_app_center/discover.py:847
+#: src/anduinos_app_center/showcase_page.py:430
+msgid "Details"
+msgstr "Details"
+
+#: src/anduinos_app_center/discover.py:448 src/anduinos_app_center/models.py:111
+msgid "Trending"
+msgstr "Populair"
+
+#: src/anduinos_app_center/discover.py:449
+msgid "Collections"
+msgstr "Collecties"
+
+#: src/anduinos_app_center/discover.py:450
+msgid "Favorites"
+msgstr "Favorieten"
+
+#: src/anduinos_app_center/discover.py:451
+msgid "Fresh Arrivals"
+msgstr "Pas verschenen"
+
+#: src/anduinos_app_center/discover.py:452 src/anduinos_app_center/window.py:353
+#: src/anduinos_app_center/window.py:1037
+msgid "Top Charts"
+msgstr "Toplijsten"
+
+#: src/anduinos_app_center/discover.py:453
+msgid "Play & Games →"
+msgstr "Spelen & Games →"
+
+#: src/anduinos_app_center/discover.py:454
+msgid "Develop →"
+msgstr "Ontwikkelen →"
+
+#: src/anduinos_app_center/discover.py:492 src/anduinos_app_center/discover.py:568
+msgid "See All →"
+msgstr "Alles bekijken →"
+
+#: src/anduinos_app_center/discover.py:591
+msgid "Trending Now"
+msgstr "Nu populair"
+
+#: src/anduinos_app_center/discover.py:592 src/anduinos_app_center/discover.py:613
+msgid "RISING"
+msgstr "STIJGEND"
+
+#: src/anduinos_app_center/discover.py:597
+msgid "Fastest-growing on Flathub this week"
+msgstr "Snelst groeiend op Flathub deze week"
+
+#: src/anduinos_app_center/discover.py:657
+msgid "Editor's Spotlight · Create & Stream"
+msgstr "Redactiekeuze · Creëren & Streamen"
+
+#: src/anduinos_app_center/discover.py:658
+msgid "PRO PICKS"
+msgstr "PRO-SELECTIE"
+
+#: src/anduinos_app_center/discover.py:680
+msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
+msgstr "REDACTIEKEUZE · OPENSOURCE PRO"
+
+#: src/anduinos_app_center/discover.py:721
+msgid "Curated Collections"
+msgstr "Samengestelde collecties"
+
+#: src/anduinos_app_center/discover.py:722
+msgid "STORIES"
+msgstr "COLLECTIES"
+
+#: src/anduinos_app_center/discover.py:727
+msgid "Handpicked starter kits for AnduinOS"
+msgstr "Geselecteerde startpakketten voor AnduinOS"
+
+#: src/anduinos_app_center/discover.py:756
+#, python-format
+msgid "%d curated apps"
+msgstr "%d geselecteerde apps"
+
+#: src/anduinos_app_center/discover.py:758
+msgid "Explore →"
+msgstr "Verkennen →"
+
+#: src/anduinos_app_center/discover.py:773 src/anduinos_app_center/models.py:117
+msgid "Community Favorites"
+msgstr "Favorieten van de gemeenschap"
+
+#: src/anduinos_app_center/discover.py:774
+msgid "MOST LOVED"
+msgstr "MEEST GELIEFD"
+
+#: src/anduinos_app_center/discover.py:779
+msgid "Highest hearted gems on Flathub"
+msgstr "Meest geliefde parels op Flathub"
+
+#: src/anduinos_app_center/discover.py:800
+msgid "#1 COMMUNITY FAVORITE"
+msgstr "#1 GEMEENSCHAPSFAVORIET"
+
+#: src/anduinos_app_center/discover.py:832
+msgid "60-Day Install Pulse"
+msgstr "Installatiepuls van 60 dagen"
+
+#: src/anduinos_app_center/discover.py:887
+msgid "New on Flathub"
+msgstr "Nieuw op Flathub"
+
+#: src/anduinos_app_center/discover.py:888
+msgid "NEW ARRIVALS"
+msgstr "NIEUW BINNEN"
+
+#: src/anduinos_app_center/discover.py:893
+msgid "Recently added on Flathub"
+msgstr "Recent toegevoegd op Flathub"
+
+#: src/anduinos_app_center/discover.py:918
+msgid "Fresh Releases & Major Updates"
+msgstr "Nieuwe versies en grote updates"
+
+#: src/anduinos_app_center/discover.py:919
+msgid "JUST UPDATED"
+msgstr "NET BIJGEWERKT"
+
+#: src/anduinos_app_center/discover.py:949 src/anduinos_app_center/queue_dialog.py:319
+msgid "Updated"
+msgstr "Bijgewerkt"
+
+#: src/anduinos_app_center/discover.py:979
+msgid "Top Charts · Most Popular Worldwide"
+msgstr "Toplijsten · Wereldwijd het populairst"
+
+#: src/anduinos_app_center/discover.py:980
+msgid "TOP 9"
+msgstr "TOP 9"
+
+#: src/anduinos_app_center/discover.py:985
+msgid "Full Charts →"
+msgstr "Volledige toplijsten →"
+
+#: src/anduinos_app_center/discover.py:1024
+msgid "Explore by Category"
+msgstr "Verkennen per categorie"
+
+#: src/anduinos_app_center/discover.py:1026
+msgid "Browse by category"
+msgstr "Bladeren op categorie"
+
+#: src/anduinos_app_center/engine.py:196
+#, python-format
+msgid "Installed Flatpak (%s)"
+msgstr "Geïnstalleerde Flatpak (%s)"
+
+#: src/anduinos_app_center/engine.py:346
+msgid "Permissions unavailable"
+msgstr "Machtigingen niet beschikbaar"
+
+#: src/anduinos_app_center/engine.py:347
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "Ga online of installeer om machtigingen te bekijken"
+
+#: src/anduinos_app_center/engine.py:352
+msgid "Verified publisher"
+msgstr "Geverifieerde uitgever"
+
+#: src/anduinos_app_center/engine.py:352
+msgid "Community packaged"
+msgstr "Door de gemeenschap verpakt"
+
+#: src/anduinos_app_center/engine.py:353
+#, python-format
+msgid "Published by %s"
+msgstr "Uitgegeven door %s"
+
+#: src/anduinos_app_center/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "Geen Flatpak-bronnen geconfigureerd."
+
+#: src/anduinos_app_center/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "Time-out opgetreden tijdens het downloaden van de Flatpak-catalogus."
+
+#: src/anduinos_app_center/flatpak_env.py:217
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Synchronisatie van Flatpak-catalogus mislukt (afsluitcode %d)."
+
+#: src/anduinos_app_center/flatpak_env.py:221
+msgid "Could not download the Flathub catalog."
+msgstr "Kan de Flathub-catalogus niet downloaden."
+
+#: src/anduinos_app_center/flatpak_env.py:335 src/anduinos_app_center/flatpak_env.py:414
+msgid "Full system files"
+msgstr "Alle systeembestanden"
+
+#: src/anduinos_app_center/flatpak_env.py:336 src/anduinos_app_center/flatpak_env.py:415
+msgid "Can read or write files across your computer"
+msgstr "Kan bestanden op je hele computer lezen of schrijven"
+
+#: src/anduinos_app_center/flatpak_env.py:344 src/anduinos_app_center/flatpak_env.py:423
+msgid "Home folder access"
+msgstr "Toegang tot persoonlijke map"
+
+#: src/anduinos_app_center/flatpak_env.py:345 src/anduinos_app_center/flatpak_env.py:424
+msgid "Can access files inside your personal home directory"
+msgstr "Heeft toegang tot bestanden in je persoonlijke thuismap"
+
+#: src/anduinos_app_center/flatpak_env.py:353 src/anduinos_app_center/flatpak_env.py:433
+msgid "Scoped folder access"
+msgstr "Beperkte maptoegang"
+
+#: src/anduinos_app_center/flatpak_env.py:354
+msgid "Limited to specific user folders only"
+msgstr "Alleen beperkt tot specifieke gebruikersmappen"
+
+#: src/anduinos_app_center/flatpak_env.py:362 src/anduinos_app_center/flatpak_env.py:442
+msgid "Sandboxed storage"
+msgstr "Afgeschermde opslag"
+
+#: src/anduinos_app_center/flatpak_env.py:363 src/anduinos_app_center/flatpak_env.py:443
+msgid "Only sees files you explicitly open via file picker"
+msgstr "Ziet alleen bestanden die je expliciet opent via de bestandskiezer"
+
+#: src/anduinos_app_center/flatpak_env.py:371 src/anduinos_app_center/flatpak_env.py:452
+msgid "Network access"
+msgstr "Netwerktoegang"
+
+#: src/anduinos_app_center/flatpak_env.py:372 src/anduinos_app_center/flatpak_env.py:453
+msgid "Can connect to the internet"
+msgstr "Kan verbinding maken met internet"
+
+#: src/anduinos_app_center/flatpak_env.py:380 src/anduinos_app_center/flatpak_env.py:461
+msgid "Offline sandbox"
+msgstr "Offline-sandbox"
+
+#: src/anduinos_app_center/flatpak_env.py:381 src/anduinos_app_center/flatpak_env.py:462
+msgid "No internet access requested"
+msgstr "Geen internettoegang aangevraagd"
+
+#: src/anduinos_app_center/flatpak_env.py:434
+#, python-format
+msgid "Limited to specific folders (%s)"
+msgstr "Beperkt tot specifieke mappen (%s)"
+
+#: src/anduinos_app_center/flatpak_env.py:471
+msgid "Hardware & USB devices"
+msgstr "Hardware en USB-apparaten"
+
+#: src/anduinos_app_center/flatpak_env.py:472
+msgid "Can access webcams, controllers, capture cards, or USB"
+msgstr "Heeft toegang tot webcams, controllers, capturekaarten of USB"
+
+#: src/anduinos_app_center/flatpak_env.py:480
+msgid "GPU acceleration"
+msgstr "GPU-versnelling"
+
+#: src/anduinos_app_center/flatpak_env.py:481
+msgid "Uses graphics hardware for smooth rendering"
+msgstr "Gebruikt grafische hardware voor vloeiende weergave"
+
+#: src/anduinos_app_center/flatpak_env.py:490
+msgid "Wayland display"
+msgstr "Wayland-weergave"
+
+#: src/anduinos_app_center/flatpak_env.py:491
+msgid "Native isolated display protocol"
+msgstr "Eigen geïsoleerd weergaveprotocol"
+
+#: src/anduinos_app_center/flatpak_env.py:499
+msgid "Legacy X11 windowing"
+msgstr "Verouderd X11-venstersysteem"
+
+#: src/anduinos_app_center/flatpak_env.py:500
+msgid "Uses XWayland compatibility layer"
+msgstr "Gebruikt de XWayland-compatibiliteitslaag"
+
+#: src/anduinos_app_center/installed_page.py:62
+msgid "No Flatpak apps installed yet"
+msgstr "Nog geen Flatpak-apps geïnstalleerd"
+
+#: src/anduinos_app_center/installed_page.py:63
+msgid "Browse Discover to explore verified apps on Flathub."
+msgstr "Blader door Ontdekken om geverifieerde apps op Flathub te verkennen."
+
+#: src/anduinos_app_center/installed_page.py:101
+msgid "Looking for preinstalled system apps (APT)?"
+msgstr "Op zoek naar vooraf geïnstalleerde systeemapps (APT)?"
+
+#: src/anduinos_app_center/installed_page.py:104
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr ""
+"Bekijk of verwijder ingebouwde bureaubladapps zoals Firefox veilig in "
+"Systeemapps."
+
+#: src/anduinos_app_center/installed_page.py:111
+msgid "Browse System Apps"
+msgstr "Systeemapps bekijken"
+
+#: src/anduinos_app_center/installed_page.py:144
+msgid "Flatpak App Updates"
+msgstr "Flatpak-app-updates"
+
+#: src/anduinos_app_center/installed_page.py:147
+#: src/anduinos_app_center/updates_page.py:295
+#: src/anduinos_app_center/updates_page.py:842
+msgid "1 update"
+msgstr "1 update"
+
+#: src/anduinos_app_center/installed_page.py:149
+#: src/anduinos_app_center/updates_page.py:295
+#: src/anduinos_app_center/updates_page.py:842
+#, python-format
+msgid "%d updates"
+msgstr "%d updates"
+
+#: src/anduinos_app_center/installed_page.py:158
+#: src/anduinos_app_center/updates_page.py:850
+msgid "Updating installed Flatpak apps..."
+msgstr "Geïnstalleerde Flatpak-apps bijwerken..."
+
+#: src/anduinos_app_center/installed_page.py:160
+#: src/anduinos_app_center/updates_page.py:852
+msgid "Checking Flathub for available Flatpak updates..."
+msgstr "Flathub controleren op beschikbare Flatpak-updates..."
+
+#: src/anduinos_app_center/installed_page.py:163
+msgid "1 installed Flatpak app has a newer version available"
+msgstr ""
+"Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app"
+
+#: src/anduinos_app_center/installed_page.py:165
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available"
+msgstr ""
+"Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps"
+
+#: src/anduinos_app_center/installed_page.py:168
+msgid "All installed Flatpak apps are up to date"
+msgstr "Alle geïnstalleerde Flatpak-apps zijn bijgewerkt"
+
+#: src/anduinos_app_center/installed_page.py:170
+msgid "Check for newer versions of your installed Flathub apps anytime"
+msgstr ""
+"Controleer op elk moment op nieuwere versies van je geïnstalleerde Flathub-"
+"apps"
+
+#: src/anduinos_app_center/installed_page.py:181
+msgid "Check Updates"
+msgstr "Zoek updates"
+
+#: src/anduinos_app_center/installed_page.py:189
+#: src/anduinos_app_center/updates_page.py:460
+#: src/anduinos_app_center/updates_page.py:870
+msgid "Updating..."
+msgstr "Bijwerken..."
+
+#: src/anduinos_app_center/installed_page.py:191
+#: src/anduinos_app_center/updates_page.py:474
+#: src/anduinos_app_center/updates_page.py:872
+msgid "Up to Date"
+msgstr "Bijgewerkt"
+
+#: src/anduinos_app_center/installed_page.py:193
+#, python-format
+msgid "Update All (%d)"
+msgstr "Alles bijwerken (%d)"
+
+#: src/anduinos_app_center/installed_page.py:195
+msgid "Update All Flatpaks"
+msgstr "Alle Flatpaks bijwerken"
+
+#: src/anduinos_app_center/installed_page.py:209
+#, python-format
+msgid "Updates Available (%d)"
+msgstr "Beschikbare updates (%d)"
+
+#: src/anduinos_app_center/installed_page.py:235
+#: src/anduinos_app_center/updates_page.py:929
+msgid "Update ready"
+msgstr "Update gereed"
+
+#: src/anduinos_app_center/installed_page.py:265
+#, python-format
+msgid "Installed Flatpak Apps (%d)"
+msgstr "Geïnstalleerde Flatpak-apps (%d)"
+
+#: src/anduinos_app_center/models.py:105
+msgid "Most Popular"
+msgstr "Meest populair"
+
+#: src/anduinos_app_center/models.py:106
+msgid "Most installed Flatpak applications worldwide over the past 30 days"
+msgstr "Meest geïnstalleerde Flatpak-apps wereldwijd in de afgelopen 30 dagen"
+
+#: src/anduinos_app_center/models.py:112
+msgid "Fastest-rising apps gaining momentum across Flathub right now"
+msgstr "Snelst stijgende apps die nu in populariteit toenemen op Flathub"
+
+#: src/anduinos_app_center/models.py:118
+msgid "Beloved apps favored and starred by Linux users worldwide"
+msgstr "Geliefde apps die wereldwijd favoriet zijn bij Linux-gebruikers"
+
+#: src/anduinos_app_center/models.py:123
+msgid "New Arrivals"
+msgstr "Nieuw binnen"
+
+#: src/anduinos_app_center/models.py:124
+msgid "Brand-new applications freshly published to Flathub"
+msgstr "Gloednieuwe apps die net op Flathub zijn verschenen"
+
+#: src/anduinos_app_center/models.py:129
+msgid "Recently Updated"
+msgstr "Recent bijgewerkt"
+
+#: src/anduinos_app_center/models.py:130
+msgid "Apps with fresh releases and recent feature improvements"
+msgstr "Apps met nieuwe versies en recente verbeteringen"
+
+#: src/anduinos_app_center/models.py:259
+msgid "CREATOR STUDIO"
+msgstr "CREATIESTUDIO"
+
+#: src/anduinos_app_center/models.py:260
+msgid "Everything You Need to Create"
+msgstr "Alles wat je nodig hebt om te creëren"
+
+#: src/anduinos_app_center/models.py:261
+msgid "3D modeling, painting, video editing & live streaming"
+msgstr "3D-modellering, schilderen, videobewerking en livestreamen"
+
+#: src/anduinos_app_center/models.py:277
+msgid "PLAY ON LINUX"
+msgstr "GAMEN OP LINUX"
+
+#: src/anduinos_app_center/models.py:278
+msgid "Gaming Powerhouse"
+msgstr "Krachtig gamen"
+
+#: src/anduinos_app_center/models.py:279
+msgid "Steam, Epic, Minecraft, Proton & classic emulators"
+msgstr "Steam, Epic, Minecraft, Proton en klassieke emulators"
+
+#: src/anduinos_app_center/models.py:298
+msgid "NEW TO ANDUINOS"
+msgstr "NIEUW BIJ ANDUINOS"
+
+#: src/anduinos_app_center/models.py:299
+msgid "Windows Switcher Essentials"
+msgstr "Essentiële apps voor Windows-overstappers"
+
+#: src/anduinos_app_center/models.py:300
+msgid "Fast, trusted native tools for work, notes & files"
+msgstr "Snelle, vertrouwde tools voor werk, notities en bestanden"
+
+#: src/anduinos_app_center/models.py:520
+msgid "Proprietary"
+msgstr "Propriëtair"
+
+#: src/anduinos_app_center/models.py:524
+msgid "Custom License"
+msgstr "Aangepaste licentie"
+
+#: src/anduinos_app_center/queue_dialog.py:34
+msgid "Download Queue"
+msgstr "Downloadwachtrij"
+
+#: src/anduinos_app_center/queue_dialog.py:53
+msgid "Clear Completed"
+msgstr "Voltooide wissen"
+
+#: src/anduinos_app_center/queue_dialog.py:110
+#: src/anduinos_app_center/queue_dialog.py:163
+#, python-format
+msgid "Step %(cur)d/%(tot)d"
+msgstr "Stap %(cur)d/%(tot)d"
+
+#: src/anduinos_app_center/queue_dialog.py:140
+msgid "No active downloads"
+msgstr "Geen actieve downloads"
+
+#: src/anduinos_app_center/queue_dialog.py:141
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr ""
+"Apps die je installeert of bijwerkt verschijnen hier met live snelheid en "
+"wachtrijbeheer."
+
+#: src/anduinos_app_center/queue_dialog.py:158
+msgid "In Progress"
+msgstr "Bezig"
+
+#: src/anduinos_app_center/queue_dialog.py:217
+#, python-format
+msgid "Up Next (%d)"
+msgstr "Hierna (%d)"
+
+#: src/anduinos_app_center/queue_dialog.py:220
+msgid "Clear Queue"
+msgstr "Wachtrij wissen"
+
+#: src/anduinos_app_center/queue_dialog.py:259
+msgid "Prioritize (install next)"
+msgstr "Prioriteit geven (als volgende installeren)"
+
+#: src/anduinos_app_center/queue_dialog.py:266
+msgid "Move up"
+msgstr "Omhoog verplaatsen"
+
+#: src/anduinos_app_center/queue_dialog.py:273
+msgid "Move down"
+msgstr "Omlaag verplaatsen"
+
+#: src/anduinos_app_center/queue_dialog.py:280
+msgid "Remove from queue"
+msgstr "Uit wachtrij verwijderen"
+
+#: src/anduinos_app_center/queue_dialog.py:293
+#, python-format
+msgid "Recent Activity (%d)"
+msgstr "Recente activiteit (%d)"
+
+#: src/anduinos_app_center/queue_dialog.py:317
+msgid "Uninstalled"
+msgstr "Verwijderd"
+
+#: src/anduinos_app_center/queue_dialog.py:321 src/anduinos_app_center/widgets.py:574
+#: src/anduinos_app_center/window.py:357 src/anduinos_app_center/window.py:1049
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+#: src/anduinos_app_center/queue_dialog.py:323
+#: src/anduinos_app_center/queue_dialog.py:341
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#: src/anduinos_app_center/queue_dialog.py:325 src/anduinos_app_center/window.py:1728
+msgid "Operation failed"
+msgstr "Bewerking mislukt"
+
+#: src/anduinos_app_center/queue_dialog.py:339
+msgid "Done"
+msgstr "Klaar"
+
+#: src/anduinos_app_center/queue_dialog.py:341
+msgid "Failed"
+msgstr "Mislukt"
+
+#: src/anduinos_app_center/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "← Terug naar Ontdekken"
+
+#: src/anduinos_app_center/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "%(total)d geselecteerd · %(installed)d geïnstalleerd"
+
+#: src/anduinos_app_center/showcase_page.py:93
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d geselecteerde apps"
+
+#: src/anduinos_app_center/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "Geen apps beschikbaar voor deze architectuur"
+
+#: src/anduinos_app_center/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Apps in deze samengestelde collectie zijn momenteel niet beschikbaar voor "
+"jouw platform of spiegelserver."
+
+#: src/anduinos_app_center/showcase_page.py:131
+msgid "SHOWCASE"
+msgstr "UITGELICHT"
+
+#: src/anduinos_app_center/showcase_page.py:145
+msgid "Collection Showcase"
+msgstr "Uitgelichte collectie"
+
+#: src/anduinos_app_center/showcase_page.py:146
+#: src/anduinos_app_center/showcase_page.py:190
+#, python-format
+msgid "%d Apps"
+msgstr "%d apps"
+
+#: src/anduinos_app_center/showcase_page.py:173
+#: src/anduinos_app_center/showcase_page.py:276
+msgid "Featured Highlights"
+msgstr "Uitgelichte hoogtepunten"
+
+#: src/anduinos_app_center/showcase_page.py:174
+msgid "EDITOR PICKS"
+msgstr "REDACTIEKEUZE"
+
+#: src/anduinos_app_center/showcase_page.py:189
+msgid "More in This Collection"
+msgstr "Meer in deze collectie"
+
+#: src/anduinos_app_center/showcase_page.py:238
+msgid "Ranked by Flathub Popularity"
+msgstr "Gerangschikt op Flathub-populariteit"
+
+#: src/anduinos_app_center/showcase_page.py:238
+msgid "Top Picks"
+msgstr "Topkeuzes"
+
+#: src/anduinos_app_center/showcase_page.py:249
+msgid "No apps in this category"
+msgstr "Geen apps in deze categorie"
+
+#: src/anduinos_app_center/showcase_page.py:250
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr ""
+"Geen Flathub-apps gevonden in deze categorie voor jouw huidige platform."
+
+#: src/anduinos_app_center/showcase_page.py:263
+msgid "CATEGORY SPOTLIGHT"
+msgstr "UITGELICHT IN CATEGORIE"
+
+#: src/anduinos_app_center/showcase_page.py:277
+msgid "TOP PICKS"
+msgstr "TOPKEUZES"
+
+#: src/anduinos_app_center/showcase_page.py:293
+msgid "Visual Highlights"
+msgstr "Visuele hoogtepunten"
+
+#: src/anduinos_app_center/showcase_page.py:311
+#, python-format
+msgid "More in %s"
+msgstr "Meer in %s"
+
+#: src/anduinos_app_center/showcase_page.py:471
+msgid "Previous spotlight"
+msgstr "Vorige uitgelichte app"
+
+#: src/anduinos_app_center/showcase_page.py:518
+msgid "Next spotlight"
+msgstr "Volgende uitgelichte app"
+
+#: src/anduinos_app_center/system_apps_page.py:155
+msgid "Scanning installed system apps..."
+msgstr "Geïnstalleerde systeemapps scannen..."
+
+#: src/anduinos_app_center/system_apps_page.py:162
+msgid "Could not load system apps"
+msgstr "Kan systeemapps niet laden"
+
+#: src/anduinos_app_center/system_apps_page.py:163
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
+msgstr ""
+"Probeer te vernieuwen of open Systeemapps rechtstreeks om geïnstalleerde APT-"
+"toepassingen te bekijken."
+
+#: src/anduinos_app_center/system_apps_page.py:171
+#: src/anduinos_app_center/system_apps_page.py:247
+msgid "Open System Apps"
+msgstr "Systeemapps openen"
+
+#: src/anduinos_app_center/system_apps_page.py:184
+msgid "No system desktop apps found"
+msgstr "Geen systeemapps voor het bureaublad gevonden"
+
+#: src/anduinos_app_center/system_apps_page.py:185
+msgid "Installed APT desktop applications will appear here."
+msgstr "Geïnstalleerde APT-bureaubladtoepassingen verschijnen hier."
+
+#: src/anduinos_app_center/system_apps_page.py:215 src/anduinos_app_center/window.py:372
+#: src/anduinos_app_center/window.py:1087
+msgid "System Apps"
+msgstr "Systeemapps"
+
+#: src/anduinos_app_center/system_apps_page.py:217
+#, python-format
+msgid "%d apps"
+msgstr "%d apps"
+
+#: src/anduinos_app_center/system_apps_page.py:225
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "Bureaublad-apps beheerd door APT. Klik op een app om deze te bekijken of te verwijderen."
+
+#: src/anduinos_app_center/system_apps_page.py:241
+msgid "Refresh system apps"
+msgstr "Systeemapps vernieuwen"
+
+#: src/anduinos_app_center/system_apps_page.py:267
+#, python-format
+msgid "All (%d)"
+msgstr "Alle (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:268
+#, python-format
+msgid "Removable (%d)"
+msgstr "Verwijderbaar (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:269
+#, python-format
+msgid "Protected (%d)"
+msgstr "Beschermd (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:279
+msgid "Filter system apps..."
+msgstr "Systeemapps filteren..."
+
+#: src/anduinos_app_center/system_apps_page.py:321
+msgid "No matching system apps"
+msgstr "Geen overeenkomende systeemapps"
+
+#: src/anduinos_app_center/system_apps_page.py:322
+msgid "Try a different filter or search keyword."
+msgstr "Probeer een ander filter of een andere zoekterm."
+
+#: src/anduinos_app_center/system_apps_page.py:358
+msgid "Protected system component"
+msgstr "Beschermd systeemonderdeel"
+
+#: src/anduinos_app_center/system_apps_page.py:367
+msgid "Protected"
+msgstr "Beschermd"
+
+#: src/anduinos_app_center/transactions.py:154
+#, python-format
+msgid "%ds left"
+msgstr "nog %ds"
+
+#: src/anduinos_app_center/transactions.py:158
+#, python-format
+msgid "%dm left"
+msgstr "nog %dm"
+
+#: src/anduinos_app_center/transactions.py:159
+#, python-format
+msgid "%(min)dm %(sec)ds left"
+msgstr "nog %(min)dm %(sec)ds"
+
+#: src/anduinos_app_center/transactions.py:161
+#, python-format
+msgid "%(hr)dh %(min)dm left"
+msgstr "nog %(hr)du %(min)dm"
+
+#: src/anduinos_app_center/transactions.py:254
+msgid "Finishing..."
+msgstr "Afronden..."
+
+#: src/anduinos_app_center/transactions.py:295
+#, python-format
+msgid "Installing %s"
+msgstr "%s installeren"
+
+#: src/anduinos_app_center/transactions.py:297
+#, python-format
+msgid "Uninstalling %s"
+msgstr "%s verwijderen"
+
+#: src/anduinos_app_center/transactions.py:299
+#, python-format
+msgid "Updating %s"
+msgstr "%s bijwerken"
+
+#: src/anduinos_app_center/transactions.py:301
+msgid "Updating Flatpak apps"
+msgstr "Flatpak-apps bijwerken"
+
+#: src/anduinos_app_center/transactions.py:370
+msgid "Administrator permission is required"
+msgstr "Beheerdersrechten zijn vereist"
+
+#: src/anduinos_app_center/transactions.py:378
+msgid "Could not reach Flathub — check your network"
+msgstr "Kan Flathub niet bereiken — controleer je netwerk"
+
+#: src/anduinos_app_center/transactions.py:484
+msgid "All Flatpak Apps"
+msgstr "Alle Flatpak-apps"
+
+#: src/anduinos_app_center/transactions.py:639
+msgid "Missing application ID"
+msgstr "Toepassings-ID ontbreekt"
+
+#: src/anduinos_app_center/transactions.py:813
+#, python-format
+msgid "flatpak exited with status %d"
+msgstr "flatpak afgesloten met status %d"
+
+#: src/anduinos_app_center/transactions.py:817
+msgid "flatpak command not found"
+msgstr "Opdracht flatpak niet gevonden"
+
+#: src/anduinos_app_center/updates_page.py:223
+#: src/anduinos_app_center/updates_page.py:304
+#: src/anduinos_app_center/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "Wachten op beheerdersauthenticatie..."
+
+#: src/anduinos_app_center/updates_page.py:225
+#: src/anduinos_app_center/updates_page.py:306
+#: src/anduinos_app_center/updates_page.py:644
+msgid "Installing system updates..."
+msgstr "Systeemupdates installeren..."
+
+#: src/anduinos_app_center/updates_page.py:293 src/anduinos_app_center/window.py:367
+#: src/anduinos_app_center/window.py:1076
+msgid "Updates"
+msgstr "Bijwerken"
+
+#: src/anduinos_app_center/updates_page.py:309
+msgid "Checking for system and app updates..."
+msgstr "Controleren op systeem- en app-updates..."
+
+#: src/anduinos_app_center/updates_page.py:312
+#, python-format
+msgid "%(sys)d system and %(apps)d app updates are ready to install."
+msgstr ""
+"Er staan %(sys)d systeem- en %(apps)d app-updates klaar om te installeren."
+
+#: src/anduinos_app_center/updates_page.py:318
+msgid "1 system update is ready to install."
+msgstr "Er staat 1 systeemupdate klaar om te installeren."
+
+#: src/anduinos_app_center/updates_page.py:320
+#, python-format
+msgid "%d system updates are ready to install."
+msgstr "Er staan %d systeemupdates klaar om te installeren."
+
+#: src/anduinos_app_center/updates_page.py:324
+msgid "1 app update is ready to install."
+msgstr "Er staat 1 app-update klaar om te installeren."
+
+#: src/anduinos_app_center/updates_page.py:326
+#, python-format
+msgid "%d app updates are ready to install."
+msgstr "Er staan %d app-updates klaar om te installeren."
+
+#: src/anduinos_app_center/updates_page.py:329
+msgid "Your system and apps are up to date."
+msgstr "Je systeem en apps zijn bijgewerkt."
+
+#: src/anduinos_app_center/updates_page.py:332
+#, python-format
+msgid "%(msg)s · Last checked %(time)s"
+msgstr "%(msg)s · Laatst gecontroleerd %(time)s"
+
+#: src/anduinos_app_center/updates_page.py:334
+msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
+msgstr "Houd je AnduinOS-systeem en Flatpak-apps veilig en bijgewerkt."
+
+#: src/anduinos_app_center/updates_page.py:347
+msgid "Check for Updates"
+msgstr "Controleren op updates"
+
+#: src/anduinos_app_center/updates_page.py:375
+msgid "Restart Required to Complete Updates"
+msgstr "Opnieuw opstarten vereist om updates te voltooien"
+
+#: src/anduinos_app_center/updates_page.py:380
+#, python-format
+msgid ""
+"Core system components were updated (%s). Restart your computer to apply "
+"them."
+msgstr ""
+"Kernsysteemonderdelen zijn bijgewerkt (%s). Start je computer opnieuw op om "
+"ze toe te passen."
+
+#: src/anduinos_app_center/updates_page.py:382
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Systeemupdates zijn geïnstalleerd. Start je computer opnieuw op om ze toe te "
+"passen."
+
+#: src/anduinos_app_center/updates_page.py:386 src/anduinos_app_center/window.py:1456
+msgid "Restart Now"
+msgstr "Nu opnieuw opstarten"
+
+#: src/anduinos_app_center/updates_page.py:425
+msgid "System Updates"
+msgstr "Systeemupdates"
+
+#: src/anduinos_app_center/updates_page.py:428
+msgid "1 package"
+msgstr "1 pakket"
+
+#: src/anduinos_app_center/updates_page.py:428
+#, python-format
+msgid "%d packages"
+msgstr "%d pakketten"
+
+#: src/anduinos_app_center/updates_page.py:435
+#, python-format
+msgid "%d security"
+msgstr "%d beveiliging"
+
+#: src/anduinos_app_center/updates_page.py:445
+msgid "Checking installed APT packages..."
+msgstr "Geïnstalleerde APT-pakketten controleren..."
+
+#: src/anduinos_app_center/updates_page.py:447
+msgid "Could not query system update status."
+msgstr "Kan status van systeemupdates niet opvragen."
+
+#: src/anduinos_app_center/updates_page.py:450
+#, python-format
+msgid "Download size: %s · Administrator password required"
+msgstr "Downloadgrootte: %s · Beheerderswachtwoord vereist"
+
+#: src/anduinos_app_center/updates_page.py:452
+msgid "Operating system packages and security patches (APT)"
+msgstr "Besturingssysteempakketten en beveiligingspatches (APT)"
+
+#: src/anduinos_app_center/updates_page.py:464
+msgid "APT Busy"
+msgstr "APT bezet"
+
+#: src/anduinos_app_center/updates_page.py:467
+msgid "Another package operation is currently in progress."
+msgstr "Er is momenteel een andere pakketbewerking bezig."
+
+#: src/anduinos_app_center/updates_page.py:469
+msgid "Update System"
+msgstr "Systeem bijwerken"
+
+#: src/anduinos_app_center/updates_page.py:496
+msgid "Reading system package status..."
+msgstr "Status van systeempakketten lezen..."
+
+#: src/anduinos_app_center/updates_page.py:501
+msgid "Unable to read system updates. Click Check for Updates to retry."
+msgstr ""
+"Kan systeemupdates niet lezen. Klik op Controleren op updates om opnieuw te "
+"proberen."
+
+#: src/anduinos_app_center/updates_page.py:509
+msgid "Metered network detected"
+msgstr "Netwerk met datalimiet gedetecteerd"
+
+#: src/anduinos_app_center/updates_page.py:511
+msgid "Low battery — consider plugging in power before upgrading"
+msgstr ""
+"Batterij bijna leeg — overweeg de oplader aan te sluiten vóór het bijwerken"
+
+#: src/anduinos_app_center/updates_page.py:527
+msgid "Show fewer packages"
+msgstr "Minder pakketten tonen"
+
+#: src/anduinos_app_center/updates_page.py:529
+#, python-format
+msgid "Show all %d packages"
+msgstr "Alle %d pakketten tonen"
+
+#: src/anduinos_app_center/updates_page.py:539
+msgid "1 package held back to preserve installed software."
+msgstr "1 pakket tegengehouden om geïnstalleerde software te behouden."
+
+#: src/anduinos_app_center/updates_page.py:541
+#, python-format
+msgid "%d packages held back to preserve installed software."
+msgstr "%d pakketten tegengehouden om geïnstalleerde software te behouden."
+
+#: src/anduinos_app_center/updates_page.py:550
+msgid "System packages are up to date."
+msgstr "Systeempakketten zijn bijgewerkt."
+
+#: src/anduinos_app_center/updates_page.py:594
+msgid "Security"
+msgstr "Beveiliging"
+
+#: src/anduinos_app_center/updates_page.py:627
+#, python-format
+msgid "Waiting for %(holder)s (%(sec)ds)..."
+msgstr "Wachten op %(holder)s (%(sec)d s)..."
+
+#: src/anduinos_app_center/updates_page.py:631
+msgid "Waiting for another package operation..."
+msgstr "Wachten op een andere pakketbewerking..."
+
+#: src/anduinos_app_center/updates_page.py:633
+msgid "Refreshing package lists..."
+msgstr "Pakketlijsten vernieuwen..."
+
+#: src/anduinos_app_center/updates_page.py:635
+msgid "Downloading system updates..."
+msgstr "Systeemupdates downloaden..."
+
+#: src/anduinos_app_center/updates_page.py:637
+msgid "Saving automatic Btrfs system snapshot..."
+msgstr "Automatisch Btrfs-systeemsnapshot opslaan..."
+
+#: src/anduinos_app_center/updates_page.py:640
+#, python-format
+msgid "Configuring %s..."
+msgstr "%s configureren..."
+
+#: src/anduinos_app_center/updates_page.py:641
+msgid "Finishing system configuration..."
+msgstr "Systeemconfiguratie voltooien..."
+
+#: src/anduinos_app_center/updates_page.py:643
+#, python-format
+msgid "Updating %s..."
+msgstr "%s bijwerken..."
+
+#: src/anduinos_app_center/updates_page.py:697
+msgid "System snapshot saved"
+msgstr "Systeemsnapshot opgeslagen"
+
+#: src/anduinos_app_center/updates_page.py:704
+msgid "Show Details"
+msgstr "Details tonen"
+
+#: src/anduinos_app_center/updates_page.py:759
+msgid "Automatic Btrfs Snapshots Active"
+msgstr "Automatische Btrfs-snapshots actief"
+
+#: src/anduinos_app_center/updates_page.py:762
+msgid "A system snapshot is saved automatically before every system upgrade."
+msgstr ""
+"Er wordt automatisch een systeemsnapshot opgeslagen vóór elke systeemupgrade."
+
+#: src/anduinos_app_center/updates_page.py:779
+msgid "Automatic Security Updates"
+msgstr "Automatische beveiligingsupdates"
+
+#: src/anduinos_app_center/updates_page.py:782
+msgid "Install important security patches automatically in the background."
+msgstr ""
+"Belangrijke beveiligingspatches automatisch op de achtergrond installeren."
+
+#: src/anduinos_app_center/updates_page.py:840
+msgid "App Updates"
+msgstr "App-updates"
+
+#: src/anduinos_app_center/updates_page.py:855
+msgid "1 installed Flatpak app has a newer version available."
+msgstr ""
+"Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app."
+
+#: src/anduinos_app_center/updates_page.py:857
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available."
+msgstr ""
+"Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps."
+
+#: src/anduinos_app_center/updates_page.py:860
+msgid "No Flatpak apps installed yet."
+msgstr "Nog geen Flatpak-apps geïnstalleerd."
+
+#: src/anduinos_app_center/updates_page.py:862
+#: src/anduinos_app_center/updates_page.py:902
+msgid "All installed Flatpak apps are up to date."
+msgstr "Alle geïnstalleerde Flatpak-apps zijn bijgewerkt."
+
+#: src/anduinos_app_center/updates_page.py:864
+msgid "Flatpak applications installed from Flathub."
+msgstr "Flatpak-toepassingen geïnstalleerd vanaf Flathub."
+
+#: src/anduinos_app_center/updates_page.py:874
+#, python-format
+msgid "Update Apps (%d)"
+msgstr "Apps bijwerken (%d)"
+
+#: src/anduinos_app_center/updates_page.py:876
+msgid "Update Apps"
+msgstr "Apps bijwerken"
+
+#: src/anduinos_app_center/widgets.py:27
+msgid "Work & Office"
+msgstr "Werk & Kantoor"
+
+#: src/anduinos_app_center/widgets.py:27
+msgid "Office, Notes & PDFs"
+msgstr "Kantoor, notities & PDF's"
+
+#: src/anduinos_app_center/widgets.py:28
+msgid "Create & Media"
+msgstr "Creatie & Media"
+
+#: src/anduinos_app_center/widgets.py:28
+msgid "Video, 3D, Art & Audio"
+msgstr "Video, 3D, kunst & audio"
+
+#: src/anduinos_app_center/widgets.py:29
+msgid "Develop"
+msgstr "Ontwikkelen"
+
+#: src/anduinos_app_center/widgets.py:29
+msgid "IDEs, Containers & APIs"
+msgstr "IDE's, containers & API's"
+
+#: src/anduinos_app_center/widgets.py:30
+msgid "Play & Games"
+msgstr "Spelen & Games"
+
+#: src/anduinos_app_center/widgets.py:30
+msgid "Steam, Emulators & Indie"
+msgstr "Steam, emulators & indie"
+
+#: src/anduinos_app_center/widgets.py:31
+msgid "Chat & Web"
+msgstr "Chat & Web"
+
+#: src/anduinos_app_center/widgets.py:31
+msgid "Messengers, Mail & Web"
+msgstr "Berichten, e-mail & web"
+
+#: src/anduinos_app_center/widgets.py:32
+msgid "Utilities"
+msgstr "Hulpmiddelen"
+
+#: src/anduinos_app_center/widgets.py:32
+msgid "Passwords, System & Files"
+msgstr "Wachtwoorden, systeem & bestanden"
+
+#: src/anduinos_app_center/widgets.py:557
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
+msgstr ""
+"Wacht in de downloadwachtrij — klik op de voortgangskaart linksonder om te "
+"beheren"
+
+#: src/anduinos_app_center/widgets.py:570
+#, python-format
+msgid "Open %s"
+msgstr "%s openen"
+
+#: src/anduinos_app_center/widgets.py:578
+msgid "Get"
+msgstr "Ophalen"
+
+#: src/anduinos_app_center/window.py:269
+msgid "Please wait until the system upgrade finishes."
+msgstr "Wacht totdat de systeemupgrade is voltooid."
+
+#: src/anduinos_app_center/window.py:338 src/anduinos_app_center/window.py:439
+msgid "Flathub · AnduinOS"
+msgstr "Flathub · AnduinOS"
+
+#: src/anduinos_app_center/window.py:352 src/anduinos_app_center/window.py:531
+#: src/anduinos_app_center/window.py:1031
+msgid "Discover"
+msgstr "Ontdekken"
+
+#: src/anduinos_app_center/window.py:379
+msgid "CATEGORIES"
+msgstr "CATEGORIEËN"
+
+#: src/anduinos_app_center/window.py:403
+msgid "Click to open Download Queue"
+msgstr "Klik om de downloadwachtrij te openen"
+
+#: src/anduinos_app_center/window.py:413 src/anduinos_app_center/window.py:585
+msgid "Working..."
+msgstr "Bezig..."
+
+#: src/anduinos_app_center/window.py:420 src/anduinos_app_center/window.py:601
+msgid "Open Download Queue"
+msgstr "Downloadwachtrij openen"
+
+#: src/anduinos_app_center/window.py:425 src/anduinos_app_center/window.py:607
+msgid "Cancel active task"
+msgstr "Actieve taak annuleren"
+
+#: src/anduinos_app_center/window.py:521
+msgid "Toggle Sidebar"
+msgstr "Zijbalk in-/uitschakelen"
+
+#: src/anduinos_app_center/window.py:538
+msgid "Search Flathub apps or Windows software..."
+msgstr "Zoek Flathub-apps of Windows-software..."
+
+#: src/anduinos_app_center/window.py:540
+msgid "Search Flathub apps..."
+msgstr "Zoek Flathub-apps..."
+
+#: src/anduinos_app_center/window.py:645 src/anduinos_app_center/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "Flathub-catalogus synchroniseren..."
+
+#: src/anduinos_app_center/window.py:648 src/anduinos_app_center/window.py:828
+#, python-format
+msgid "%(downloads)s downloads · %(verified)s verified"
+msgstr "%(downloads)s downloads · %(verified)s geverifieerd"
+
+#: src/anduinos_app_center/window.py:655 src/anduinos_app_center/window.py:706
+#: src/anduinos_app_center/window.py:718
+#, python-format
+msgid "Flathub · %s apps"
+msgstr "Flathub · %s apps"
+
+#: src/anduinos_app_center/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "Flathub-catalogus instellen..."
+
+#: src/anduinos_app_center/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr ""
+"De toepassingscatalogus wordt voor het eerst gedownload. Dit gebeurt slechts "
+"één keer."
+
+#: src/anduinos_app_center/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "Appcatalogus nog niet gedownload"
+
+#: src/anduinos_app_center/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr ""
+"Maak verbinding met internet en synchroniseer de catalogus om door Flathub-"
+"apps te bladeren en ze te installeren."
+
+#: src/anduinos_app_center/window.py:791
+msgid "Sync App Catalog"
+msgstr "Appcatalogus synchroniseren"
+
+#: src/anduinos_app_center/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "Geen Flatpak-bronnen geconfigureerd"
+
+#: src/anduinos_app_center/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr ""
+"Voeg een Flatpak-bron zoals Flathub toe om toepassingen te bekijken en te "
+"installeren."
+
+#: src/anduinos_app_center/window.py:848
+msgid "System Apps Manager is not installed."
+msgstr "Systeem-appsbeheer is niet geïnstalleerd."
+
+#: src/anduinos_app_center/window.py:923
+msgid "Search"
+msgstr "Zoeken"
+
+#: src/anduinos_app_center/window.py:938
+msgid "No matching Flathub apps"
+msgstr "Geen overeenkomende Flathub-apps"
+
+#: src/anduinos_app_center/window.py:940
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Probeer een andere naam of zoek een Windows-app zoals Photoshop, Notepad++, "
+"CPU-Z, IDM of 7-Zip."
+
+#: src/anduinos_app_center/window.py:946
+#, python-format
+msgid "1 result for \"%(query)s\""
+msgstr "1 resultaat voor \"%(query)s\""
+
+#: src/anduinos_app_center/window.py:948
+#, python-format
+msgid "%(count)d results for \"%(query)s\""
+msgstr "%(count)d resultaten voor \"%(query)s\""
+
+#: src/anduinos_app_center/window.py:978
+#, python-format
+msgid "Looking for a Windows app matching \"%s\"?"
+msgstr "Zoek je een Windows-app die overeenkomt met \"%s\"?"
+
+#: src/anduinos_app_center/window.py:988
+#, python-format
+msgid "%(target)s → Native Linux app on Flathub: %(app)s"
+msgstr "%(target)s → Native Linux-app op Flathub: %(app)s"
+
+#: src/anduinos_app_center/window.py:996
+msgid "Inspect"
+msgstr "Bekijken"
+
+#: src/anduinos_app_center/window.py:1180
+msgid "Could not refresh system apps."
+msgstr "Kan systeemapps niet vernieuwen."
+
+#: src/anduinos_app_center/window.py:1186
+#, python-format
+msgid "Could not open System Apps: %s"
+msgstr "Kan Systeemapps niet openen: %s"
+
+#: src/anduinos_app_center/window.py:1191
+#, python-format
+msgid "Opening %s in System Apps..."
+msgstr "%s openen in Systeemapps..."
+
+#: src/anduinos_app_center/window.py:1193
+#, python-format
+msgid "Could not open %(app)s: %(err)s"
+msgstr "Kan %(app)s niet openen: %(err)s"
+
+#: src/anduinos_app_center/window.py:1294
+msgid "1 system update available"
+msgstr "1 systeemupdate beschikbaar"
+
+#: src/anduinos_app_center/window.py:1296
+#, python-format
+msgid "%d system updates available"
+msgstr "%d systeemupdates beschikbaar"
+
+#: src/anduinos_app_center/window.py:1300
+msgid "Update check complete"
+msgstr "Controle op updates voltooid"
+
+#: src/anduinos_app_center/window.py:1302
+msgid "Could not refresh APT package lists"
+msgstr "Kan APT-pakketlijsten niet vernieuwen"
+
+#: src/anduinos_app_center/window.py:1336
+msgid "Cancelling system upgrade..."
+msgstr "Systeemupgrade annuleren..."
+
+#: src/anduinos_app_center/window.py:1392
+msgid "System updates installed. Restart required to finish."
+msgstr ""
+"Systeemupdates geïnstalleerd. Opnieuw opstarten vereist om te voltooien."
+
+#: src/anduinos_app_center/window.py:1394
+msgid "System updates installed"
+msgstr "Systeemupdates geïnstalleerd"
+
+#: src/anduinos_app_center/window.py:1396
+msgid "System upgrade cancelled"
+msgstr "Systeemupgrade geannuleerd"
+
+#: src/anduinos_app_center/window.py:1398
+msgid "Administrator authentication failed."
+msgstr "Beheerdersauthenticatie mislukt."
+
+#: src/anduinos_app_center/window.py:1400
+msgid "System upgrade failed"
+msgstr "Systeemupgrade mislukt"
+
+#: src/anduinos_app_center/window.py:1401
+#, python-format
+msgid "System upgrade failed: %s"
+msgstr "Systeemupgrade mislukt: %s"
+
+#: src/anduinos_app_center/window.py:1441
+msgid "Automatic security updates enabled"
+msgstr "Automatische beveiligingsupdates ingeschakeld"
+
+#: src/anduinos_app_center/window.py:1443
+msgid "Automatic security updates disabled"
+msgstr "Automatische beveiligingsupdates uitgeschakeld"
+
+#: src/anduinos_app_center/window.py:1446
+msgid "Could not update automatic security update setting."
+msgstr "Kan instelling voor automatische beveiligingsupdates niet bijwerken."
+
+#: src/anduinos_app_center/window.py:1452
+msgid "Restart Computer Now?"
+msgstr "Computer nu opnieuw opstarten?"
+
+#: src/anduinos_app_center/window.py:1453
+msgid ""
+"Save any open work before restarting. Your computer will restart to finish "
+"applying system updates."
+msgstr ""
+"Sla openstaand werk op voordat je opnieuw opstart. Je computer wordt opnieuw "
+"opgestart om het toepassen van systeemupdates te voltooien."
+
+#: src/anduinos_app_center/window.py:1455
+msgid "Later"
+msgstr "Later"
+
+#: src/anduinos_app_center/window.py:1482
+#, python-format
+msgid "Could not restart computer: %s"
+msgstr "Kan computer niet opnieuw opstarten: %s"
+
+#: src/anduinos_app_center/window.py:1482
+msgid "Permission denied"
+msgstr "Toegang geweigerd"
+
+#: src/anduinos_app_center/window.py:1520 src/anduinos_app_center/window.py:1567
+#: src/anduinos_app_center/window.py:1698
+#, python-format
+msgid "Cancelling %s..."
+msgstr "%s annuleren..."
+
+#: src/anduinos_app_center/window.py:1532 src/anduinos_app_center/window.py:1540
+#, python-format
+msgid "%s is already in the queue"
+msgstr "%s staat al in de wachtrij"
+
+#: src/anduinos_app_center/window.py:1534 src/anduinos_app_center/window.py:1542
+#, python-format
+msgid "Queued %s — open the download queue to manage"
+msgstr "%s in wachtrij geplaatst — klik linksonder om de wachtrij te beheren"
+
+#: src/anduinos_app_center/window.py:1572
+#, python-format
+msgid "Launching %s..."
+msgstr "%s starten..."
+
+#: src/anduinos_app_center/window.py:1574
+#, python-format
+msgid "Could not launch %(app)s: %(err)s"
+msgstr "Kan %(app)s niet starten: %(err)s"
+
+#: src/anduinos_app_center/window.py:1579
+#, python-format
+msgid "Uninstall %s?"
+msgstr "%s verwijderen?"
+
+#: src/anduinos_app_center/window.py:1580
+#, python-format
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"Hiermee wordt %(app)s van je systeem verwijderd. Je persoonlijke bestanden "
+"en instellingen blijven veilig bewaard."
+
+#: src/anduinos_app_center/window.py:1622
+msgid "Could not check for updates — check your network"
+msgstr "Kan niet op updates controleren — controleer je netwerk"
+
+#: src/anduinos_app_center/window.py:1632
+msgid "All Flatpak apps are up to date"
+msgstr "Alle Flatpak-apps zijn bijgewerkt"
+
+#: src/anduinos_app_center/window.py:1634
+msgid "1 Flatpak update available"
+msgstr "1 Flatpak-update beschikbaar"
+
+#: src/anduinos_app_center/window.py:1636
+#, python-format
+msgid "%d Flatpak updates available"
+msgstr "%d Flatpak-updates beschikbaar"
+
+#: src/anduinos_app_center/window.py:1643
+msgid "Flatpak update is already in progress"
+msgstr "Flatpak-update is al bezig"
+
+#: src/anduinos_app_center/window.py:1661
+#, python-format
+msgid "%d queued"
+msgstr "%d in wachtrij"
+
+#: src/anduinos_app_center/window.py:1726
+#, python-format
+msgid "Cancelled %s"
+msgstr "%s geannuleerd"
+
+#: src/anduinos_app_center/window.py:1730
+#, python-format
+msgid "%(action)s failed: %(err)s"
+msgstr "%(action)s mislukt: %(err)s"
+
+#: src/anduinos_app_center/window.py:1768
+#, python-format
+msgid "Installed %s"
+msgstr "%s geïnstalleerd"
+
+#: src/anduinos_app_center/window.py:1770
+#, python-format
+msgid "Uninstalled %s"
+msgstr "%s verwijderd"
+
+#: src/anduinos_app_center/window.py:1772
+#, python-format
+msgid "Updated %s"
+msgstr "%s bijgewerkt"
+
+#: src/anduinos_app_center/window.py:1775
+msgid "All Flatpak apps updated"
+msgstr "Alle Flatpak-apps bijgewerkt"
+
+#: src/anduinos_app_center/window.py:1819
+msgid "This application"
+msgstr "Deze toepassing"
+
+#: src/anduinos_app_center/window.py:1821
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr ""
+"%s is een systeem-app. Installeer Systeem-appsbeheer om deze te beheren."
+
+#: src/anduinos_app_center/window.py:1827
+#, python-format
+msgid "Install %s?"
+msgstr "%s installeren?"
+
+#: src/anduinos_app_center/window.py:1828
+#, python-format
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Dit Flatpak-pakket van %s installeren in de systeemwijde Flatpak-installatie?"
+
+msgid "%s (+%d more)"
+msgstr "%s (+%d more)"
+
+msgid "Sensitive folder access"
+msgstr "Sensitive folder access"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "Can access sensitive folders (%s)"
+
+msgid "Host & bus access"
+msgstr "Host & bus access"
+
+msgid "Can talk to host services (%s)"
+msgstr "Can talk to host services (%s)"
+
+msgid "Credential agent access"
+msgstr "Credential agent access"
+
+msgid "Can access SSH or GPG agents"
+msgstr "Can access SSH or GPG agents"
+
+msgid "Debugging & tracing"
+msgstr "Debugging & tracing"
+
+msgid "Allows low-level process inspection"
+msgstr "Allows low-level process inspection"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "%s installeren vanuit dit lokale bestand? Installeer alleen bestanden van bronnen die u vertrouwt."
+
+msgid "Try a different search term or browse categories."
+msgstr "Probeer een andere zoekterm of blader door categorieën."
+
+#, python-format
+msgid "Verified · %s"
+msgstr "Geverifieerd · %s"
+
+msgid "Verified Publisher"
+msgstr "Geverifieerde uitgever"
+
+msgid "System is up to date. Check for Flatpak app updates."
+msgstr "Systeem is up-to-date. Controleer op Flatpak-app-updates."
+
+msgid "Could not check for Flatpak updates."
+msgstr "Kan niet controleren op Flatpak-updates."

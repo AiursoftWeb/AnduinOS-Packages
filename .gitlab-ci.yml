@@ -755,7 +755,7 @@ anduinos-appstore:
   extends: .publish
   needs:
     - test-all
-    - anduinos-store
+    - anduinos-app-center
   variables:
     PACKAGE_DIR: anduinos-appstore
 
@@ -828,7 +828,7 @@ anduinos-control-panel:
     - anduinos-swapcontrol-gtk
     - anduinos-yubikey-manager
     - anduinos-btrfs-snapshots-manager
-    - anduinos-store
+    - anduinos-app-center
   variables:
     PACKAGE_DIR: anduinos-control-panel
 
@@ -922,7 +922,7 @@ anduinos-glass-card-demo:
   variables:
     PACKAGE_DIR: anduinos-glass-card-demo
 
-anduinos-store:
+anduinos-app-center:
   extends: .publish
   needs:
     - test-all
@@ -930,7 +930,7 @@ anduinos-store:
     - anduinos-apt-apps-manager
     - anduinos-system-updater
   variables:
-    PACKAGE_DIR: anduinos-store
+    PACKAGE_DIR: anduinos-app-center
 
 anduinos-deb-installer:
   extends: .publish

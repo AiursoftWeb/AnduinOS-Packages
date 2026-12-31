@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.2-18+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-19+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -38,11 +38,11 @@
     <Dependency Include="gir1.2-gtk-4.0" />
     <Dependency Include="gir1.2-adw-1" />
     <Dependency Include="gnome-control-center" />
-    <!-- Satisfied by either gnome-software (2.0/2.1 default) or anduinos-store.
+    <!-- Satisfied by either gnome-software (2.0/2.1 default) or anduinos-app-center.
          Keep gnome-software first and explicitly recommended on 2.0/2.1 suites
          so legacy ISO builds and upgrades stay untouched while allowing opt-in
          replacement without removing Control Panel. -->
-    <Dependency Include="gnome-software | anduinos-store" />
+    <Dependency Include="gnome-software | anduinos-app-center" />
     <Recommend Include="gnome-software" Condition="'$(Suite)' == 'resolute-addon' or '$(Suite)' == 'stonking-addon'" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />

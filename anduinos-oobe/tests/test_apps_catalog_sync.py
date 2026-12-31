@@ -73,14 +73,14 @@ class RefreshFlathubAppstreamTests(unittest.TestCase):
 
 
 class StoreLaunchTests(unittest.TestCase):
-    def test_store_command_prefers_gnome_software_and_falls_back_to_anduinos_store(self):
+    def test_store_command_prefers_gnome_software_and_falls_back_to_anduinos_app_center(self):
         cases = [
             ({"gnome-software"}, None, ["gnome-software"]),
-            ({"gnome-software", "anduinos-store"}, None, ["gnome-software"]),
-            ({"anduinos-store"}, None, ["anduinos-store"]),
+            ({"gnome-software", "anduinos-app-center"}, None, ["gnome-software"]),
+            ({"anduinos-app-center"}, None, ["anduinos-app-center"]),
             (set(), None, ["gnome-software"]),
             ({"gnome-software"}, "org.blender.Blender", ["gnome-software", "--details=org.blender.Blender"]),
-            ({"anduinos-store"}, "org.blender.Blender", ["anduinos-store", "--details=org.blender.Blender"]),
+            ({"anduinos-app-center"}, "org.blender.Blender", ["anduinos-app-center", "--details=org.blender.Blender"]),
             (set(), "org.blender.Blender", ["gnome-software", "--details=org.blender.Blender"]),
         ]
         for available, app_id, expected in cases:
@@ -93,7 +93,7 @@ class StoreLaunchTests(unittest.TestCase):
             mock.patch.object(
                 oobe.shutil,
                 "which",
-                side_effect=lambda cmd: "/usr/bin/anduinos-store" if cmd == "anduinos-store" else None,
+                side_effect=lambda cmd: "/usr/bin/anduinos-app-center" if cmd == "anduinos-app-center" else None,
             ),
             mock.patch.object(oobe.subprocess, "Popen") as popen,
         ):
@@ -102,8 +102,8 @@ class StoreLaunchTests(unittest.TestCase):
         self.assertEqual(
             [c.args[0] for c in popen.call_args_list],
             [
-                ["anduinos-store"],
-                ["anduinos-store", "--details=com.obsproject.Studio"],
+                ["anduinos-app-center"],
+                ["anduinos-app-center", "--details=com.obsproject.Studio"],
             ],
         )
 

@@ -92,7 +92,7 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
     if topic.identifier == "programs.system-updates":
         return (
             shutil.which("anduinos-system-updater") is not None
-            and shutil.which("anduinos-store") is not None
+            and shutil.which("anduinos-app-center") is not None
         )
     if not topic.availability_command:
         return True

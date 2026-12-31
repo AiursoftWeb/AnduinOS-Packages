@@ -63,7 +63,7 @@ PROTECTED_CORE_PACKAGES: frozenset[str] = frozenset(
         "anduinos-desktop",
         "anduinos-desktop-core",
         "anduinos-session",
-        "anduinos-store",
+        "anduinos-app-center",
     }
 )
 

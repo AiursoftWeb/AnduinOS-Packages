@@ -2198,14 +2198,14 @@ def _refresh_flathub_appstream(timeout=60):
 
 
 GNOME_SOFTWARE_EXECUTABLE = 'gnome-software'
-ANDUINOS_STORE_EXECUTABLE = 'anduinos-store'
+ANDUINOS_STORE_EXECUTABLE = 'anduinos-app-center'
 
 
 def _store_command(app_id=None, which=None):
     """Return the launch command for the active app store.
 
     Prefer GNOME Software when installed so existing 1.x/2.0/2.1 desktops see
-    zero behavior change; fall back to anduinos-store when replaced.
+    zero behavior change; fall back to anduinos-app-center when replaced.
     """
     resolve = shutil.which if which is None else which
     if resolve(GNOME_SOFTWARE_EXECUTABLE):

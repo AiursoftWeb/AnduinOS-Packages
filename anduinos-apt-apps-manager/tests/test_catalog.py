@@ -169,7 +169,7 @@ class CatalogAndGuardUnitTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            # 4. Flatpak app MUST be skipped (belongs to anduinos-store, never APT!)
+            # 4. Flatpak app MUST be skipped (belongs to anduinos-app-center, never APT!)
             d_flatpak = apps_dir / "org.videolan.VLC.desktop"
             d_flatpak.write_text(
                 "[Desktop Entry]\nType=Application\nName=VLC\nExec=flatpak run org.videolan.VLC\nX-Flatpak=org.videolan.VLC\n",
