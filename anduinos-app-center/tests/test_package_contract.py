@@ -148,6 +148,59 @@ class PackageContractTests(unittest.TestCase):
         )
         self.assertEqual(policy_inc.attrib.get("Mode"), "644")
 
+    def test_gnome_shell_search_provider_service_ini_and_script_are_packaged(self):
+        service = (
+            PKG_ROOT / "data" / "com.anduinos.AppCenter.SearchProvider.service"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Name=com.anduinos.AppCenter.SearchProvider\n", service)
+        self.assertIn("Exec=/usr/libexec/anduinos-app-center/search-provider\n", service)
+        self.assertNotIn("SystemdService=", service)
+
+        ini = (
+            PKG_ROOT / "data" / "com.anduinos.AppCenter.search-provider.ini"
+        ).read_text(encoding="utf-8")
+        self.assertIn("[Shell Search Provider]\n", ini)
+        self.assertIn("DesktopId=com.anduinos.AppCenter.desktop\n", ini)
+        self.assertIn("BusName=com.anduinos.AppCenter.SearchProvider\n", ini)
+        self.assertIn("ObjectPath=/com/anduinos/AppCenter/SearchProvider\n", ini)
+        self.assertIn("Version=2\n", ini)
+        self.assertIn("DefaultDisabled=false\n", ini)
+
+        script = PKG_ROOT / "scripts" / "search-provider"
+        self.assertTrue(script.is_file())
+        self.assertTrue(script.read_text(encoding="utf-8").startswith("#!/usr/bin/python3\n"))
+
+        tree = ET.parse(PKG_ROOT / "anduinos-app-center.aosproj")
+        sp_script = tree.find(".//IncludeScript[@Include='scripts/search-provider']")
+        self.assertIsNotNone(sp_script)
+        assert sp_script is not None
+        self.assertEqual(
+            sp_script.attrib.get("Target"),
+            "/usr/libexec/anduinos-app-center/search-provider",
+        )
+
+        sp_srv = tree.find(
+            ".//IncludeFile[@Include='data/com.anduinos.AppCenter.SearchProvider.service']"
+        )
+        self.assertIsNotNone(sp_srv)
+        assert sp_srv is not None
+        self.assertEqual(
+            sp_srv.attrib.get("Target"),
+            "/usr/share/dbus-1/services/com.anduinos.AppCenter.SearchProvider.service",
+        )
+        self.assertEqual(sp_srv.attrib.get("Mode"), "644")
+
+        sp_ini = tree.find(
+            ".//IncludeFile[@Include='data/com.anduinos.AppCenter.search-provider.ini']"
+        )
+        self.assertIsNotNone(sp_ini)
+        assert sp_ini is not None
+        self.assertEqual(
+            sp_ini.attrib.get("Target"),
+            "/usr/share/gnome-shell/search-providers/com.anduinos.AppCenter.search-provider.ini",
+        )
+        self.assertEqual(sp_ini.attrib.get("Mode"), "644")
+
 
 if __name__ == "__main__":
     unittest.main()

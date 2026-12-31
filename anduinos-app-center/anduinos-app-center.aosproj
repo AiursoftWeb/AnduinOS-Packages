@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-app-center</PackageName>
-    <PackageVersion>0.8.1-16+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.8.1-17+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -60,6 +60,7 @@
     <IncludeFile Include="src/anduinos_app_center/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/integrations.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/engine.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/engine.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/dbus_bridge.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/dbus_bridge.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/search_provider.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/search_provider.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/transactions.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/transactions.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/theme.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/widgets.py" Mode="644" />
@@ -73,10 +74,13 @@
     <IncludeFile Include="src/anduinos_app_center/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/window.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/window.py" Mode="644" />
     <IncludeScript Include="scripts/flathub-source-helper" Target="/usr/libexec/anduinos-app-center/flathub-source-helper" />
+    <IncludeScript Include="scripts/search-provider" Target="/usr/libexec/anduinos-app-center/search-provider" />
     <IncludeFile Include="data/com.anduinos.AppCenter.policy" Target="/usr/share/polkit-1/actions/com.anduinos.AppCenter.policy" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.AppCenter.svg" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter-symbolic.svg" Target="/usr/share/icons/hicolor/symbolic/apps/com.anduinos.AppCenter-symbolic.svg" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter.service" Target="/usr/share/dbus-1/services/com.anduinos.AppCenter.service" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AppCenter.SearchProvider.service" Target="/usr/share/dbus-1/services/com.anduinos.AppCenter.SearchProvider.service" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AppCenter.search-provider.ini" Target="/usr/share/gnome-shell/search-providers/com.anduinos.AppCenter.search-provider.ini" Mode="644" />
     <IncludeFile Include="data/org.gnome.Software.desktop" Target="/usr/share/applications/org.gnome.Software.desktop" Mode="644" />
     <IncludeFile Include="data/org.gnome.Software.service" Target="/usr/share/dbus-1/services/org.gnome.Software.service" Mode="644" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
