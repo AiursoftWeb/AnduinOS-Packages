@@ -2085,12 +2085,6 @@ msgstr "このコンピューターに物理的にアクセスできる人は誰
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "ディスクを暗号化しない場合は空欄にします。印刷可能な ASCII 文字を 8～128 文字使用してください。"
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "起動時のロック解除には、選択したキーボード配列とファームウェアの配列を使用できます。"
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "起動時のロック解除には、ファームウェアのキーボード配列（通常は US 配列）が使われます。"
-
 msgid "Emergency recovery environment"
 msgstr "緊急回復環境"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ 選択された未割り当て領域のみがパーティション�
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ 選択された Windows の縮小操作では Windows ファイルを保持したまま該当パーティションを縮小し、新しい AnduinOS パーティションをフォーマットします。先に重要なデータをバックアップしてください。これらのパーティション操作は元に戻せません。"
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "起動時に選択したキーボードレイアウトでディスクパスワードを入力できます。"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "これらの文字は起動時に現在のキーボードレイアウトで使用できません: %s"

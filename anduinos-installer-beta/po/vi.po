@@ -2085,12 +2085,6 @@ msgstr "Bất kỳ ai có thể tiếp cận trực tiếp máy tính này đề
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Để trống nếu không muốn mã hóa ổ đĩa. Dùng 8–128 ký tự ASCII in được."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Khi mở khóa lúc khởi động, bạn có thể dùng bố cục đã chọn hoặc bố cục của firmware."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Mở khóa lúc khởi động sử dụng bố cục bàn phím của firmware, thường là Hoa Kỳ."
-
 msgid "Emergency recovery environment"
 msgstr "Môi trường khôi phục khẩn cấp"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Chỉ vùng chưa phân bổ đã chọn mới được phân vùng 
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Mọi thao tác thu nhỏ Windows đã chọn sẽ thu hẹp phân vùng đó trong khi vẫn giữ nguyên tệp Windows của bạn, và các phân vùng AnduinOS mới sẽ được định dạng. Hãy sao lưu dữ liệu quan trọng trước; các thao tác phân vùng này không thể hoàn tác."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Bạn có thể nhập mật khẩu ổ đĩa bằng bố cục bàn phím đã chọn khi khởi động."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Không thể dùng các ký tự này với bố cục bàn phím của bạn khi khởi động: %s"

@@ -25,7 +25,6 @@ gi.require_version("Gdk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import Gtk, Gdk, Adw, GLib, Gio, Pango, GObject
-from anduinos_secureboot.boot_chain import unlock_keyboards
 from anduinos_secureboot.enrollment import EnrollmentTutorial
 
 from languages import (
@@ -65,7 +64,7 @@ from frontend import (
     probe_esp_replacement,
     probe_storage_inventory,
 )
-from installer_core.encryption import generate_recovery_key
+from installer_core.encryption import UnmappablePassphraseError, generate_recovery_key
 from installer_core.btrfs import BTRFS_SUBVOLUMES, BtrfsCompression
 from installer_core.coexistence import CoexistenceNoticeCode
 from installer_core.executor import describe_installation_pipeline
@@ -4054,13 +4053,11 @@ def _disk_encryption_bios_unavailable_group(lang):
 
 def _disk_encryption_control(shared, lang, changed):
     group = Adw.PreferencesGroup(title=_("Disk encryption", lang))
-    layout = str(shared.get("keyboard", "us"))
-    layouts = unlock_keyboards()
-    help_text = _("Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters.", lang)
-    if not shared.get("keyboard_variant") and layout in layouts:
-        help_text += "\n" + _("Boot unlock will offer the selected keyboard layout and the firmware keyboard.", lang)
-    else:
-        help_text += "\n" + _("Boot unlock uses the firmware keyboard layout, usually US.", lang)
+    help_text = (
+        _("Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters.", lang)
+        + "\n"
+        + _("You can type your disk password with your selected keyboard layout at startup.", lang)
+    )
     group.set_description(help_text)
     password = Adw.PasswordEntryRow(title=_("Disk password (optional)", lang))
     confirmation = Adw.PasswordEntryRow(title=_("Confirm disk password", lang))
@@ -4118,6 +4115,13 @@ def _disk_encryption_control(shared, lang, changed):
                         error_label.set_label(_("Reduce disk swap to leave room for encryption.", lang))
                         error_label.set_visible(True)
                         return False
+        except UnmappablePassphraseError as error:
+            error_label.set_label(
+                _("These characters cannot be used with your keyboard layout at startup: %s", lang)
+                % " ".join(error.unmappable_chars)
+            )
+            error_label.set_visible(True)
+            return False
         except (ValueError, RuntimeError) as error:
             message = str(error)
             error_label.set_label(_(message, lang) if message in _DISK_ENCRYPTION_ERRORS

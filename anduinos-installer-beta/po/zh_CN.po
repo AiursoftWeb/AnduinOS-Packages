@@ -2086,12 +2086,6 @@ msgstr "任何能物理接触到电脑的人都将可以访问你的数据。建
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "留空则不加密磁盘。请使用 8 到 128 个可打印 ASCII 字符。"
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "开机解锁时可选择安装时选定的布局或固件键盘布局。"
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "开机解锁使用固件键盘布局，通常为美式。"
-
 msgid "Emergency recovery environment"
 msgstr "紧急恢复环境"
 
@@ -2406,3 +2400,10 @@ msgstr "⚠ 仅对选定的未分配空间进行分区和格式化。现有分�
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ 任何选定的 Windows 缩容操作都会在保留 Windows 文件的前提下缩小该分区，并格式化新的 AnduinOS 分区。请先备份重要数据；这些分区操作无法撤销。"
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "您可以在开机时使用所选的键盘布局输入磁盘密码。"
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "以下字符无法在开机时配合您的键盘布局使用：%s"

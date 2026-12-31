@@ -2083,12 +2083,6 @@ msgstr "Svatko tko ima fizički pristup ovom računalu moći će pristupiti vaš
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Ostavite prazno kako bi disk ostao nešifriran. Upotrijebite 8–128 ispisivih ASCII znakova."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Pri otključavanju tijekom pokretanja možete koristiti odabrani raspored ili raspored firmvera."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Pri otključavanju tijekom pokretanja koristi se raspored firmvera, obično američki."
-
 msgid "Emergency recovery environment"
 msgstr "Okruženje za hitni oporavak"
 
@@ -2403,3 +2397,10 @@ msgstr "⚠ Samo će odabrani nedodijeljeni prostor biti particioniran i formati
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Svako odabrano smanjenje Windows particije smanjit će tu particiju uz očuvanje vaših Windows datoteka, a nove AnduinOS particije bit će formatirane. Najprije napravite sigurnosnu kopiju važnih podataka; ove radnje particioniranja ne mogu se poništiti."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Lozinku diska možete upisati odabranim rasporedom tipkovnice pri pokretanju."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Ovi se znakovi ne mogu koristiti s vašim rasporedom tipkovnice pri pokretanju: %s"

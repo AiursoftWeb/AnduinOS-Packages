@@ -2085,12 +2085,6 @@ msgstr "Bu bilgisayara fiziksel erişimi olan herkes verilerinize erişebilecekt
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Diski şifrelemeden bırakmak için boş bırakın. 8–128 yazdırılabilir ASCII karakteri kullanın."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Başlangıçta diskin kilidini açarken seçtiğiniz düzeni veya aygıt yazılımının düzenini kullanabilirsiniz."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Başlangıçta kilit açma, genellikle ABD düzeni olan aygıt yazılımı klavye düzenini kullanır."
-
 msgid "Emergency recovery environment"
 msgstr "Acil kurtarma ortamı"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Yalnızca seçilen ayrılmamış alan bölümlenecek ve biçimlendir
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Seçilen herhangi bir Windows küçültme işlemi, Windows dosyalarınızı koruyarak o bölümü küçültür ve yeni AnduinOS bölümleri biçimlendirilir. Önce önemli verilerinizi yedekleyin; bu bölümleme işlemleri geri alınamaz."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Disk parolanızı başlangıçta seçtiğiniz klavye düzeniyle yazabilirsiniz."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Bu karakterler başlangıçta klavye düzeninizle kullanılamaz: %s"

@@ -2085,12 +2085,6 @@ msgstr "Kuka tahansa, jolla on fyysinen pääsy tähän tietokoneeseen, voi käy
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
 msgstr "Jätä tyhjäksi, jos haluat pitää levyn salaamattomana. Käytä 8–128 tulostettavaa ASCII-merkkiä."
 
-msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
-msgstr "Lukituksen avauksessa voit käyttää valittua asettelua tai laiteohjelmiston asettelua."
-
-msgid "Boot unlock uses the firmware keyboard layout, usually US."
-msgstr "Käynnistyksen lukituksen avaus käyttää laiteohjelmiston näppäimistöasettelua, yleensä US."
-
 msgid "Emergency recovery environment"
 msgstr "Hätäpalautusympäristö"
 
@@ -2405,3 +2399,10 @@ msgstr "⚠ Vain valittu varaamaton tila osioidaan ja alustetaan. Olemassa oleva
 
 msgid "⚠ Any selected Windows resize will shrink that partition while preserving your Windows files, and new AnduinOS partitions will be formatted. Back up important data first; these partitioning operations cannot be undone."
 msgstr "⚠ Mahdollinen valittu Windows-osion pienennys kutistaa osiota säilyttäen Windows-tiedostosi, ja uudet AnduinOS-osiot alustetaan. Varmuuskopioi tärkeät tiedot ensin; näitä osiointitoimintoja ei voi kumota."
+
+msgid "You can type your disk password with your selected keyboard layout at startup."
+msgstr "Voit kirjoittaa levyn salasanan valitsemallasi näppäimistöasettelulla käynnistyksessä."
+
+#, python-format
+msgid "These characters cannot be used with your keyboard layout at startup: %s"
+msgstr "Näitä merkkejä ei voi käyttää näppäimistöasettelullasi käynnistyksessä: %s"
