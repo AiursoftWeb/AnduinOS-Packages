@@ -128,7 +128,7 @@ PROTECTED_CORE_PACKAGES: frozenset[str] = frozenset(
         "anduinos-driver-center",
         "anduinos-offline-updater",
         "anduinos-session",
-        "anduinos-store",
+        "anduinos-app-center",
         "anduinos-system-updater",
     }
 )

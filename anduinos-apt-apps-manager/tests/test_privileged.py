@@ -46,7 +46,7 @@ class PrivilegedRemovalUnitTests(unittest.TestCase):
             "anduinos-driver-center",
             "anduinos-btrfs-snapshots-manager",
             "anduinos-apt-apps-manager",
-            "anduinos-store",
+            "anduinos-app-center",
             "anduinos-deb-installer",
         ):
             self.assertIn(core, PROTECTED_CORE_PACKAGES)

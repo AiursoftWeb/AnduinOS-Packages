@@ -242,8 +242,8 @@ class SearchProviderTests(unittest.TestCase):
     def test_uninstall_applications_result_routes_to_active_store(self):
         cases = [
             ({"gnome-software"}, ["gnome-software", "--mode=installed"]),
-            ({"gnome-software", "anduinos-store"}, ["gnome-software", "--mode=installed"]),
-            ({"anduinos-store"}, ["anduinos-store", "--page=installed"]),
+            ({"gnome-software", "anduinos-app-center"}, ["gnome-software", "--mode=installed"]),
+            ({"anduinos-app-center"}, ["anduinos-app-center", "--page=installed"]),
             (set(), ["gnome-software", "--mode=installed"]),
         ]
         for available, expected in cases:
@@ -334,8 +334,8 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(_result_metas([identifier]), [])
             self.assertIsNone(_activation_arguments(identifier))
 
-            # Also hidden if only one of (anduinos-system-updater, anduinos-store) is present.
-            for single in ("anduinos-system-updater", "anduinos-store"):
+            # Also hidden if only one of (anduinos-system-updater, anduinos-app-center) is present.
+            for single in ("anduinos-system-updater", "anduinos-app-center"):
                 which_mock.side_effect = (
                     lambda cmd, s=single: f"/usr/bin/{cmd}" if cmd == s else None
                 )
@@ -343,10 +343,10 @@ class SearchProviderTests(unittest.TestCase):
                 self.assertEqual(_result_metas([identifier]), [])
                 self.assertIsNone(_activation_arguments(identifier))
 
-            # Visible immediately once both anduinos-system-updater and anduinos-store exist.
+            # Visible immediately once both anduinos-system-updater and anduinos-app-center exist.
             which_mock.side_effect = (
                 lambda cmd: f"/usr/bin/{cmd}"
-                if cmd in {"anduinos-system-updater", "anduinos-store"}
+                if cmd in {"anduinos-system-updater", "anduinos-app-center"}
                 else None
             )
             results = _result_ids(["system updates"])
@@ -359,7 +359,7 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(metas[0]["gicon"].unpack(), "system-software-update")
             self.assertEqual(
                 _activation_arguments(identifier),
-                ["anduinos-store", "--page=updates"],
+                ["anduinos-app-center", "--page=updates"],
             )
 
             # Disappears immediately upon removal.
@@ -373,14 +373,14 @@ class SearchProviderTests(unittest.TestCase):
         # Strictly follow the Windows mental model:
         # App Center home stays in the app launcher (not Control Panel),
         # and the .deb installer is triggered by double-clicking .deb files (not Control Panel).
-        # The only topic delegating to anduinos-store is `programs.system-updates`
+        # The only topic delegating to anduinos-app-center is `programs.system-updates`
         # (Windows Update equivalent), which opens directly to `--page=updates` and is
         # dynamically gated on `anduinos-system-updater`.
         from anduinos_control_panel.topics import topics as all_topics
 
-        store_topics = [t for t in all_topics() if t.command and t.command[0] == "anduinos-store"]
+        store_topics = [t for t in all_topics() if t.command and t.command[0] == "anduinos-app-center"]
         self.assertEqual([t.identifier for t in store_topics], ["programs.system-updates"])
-        self.assertEqual(store_topics[0].command, ("anduinos-store", "--page=updates"))
+        self.assertEqual(store_topics[0].command, ("anduinos-app-center", "--page=updates"))
         self.assertEqual(store_topics[0].availability_command, "anduinos-system-updater")
 
         commands = {t.command[0] for t in all_topics() if t.command}

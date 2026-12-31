@@ -785,7 +785,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         apt_apps_manager_installed = command_available("anduinos-apt-apps-manager")
         system_updates_available = command_available(
             "anduinos-system-updater"
-        ) and command_available("anduinos-store")
+        ) and command_available("anduinos-app-center")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
         pro_licensed = _window_pro_licensed(self)
         pro_offline_available = pro_licensed and package_installed(
@@ -1035,7 +1035,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self._show_error(_("Setting not found"), topic.title)
             return
         if identifier == "programs.system-updates" and not command_available(
-            "anduinos-store"
+            "anduinos-app-center"
         ):
             self._show_error(_("Setting not found"), topic.title)
             return

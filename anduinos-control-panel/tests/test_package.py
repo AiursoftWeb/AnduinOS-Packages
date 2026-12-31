@@ -124,13 +124,13 @@ class PackageTests(unittest.TestCase):
 
 
 
-    def test_store_dependency_allows_gnome_software_or_anduinos_store(self):
+    def test_store_dependency_allows_gnome_software_or_anduinos_app_center(self):
         package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
         deps = {
             node.attrib.get("Include", "")
             for node in package.findall(".//Dependency")
         }
-        self.assertIn("gnome-software | anduinos-store", deps)
+        self.assertIn("gnome-software | anduinos-app-center", deps)
         self.assertNotIn("gnome-software", deps)
         rec = package.find(".//Recommend[@Include='gnome-software']")
         self.assertIsNotNone(rec)
@@ -435,14 +435,14 @@ class LaunchTests(unittest.TestCase):
             "Deja Dup Backups", f"{app.DEJA_DUP_APP_ID}.desktop"
         )
 
-    def test_uninstall_applications_uses_gnome_software_or_anduinos_store(self):
+    def test_uninstall_applications_uses_gnome_software_or_anduinos_app_center(self):
         self.window._open_uninstall_applications.side_effect = lambda: (
             app.ControlPanelWindow._open_uninstall_applications(self.window)
         )
         cases = [
             ({"gnome-software"}, ["gnome-software", "--mode=installed"]),
-            ({"gnome-software", "anduinos-store"}, ["gnome-software", "--mode=installed"]),
-            ({"anduinos-store"}, ["anduinos-store", "--page=installed"]),
+            ({"gnome-software", "anduinos-app-center"}, ["gnome-software", "--mode=installed"]),
+            ({"anduinos-app-center"}, ["anduinos-app-center", "--page=installed"]),
             (set(), ["gnome-software", "--mode=installed"]),
         ]
         for available, expected in cases:
@@ -458,7 +458,7 @@ class LaunchTests(unittest.TestCase):
     def test_store_prompt_routes_details_to_active_store(self):
         cases = [
             ({"gnome-software"}, ["gnome-software", "--details=org.gnome.DejaDup.desktop"]),
-            ({"anduinos-store"}, ["anduinos-store", "--details=org.gnome.DejaDup.desktop"]),
+            ({"anduinos-app-center"}, ["anduinos-app-center", "--details=org.gnome.DejaDup.desktop"]),
             (set(), ["gnome-software", "--details=org.gnome.DejaDup.desktop"]),
         ]
         for available, expected in cases:
@@ -510,8 +510,8 @@ class LaunchTests(unittest.TestCase):
         cases = (
             (set(), False),
             ({"anduinos-system-updater"}, False),
-            ({"anduinos-store"}, False),
-            ({"anduinos-system-updater", "anduinos-store"}, True),
+            ({"anduinos-app-center"}, False),
+            ({"anduinos-system-updater", "anduinos-app-center"}, True),
         )
         for available, expected in cases:
             with self.subTest(available=sorted(available)), \
@@ -537,7 +537,7 @@ class LaunchTests(unittest.TestCase):
                     )
                     entries[0][2]()
                     self.window._launch.assert_called_once_with(
-                        ["anduinos-store", "--page=updates"]
+                        ["anduinos-app-center", "--page=updates"]
                     )
                     self.window._show_error.assert_not_called()
                 else:

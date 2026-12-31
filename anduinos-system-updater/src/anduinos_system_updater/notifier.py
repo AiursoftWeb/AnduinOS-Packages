@@ -13,7 +13,7 @@ from .environment import now_unix
 from .i18n import _
 from .models import NotificationDecision, SystemUpdateStatus, format_bytes
 
-STORE_APP_ID = "com.anduinos.Store"
+STORE_APP_ID = "com.anduinos.AppCenter"
 STORE_NOTIF_ID = "system-updates-available"
 NORMAL_COOLDOWN_SECONDS = 72 * 3600
 URGENT_COOLDOWN_SECONDS = 24 * 3600
@@ -191,7 +191,7 @@ def evaluate_notification(
 
 
 def send_gtk_store_notification(title: str, body: str, *, urgent: bool = False) -> bool:
-    """Send persistent GNOME `org.gtk.Notifications` targeting `com.anduinos.Store` (0 daemon!)."""
+    """Send persistent GNOME `org.gtk.Notifications` targeting `com.anduinos.AppCenter` (0 daemon!)."""
     try:
         from gi.repository import Gio, GLib
 
@@ -322,7 +322,7 @@ def dispatch_update_notification(
     """Evaluate and dispatch the right desktop notification, persisting dedup state cleanly."""
     spath = default_state_path() if state_path is None else state_path
     prev_state = load_notify_state(spath)
-    has_store = bool(which_fn("anduinos-store"))
+    has_store = bool(which_fn("anduinos-app-center"))
     now_ts = now_fn()
 
     decision = evaluate_notification(

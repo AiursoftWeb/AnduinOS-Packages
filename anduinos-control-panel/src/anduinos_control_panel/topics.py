@@ -396,7 +396,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
                 "升级",
             ),
             "system-software-update",
-            command=("anduinos-store", "--page=updates"),
+            command=("anduinos-app-center", "--page=updates"),
             availability_command="anduinos-system-updater",
         ),
         _topic(

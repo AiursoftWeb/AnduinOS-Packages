@@ -32,7 +32,7 @@ BOTTLES_APP_ID = "com.usebottles.bottles"
 DEJA_DUP_APP_ID = "org.gnome.DejaDup"
 FLATSEAL_APP_ID = "com.github.tchx84.Flatseal"
 GNOME_SOFTWARE_EXECUTABLE = "gnome-software"
-ANDUINOS_STORE_EXECUTABLE = "anduinos-store"
+ANDUINOS_STORE_EXECUTABLE = "anduinos-app-center"
 SNAPSHOT_PACKAGE = "anduinos-btrfs-snapshots-manager"
 OFFLINE_UPDATER_PACKAGE = "anduinos-offline-updater"
 KIOSK_PACKAGE = "anduinos-kiosk"
@@ -125,7 +125,7 @@ def store_installed_apps_command(
     """Return the command to open the installed applications view.
 
     Prefer GNOME Software when present so existing 2.0/2.1 desktops see zero
-    behavior change; seamlessly fall back to anduinos-store when installed.
+    behavior change; seamlessly fall back to anduinos-app-center when installed.
     """
 
     resolve = shutil.which if which is None else which

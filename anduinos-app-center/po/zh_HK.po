@@ -1,0 +1,1825 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AnduinOS Team
+# This file is distributed under the same license as the anduinos-app-center package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-app-center 0.5.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
+"PO-Revision-Date: 2026-12-28 17:05+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS zh_HK Team <anduin@aiursoft.com>\n"
+"Language: zh_HK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/anduinos_app_center/__init__.py:8
+msgid "App Center"
+msgstr "應用程式中心"
+
+#: src/anduinos_app_center/charts_page.py:92
+#, python-format
+msgid "Top %d"
+msgstr "前 %d 位"
+
+#: src/anduinos_app_center/charts_page.py:98
+msgid "Offline Picks"
+msgstr "離線精選"
+
+#: src/anduinos_app_center/charts_page.py:137
+msgid "Loading Flathub rankings..."
+msgstr "正在載入 Flathub 排行榜…"
+
+#: src/anduinos_app_center/charts_page.py:144
+msgid "Charts unavailable offline"
+msgstr "離線狀態下無法檢視排行榜"
+
+#: src/anduinos_app_center/charts_page.py:144
+msgid "No ranked apps available"
+msgstr "暫無排行應用程式"
+
+#: src/anduinos_app_center/charts_page.py:145
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
+msgstr "請連接至互聯網以載入 Flathub 即時排行榜，或瀏覽本地分類。"
+
+#: src/anduinos_app_center/charts_page.py:147
+#: src/anduinos_app_center/system_apps_page.py:166
+msgid "Retry"
+msgstr "重試"
+
+#: src/anduinos_app_center/charts_page.py:164 src/anduinos_app_center/discover.py:410
+#: src/anduinos_app_center/discover.py:607 src/anduinos_app_center/discover.py:671
+#: src/anduinos_app_center/discover.py:805 src/anduinos_app_center/showcase_page.py:436
+#: src/anduinos_app_center/showcase_page.py:585 src/anduinos_app_center/widgets.py:630
+#: src/anduinos_app_center/widgets.py:765
+#, python-format
+msgid "%s/mo"
+msgstr "%s/月"
+
+#: src/anduinos_app_center/charts_page.py:169 src/anduinos_app_center/discover.py:903
+msgid "NEW"
+msgstr "新品"
+
+#: src/anduinos_app_center/charts_page.py:210
+#, python-format
+msgid "Showing #1–#%(count)d"
+msgstr "目前顯示第 1–%(count)d 位"
+
+#: src/anduinos_app_center/charts_page.py:221
+msgid "Loading more..."
+msgstr "正在載入更多…"
+
+#: src/anduinos_app_center/charts_page.py:223
+msgid "Load More"
+msgstr "載入更多"
+
+#: src/anduinos_app_center/detail_drawer.py:245
+#, python-format
+msgid "Back to %s"
+msgstr "返回 %s"
+
+#: src/anduinos_app_center/detail_drawer.py:249
+msgid "App Details"
+msgstr "應用程式詳情"
+
+#: src/anduinos_app_center/detail_drawer.py:252
+msgid "Live Flathub Stats"
+msgstr "Flathub 即時統計"
+
+#: src/anduinos_app_center/detail_drawer.py:264
+msgid "Close (Esc)"
+msgstr "關閉 (Esc)"
+
+#: src/anduinos_app_center/detail_drawer.py:342 src/anduinos_app_center/discover.py:378
+#: src/anduinos_app_center/discover.py:526 src/anduinos_app_center/discover.py:823
+#: src/anduinos_app_center/discover.py:946 src/anduinos_app_center/installed_page.py:232
+#: src/anduinos_app_center/showcase_page.py:403
+#: src/anduinos_app_center/updates_page.py:926 src/anduinos_app_center/widgets.py:624
+#: src/anduinos_app_center/widgets.py:704 src/anduinos_app_center/widgets.py:761
+#: src/anduinos_app_center/widgets.py:922
+msgid "Official Publisher"
+msgstr "官方發行商"
+
+#: src/anduinos_app_center/detail_drawer.py:343
+#: src/anduinos_app_center/detail_drawer.py:684 src/anduinos_app_center/widgets.py:161
+msgid "Verified official publisher"
+msgstr "已驗證官方發行商"
+
+#: src/anduinos_app_center/detail_drawer.py:344
+#: src/anduinos_app_center/detail_drawer.py:345 src/anduinos_app_center/discover.py:379
+#: src/anduinos_app_center/discover.py:527 src/anduinos_app_center/discover.py:824
+#: src/anduinos_app_center/discover.py:947 src/anduinos_app_center/installed_page.py:233
+#: src/anduinos_app_center/showcase_page.py:404
+#: src/anduinos_app_center/updates_page.py:927 src/anduinos_app_center/widgets.py:625
+#: src/anduinos_app_center/widgets.py:705 src/anduinos_app_center/widgets.py:762
+#: src/anduinos_app_center/widgets.py:923
+#, python-format
+msgid "Verified by %s"
+msgstr "由 %s 驗證"
+
+#: src/anduinos_app_center/detail_drawer.py:348
+msgid "Community packaged on %s"
+msgstr "由社群在 %s 打包"
+
+#: src/anduinos_app_center/detail_drawer.py:373
+#: src/anduinos_app_center/installed_page.py:246
+#: src/anduinos_app_center/updates_page.py:939 src/anduinos_app_center/widgets.py:554
+msgid "Queued"
+msgstr "排隊中"
+
+#: src/anduinos_app_center/detail_drawer.py:376
+#: src/anduinos_app_center/queue_dialog.py:197
+#: src/anduinos_app_center/updates_page.py:672 src/anduinos_app_center/window.py:1583
+#: src/anduinos_app_center/window.py:1830
+msgid "Cancel"
+msgstr "取消"
+
+#: src/anduinos_app_center/detail_drawer.py:382
+#: src/anduinos_app_center/installed_page.py:251
+#: src/anduinos_app_center/updates_page.py:944
+msgid "Update"
+msgstr "更新"
+
+#: src/anduinos_app_center/detail_drawer.py:386 src/anduinos_app_center/discover.py:842
+#: src/anduinos_app_center/queue_dialog.py:331 src/anduinos_app_center/widgets.py:568
+msgid "Open"
+msgstr "開啟"
+
+#: src/anduinos_app_center/detail_drawer.py:390 src/anduinos_app_center/window.py:1584
+msgid "Uninstall"
+msgstr "解除安裝"
+
+#: src/anduinos_app_center/detail_drawer.py:395 src/anduinos_app_center/discover.py:842
+#: src/anduinos_app_center/window.py:1831
+msgid "Install"
+msgstr "安裝"
+
+#: src/anduinos_app_center/detail_drawer.py:408
+msgid "FLATHUB INSTALLS"
+msgstr "FLATHUB 安裝次數"
+
+#: src/anduinos_app_center/detail_drawer.py:409
+#, python-format
+msgid "%s total"
+msgstr "累計 %s"
+
+#: src/anduinos_app_center/detail_drawer.py:411
+msgid "LICENSE"
+msgstr "授權條款"
+
+#: src/anduinos_app_center/detail_drawer.py:412
+msgid "Not specified"
+msgstr "未註明"
+
+#: src/anduinos_app_center/detail_drawer.py:417
+#: src/anduinos_app_center/detail_drawer.py:538
+msgid "Latest"
+msgstr "最新版"
+
+#: src/anduinos_app_center/detail_drawer.py:422
+msgid "DOWNLOAD SIZE"
+msgstr "下載大小"
+
+#: src/anduinos_app_center/detail_drawer.py:423
+msgid "INSTALLED SIZE"
+msgstr "安裝大小"
+
+#: src/anduinos_app_center/detail_drawer.py:425
+msgid "VERSION"
+msgstr "版本"
+
+#: src/anduinos_app_center/detail_drawer.py:454
+msgid "Install Activity · Last 60 Days"
+msgstr "安裝趨勢 · 過去 60 日"
+
+#: src/anduinos_app_center/detail_drawer.py:456 src/anduinos_app_center/discover.py:834
+msgid "day"
+msgstr "日"
+
+#: src/anduinos_app_center/detail_drawer.py:492
+#, python-format
+msgid "Screenshots (%d)"
+msgstr "螢幕截圖 (%d)"
+
+#: src/anduinos_app_center/detail_drawer.py:498
+msgid "Click to zoom"
+msgstr "按此放大檢視"
+
+#: src/anduinos_app_center/detail_drawer.py:539
+#, python-format
+msgid "What's New in %s"
+msgstr "%s 更新內容"
+
+#: src/anduinos_app_center/detail_drawer.py:561
+msgid "About"
+msgstr "簡介"
+
+#: src/anduinos_app_center/detail_drawer.py:583
+msgid "Visit Project Website →"
+msgstr "瀏覽項目網站 →"
+
+#: src/anduinos_app_center/detail_drawer.py:600
+msgid "Permissions & Safety"
+msgstr "權限與安全"
+
+#: src/anduinos_app_center/detail_drawer.py:608
+msgid "Permissions from Flathub"
+msgstr "Flathub 權限清單"
+
+#: src/anduinos_app_center/detail_drawer.py:612
+msgid "Installed Manifest"
+msgstr "已安裝清單"
+
+#: src/anduinos_app_center/detail_drawer.py:618
+msgid "Safe"
+msgstr "安全"
+
+#: src/anduinos_app_center/detail_drawer.py:619
+msgid "Standard"
+msgstr "標準"
+
+#: src/anduinos_app_center/detail_drawer.py:620
+msgid "Broad"
+msgstr "廣泛"
+
+#: src/anduinos_app_center/detail_drawer.py:660
+msgid "Publisher"
+msgstr "發行商"
+
+#: src/anduinos_app_center/detail_drawer.py:661
+#, python-format
+msgid "More by %s"
+msgstr "%s 的更多應用程式"
+
+#: src/anduinos_app_center/detail_drawer.py:707
+msgid "Screenshots"
+msgstr "螢幕截圖"
+
+#: src/anduinos_app_center/detail_drawer.py:716
+msgid "Previous Screenshot (Left)"
+msgstr "上一張截圖 (左方向鍵)"
+
+#: src/anduinos_app_center/detail_drawer.py:718
+msgid "Next Screenshot (Right)"
+msgstr "下一張截圖 (右方向鍵)"
+
+#: src/anduinos_app_center/discover.py:51
+msgid "Developer Power Tools"
+msgstr "開發者利器"
+
+#: src/anduinos_app_center/discover.py:53
+msgid "DEVELOPER PICKS"
+msgstr "開發者精選"
+
+#: src/anduinos_app_center/discover.py:63
+msgid "Play & Games Highlights"
+msgstr "遊戲精選推介"
+
+#: src/anduinos_app_center/discover.py:65
+msgid "GAMING"
+msgstr "遊戲"
+
+#: src/anduinos_app_center/discover.py:156
+msgid "Apps of the Week"
+msgstr "本週精選應用程式"
+
+#: src/anduinos_app_center/discover.py:158
+msgid "WEEKLY PICKS"
+msgstr "每週精選"
+
+#: src/anduinos_app_center/discover.py:161 src/anduinos_app_center/discover.py:663
+msgid "Create & Media →"
+msgstr "創作與媒體 →"
+
+#: src/anduinos_app_center/discover.py:174
+msgid "Recommended Essentials"
+msgstr "推薦裝機必備"
+
+#: src/anduinos_app_center/discover.py:270
+msgid "Keep Exploring · Load More Visual Spotlights ↓"
+msgstr "繼續探索 · 載入更多視覺專題 ↓"
+
+#: src/anduinos_app_center/discover.py:370
+msgid "APP OF THE DAY"
+msgstr "今日應用程式"
+
+#: src/anduinos_app_center/discover.py:373
+msgid "APP OF THE WEEK"
+msgstr "本週應用程式"
+
+#: src/anduinos_app_center/discover.py:380 src/anduinos_app_center/showcase_page.py:405
+msgid "Verified"
+msgstr "已驗證"
+
+#: src/anduinos_app_center/discover.py:389
+msgid "Discover on Flathub"
+msgstr "在 Flathub 探索"
+
+#: src/anduinos_app_center/discover.py:404 src/anduinos_app_center/discover.py:847
+#: src/anduinos_app_center/showcase_page.py:430
+msgid "Details"
+msgstr "詳情"
+
+#: src/anduinos_app_center/discover.py:448 src/anduinos_app_center/models.py:111
+msgid "Trending"
+msgstr "熱門趨勢"
+
+#: src/anduinos_app_center/discover.py:449
+msgid "Collections"
+msgstr "精選合集"
+
+#: src/anduinos_app_center/discover.py:450
+msgid "Favorites"
+msgstr "社群最愛"
+
+#: src/anduinos_app_center/discover.py:451
+msgid "Fresh Arrivals"
+msgstr "全新上架"
+
+#: src/anduinos_app_center/discover.py:452 src/anduinos_app_center/window.py:353
+#: src/anduinos_app_center/window.py:1037
+msgid "Top Charts"
+msgstr "排行榜"
+
+#: src/anduinos_app_center/discover.py:453
+msgid "Play & Games →"
+msgstr "遊戲娛樂 →"
+
+#: src/anduinos_app_center/discover.py:454
+msgid "Develop →"
+msgstr "開發工具 →"
+
+#: src/anduinos_app_center/discover.py:492 src/anduinos_app_center/discover.py:568
+msgid "See All →"
+msgstr "檢視全部 →"
+
+#: src/anduinos_app_center/discover.py:591
+msgid "Trending Now"
+msgstr "現正熱門"
+
+#: src/anduinos_app_center/discover.py:592 src/anduinos_app_center/discover.py:613
+msgid "RISING"
+msgstr "人氣急升"
+
+#: src/anduinos_app_center/discover.py:597
+msgid "Fastest-growing on Flathub this week"
+msgstr "本週 Flathub 增長最快"
+
+#: src/anduinos_app_center/discover.py:657
+msgid "Editor's Spotlight · Create & Stream"
+msgstr "編輯推介 · 創作與直播"
+
+#: src/anduinos_app_center/discover.py:658
+msgid "PRO PICKS"
+msgstr "專業精選"
+
+#: src/anduinos_app_center/discover.py:680
+msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
+msgstr "編輯推介 · 開源專業工具"
+
+#: src/anduinos_app_center/discover.py:721
+msgid "Curated Collections"
+msgstr "精選合集"
+
+#: src/anduinos_app_center/discover.py:722
+msgid "STORIES"
+msgstr "專題"
+
+#: src/anduinos_app_center/discover.py:727
+msgid "Handpicked starter kits for AnduinOS"
+msgstr "為 AnduinOS 精心挑選的必備組合"
+
+#: src/anduinos_app_center/discover.py:756
+#, python-format
+msgid "%d curated apps"
+msgstr "%d 款精選應用程式"
+
+#: src/anduinos_app_center/discover.py:758
+msgid "Explore →"
+msgstr "探索 →"
+
+#: src/anduinos_app_center/discover.py:773 src/anduinos_app_center/models.py:117
+msgid "Community Favorites"
+msgstr "社群最愛"
+
+#: src/anduinos_app_center/discover.py:774
+msgid "MOST LOVED"
+msgstr "最受喜愛"
+
+#: src/anduinos_app_center/discover.py:779
+msgid "Highest hearted gems on Flathub"
+msgstr "Flathub 上獲讚最多的精選佳作"
+
+#: src/anduinos_app_center/discover.py:800
+msgid "#1 COMMUNITY FAVORITE"
+msgstr "社群最愛第 1 位"
+
+#: src/anduinos_app_center/discover.py:832
+msgid "60-Day Install Pulse"
+msgstr "60 日安裝動態"
+
+#: src/anduinos_app_center/discover.py:887
+msgid "New on Flathub"
+msgstr "Flathub 新上架"
+
+#: src/anduinos_app_center/discover.py:888
+msgid "NEW ARRIVALS"
+msgstr "全新上架"
+
+#: src/anduinos_app_center/discover.py:893
+msgid "Recently added on Flathub"
+msgstr "Flathub 近期新增"
+
+#: src/anduinos_app_center/discover.py:918
+msgid "Fresh Releases & Major Updates"
+msgstr "全新發布及重大更新"
+
+#: src/anduinos_app_center/discover.py:919
+msgid "JUST UPDATED"
+msgstr "剛剛更新"
+
+#: src/anduinos_app_center/discover.py:949 src/anduinos_app_center/queue_dialog.py:319
+msgid "Updated"
+msgstr "已更新"
+
+#: src/anduinos_app_center/discover.py:979
+msgid "Top Charts · Most Popular Worldwide"
+msgstr "排行榜 · 全球最受歡迎"
+
+#: src/anduinos_app_center/discover.py:980
+msgid "TOP 9"
+msgstr "熱門前 9"
+
+#: src/anduinos_app_center/discover.py:985
+msgid "Full Charts →"
+msgstr "完整排行榜 →"
+
+#: src/anduinos_app_center/discover.py:1024
+msgid "Explore by Category"
+msgstr "按分類探索"
+
+#: src/anduinos_app_center/discover.py:1026
+msgid "Browse by category"
+msgstr "按分類瀏覽"
+
+#: src/anduinos_app_center/engine.py:196
+#, python-format
+msgid "Installed Flatpak (%s)"
+msgstr "已安裝的 Flatpak (%s)"
+
+#: src/anduinos_app_center/engine.py:346
+msgid "Permissions unavailable"
+msgstr "暫無法讀取權限"
+
+#: src/anduinos_app_center/engine.py:347
+msgid "Connect online or install to inspect manifest permissions"
+msgstr "聯網或安裝後可查看完整權限明細"
+
+#: src/anduinos_app_center/engine.py:352
+msgid "Verified publisher"
+msgstr "已驗證發行商"
+
+#: src/anduinos_app_center/engine.py:352
+msgid "Community packaged"
+msgstr "社群封裝"
+
+#: src/anduinos_app_center/engine.py:353
+#, python-format
+msgid "Published by %s"
+msgstr "由 %s 發布"
+
+#: src/anduinos_app_center/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "未設定 Flatpak 遠端儲存庫。"
+
+#: src/anduinos_app_center/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "下載 Flatpak 目錄逾時。"
+
+#: src/anduinos_app_center/flatpak_env.py:217
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Flatpak 目錄同步失敗 (結束代碼 %d)。"
+
+#: src/anduinos_app_center/flatpak_env.py:221
+msgid "Could not download the Flathub catalog."
+msgstr "無法下載 Flathub 目錄。"
+
+#: src/anduinos_app_center/flatpak_env.py:335 src/anduinos_app_center/flatpak_env.py:414
+msgid "Full system files"
+msgstr "全部系統檔案"
+
+#: src/anduinos_app_center/flatpak_env.py:336 src/anduinos_app_center/flatpak_env.py:415
+msgid "Can read or write files across your computer"
+msgstr "可讀寫電腦上的任何檔案"
+
+#: src/anduinos_app_center/flatpak_env.py:344 src/anduinos_app_center/flatpak_env.py:423
+msgid "Home folder access"
+msgstr "個人主目錄存取權限"
+
+#: src/anduinos_app_center/flatpak_env.py:345 src/anduinos_app_center/flatpak_env.py:424
+msgid "Can access files inside your personal home directory"
+msgstr "可存取個人主目錄內的檔案"
+
+#: src/anduinos_app_center/flatpak_env.py:353 src/anduinos_app_center/flatpak_env.py:433
+msgid "Scoped folder access"
+msgstr "指定資料夾存取"
+
+#: src/anduinos_app_center/flatpak_env.py:354
+msgid "Limited to specific user folders only"
+msgstr "僅限存取指定的用戶資料夾"
+
+#: src/anduinos_app_center/flatpak_env.py:362 src/anduinos_app_center/flatpak_env.py:442
+msgid "Sandboxed storage"
+msgstr "沙盒儲存空間"
+
+#: src/anduinos_app_center/flatpak_env.py:363 src/anduinos_app_center/flatpak_env.py:443
+msgid "Only sees files you explicitly open via file picker"
+msgstr "只可讀取你經由檔案選擇器明確開啟的檔案"
+
+#: src/anduinos_app_center/flatpak_env.py:371 src/anduinos_app_center/flatpak_env.py:452
+msgid "Network access"
+msgstr "網絡存取"
+
+#: src/anduinos_app_center/flatpak_env.py:372 src/anduinos_app_center/flatpak_env.py:453
+msgid "Can connect to the internet"
+msgstr "可連接至互聯網"
+
+#: src/anduinos_app_center/flatpak_env.py:380 src/anduinos_app_center/flatpak_env.py:461
+msgid "Offline sandbox"
+msgstr "離線沙盒"
+
+#: src/anduinos_app_center/flatpak_env.py:381 src/anduinos_app_center/flatpak_env.py:462
+msgid "No internet access requested"
+msgstr "未要求互聯網存取權限"
+
+#: src/anduinos_app_center/flatpak_env.py:434
+#, python-format
+msgid "Limited to specific folders (%s)"
+msgstr "僅限特定資料夾 (%s)"
+
+#: src/anduinos_app_center/flatpak_env.py:471
+msgid "Hardware & USB devices"
+msgstr "硬件及 USB 裝置"
+
+#: src/anduinos_app_center/flatpak_env.py:472
+msgid "Can access webcams, controllers, capture cards, or USB"
+msgstr "可存取網絡攝影機、遊戲手掣、擷取卡或 USB 裝置"
+
+#: src/anduinos_app_center/flatpak_env.py:480
+msgid "GPU acceleration"
+msgstr "圖像加速"
+
+#: src/anduinos_app_center/flatpak_env.py:481
+msgid "Uses graphics hardware for smooth rendering"
+msgstr "使用圖像硬件提供流暢渲染"
+
+#: src/anduinos_app_center/flatpak_env.py:490
+msgid "Wayland display"
+msgstr "Wayland 顯示"
+
+#: src/anduinos_app_center/flatpak_env.py:491
+msgid "Native isolated display protocol"
+msgstr "原生隔離顯示協定"
+
+#: src/anduinos_app_center/flatpak_env.py:499
+msgid "Legacy X11 windowing"
+msgstr "傳統 X11 視窗系統"
+
+#: src/anduinos_app_center/flatpak_env.py:500
+msgid "Uses XWayland compatibility layer"
+msgstr "使用 XWayland 兼容層"
+
+#: src/anduinos_app_center/installed_page.py:62
+msgid "No Flatpak apps installed yet"
+msgstr "尚未安裝任何 Flatpak 應用程式"
+
+#: src/anduinos_app_center/installed_page.py:63
+msgid "Browse Discover to explore verified apps on Flathub."
+msgstr "前往「探索」頁面瀏覽 Flathub 上已驗證的應用程式。"
+
+#: src/anduinos_app_center/installed_page.py:101
+msgid "Looking for preinstalled system apps (APT)?"
+msgstr "正在尋找預先安裝的系統應用程式 (APT)？"
+
+#: src/anduinos_app_center/installed_page.py:104
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr "在「系統應用程式」中檢視或安全移除 Firefox 等內置桌面應用程式。"
+
+#: src/anduinos_app_center/installed_page.py:111
+msgid "Browse System Apps"
+msgstr "瀏覽系統應用程式"
+
+#: src/anduinos_app_center/installed_page.py:144
+msgid "Flatpak App Updates"
+msgstr "Flatpak 應用程式更新"
+
+#: src/anduinos_app_center/installed_page.py:147
+#: src/anduinos_app_center/updates_page.py:295
+#: src/anduinos_app_center/updates_page.py:842
+msgid "1 update"
+msgstr "1 個更新"
+
+#: src/anduinos_app_center/installed_page.py:149
+#: src/anduinos_app_center/updates_page.py:295
+#: src/anduinos_app_center/updates_page.py:842
+#, python-format
+msgid "%d updates"
+msgstr "%d 個更新"
+
+#: src/anduinos_app_center/installed_page.py:158
+#: src/anduinos_app_center/updates_page.py:850
+msgid "Updating installed Flatpak apps..."
+msgstr "正在更新已安裝的 Flatpak 應用程式…"
+
+#: src/anduinos_app_center/installed_page.py:160
+#: src/anduinos_app_center/updates_page.py:852
+msgid "Checking Flathub for available Flatpak updates..."
+msgstr "正在檢查 Flathub 上可用的 Flatpak 更新…"
+
+#: src/anduinos_app_center/installed_page.py:163
+msgid "1 installed Flatpak app has a newer version available"
+msgstr "有 1 個已安裝的 Flatpak 應用程式可更新至新版本"
+
+#: src/anduinos_app_center/installed_page.py:165
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available"
+msgstr "有 %d 個已安裝的 Flatpak 應用程式可更新至新版本"
+
+#: src/anduinos_app_center/installed_page.py:168
+msgid "All installed Flatpak apps are up to date"
+msgstr "所有已安裝的 Flatpak 應用程式均為最新版本"
+
+#: src/anduinos_app_center/installed_page.py:170
+msgid "Check for newer versions of your installed Flathub apps anytime"
+msgstr "隨時檢查已安裝的 Flathub 應用程式是否有新版本"
+
+#: src/anduinos_app_center/installed_page.py:181
+msgid "Check Updates"
+msgstr "檢查更新"
+
+#: src/anduinos_app_center/installed_page.py:189
+#: src/anduinos_app_center/updates_page.py:460
+#: src/anduinos_app_center/updates_page.py:870
+msgid "Updating..."
+msgstr "更新中…"
+
+#: src/anduinos_app_center/installed_page.py:191
+#: src/anduinos_app_center/updates_page.py:474
+#: src/anduinos_app_center/updates_page.py:872
+msgid "Up to Date"
+msgstr "已是最新"
+
+#: src/anduinos_app_center/installed_page.py:193
+#, python-format
+msgid "Update All (%d)"
+msgstr "全部更新 (%d)"
+
+#: src/anduinos_app_center/installed_page.py:195
+msgid "Update All Flatpaks"
+msgstr "更新全部 Flatpak 應用程式"
+
+#: src/anduinos_app_center/installed_page.py:209
+#, python-format
+msgid "Updates Available (%d)"
+msgstr "可用更新 (%d)"
+
+#: src/anduinos_app_center/installed_page.py:235
+#: src/anduinos_app_center/updates_page.py:929
+msgid "Update ready"
+msgstr "可更新"
+
+#: src/anduinos_app_center/installed_page.py:265
+#, python-format
+msgid "Installed Flatpak Apps (%d)"
+msgstr "已安裝的 Flatpak 應用程式 (%d)"
+
+#: src/anduinos_app_center/models.py:105
+msgid "Most Popular"
+msgstr "最受歡迎"
+
+#: src/anduinos_app_center/models.py:106
+msgid "Most installed Flatpak applications worldwide over the past 30 days"
+msgstr "過去 30 日內全球安裝次數最多的 Flatpak 應用程式"
+
+#: src/anduinos_app_center/models.py:112
+msgid "Fastest-rising apps gaining momentum across Flathub right now"
+msgstr "目前在 Flathub 上人氣急升最快的應用程式"
+
+#: src/anduinos_app_center/models.py:118
+msgid "Beloved apps favored and starred by Linux users worldwide"
+msgstr "深受全球 Linux 用戶喜愛及收藏的優質應用程式"
+
+#: src/anduinos_app_center/models.py:123
+msgid "New Arrivals"
+msgstr "全新上架"
+
+#: src/anduinos_app_center/models.py:124
+msgid "Brand-new applications freshly published to Flathub"
+msgstr "最新上架至 Flathub 的全新應用程式"
+
+#: src/anduinos_app_center/models.py:129
+msgid "Recently Updated"
+msgstr "近期更新"
+
+#: src/anduinos_app_center/models.py:130
+msgid "Apps with fresh releases and recent feature improvements"
+msgstr "近期推出新版本及功能改進的應用程式"
+
+#: src/anduinos_app_center/models.py:259
+msgid "CREATOR STUDIO"
+msgstr "創作者工作室"
+
+#: src/anduinos_app_center/models.py:260
+msgid "Everything You Need to Create"
+msgstr "創作所需，一應俱全"
+
+#: src/anduinos_app_center/models.py:261
+msgid "3D modeling, painting, video editing & live streaming"
+msgstr "3D 建模、數碼繪圖、影片剪輯及直播"
+
+#: src/anduinos_app_center/models.py:277
+msgid "PLAY ON LINUX"
+msgstr "暢玩 Linux 遊戲"
+
+#: src/anduinos_app_center/models.py:278
+msgid "Gaming Powerhouse"
+msgstr "遊戲全能中心"
+
+#: src/anduinos_app_center/models.py:279
+msgid "Steam, Epic, Minecraft, Proton & classic emulators"
+msgstr "Steam、Epic、Minecraft、Proton 及經典模擬器"
+
+#: src/anduinos_app_center/models.py:298
+msgid "NEW TO ANDUINOS"
+msgstr "AnduinOS 新手入門"
+
+#: src/anduinos_app_center/models.py:299
+msgid "Windows Switcher Essentials"
+msgstr "Windows 轉會必備"
+
+#: src/anduinos_app_center/models.py:300
+msgid "Fast, trusted native tools for work, notes & files"
+msgstr "快速可靠的辦公、筆記及檔案原生工具"
+
+#: src/anduinos_app_center/models.py:520
+msgid "Proprietary"
+msgstr "專有軟件"
+
+#: src/anduinos_app_center/models.py:524
+msgid "Custom License"
+msgstr "自訂授權條款"
+
+#: src/anduinos_app_center/queue_dialog.py:34
+msgid "Download Queue"
+msgstr "下載佇列"
+
+#: src/anduinos_app_center/queue_dialog.py:53
+msgid "Clear Completed"
+msgstr "清除已完成"
+
+#: src/anduinos_app_center/queue_dialog.py:110
+#: src/anduinos_app_center/queue_dialog.py:163
+#, python-format
+msgid "Step %(cur)d/%(tot)d"
+msgstr "步驟 %(cur)d/%(tot)d"
+
+#: src/anduinos_app_center/queue_dialog.py:140
+msgid "No active downloads"
+msgstr "目前沒有進行中的下載"
+
+#: src/anduinos_app_center/queue_dialog.py:141
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr "你安裝或更新的應用程式會顯示於此處，並提供即時速度及佇列控制功能。"
+
+#: src/anduinos_app_center/queue_dialog.py:158
+msgid "In Progress"
+msgstr "進行中"
+
+#: src/anduinos_app_center/queue_dialog.py:217
+#, python-format
+msgid "Up Next (%d)"
+msgstr "等待中 (%d)"
+
+#: src/anduinos_app_center/queue_dialog.py:220
+msgid "Clear Queue"
+msgstr "清空佇列"
+
+#: src/anduinos_app_center/queue_dialog.py:259
+msgid "Prioritize (install next)"
+msgstr "優先處理 (下一個安裝)"
+
+#: src/anduinos_app_center/queue_dialog.py:266
+msgid "Move up"
+msgstr "上移"
+
+#: src/anduinos_app_center/queue_dialog.py:273
+msgid "Move down"
+msgstr "下移"
+
+#: src/anduinos_app_center/queue_dialog.py:280
+msgid "Remove from queue"
+msgstr "從佇列中移除"
+
+#: src/anduinos_app_center/queue_dialog.py:293
+#, python-format
+msgid "Recent Activity (%d)"
+msgstr "最近活動 (%d)"
+
+#: src/anduinos_app_center/queue_dialog.py:317
+msgid "Uninstalled"
+msgstr "已解除安裝"
+
+#: src/anduinos_app_center/queue_dialog.py:321 src/anduinos_app_center/widgets.py:574
+#: src/anduinos_app_center/window.py:357 src/anduinos_app_center/window.py:1049
+msgid "Installed"
+msgstr "已安裝"
+
+#: src/anduinos_app_center/queue_dialog.py:323
+#: src/anduinos_app_center/queue_dialog.py:341
+msgid "Cancelled"
+msgstr "已取消"
+
+#: src/anduinos_app_center/queue_dialog.py:325 src/anduinos_app_center/window.py:1728
+msgid "Operation failed"
+msgstr "操作失敗"
+
+#: src/anduinos_app_center/queue_dialog.py:339
+msgid "Done"
+msgstr "已完成"
+
+#: src/anduinos_app_center/queue_dialog.py:341
+msgid "Failed"
+msgstr "失敗"
+
+#: src/anduinos_app_center/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "← 返回探索"
+
+#: src/anduinos_app_center/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "%(total)d 款精選 · 已安裝 %(installed)d 款"
+
+#: src/anduinos_app_center/showcase_page.py:93
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d 款精選應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "此架構暫無可用應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr "此精選合集內的應用程式暫未針對你的平台或鏡像伺服器發布。"
+
+#: src/anduinos_app_center/showcase_page.py:131
+msgid "SHOWCASE"
+msgstr "精選畫報"
+
+#: src/anduinos_app_center/showcase_page.py:145
+msgid "Collection Showcase"
+msgstr "合集精選"
+
+#: src/anduinos_app_center/showcase_page.py:146
+#: src/anduinos_app_center/showcase_page.py:190
+#, python-format
+msgid "%d Apps"
+msgstr "%d 款應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:173
+#: src/anduinos_app_center/showcase_page.py:276
+msgid "Featured Highlights"
+msgstr "旗艦推介"
+
+#: src/anduinos_app_center/showcase_page.py:174
+msgid "EDITOR PICKS"
+msgstr "編輯精選"
+
+#: src/anduinos_app_center/showcase_page.py:189
+msgid "More in This Collection"
+msgstr "合集更多應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:238
+msgid "Ranked by Flathub Popularity"
+msgstr "按 Flathub 熱度排序"
+
+#: src/anduinos_app_center/showcase_page.py:238
+msgid "Top Picks"
+msgstr "精選推介"
+
+#: src/anduinos_app_center/showcase_page.py:249
+msgid "No apps in this category"
+msgstr "此分類暫無應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:250
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr "現時平台暫無符合此分類的 Flathub 應用程式。"
+
+#: src/anduinos_app_center/showcase_page.py:263
+msgid "CATEGORY SPOTLIGHT"
+msgstr "分類焦點"
+
+#: src/anduinos_app_center/showcase_page.py:277
+msgid "TOP PICKS"
+msgstr "熱門精選"
+
+#: src/anduinos_app_center/showcase_page.py:293
+msgid "Visual Highlights"
+msgstr "視覺精選"
+
+#: src/anduinos_app_center/showcase_page.py:311
+#, python-format
+msgid "More in %s"
+msgstr "更多%s應用程式"
+
+#: src/anduinos_app_center/showcase_page.py:471
+msgid "Previous spotlight"
+msgstr "上一張焦點"
+
+#: src/anduinos_app_center/showcase_page.py:518
+msgid "Next spotlight"
+msgstr "下一張焦點"
+
+#: src/anduinos_app_center/system_apps_page.py:155
+msgid "Scanning installed system apps..."
+msgstr "正在掃描已安裝的系統應用程式…"
+
+#: src/anduinos_app_center/system_apps_page.py:162
+msgid "Could not load system apps"
+msgstr "無法載入系統應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:163
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
+msgstr ""
+"請嘗試重新整理，或直接開啟「系統應用程式」以檢視已安裝的 APT 應用程式。"
+
+#: src/anduinos_app_center/system_apps_page.py:171
+#: src/anduinos_app_center/system_apps_page.py:247
+msgid "Open System Apps"
+msgstr "開啟系統應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:184
+msgid "No system desktop apps found"
+msgstr "找不到系統桌面應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:185
+msgid "Installed APT desktop applications will appear here."
+msgstr "已安裝的 APT 桌面應用程式會顯示於此處。"
+
+#: src/anduinos_app_center/system_apps_page.py:215 src/anduinos_app_center/window.py:372
+#: src/anduinos_app_center/window.py:1087
+msgid "System Apps"
+msgstr "系統應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:217
+#, python-format
+msgid "%d apps"
+msgstr "%d 款應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:225
+msgid "Desktop apps managed by APT. Click any app to inspect or uninstall it."
+msgstr "由 APT 管理的桌面應用程式。按一下任何應用程式即可檢視詳情或解除安裝。"
+
+#: src/anduinos_app_center/system_apps_page.py:241
+msgid "Refresh system apps"
+msgstr "重新整理系統應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:267
+#, python-format
+msgid "All (%d)"
+msgstr "全部 (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:268
+#, python-format
+msgid "Removable (%d)"
+msgstr "可移除 (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:269
+#, python-format
+msgid "Protected (%d)"
+msgstr "受保護 (%d)"
+
+#: src/anduinos_app_center/system_apps_page.py:279
+msgid "Filter system apps..."
+msgstr "篩選系統應用程式…"
+
+#: src/anduinos_app_center/system_apps_page.py:321
+msgid "No matching system apps"
+msgstr "找不到相符的系統應用程式"
+
+#: src/anduinos_app_center/system_apps_page.py:322
+msgid "Try a different filter or search keyword."
+msgstr "請嘗試其他篩選條件或搜尋關鍵字。"
+
+#: src/anduinos_app_center/system_apps_page.py:358
+msgid "Protected system component"
+msgstr "受保護的系統組件"
+
+#: src/anduinos_app_center/system_apps_page.py:367
+msgid "Protected"
+msgstr "受保護"
+
+#: src/anduinos_app_center/transactions.py:154
+#, python-format
+msgid "%ds left"
+msgstr "剩餘 %d 秒"
+
+#: src/anduinos_app_center/transactions.py:158
+#, python-format
+msgid "%dm left"
+msgstr "剩餘 %d 分鐘"
+
+#: src/anduinos_app_center/transactions.py:159
+#, python-format
+msgid "%(min)dm %(sec)ds left"
+msgstr "剩餘 %(min)d 分 %(sec)d 秒"
+
+#: src/anduinos_app_center/transactions.py:161
+#, python-format
+msgid "%(hr)dh %(min)dm left"
+msgstr "剩餘 %(hr)d 小時 %(min)d 分"
+
+#: src/anduinos_app_center/transactions.py:254
+msgid "Finishing..."
+msgstr "即將完成…"
+
+#: src/anduinos_app_center/transactions.py:295
+#, python-format
+msgid "Installing %s"
+msgstr "正在安裝 %s"
+
+#: src/anduinos_app_center/transactions.py:297
+#, python-format
+msgid "Uninstalling %s"
+msgstr "正在解除安裝 %s"
+
+#: src/anduinos_app_center/transactions.py:299
+#, python-format
+msgid "Updating %s"
+msgstr "正在更新 %s"
+
+#: src/anduinos_app_center/transactions.py:301
+msgid "Updating Flatpak apps"
+msgstr "正在更新 Flatpak 應用程式"
+
+#: src/anduinos_app_center/transactions.py:370
+msgid "Administrator permission is required"
+msgstr "需要管理員權限"
+
+#: src/anduinos_app_center/transactions.py:378
+msgid "Could not reach Flathub — check your network"
+msgstr "無法連接 Flathub — 請檢查網絡連線"
+
+#: src/anduinos_app_center/transactions.py:484
+msgid "All Flatpak Apps"
+msgstr "全部 Flatpak 應用程式"
+
+#: src/anduinos_app_center/transactions.py:639
+msgid "Missing application ID"
+msgstr "缺少應用程式 ID"
+
+#: src/anduinos_app_center/transactions.py:813
+#, python-format
+msgid "flatpak exited with status %d"
+msgstr "flatpak 已結束，狀態碼 %d"
+
+#: src/anduinos_app_center/transactions.py:817
+msgid "flatpak command not found"
+msgstr "找不到 flatpak 指令"
+
+#: src/anduinos_app_center/updates_page.py:223
+#: src/anduinos_app_center/updates_page.py:304
+#: src/anduinos_app_center/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "正在等待管理員身分驗證…"
+
+#: src/anduinos_app_center/updates_page.py:225
+#: src/anduinos_app_center/updates_page.py:306
+#: src/anduinos_app_center/updates_page.py:644
+msgid "Installing system updates..."
+msgstr "正在安裝系統更新…"
+
+#: src/anduinos_app_center/updates_page.py:293 src/anduinos_app_center/window.py:367
+#: src/anduinos_app_center/window.py:1076
+msgid "Updates"
+msgstr "更新"
+
+#: src/anduinos_app_center/updates_page.py:309
+msgid "Checking for system and app updates..."
+msgstr "正在檢查系統及應用程式更新…"
+
+#: src/anduinos_app_center/updates_page.py:312
+#, python-format
+msgid "%(sys)d system and %(apps)d app updates are ready to install."
+msgstr "有 %(sys)d 個系統更新及 %(apps)d 個應用程式更新可供安裝。"
+
+#: src/anduinos_app_center/updates_page.py:318
+msgid "1 system update is ready to install."
+msgstr "有 1 個系統更新可供安裝。"
+
+#: src/anduinos_app_center/updates_page.py:320
+#, python-format
+msgid "%d system updates are ready to install."
+msgstr "有 %d 個系統更新可供安裝。"
+
+#: src/anduinos_app_center/updates_page.py:324
+msgid "1 app update is ready to install."
+msgstr "有 1 個應用程式更新可供安裝。"
+
+#: src/anduinos_app_center/updates_page.py:326
+#, python-format
+msgid "%d app updates are ready to install."
+msgstr "有 %d 個應用程式更新可供安裝。"
+
+#: src/anduinos_app_center/updates_page.py:329
+msgid "Your system and apps are up to date."
+msgstr "您的系統及應用程式均為最新版本。"
+
+#: src/anduinos_app_center/updates_page.py:332
+#, python-format
+msgid "%(msg)s · Last checked %(time)s"
+msgstr "%(msg)s · 上次檢查時間：%(time)s"
+
+#: src/anduinos_app_center/updates_page.py:334
+msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
+msgstr "讓您的 AnduinOS 系統及 Flatpak 應用程式保持安全並處於最新狀態。"
+
+#: src/anduinos_app_center/updates_page.py:347
+msgid "Check for Updates"
+msgstr "檢查更新"
+
+#: src/anduinos_app_center/updates_page.py:375
+msgid "Restart Required to Complete Updates"
+msgstr "需要重新啟動以完成更新"
+
+#: src/anduinos_app_center/updates_page.py:380
+#, python-format
+msgid ""
+"Core system components were updated (%s). Restart your computer to apply "
+"them."
+msgstr "核心系統組件已更新 (%s)。請重新啟動電腦以套用變更。"
+
+#: src/anduinos_app_center/updates_page.py:382
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr "系統更新已安裝。請重新啟動電腦以套用變更。"
+
+#: src/anduinos_app_center/updates_page.py:386 src/anduinos_app_center/window.py:1456
+msgid "Restart Now"
+msgstr "立即重新啟動"
+
+#: src/anduinos_app_center/updates_page.py:425
+msgid "System Updates"
+msgstr "系統更新"
+
+#: src/anduinos_app_center/updates_page.py:428
+msgid "1 package"
+msgstr "1 個套件"
+
+#: src/anduinos_app_center/updates_page.py:428
+#, python-format
+msgid "%d packages"
+msgstr "%d 個套件"
+
+#: src/anduinos_app_center/updates_page.py:435
+#, python-format
+msgid "%d security"
+msgstr "%d 個安全更新"
+
+#: src/anduinos_app_center/updates_page.py:445
+msgid "Checking installed APT packages..."
+msgstr "正在檢查已安裝的 APT 套件…"
+
+#: src/anduinos_app_center/updates_page.py:447
+msgid "Could not query system update status."
+msgstr "無法查詢系統更新狀態。"
+
+#: src/anduinos_app_center/updates_page.py:450
+#, python-format
+msgid "Download size: %s · Administrator password required"
+msgstr "下載大小：%s · 需要管理員密碼"
+
+#: src/anduinos_app_center/updates_page.py:452
+msgid "Operating system packages and security patches (APT)"
+msgstr "作業系統套件及安全修補程式 (APT)"
+
+#: src/anduinos_app_center/updates_page.py:464
+msgid "APT Busy"
+msgstr "APT 繁忙"
+
+#: src/anduinos_app_center/updates_page.py:467
+msgid "Another package operation is currently in progress."
+msgstr "目前正在進行另一項套件操作。"
+
+#: src/anduinos_app_center/updates_page.py:469
+msgid "Update System"
+msgstr "更新系統"
+
+#: src/anduinos_app_center/updates_page.py:496
+msgid "Reading system package status..."
+msgstr "正在讀取系統套件狀態…"
+
+#: src/anduinos_app_center/updates_page.py:501
+msgid "Unable to read system updates. Click Check for Updates to retry."
+msgstr "無法讀取系統更新。請按一下「檢查更新」重試。"
+
+#: src/anduinos_app_center/updates_page.py:509
+msgid "Metered network detected"
+msgstr "偵測到按量收費網絡"
+
+#: src/anduinos_app_center/updates_page.py:511
+msgid "Low battery — consider plugging in power before upgrading"
+msgstr "電量偏低 — 建議在升級前接上電源"
+
+#: src/anduinos_app_center/updates_page.py:527
+msgid "Show fewer packages"
+msgstr "顯示較少套件"
+
+#: src/anduinos_app_center/updates_page.py:529
+#, python-format
+msgid "Show all %d packages"
+msgstr "顯示全部 %d 個套件"
+
+#: src/anduinos_app_center/updates_page.py:539
+msgid "1 package held back to preserve installed software."
+msgstr "有 1 個套件為保留已安裝的軟件而暫緩更新。"
+
+#: src/anduinos_app_center/updates_page.py:541
+#, python-format
+msgid "%d packages held back to preserve installed software."
+msgstr "有 %d 個套件為保留已安裝的軟件而暫緩更新。"
+
+#: src/anduinos_app_center/updates_page.py:550
+msgid "System packages are up to date."
+msgstr "系統套件均為最新版本。"
+
+#: src/anduinos_app_center/updates_page.py:594
+msgid "Security"
+msgstr "安全更新"
+
+#: src/anduinos_app_center/updates_page.py:627
+#, python-format
+msgid "Waiting for %(holder)s (%(sec)ds)..."
+msgstr "正在等待 %(holder)s (%(sec)d 秒)…"
+
+#: src/anduinos_app_center/updates_page.py:631
+msgid "Waiting for another package operation..."
+msgstr "正在等待另一項套件操作…"
+
+#: src/anduinos_app_center/updates_page.py:633
+msgid "Refreshing package lists..."
+msgstr "正在重新整理套件清單…"
+
+#: src/anduinos_app_center/updates_page.py:635
+msgid "Downloading system updates..."
+msgstr "正在下載系統更新…"
+
+#: src/anduinos_app_center/updates_page.py:637
+msgid "Saving automatic Btrfs system snapshot..."
+msgstr "正在儲存自動 Btrfs 系統快照…"
+
+#: src/anduinos_app_center/updates_page.py:640
+#, python-format
+msgid "Configuring %s..."
+msgstr "正在設定 %s…"
+
+#: src/anduinos_app_center/updates_page.py:641
+msgid "Finishing system configuration..."
+msgstr "正在完成系統設定…"
+
+#: src/anduinos_app_center/updates_page.py:643
+#, python-format
+msgid "Updating %s..."
+msgstr "正在更新 %s…"
+
+#: src/anduinos_app_center/updates_page.py:697
+msgid "System snapshot saved"
+msgstr "已儲存系統快照"
+
+#: src/anduinos_app_center/updates_page.py:704
+msgid "Show Details"
+msgstr "顯示詳情"
+
+#: src/anduinos_app_center/updates_page.py:759
+msgid "Automatic Btrfs Snapshots Active"
+msgstr "已啟用自動 Btrfs 系統快照"
+
+#: src/anduinos_app_center/updates_page.py:762
+msgid "A system snapshot is saved automatically before every system upgrade."
+msgstr "每次系統升級前均會自動儲存系統快照。"
+
+#: src/anduinos_app_center/updates_page.py:779
+msgid "Automatic Security Updates"
+msgstr "自動安全更新"
+
+#: src/anduinos_app_center/updates_page.py:782
+msgid "Install important security patches automatically in the background."
+msgstr "在背景自動安裝重要的安全修補程式。"
+
+#: src/anduinos_app_center/updates_page.py:840
+msgid "App Updates"
+msgstr "應用程式更新"
+
+#: src/anduinos_app_center/updates_page.py:855
+msgid "1 installed Flatpak app has a newer version available."
+msgstr "有 1 個已安裝的 Flatpak 應用程式可更新至新版本。"
+
+#: src/anduinos_app_center/updates_page.py:857
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available."
+msgstr "有 %d 個已安裝的 Flatpak 應用程式可更新至新版本。"
+
+#: src/anduinos_app_center/updates_page.py:860
+msgid "No Flatpak apps installed yet."
+msgstr "尚未安裝任何 Flatpak 應用程式。"
+
+#: src/anduinos_app_center/updates_page.py:862
+#: src/anduinos_app_center/updates_page.py:902
+msgid "All installed Flatpak apps are up to date."
+msgstr "所有已安裝的 Flatpak 應用程式均為最新版本。"
+
+#: src/anduinos_app_center/updates_page.py:864
+msgid "Flatpak applications installed from Flathub."
+msgstr "從 Flathub 安裝的 Flatpak 應用程式。"
+
+#: src/anduinos_app_center/updates_page.py:874
+#, python-format
+msgid "Update Apps (%d)"
+msgstr "更新應用程式 (%d)"
+
+#: src/anduinos_app_center/updates_page.py:876
+msgid "Update Apps"
+msgstr "更新應用程式"
+
+#: src/anduinos_app_center/widgets.py:27
+msgid "Work & Office"
+msgstr "辦公與文書"
+
+#: src/anduinos_app_center/widgets.py:27
+msgid "Office, Notes & PDFs"
+msgstr "辦公、筆記及 PDF"
+
+#: src/anduinos_app_center/widgets.py:28
+msgid "Create & Media"
+msgstr "創作與媒體"
+
+#: src/anduinos_app_center/widgets.py:28
+msgid "Video, 3D, Art & Audio"
+msgstr "影片、3D、繪圖及音訊"
+
+#: src/anduinos_app_center/widgets.py:29
+msgid "Develop"
+msgstr "開發工具"
+
+#: src/anduinos_app_center/widgets.py:29
+msgid "IDEs, Containers & APIs"
+msgstr "IDE、容器及 API"
+
+#: src/anduinos_app_center/widgets.py:30
+msgid "Play & Games"
+msgstr "遊戲娛樂"
+
+#: src/anduinos_app_center/widgets.py:30
+msgid "Steam, Emulators & Indie"
+msgstr "Steam、模擬器及獨立遊戲"
+
+#: src/anduinos_app_center/widgets.py:31
+msgid "Chat & Web"
+msgstr "通訊與網絡"
+
+#: src/anduinos_app_center/widgets.py:31
+msgid "Messengers, Mail & Web"
+msgstr "即時通訊、郵件及網頁"
+
+#: src/anduinos_app_center/widgets.py:32
+msgid "Utilities"
+msgstr "實用工具"
+
+#: src/anduinos_app_center/widgets.py:32
+msgid "Passwords, System & Files"
+msgstr "密碼、系統及檔案"
+
+#: src/anduinos_app_center/widgets.py:557
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
+msgstr "正在下載佇列中等待 — 點擊左下角進度卡片進行管理"
+
+#: src/anduinos_app_center/widgets.py:570
+#, python-format
+msgid "Open %s"
+msgstr "開啟 %s"
+
+#: src/anduinos_app_center/widgets.py:578
+msgid "Get"
+msgstr "取得"
+
+#: src/anduinos_app_center/window.py:269
+msgid "Please wait until the system upgrade finishes."
+msgstr "請稍候，直至系統升級完成。"
+
+#: src/anduinos_app_center/window.py:338 src/anduinos_app_center/window.py:439
+msgid "Flathub · AnduinOS"
+msgstr "Flathub · AnduinOS"
+
+#: src/anduinos_app_center/window.py:352 src/anduinos_app_center/window.py:531
+#: src/anduinos_app_center/window.py:1031
+msgid "Discover"
+msgstr "探索"
+
+#: src/anduinos_app_center/window.py:379
+msgid "CATEGORIES"
+msgstr "分類"
+
+#: src/anduinos_app_center/window.py:403
+msgid "Click to open Download Queue"
+msgstr "點擊開啟下載佇列"
+
+#: src/anduinos_app_center/window.py:413 src/anduinos_app_center/window.py:585
+msgid "Working..."
+msgstr "處理中…"
+
+#: src/anduinos_app_center/window.py:420 src/anduinos_app_center/window.py:601
+msgid "Open Download Queue"
+msgstr "開啟下載佇列"
+
+#: src/anduinos_app_center/window.py:425 src/anduinos_app_center/window.py:607
+msgid "Cancel active task"
+msgstr "取消目前工作"
+
+#: src/anduinos_app_center/window.py:521
+msgid "Toggle Sidebar"
+msgstr "切換側邊欄"
+
+#: src/anduinos_app_center/window.py:538
+msgid "Search Flathub apps or Windows software..."
+msgstr "搜尋 Flathub 應用程式或 Windows 軟件…"
+
+#: src/anduinos_app_center/window.py:540
+msgid "Search Flathub apps..."
+msgstr "搜尋 Flathub 應用程式…"
+
+#: src/anduinos_app_center/window.py:645 src/anduinos_app_center/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "正在同步 Flathub 目錄…"
+
+#: src/anduinos_app_center/window.py:648 src/anduinos_app_center/window.py:828
+#, python-format
+msgid "%(downloads)s downloads · %(verified)s verified"
+msgstr "%(downloads)s 次下載 · %(verified)s 個已驗證"
+
+#: src/anduinos_app_center/window.py:655 src/anduinos_app_center/window.py:706
+#: src/anduinos_app_center/window.py:718
+#, python-format
+msgid "Flathub · %s apps"
+msgstr "Flathub · %s 款應用程式"
+
+#: src/anduinos_app_center/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "正在設定 Flathub 目錄…"
+
+#: src/anduinos_app_center/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr "正在首次下載應用程式目錄。此操作只會執行一次。"
+
+#: src/anduinos_app_center/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "尚未下載應用程式目錄"
+
+#: src/anduinos_app_center/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr "請連接至互聯網並同步目錄，以瀏覽並安裝 Flathub 應用程式。"
+
+#: src/anduinos_app_center/window.py:791
+msgid "Sync App Catalog"
+msgstr "同步應用程式目錄"
+
+#: src/anduinos_app_center/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "未設定 Flatpak 遠端儲存庫"
+
+#: src/anduinos_app_center/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr "請新增如 Flathub 等 Flatpak 遠端儲存庫，以瀏覽並安裝應用程式。"
+
+#: src/anduinos_app_center/window.py:848
+msgid "System Apps Manager is not installed."
+msgstr "系統應用程式管理器尚未安裝。"
+
+#: src/anduinos_app_center/window.py:923
+msgid "Search"
+msgstr "搜尋"
+
+#: src/anduinos_app_center/window.py:938
+msgid "No matching Flathub apps"
+msgstr "找不到相符的 Flathub 應用程式"
+
+#: src/anduinos_app_center/window.py:940
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"請嘗試其他名稱，或搜尋 Photoshop、Notepad++、CPU-Z、IDM、7-Zip 等 Windows 軟"
+"件。"
+
+#: src/anduinos_app_center/window.py:946
+#, python-format
+msgid "1 result for \"%(query)s\""
+msgstr "「%(query)s」有 1 項結果"
+
+#: src/anduinos_app_center/window.py:948
+#, python-format
+msgid "%(count)d results for \"%(query)s\""
+msgstr "「%(query)s」有 %(count)d 項結果"
+
+#: src/anduinos_app_center/window.py:978
+#, python-format
+msgid "Looking for a Windows app matching \"%s\"?"
+msgstr "正在尋找與「%s」對應的 Windows 軟件？"
+
+#: src/anduinos_app_center/window.py:988
+#, python-format
+msgid "%(target)s → Native Linux app on Flathub: %(app)s"
+msgstr "%(target)s → Flathub 原生 Linux 替代應用程式：%(app)s"
+
+#: src/anduinos_app_center/window.py:996
+msgid "Inspect"
+msgstr "查看"
+
+#: src/anduinos_app_center/window.py:1180
+msgid "Could not refresh system apps."
+msgstr "無法重新整理系統應用程式。"
+
+#: src/anduinos_app_center/window.py:1186
+#, python-format
+msgid "Could not open System Apps: %s"
+msgstr "無法開啟系統應用程式：%s"
+
+#: src/anduinos_app_center/window.py:1191
+#, python-format
+msgid "Opening %s in System Apps..."
+msgstr "正在「系統應用程式」中開啟 %s…"
+
+#: src/anduinos_app_center/window.py:1193
+#, python-format
+msgid "Could not open %(app)s: %(err)s"
+msgstr "無法開啟 %(app)s：%(err)s"
+
+#: src/anduinos_app_center/window.py:1294
+msgid "1 system update available"
+msgstr "有 1 個系統更新可用"
+
+#: src/anduinos_app_center/window.py:1296
+#, python-format
+msgid "%d system updates available"
+msgstr "有 %d 個系統更新可用"
+
+#: src/anduinos_app_center/window.py:1300
+msgid "Update check complete"
+msgstr "更新檢查完成"
+
+#: src/anduinos_app_center/window.py:1302
+msgid "Could not refresh APT package lists"
+msgstr "無法重新整理 APT 套件清單"
+
+#: src/anduinos_app_center/window.py:1336
+msgid "Cancelling system upgrade..."
+msgstr "正在取消系統升級…"
+
+#: src/anduinos_app_center/window.py:1392
+msgid "System updates installed. Restart required to finish."
+msgstr "系統更新已安裝，需要重新啟動以完成。"
+
+#: src/anduinos_app_center/window.py:1394
+msgid "System updates installed"
+msgstr "系統更新已安裝"
+
+#: src/anduinos_app_center/window.py:1396
+msgid "System upgrade cancelled"
+msgstr "系統升級已取消"
+
+#: src/anduinos_app_center/window.py:1398
+msgid "Administrator authentication failed."
+msgstr "管理員身分驗證失敗。"
+
+#: src/anduinos_app_center/window.py:1400
+msgid "System upgrade failed"
+msgstr "系統升級失敗"
+
+#: src/anduinos_app_center/window.py:1401
+#, python-format
+msgid "System upgrade failed: %s"
+msgstr "系統升級失敗：%s"
+
+#: src/anduinos_app_center/window.py:1441
+msgid "Automatic security updates enabled"
+msgstr "已啟用自動安全更新"
+
+#: src/anduinos_app_center/window.py:1443
+msgid "Automatic security updates disabled"
+msgstr "已停用自動安全更新"
+
+#: src/anduinos_app_center/window.py:1446
+msgid "Could not update automatic security update setting."
+msgstr "無法更新自動安全更新設定。"
+
+#: src/anduinos_app_center/window.py:1452
+msgid "Restart Computer Now?"
+msgstr "立即重新啟動電腦？"
+
+#: src/anduinos_app_center/window.py:1453
+msgid ""
+"Save any open work before restarting. Your computer will restart to finish "
+"applying system updates."
+msgstr ""
+"重新啟動前請先儲存所有開啟的工作。您的電腦將會重新啟動以完成套用系統更新。"
+
+#: src/anduinos_app_center/window.py:1455
+msgid "Later"
+msgstr "稍後再說"
+
+#: src/anduinos_app_center/window.py:1482
+#, python-format
+msgid "Could not restart computer: %s"
+msgstr "無法重新啟動電腦：%s"
+
+#: src/anduinos_app_center/window.py:1482
+msgid "Permission denied"
+msgstr "權限被拒絕"
+
+#: src/anduinos_app_center/window.py:1520 src/anduinos_app_center/window.py:1567
+#: src/anduinos_app_center/window.py:1698
+#, python-format
+msgid "Cancelling %s..."
+msgstr "正在取消 %s…"
+
+#: src/anduinos_app_center/window.py:1532 src/anduinos_app_center/window.py:1540
+#, python-format
+msgid "%s is already in the queue"
+msgstr "%s 已在佇列中"
+
+#: src/anduinos_app_center/window.py:1534 src/anduinos_app_center/window.py:1542
+#, python-format
+msgid "Queued %s — open the download queue to manage"
+msgstr "已加入佇列：%s — 開啟下載佇列管理"
+
+#: src/anduinos_app_center/window.py:1572
+#, python-format
+msgid "Launching %s..."
+msgstr "正在啟動 %s…"
+
+#: src/anduinos_app_center/window.py:1574
+#, python-format
+msgid "Could not launch %(app)s: %(err)s"
+msgstr "無法啟動 %(app)s：%(err)s"
+
+#: src/anduinos_app_center/window.py:1579
+#, python-format
+msgid "Uninstall %s?"
+msgstr "確定要解除安裝 %s 嗎？"
+
+#: src/anduinos_app_center/window.py:1580
+#, python-format
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr "此操作會從系統中移除 %(app)s。你的個人檔案及設定會安全保留。"
+
+#: src/anduinos_app_center/window.py:1622
+msgid "Could not check for updates — check your network"
+msgstr "無法檢查更新 — 請檢查網絡連線"
+
+#: src/anduinos_app_center/window.py:1632
+msgid "All Flatpak apps are up to date"
+msgstr "所有 Flatpak 應用程式均為最新版本"
+
+#: src/anduinos_app_center/window.py:1634
+msgid "1 Flatpak update available"
+msgstr "有 1 個 Flatpak 更新可用"
+
+#: src/anduinos_app_center/window.py:1636
+#, python-format
+msgid "%d Flatpak updates available"
+msgstr "有 %d 個 Flatpak 更新可用"
+
+#: src/anduinos_app_center/window.py:1643
+msgid "Flatpak update is already in progress"
+msgstr "Flatpak 更新已在進行中"
+
+#: src/anduinos_app_center/window.py:1661
+#, python-format
+msgid "%d queued"
+msgstr "%d 項排隊中"
+
+#: src/anduinos_app_center/window.py:1726
+#, python-format
+msgid "Cancelled %s"
+msgstr "已取消 %s"
+
+#: src/anduinos_app_center/window.py:1730
+#, python-format
+msgid "%(action)s failed: %(err)s"
+msgstr "%(action)s失敗：%(err)s"
+
+#: src/anduinos_app_center/window.py:1768
+#, python-format
+msgid "Installed %s"
+msgstr "已安裝 %s"
+
+#: src/anduinos_app_center/window.py:1770
+#, python-format
+msgid "Uninstalled %s"
+msgstr "已解除安裝 %s"
+
+#: src/anduinos_app_center/window.py:1772
+#, python-format
+msgid "Updated %s"
+msgstr "已更新 %s"
+
+#: src/anduinos_app_center/window.py:1775
+msgid "All Flatpak apps updated"
+msgstr "所有 Flatpak 應用程式已更新"
+
+#: src/anduinos_app_center/window.py:1819
+msgid "This application"
+msgstr "此應用程式"
+
+#: src/anduinos_app_center/window.py:1821
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s 係系統應用程式，請安裝「系統應用程式管理器」進行管理。"
+
+#: src/anduinos_app_center/window.py:1827
+#, python-format
+msgid "Install %s?"
+msgstr "確定要安裝 %s 嗎？"
+
+#: src/anduinos_app_center/window.py:1828
+#, python-format
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr "是否將來自 %s 的此 Flatpak 軟件包安裝至系統 Flatpak 環境？"
+
+msgid "%s (+%d more)"
+msgstr "%s（另 %d 項）"
+
+msgid "Sensitive folder access"
+msgstr "敏感目錄存取"
+
+msgid "Can access sensitive folders (%s)"
+msgstr "可存取敏感目錄（%s）"
+
+msgid "Host & bus access"
+msgstr "宿主與匯流排存取"
+
+msgid "Can talk to host services (%s)"
+msgstr "可與宿主服務通訊（%s）"
+
+msgid "Credential agent access"
+msgstr "憑證代理存取"
+
+msgid "Can access SSH or GPG agents"
+msgstr "可存取 SSH 或 GPG 代理"
+
+msgid "Debugging & tracing"
+msgstr "除錯與追蹤權限"
+
+msgid "Allows low-level process inspection"
+msgstr "允許底層程序除錯與追蹤"
+
+msgid "Install %s from this local file? Only install files from sources you trust."
+msgstr "確定從此本機檔案安裝 %s 嗎？請只安裝來自可信來源的檔案。"
+
+msgid "Try a different search term or browse categories."
+msgstr "請嘗試其他搜尋字詞或瀏覽應用程式分類。"
+
+#, python-format
+msgid "Verified · %s"
+msgstr "已驗證 · %s"
+
+msgid "Verified Publisher"
+msgstr "已驗證發佈者"
+
+msgid "System is up to date. Check for Flatpak app updates."
+msgstr "系統已是最新，點擊檢查 Flatpak 應用程式更新。"
+
+msgid "Could not check for Flatpak updates."
+msgstr "無法檢查 Flatpak 應用程式更新。"

@@ -13,8 +13,8 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_PATH = PACKAGE_ROOT / "anduinos-appstore.aosproj"
 LEGACY_SUITES = frozenset({"noble-addon", "resolute-addon", "stonking-addon"})
 FWUPD_LEGACY_SUITES = frozenset({"resolute-addon", "stonking-addon"})
-LEGACY_STORE_DEP = "gnome-software | anduinos-store"
-FUTURE_STORE_DEP = "anduinos-store | gnome-software"
+LEGACY_STORE_DEP = "gnome-software | anduinos-app-center"
+FUTURE_STORE_DEP = "anduinos-app-center | gnome-software"
 
 
 def _is_negated_legacy_exclusion(condition: str) -> bool:
@@ -98,7 +98,7 @@ class AppstoreContractTests(unittest.TestCase):
                         f"{tag} {include!r} must be scoped strictly to legacy suites, got {cond!r}",
                     )
 
-    def test_post_stonking_suites_must_default_to_anduinos_store_via_negated_condition(self):
+    def test_post_stonking_suites_must_default_to_anduinos_app_center_via_negated_condition(self):
         tree = ET.parse(PROJECT_PATH)
         target_suites = set((tree.findtext(".//TargetSuites") or "").split())
         future_suites = target_suites - LEGACY_SUITES
@@ -107,7 +107,7 @@ class AppstoreContractTests(unittest.TestCase):
 
         # Once any Ubuntu 27.04+ suite (e.g. tenacious-addon) enters TargetSuites,
         # require negated-legacy rules so 27.04, 27.10, 28.04... all default to
-        # anduinos-store automatically without per-release Condition duplication.
+        # anduinos-app-center automatically without per-release Condition duplication.
         future_deps = [
             elem
             for elem in tree.findall(".//Dependency")
@@ -125,14 +125,14 @@ class AppstoreContractTests(unittest.TestCase):
         future_recs = [
             elem
             for elem in tree.findall(".//Recommend")
-            if elem.attrib.get("Include") == "anduinos-store"
+            if elem.attrib.get("Include") == "anduinos-app-center"
             and _is_negated_legacy_exclusion(elem.attrib.get("Condition", ""))
         ]
         self.assertEqual(
             len(future_recs),
             1,
             f"Post-stonking suites {sorted(future_suites)} require "
-            "<Recommend Include=\"anduinos-store\" "
+            "<Recommend Include=\"anduinos-app-center\" "
             "Condition=\"'$(Suite)' != 'noble-addon' and '$(Suite)' != 'resolute-addon' and '$(Suite)' != 'stonking-addon'\" />",
         )
 

@@ -168,7 +168,7 @@ class PrivilegedHelperUnitTests(unittest.TestCase):
             "anduinos-desktop",
             "anduinos-btrfs-snapshots-manager",
             "anduinos-deb-installer",
-            "anduinos-store",
+            "anduinos-app-center",
             "anduinos-appstore",
         ):
             self.assertIn(core, PROTECTED_CORE_PACKAGES)

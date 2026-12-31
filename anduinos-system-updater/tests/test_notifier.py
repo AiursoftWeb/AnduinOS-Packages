@@ -224,7 +224,7 @@ class NotifierTests(unittest.TestCase):
             r1 = dispatch_update_notification(
                 first_normal,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_sender=lambda t, b, u: sent.append(b) or True,
                 now_fn=lambda: 50_000,
             )
@@ -235,7 +235,7 @@ class NotifierTests(unittest.TestCase):
             r_clear = dispatch_update_notification(
                 SystemUpdateStatus(upgradable=()),
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_clearer=lambda: True,
                 now_fn=lambda: 50_200,
             )
@@ -251,7 +251,7 @@ class NotifierTests(unittest.TestCase):
             r_next = dispatch_update_notification(
                 next_normal,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_sender=lambda t, b, u: sent.append(b) or True,
                 now_fn=lambda: 50_200 + 3600,
             )
@@ -282,7 +282,7 @@ class NotifierTests(unittest.TestCase):
             r_after_reset = dispatch_update_notification(
                 SystemUpdateStatus(upgradable=(_make_pkg("git"),)),
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_sender=lambda t, b, u: sent.append(b) or True,
                 now_fn=lambda: 50_200 + 7200,
             )
@@ -317,7 +317,7 @@ class NotifierTests(unittest.TestCase):
             r1 = dispatch_update_notification(
                 status,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store" if name == "anduinos-store" else None,
+                which_fn=lambda name: "/usr/bin/anduinos-app-center" if name == "anduinos-app-center" else None,
                 gtk_sender=lambda t, b, u: calls.append(("gtk", t, b, u)) or True,
                 fdo_sender=lambda t, b, u: calls.append(("fdo", t, b, u)) or True,
                 now_fn=lambda: 50_000,
@@ -336,7 +336,7 @@ class NotifierTests(unittest.TestCase):
             r2 = dispatch_update_notification(
                 status,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_sender=lambda t, b, u: True,
                 fdo_sender=lambda t, b, u: True,
                 now_fn=lambda: 50_100,
@@ -349,7 +349,7 @@ class NotifierTests(unittest.TestCase):
             r3 = dispatch_update_notification(
                 empty,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_clearer=lambda: cleared.append(True) or True,
                 now_fn=lambda: 50_200,
             )
@@ -364,7 +364,7 @@ class NotifierTests(unittest.TestCase):
                 status,
                 force=True,
                 state_path=state_path,
-                which_fn=lambda name: "/usr/bin/anduinos-store",
+                which_fn=lambda name: "/usr/bin/anduinos-app-center",
                 gtk_sender=lambda t, b, u: False,
                 fdo_sender=lambda t, b, u: fdo_calls.append((t, b)) or True,
                 now_fn=lambda: 60_000,

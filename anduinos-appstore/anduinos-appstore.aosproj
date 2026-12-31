@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-appstore</PackageName>
-    <PackageVersion>2.1.2-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.2-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS app store metapackage — GNOME Software with Flatpak support. Install this if you want a graphical app store and Flatpak sandboxed applications.</PackageDescription>
     <Section>metapackages</Section>
@@ -18,7 +18,7 @@
   <ItemGroup>
     <!-- Store metapackage policy:
          - Legacy suites (noble / resolute / stonking):
-           Depends on "gnome-software | anduinos-store" (first alternative MUST
+           Depends on "gnome-software | anduinos-app-center" (first alternative MUST
            match each suite's default Recommend because APT 3.0 evaluates Depends
            before Recommends) and Recommends gnome-software + plugins.
            Single-clause Condition per legacy suite keeps compatibility across
@@ -26,17 +26,17 @@
          - Ubuntu 27.04 (Tenacious) and all future suites (27.10, 28.04...):
            When adding any post-stonking suite to TargetSuites, add negated-suite
            rules (supported by Apkg >= 10.0.80) so all future releases default to
-           anduinos-store without per-release edits:
+           anduinos-app-center without per-release edits:
              Condition="'$(Suite)' != 'noble-addon' and '$(Suite)' != 'resolute-addon' and '$(Suite)' != 'stonking-addon'"
-             - <Dependency Include="anduinos-store | gnome-software" ... />
-             - <Recommend Include="anduinos-store" ... />
+             - <Dependency Include="anduinos-app-center | gnome-software" ... />
+             - <Recommend Include="anduinos-app-center" ... />
              - <Recommend Include="anduinos-deb-installer" ... />
              - <Recommend Include="anduinos-apt-apps-manager" ... />
              - <Recommend Include="anduinos-system-updater" ... />
            Enforced by tests/test_appstore_contract.py. -->
-    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'noble-addon'" />
-    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'resolute-addon'" />
-    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'stonking-addon'" />
+    <Dependency Include="gnome-software | anduinos-app-center" Condition="'$(Suite)' == 'noble-addon'" />
+    <Dependency Include="gnome-software | anduinos-app-center" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Dependency Include="gnome-software | anduinos-app-center" Condition="'$(Suite)' == 'stonking-addon'" />
 
     <Recommend Include="flatpak" />
     <Recommend Include="gnome-software" Condition="'$(Suite)' == 'noble-addon'" />

@@ -1,0 +1,91 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-app-center</PackageName>
+    <PackageVersion>0.8.1-11+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
+    <Section>utils</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Step 09: take over org.gnome.Software D-Bus bridge & desktop identity.
+         Companion Recommends are added progressively once each package lands in
+         the repository (Step 11: anduinos-deb-installer; Step 13:
+         anduinos-apt-apps-manager; Step 16: anduinos-system-updater). -->
+    <Conflicts>gnome-software, anduinos-store</Conflicts>
+    <Replaces>gnome-software, anduinos-store</Replaces>
+    <Provides>anduinos-store</Provides>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="python3-gi-cairo" />
+    <Dependency Include="gir1.2-gdkpixbuf-2.0" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+    <Dependency Include="flatpak" />
+    <Recommend Include="anduinos-deb-installer" />
+    <Recommend Include="anduinos-apt-apps-manager" />
+    <Recommend Include="anduinos-system-updater" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n scripts/prerm.sh" />
+    <PrebuildCommand Run="bash compile-locales.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-app-center" Target="/usr/bin/anduinos-app-center" />
+    <IncludeFile Include="src/anduinos_app_center/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/__init__.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/i18n.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/models.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/models.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/flatpak_env.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flatpak_env.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/catalog.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/catalog.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/flathub_api.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flathub_api.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/integrations.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/engine.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/engine.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/dbus_bridge.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/dbus_bridge.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/transactions.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/transactions.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/theme.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/widgets.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/discover.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/discover.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/showcase_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/showcase_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/charts_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/charts_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/queue_dialog.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/queue_dialog.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/installed_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/installed_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/updates_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/updates_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/system_apps_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/system_apps_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/detail_drawer.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/window.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/window.py" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AppCenter.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.AppCenter.svg" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AppCenter-symbolic.svg" Target="/usr/share/icons/hicolor/symbolic/apps/com.anduinos.AppCenter-symbolic.svg" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AppCenter.service" Target="/usr/share/dbus-1/services/com.anduinos.AppCenter.service" Mode="644" />
+    <IncludeFile Include="data/org.gnome.Software.desktop" Target="/usr/share/applications/org.gnome.Software.desktop" Mode="644" />
+    <IncludeFile Include="data/org.gnome.Software.service" Target="/usr/share/dbus-1/services/org.gnome.Software.service" Mode="644" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
+    <PostInstallScript Include="scripts/postinst.sh" />
+    <PreRemoveScript Include="scripts/prerm.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamApplication Include="data/com.anduinos.AppCenter.desktop" Icon="data/com.anduinos.AppCenter.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+    <TestCommand Name="gui" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 GTK_A11Y=none dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -p 'test_*.py' -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>
