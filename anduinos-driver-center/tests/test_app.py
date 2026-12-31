@@ -117,7 +117,8 @@ class AppTests(unittest.TestCase):
     def test_command_line_opens_requested_page_in_new_or_existing_window(self):
         for entitled in (False, True):
             for existing in (False, True):
-                for arguments in ([], ["--page", "secure-boot"], ["--page=secure-boot"],
+                for arguments in ([], ["--page", "firmware"], ["--page=firmware"],
+                                  ["--page", "secure-boot"], ["--page=secure-boot"],
                                   ["--page", "recovery"], ["--page=recovery"],
                                   ["--page", "encryption"], ["--page=encryption"],
                                   ["--page", "xbox"], ["--page=xbox"]):
@@ -162,6 +163,28 @@ class AppTests(unittest.TestCase):
         self.assertEqual(preview.get_application_id(), app.APP_ID + ".ProTest")
         self.assertFalse(normal.has_pro_entitlement)
         self.assertTrue(preview.has_pro_entitlement)
+
+    def test_open_firmware_action_opens_new_or_switches_existing_window(self):
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                lic_state = app.SystemLicenseState.COMMUNITY
+                application = Mock(has_pro_entitlement=False, license_state=lic_state)
+                with patch.object(app, "DriverCenterWindow") as constructor:
+                    window = Mock() if existing else constructor.return_value
+                    application.get_active_window.return_value = window if existing else None
+                    app.DriverCenterApplication._open_firmware(application, Mock(), None)
+                if existing:
+                    constructor.assert_not_called()
+                    self.assertEqual(window._selected_page_name, "firmware")
+                    window._select_page.assert_called_once_with("firmware")
+                else:
+                    constructor.assert_called_once_with(
+                        application,
+                        initial_page="firmware",
+                        has_pro_entitlement=False,
+                        license_state=lic_state,
+                    )
+                window.present.assert_called_once()
 
     def test_community_scan_does_not_run_paid_storage_probes(self):
         for entitled in (False, True):
