@@ -29,6 +29,7 @@ class PackageContractTests(unittest.TestCase):
             "gir1.2-gtk-4.0",
             "gir1.2-adw-1",
             "flatpak",
+            "pkexec",
         ):
             self.assertIn(required, deps, f"Missing required dependency: {required}")
 
@@ -127,6 +128,25 @@ class PackageContractTests(unittest.TestCase):
         self.assertIn("remote-add --if-not-exists", body)
         self.assertIn("checked-hash", body)
         self.assertIn("gtk-update-icon-cache", body)
+
+    def test_flathub_source_helper_and_polkit_policy_are_packaged(self):
+        tree = ET.parse(PKG_ROOT / "anduinos-app-center.aosproj")
+        helper_inc = tree.find(".//IncludeScript[@Include='scripts/flathub-source-helper']")
+        self.assertIsNotNone(helper_inc)
+        assert helper_inc is not None
+        self.assertEqual(
+            helper_inc.attrib.get("Target"),
+            "/usr/libexec/anduinos-app-center/flathub-source-helper",
+        )
+
+        policy_inc = tree.find(".//IncludeFile[@Include='data/com.anduinos.AppCenter.policy']")
+        self.assertIsNotNone(policy_inc)
+        assert policy_inc is not None
+        self.assertEqual(
+            policy_inc.attrib.get("Target"),
+            "/usr/share/polkit-1/actions/com.anduinos.AppCenter.policy",
+        )
+        self.assertEqual(policy_inc.attrib.get("Mode"), "644")
 
 
 if __name__ == "__main__":

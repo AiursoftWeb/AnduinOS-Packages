@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-app-center</PackageName>
-    <PackageVersion>0.8.1-13+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.8.1-14+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -35,6 +35,7 @@
     <Dependency Include="gir1.2-gtk-4.0" />
     <Dependency Include="gir1.2-adw-1" />
     <Dependency Include="flatpak" />
+    <Dependency Include="pkexec" />
     <Recommend Include="anduinos-deb-installer" />
     <Recommend Include="anduinos-apt-apps-manager" />
     <Recommend Include="anduinos-system-updater" />
@@ -52,6 +53,8 @@
     <IncludeFile Include="src/anduinos_app_center/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/i18n.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/models.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/models.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/flatpak_env.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flatpak_env.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/flathub_source.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flathub_source.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_app_center/flathub_source_dialog.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flathub_source_dialog.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/catalog.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/catalog.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/flathub_api.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/flathub_api.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/integrations.py" Mode="644" />
@@ -69,6 +72,8 @@
     <IncludeFile Include="src/anduinos_app_center/system_apps_page.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/system_apps_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_app_center/window.py" Target="/usr/lib/python3/dist-packages/anduinos_app_center/window.py" Mode="644" />
+    <IncludeScript Include="scripts/flathub-source-helper" Target="/usr/libexec/anduinos-app-center/flathub-source-helper" />
+    <IncludeFile Include="data/com.anduinos.AppCenter.policy" Target="/usr/share/polkit-1/actions/com.anduinos.AppCenter.policy" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.AppCenter.svg" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter-symbolic.svg" Target="/usr/share/icons/hicolor/symbolic/apps/com.anduinos.AppCenter-symbolic.svg" Mode="644" />
     <IncludeFile Include="data/com.anduinos.AppCenter.service" Target="/usr/share/dbus-1/services/com.anduinos.AppCenter.service" Mode="644" />

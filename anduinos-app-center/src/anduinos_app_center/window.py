@@ -22,6 +22,7 @@ from .charts_page import ChartsPageBuilder
 from .detail_drawer import DetailDrawerController
 from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
+from .flathub_source_dialog import FlathubSourceDialog
 from .i18n import _
 from .installed_page import InstalledPageBuilder
 from .models import (
@@ -578,6 +579,7 @@ class StoreWindow(Adw.ApplicationWindow):
         hb.set_title_widget(self.search_entry)
 
         main_menu = Gio.Menu()
+        main_menu.append(_("Flathub Software Source…"), "app.flathub-source")
         main_menu.append(_("About App Center"), "app.about")
         self.main_menu = main_menu
         self.menu_button = Gtk.MenuButton(
@@ -662,6 +664,21 @@ class StoreWindow(Adw.ApplicationWindow):
             GLib.idle_add(self._on_catalog_ready, count)
 
         threading.Thread(target=_worker, daemon=True, name="store-catalog-load").start()
+
+    def on_flathub_source_changed(self, _uri: str) -> None:
+        """Refresh remotes and catalog after system Flathub mirror changes."""
+        if self._destroyed:
+            return
+        try:
+            self.engine.remotes = self.engine.flatpak_env.list_remotes(
+                include_user=True, include_disabled=False
+            )
+        except Exception:
+            pass
+        active_task, _queued, _history = self.tx_queue.snapshot()
+        if active_task is None:
+            self._appstream_sync_attempted = False
+            self._load_catalog_async()
 
     def _on_catalog_ready(self, _count: int) -> bool:
         if self._destroyed:
@@ -1962,15 +1979,45 @@ class StoreApplication(Adw.Application):
         self._engine = engine
         self.window: StoreWindow | None = None
         self.about_dialog: Adw.AboutDialog | None = None
+        self.flathub_source_dialog: FlathubSourceDialog | None = None
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
         open_updates_act = Gio.SimpleAction.new("open-updates", None)
         open_updates_act.connect("activate", self._on_action_open_updates)
         self.add_action(open_updates_act)
+        flathub_source_act = Gio.SimpleAction.new("flathub-source", None)
+        flathub_source_act.connect("activate", self._on_action_flathub_source)
+        self.add_action(flathub_source_act)
         about_act = Gio.SimpleAction.new("about", None)
         about_act.connect("activate", self._on_action_about)
         self.add_action(about_act)
+
+    def show_flathub_source_dialog(self, *, auto_load: bool = True) -> FlathubSourceDialog:
+        """Present the native 2-Tab Flathub Software Source PreferencesDialog."""
+        if self.flathub_source_dialog is not None and not self.flathub_source_dialog._destroyed:
+            return self.flathub_source_dialog
+        parent = self.get_active_window() or (self.window if self._has_live_window() else None)
+        on_changed = (
+            self.window.on_flathub_source_changed
+            if self._has_live_window() and self.window is not None
+            else None
+        )
+        dialog = FlathubSourceDialog(on_source_changed=on_changed, auto_load=auto_load)
+        self.flathub_source_dialog = dialog
+
+        def _clear_ref(_dlg: Adw.PreferencesDialog) -> None:
+            if self.flathub_source_dialog is dialog:
+                self.flathub_source_dialog = None
+
+        dialog.connect("closed", _clear_ref)
+        dialog.present(parent)
+        return dialog
+
+    def _on_action_flathub_source(
+        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
+    ) -> None:
+        self.show_flathub_source_dialog()
 
     def show_about_dialog(self, *, version: str | None = None) -> Adw.AboutDialog:
         """Present the standard Libadwaita About dialog on the active window."""

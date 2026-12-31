@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AnduinOS</vendor>
+  <vendor_url>https://www.anduinos.com</vendor_url>
+  <action id="com.anduinos.AppCenter.manage-flathub-source">
+    <description>Change Flathub software source</description>
+    <description xml:lang="hr">Promijeni izvor softvera Flathub</description>
+    <description xml:lang="ar_SA">تغيير مصدر برامج Flathub</description>
+    <description xml:lang="zh_CN">更改 Flathub 软件源</description>
+    <description xml:lang="zh_HK">變更 Flathub 軟件來源</description>
+    <description xml:lang="zh_TW">變更 Flathub 軟體來源</description>
+    <description xml:lang="da_DK">Skift Flathub-softwarekilde</description>
+    <description xml:lang="en_GB">Change Flathub software source</description>
+    <description xml:lang="fi_FI">Vaihda Flathub-ohjelmistolähde</description>
+    <description xml:lang="fr_FR">Modifier la source logicielle Flathub</description>
+    <description xml:lang="de_DE">Flathub-Softwarequelle ändern</description>
+    <description xml:lang="el_GR">Αλλαγή πηγής λογισμικού Flathub</description>
+    <description xml:lang="hi_IN">Flathub सॉफ़्टवेयर स्रोत बदलें</description>
+    <description xml:lang="id_ID">Ubah sumber perangkat lunak Flathub</description>
+    <description xml:lang="it_IT">Cambia la sorgente software Flathub</description>
+    <description xml:lang="ja_JP">Flathub ソフトウェアソースを変更します</description>
+    <description xml:lang="ko_KR">Flathub 소프트웨어 소스 변경</description>
+    <description xml:lang="nl_NL">Flathub-softwarebron wijzigen</description>
+    <description xml:lang="pl_PL">Zmień źródło oprogramowania Flathub</description>
+    <description xml:lang="pt_PT">Alterar a fonte de software Flathub</description>
+    <description xml:lang="pt_BR">Alterar a fonte de software Flathub</description>
+    <description xml:lang="ro_RO">Schimbă sursa software Flathub</description>
+    <description xml:lang="ru_RU">Изменить источник программ Flathub</description>
+    <description xml:lang="es_ES">Cambiar la fuente de software Flathub</description>
+    <description xml:lang="sv_SE">Byt Flathub-programvarukälla</description>
+    <description xml:lang="th_TH">เปลี่ยนแหล่งซอฟต์แวร์ Flathub</description>
+    <description xml:lang="tr_TR">Flathub yazılım kaynağını değiştirin</description>
+    <description xml:lang="uk_UA">Змінити джерело програм Flathub</description>
+    <description xml:lang="vi_VN">Thay đổi nguồn phần mềm Flathub</description>
+    <message>Authentication is required to change the Flathub software source</message>
+    <message xml:lang="hr">Za promjenu izvora softvera Flathub potrebna je autentifikacija</message>
+    <message xml:lang="ar_SA">المصادقة مطلوبة لتغيير مصدر برامج Flathub</message>
+    <message xml:lang="zh_CN">更改 Flathub 软件源需要身份验证</message>
+    <message xml:lang="zh_HK">變更 Flathub 軟件來源需要進行驗證</message>
+    <message xml:lang="zh_TW">變更 Flathub 軟體來源需要進行驗證</message>
+    <message xml:lang="da_DK">Godkendelse er påkrævet for at skifte Flathub-softwarekilde</message>
+    <message xml:lang="en_GB">Authentication is required to change the Flathub software source</message>
+    <message xml:lang="fi_FI">Flathub-ohjelmistolähteen vaihtaminen vaatii todennuksen</message>
+    <message xml:lang="fr_FR">Une authentification est requise pour modifier la source logicielle Flathub</message>
+    <message xml:lang="de_DE">Zum Ändern der Flathub-Softwarequelle ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="el_GR">Απαιτείται επαλήθευση για την αλλαγή της πηγής λογισμικού Flathub</message>
+    <message xml:lang="hi_IN">Flathub सॉफ़्टवेयर स्रोत बदलने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="id_ID">Autentikasi diperlukan untuk mengubah sumber perangkat lunak Flathub</message>
+    <message xml:lang="it_IT">È richiesta l'autenticazione per cambiare la sorgente software Flathub</message>
+    <message xml:lang="ja_JP">Flathub ソフトウェアソースを変更するには認証が必要です</message>
+    <message xml:lang="ko_KR">Flathub 소프트웨어 소스를 변경하려면 인증이 필요합니다</message>
+    <message xml:lang="nl_NL">Authenticatie is vereist om de Flathub-softwarebron te wijzigen</message>
+    <message xml:lang="pl_PL">Wymagane jest uwierzytelnienie, aby zmienić źródło oprogramowania Flathub</message>
+    <message xml:lang="pt_PT">É necessária autenticação para alterar a fonte de software Flathub</message>
+    <message xml:lang="pt_BR">É necessária autenticação para alterar a fonte de software Flathub</message>
+    <message xml:lang="ro_RO">Este necesară autentificarea pentru a schimba sursa software Flathub</message>
+    <message xml:lang="ru_RU">Для изменения источника программ Flathub требуется аутентификация</message>
+    <message xml:lang="es_ES">Se requiere autenticación para cambiar la fuente de software Flathub</message>
+    <message xml:lang="sv_SE">Autentisering krävs för att byta Flathub-programvarukälla</message>
+    <message xml:lang="th_TH">จำเป็นต้องมีการยืนยันตัวตนเพื่อเปลี่ยนแหล่งซอฟต์แวร์ Flathub</message>
+    <message xml:lang="tr_TR">Flathub yazılım kaynağını değiştirmek için kimlik doğrulaması gereklidir</message>
+    <message xml:lang="uk_UA">Для зміни джерела програм Flathub потрібна автентифікація</message>
+    <message xml:lang="vi_VN">Cần xác thực để thay đổi nguồn phần mềm Flathub</message>
+    <icon_name>com.anduinos.AppCenter</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-app-center/flathub-source-helper</annotate>
+  </action>
+</policyconfig>
