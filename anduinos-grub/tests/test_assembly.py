@@ -223,8 +223,13 @@ done
         self.assertIn("anduinos_keyboard_us_tip", legacy_keyboard)
         self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', legacy_keyboard)
         self.assertIn("set gfxmode=auto", legacy_keyboard)
-        self.assertIn('if [ "$anduinos_unlock_in_text" != "1" ]; then', functions)
+        self.assertNotIn("Hold Shift", functions)
         self.assertNotIn("Hold Shift", legacy_keyboard)
+        # Keep boot_menu strictly inside the 30%..30%+400 terminal box at every resolution (incl. 4K).
+        theme = (ROOT / "unlock/theme.txt").read_text()
+        self.assertIn('terminal-height: "400"', theme)
+        self.assertIn("top = 30%+120", theme)
+        self.assertIn("height = 160", theme)
         for removed in ("save_env", "gfx_pending", "auto_fallback", "commit_gfx", "try_graphics", "1280x800"):
             self.assertNotIn(removed, legacy_keyboard, f"Unexpected removed symbol in legacy-keyboard.cfg: {removed}")
             self.assertNotIn(removed, legacy_menu, f"Unexpected removed symbol in legacy-menu.cfg: {removed}")
