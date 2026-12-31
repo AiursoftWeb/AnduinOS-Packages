@@ -102,7 +102,7 @@ def validate_flathub_uri(uri: str) -> str:
 
 def _validate_redirect_url(original_url: str, target_url: str) -> str:
     """Allow only safe HTTP(S) redirects and block HTTPS->HTTP downgrades."""
-    if not target_url or any(ord(char) < 33 or ord(char) == 127 for char in target_url):
+    if not target_url or any(ord(char) < 33 or ord(char) >= 127 for char in target_url):
         raise ValueError("Invalid redirect address")
     try:
         orig = urllib.parse.urlsplit(original_url)

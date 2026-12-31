@@ -1,8 +1,16 @@
-"""Unified Updates page (APT System Updates + Flatpak App Updates) for AnduinOS App Center.
+"""Unified Updates page (Updates v3 baseline: APT System Updates + Flatpak App Updates).
 
-Zero APT imports inside App Center: all system update state, privileged upgrades,
-automatic security update toggles, and reboot triggers are delegated cleanly to
-`anduinos-system-updater`.
+Follows the Chairman-approved Updates v3 specification:
+1. Strictly 3 body font tiers: 15px/650 top status sentence, 13.5px/500 row titles,
+   12.5px/400 subtitles and 12.5px/600 secondary group headings.
+2. Only ONE status icon on the entire page (top-left 28px circular icon); zero decorative
+   icons on Automatic settings or System package rows; only 32px app icons on App rows.
+3. Empty update collections hide their entire group; zero disabled "Up to Date" buttons.
+4. Fixed top-to-bottom order: Top status card -> Automatic settings group -> (conditional)
+   Reboot banner -> (conditional) System packages · N -> (conditional) Apps · N.
+5. Inline red "· Security" marker on package subtitles; zero pill stacks or nested cards.
+6. Native boxed-list rows (>=56px height, 1px hairline dividers, aligned left text edge).
+7. Zero APT imports inside App Center: delegates all APT work to `anduinos-system-updater`.
 """
 
 from __future__ import annotations
@@ -15,12 +23,18 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("GLib", "2.0")
-from gi.repository import Adw, GLib, Gtk, Pango
+from gi.repository import Adw, GLib, Gtk
 
 from .engine import StoreEngine
 from .i18n import _
-from .models import AppEntry, SystemUpdatePackage, SystemUpdateSnapshot, SystemUpgradeProgress, format_bytes
-from .widgets import attach_card_activation, ellipsize_label, make_app_icon, make_verified_medal
+from .models import (
+    AppEntry,
+    SystemUpdatePackage,
+    SystemUpdateSnapshot,
+    SystemUpgradeProgress,
+    format_bytes,
+)
+from .widgets import attach_card_activation, ellipsize_label, make_app_icon
 
 DEFAULT_VISIBLE_PACKAGES = 10
 
@@ -36,13 +50,16 @@ def format_last_checked(ts: int) -> str:
         return ""
     try:
         dt = datetime.datetime.fromtimestamp(ts)
-        return dt.strftime("%Y-%m-%d %H:%M")
+        now = datetime.datetime.now()
+        if dt.date() == now.date():
+            return _("today at %s") % _ltr(dt.strftime("%H:%M"))
+        return _ltr(dt.strftime("%Y-%m-%d %H:%M"))
     except (OSError, OverflowError, ValueError):
         return ""
 
 
 class UpdatesPageBuilder:
-    """Renders the unified Updates tab: top Check button, Reboot banner, APT System Updates, Flatpak App Updates."""
+    """Renders the Updates v3 page: Status card, Automatic group, Reboot banner, System packages, Apps."""
 
     def __init__(
         self,
@@ -103,7 +120,7 @@ class UpdatesPageBuilder:
         self._sys_progress_pct: Gtk.Label | None = None
         self._sys_cancel_btn: Gtk.Button | None = None
         self._sys_log_buf: Gtk.TextBuffer | None = None
-        self._sys_snapshot_pill: Gtk.Box | None = None
+        self._sys_snapshot_lbl: Gtk.Label | None = None
         self._pulse_timer: int = 0
 
     def stop_timers(self) -> None:
@@ -132,7 +149,7 @@ class UpdatesPageBuilder:
         return True
 
     def populate(self, container: Gtk.Box) -> int:
-        """Render the complete unified Updates page and return combined pending update count."""
+        """Render the Updates v3 layout and return combined pending update count."""
         self.stop_timers()
         self._last_container = container
         self._unattended_switch = None
@@ -143,7 +160,7 @@ class UpdatesPageBuilder:
         self._sys_progress_pct = None
         self._sys_cancel_btn = None
         self._sys_log_buf = None
-        self._sys_snapshot_pill = None
+        self._sys_snapshot_lbl = None
 
         sys_status = self._get_sys_status()
         sys_loading = self._is_sys_loading()
@@ -156,8 +173,8 @@ class UpdatesPageBuilder:
         sys_count = sys_status.update_count if sys_status is not None else 0
         fp_count = len(updatable_apps)
 
-        # GNOME HIG visual calm: at most ONE solid primary accent button on the entire Updates page.
-        # Priority: 1) Update System (APT) -> 2) Update Apps (Flatpak) -> 3) Restart Now (when updates done).
+        # At most ONE solid primary CTA button on the entire Updates page:
+        # 1) Update System -> 2) Update All (when system has 0 updates) -> 3) Restart Now.
         sys_actionable = (
             sys_status is not None
             and sys_count > 0
@@ -174,9 +191,12 @@ class UpdatesPageBuilder:
         else:
             primary_cta = ""
 
-        # 1. Top Unified Summary Bar (ONLY one clear Check for Updates button)
-        container.append(
-            self._build_top_bar(
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
+        root.set_hexpand(True)
+
+        # 1. Fixed Top Status Card (ONLY status icon on the page + Check for Updates)
+        root.append(
+            self._build_status_card(
                 sys_status=sys_status,
                 sys_count=sys_count,
                 fp_count=fp_count,
@@ -186,34 +206,46 @@ class UpdatesPageBuilder:
             )
         )
 
-        # 2. Prominent Restart Required Banner (shown whenever /var/run/reboot-required exists)
+        # 2. Fixed Automatic Settings Group (ALWAYS anchored directly below Top Status Card)
+        if sys_status is not None:
+            root.append(self._build_automatic_group(sys_status, busy=sys_prog.active))
+
+        # 3. Conditional Reboot Banner (ONLY when /var/run/reboot-required exists)
         if sys_status is not None and sys_status.reboot_required:
-            container.append(self._build_reboot_banner(sys_status, is_primary=(primary_cta == "reboot")))
+            root.append(self._build_reboot_banner(sys_status, is_primary=(primary_cta == "reboot")))
 
-        # 3. Section A: System Updates (APT) — dedicated Update System button + Btrfs + Auto Security toggle
-        container.append(
-            self._build_system_updates_card(
-                sys_status=sys_status,
-                loading=sys_loading,
-                has_error=sys_error,
-                progress=sys_prog,
-                is_primary=(primary_cta == "system"),
-            )
+        # 4. Conditional System packages · N (HIDDEN when 0 updates and idle)
+        show_system_group = (
+            sys_count > 0
+            or sys_prog.active
+            or (sys_loading and sys_status is None)
+            or (sys_error and sys_status is None)
         )
-
-        # 4. Section B: App Updates (Flatpak) — dedicated Update Apps button + updatable app grid
-        container.append(
-            self._build_flatpak_updates_card(
-                installed_count=len(installed_apps),
-                updatable_apps=updatable_apps,
-                is_primary=(primary_cta == "apps"),
+        if show_system_group:
+            root.append(
+                self._build_system_packages_group(
+                    sys_status=sys_status,
+                    loading=sys_loading,
+                    has_error=sys_error,
+                    progress=sys_prog,
+                    is_primary=(primary_cta == "system"),
+                )
             )
-        )
 
+        # 5. Conditional Apps · N (HIDDEN when 0 app updates and not updating)
+        if fp_count > 0 or self._is_fp_updating_all():
+            root.append(
+                self._build_apps_group(
+                    updatable_apps=updatable_apps,
+                    is_primary=(primary_cta == "apps"),
+                )
+            )
+
+        container.append(root)
         return sys_count + fp_count
 
     def update_system_progress_in_place(self, progress: SystemUpgradeProgress) -> bool:
-        """Update the live APT progress bar, phase copy, card header, snapshot shield, and log without rebuilding."""
+        """Update the live APT progress bar, phase copy, snapshot indicator, and log without rebuilding."""
         if self._sys_progress_bar is None or self._sys_progress_label is None:
             return False
         phase_txt = self._phase_status_text(progress)
@@ -243,15 +275,15 @@ class UpdatesPageBuilder:
             show_cancel = progress.cancellable and progress.phase != "authenticating"
             self._sys_cancel_btn.set_visible(show_cancel)
             self._sys_cancel_btn.set_sensitive(show_cancel)
-        if self._sys_snapshot_pill is not None and progress.snapshot_id:
-            self._sys_snapshot_pill.set_visible(True)
-            self._sys_snapshot_pill.set_tooltip_text(progress.snapshot_id)
+        if self._sys_snapshot_lbl is not None and progress.snapshot_id:
+            self._sys_snapshot_lbl.set_visible(True)
+            self._sys_snapshot_lbl.set_tooltip_text(progress.snapshot_id)
         if self._sys_log_buf is not None:
             self._sys_log_buf.set_text("\n".join(progress.log_lines[-200:]))
         return True
 
     def sync_unattended_switch(self, enabled: bool, *, sensitive: bool = True) -> None:
-        """Synchronize the Automatic Security Updates switch state without triggering signal recursion."""
+        """Synchronize the Security updates switch state without triggering signal recursion."""
         sw = self._unattended_switch
         if sw is None:
             return
@@ -262,7 +294,8 @@ class UpdatesPageBuilder:
         finally:
             self._syncing_switch = False
 
-    def _build_top_bar(
+    # ── 1. Top Status Card ──────────────────────────────────────────────────
+    def _build_status_card(
         self,
         *,
         sys_status: SystemUpdateSnapshot | None,
@@ -275,32 +308,47 @@ class UpdatesPageBuilder:
         card = Gtk.Box()
         card.add_css_class("glass-card")
         row = Gtk.Box(spacing=14)
-        row.set_margin_top(14)
-        row.set_margin_bottom(14)
-        row.set_margin_start(16)
-        row.set_margin_end(16)
+        row.set_margin_top(16)
+        row.set_margin_bottom(16)
+        row.set_margin_start(18)
+        row.set_margin_end(18)
         row.set_hexpand(True)
 
-        ic = Gtk.Image.new_from_icon_name("software-update-available-symbolic")
-        ic.set_pixel_size(28)
-        ic.set_valign(Gtk.Align.CENTER)
-        row.append(ic)
+        total = sys_count + fp_count
+        is_pending = total > 0 or upgrading_sys or checking
 
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        # Sole status icon on the entire page (28x28 circular badge)
+        icon_plate = Adw.Bin()
+        icon_plate.set_size_request(28, 28)
+        icon_plate.set_hexpand(False)
+        icon_plate.set_vexpand(False)
+        icon_plate.set_halign(Gtk.Align.CENTER)
+        icon_plate.set_valign(Gtk.Align.CENTER)
+        icon_plate.add_css_class("updates-status-pending" if is_pending else "updates-status-ok")
+        ic = Gtk.Image.new_from_icon_name(
+            "go-down-symbolic" if is_pending else "object-select-symbolic"
+        )
+        ic.set_pixel_size(14)
+        ic.set_halign(Gtk.Align.CENTER)
+        ic.set_valign(Gtk.Align.CENTER)
+        icon_plate.set_child(ic)
+        row.append(icon_plate)
+
+        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         tc.set_hexpand(True)
         tc.set_valign(Gtk.Align.CENTER)
 
-        total = sys_count + fp_count
-        title_row = Gtk.Box(spacing=8)
-        title_row.append(ellipsize_label(_("Updates"), css=["store-card-title"]))
-        if total > 0:
-            badge_txt = _("1 update") if total == 1 else _("%d updates") % total
-            pill = Gtk.Label(label=badge_txt)
-            pill.add_css_class("badge-new-pill")
-            pill.set_valign(Gtk.Align.CENTER)
-            title_row.append(pill)
-        tc.append(title_row)
+        if upgrading_sys:
+            title_txt = _("Installing system updates...")
+        elif checking:
+            title_txt = _("Checking for updates...")
+        elif total > 0:
+            title_txt = _("1 update available") if total == 1 else _("%d updates available") % total
+        else:
+            title_txt = _("Everything is up to date")
+        tc.append(ellipsize_label(title_txt, css=["updates-status-title"]))
 
+        checked_str = format_last_checked(sys_status.last_refresh_timestamp) if sys_status else ""
         if upgrading_sys:
             sub = (
                 _("Waiting for administrator authentication...")
@@ -310,40 +358,35 @@ class UpdatesPageBuilder:
         elif checking:
             sub = _("Checking for system and app updates...")
         elif total > 0:
+            parts: list[str] = []
             if sys_count > 0 and fp_count > 0:
-                sub = _("%(sys)d system and %(apps)d app updates are ready to install.") % {
-                    "sys": sys_count,
-                    "apps": fp_count,
-                }
+                parts.append(
+                    _("%(sys)d system packages and %(apps)d apps") % {"sys": sys_count, "apps": fp_count}
+                )
             elif sys_count > 0:
-                sub = (
-                    _("1 system update is ready to install.")
-                    if sys_count == 1
-                    else _("%d system updates are ready to install.") % sys_count
+                parts.append(
+                    _("1 system package") if sys_count == 1 else _("%d system packages") % sys_count
                 )
             else:
-                sub = (
-                    _("1 app update is ready to install.")
-                    if fp_count == 1
-                    else _("%d app updates are ready to install.") % fp_count
-                )
+                parts.append(_("1 app") if fp_count == 1 else _("%d apps") % fp_count)
+            if sys_status is not None and sys_status.total_download_bytes > 0:
+                parts.append(_ltr(format_bytes(sys_status.total_download_bytes)))
+            if checked_str:
+                parts.append(_("Last checked %s") % checked_str)
+            sub = " · ".join(parts)
         elif sys_status is not None:
             if self._has_fp_error():
                 sub = _("Could not check for Flatpak updates.")
             elif self._has_checked_fp():
-                sub = _("Your system and apps are up to date.")
-                checked_str = format_last_checked(sys_status.last_refresh_timestamp)
-                if checked_str:
-                    sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": _ltr(checked_str)}
+                sub = _("Last checked %s") % checked_str if checked_str else _("Your system and apps are up to date.")
             else:
                 sub = _("System is up to date. Check for Flatpak app updates.")
-                checked_str = format_last_checked(sys_status.last_refresh_timestamp)
                 if checked_str:
-                    sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": _ltr(checked_str)}
+                    sub = _("%(msg)s · Last checked %(time)s") % {"msg": sub, "time": checked_str}
         else:
             sub = _("Keep your AnduinOS system and Flatpak apps safe and up to date.")
 
-        top_sub_lbl = ellipsize_label(sub, lines=2, css=["store-card-summary"])
+        top_sub_lbl = ellipsize_label(sub, lines=2, css=["updates-row-sub"])
         self._top_bar_subtitle = top_sub_lbl
         tc.append(top_sub_lbl)
         row.append(tc)
@@ -364,25 +407,68 @@ class UpdatesPageBuilder:
         card.append(row)
         return card
 
+    # ── 2. Fixed Automatic Settings Group ───────────────────────────────────
+    def _build_automatic_group(self, status: SystemUpdateSnapshot, *, busy: bool) -> Gtk.Widget:
+        group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        group.append(ellipsize_label(_("Automatic"), css=["updates-group-title"]))
+
+        listbox = Gtk.ListBox()
+        listbox.set_selection_mode(Gtk.SelectionMode.NONE)
+        listbox.add_css_class("updates-boxed-list")
+
+        # Row 1: Security updates toggle (ZERO icon)
+        sw = Gtk.Switch(valign=Gtk.Align.CENTER)
+        self._syncing_switch = True
+        sw.set_active(status.unattended_enabled)
+        self._syncing_switch = False
+        sw.set_sensitive(not busy and not self._is_toggling_unattended())
+        sw.connect("state-set", self._on_unattended_state_set)
+        self._unattended_switch = sw
+        listbox.append(
+            self._make_boxed_row(
+                title=_("Security updates"),
+                subtitle=_("Install important patches in the background"),
+                suffix=sw,
+            )
+        )
+
+        # Row 2: Snapshot before upgrading (read-only plain text "On", ZERO icon)
+        if status.btrfs_snapshots_active:
+            on_lbl = Gtk.Label(label=_("On"))
+            on_lbl.add_css_class("updates-row-sub")
+            on_lbl.set_valign(Gtk.Align.CENTER)
+            listbox.append(
+                self._make_boxed_row(
+                    title=_("Snapshot before upgrading"),
+                    subtitle=_("A Btrfs restore point is saved before each system upgrade"),
+                    suffix=on_lbl,
+                )
+            )
+
+        group.append(listbox)
+        return group
+
+    def _on_unattended_state_set(self, _sw: Gtk.Switch, state: bool) -> bool:
+        if self._syncing_switch:
+            return False
+        self.on_toggle_unattended(bool(state))
+        return True
+
+    # ── 3. Conditional Reboot Banner ────────────────────────────────────────
     def _build_reboot_banner(self, status: SystemUpdateSnapshot, *, is_primary: bool = False) -> Gtk.Widget:
         card = Gtk.Box()
         card.add_css_class("updates-reboot-banner")
         row = Gtk.Box(spacing=14)
         row.set_margin_top(14)
         row.set_margin_bottom(14)
-        row.set_margin_start(16)
-        row.set_margin_end(16)
+        row.set_margin_start(18)
+        row.set_margin_end(18)
         row.set_hexpand(True)
 
-        ic = Gtk.Image.new_from_icon_name("system-reboot-symbolic")
-        ic.set_pixel_size(24)
-        ic.set_valign(Gtk.Align.CENTER)
-        row.append(ic)
-
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         tc.set_hexpand(True)
         tc.set_valign(Gtk.Align.CENTER)
-        tc.append(ellipsize_label(_("Restart Required to Complete Updates"), css=["store-card-title"]))
+        tc.append(ellipsize_label(_("Restart Required to Complete Updates"), css=["updates-row-title"]))
         if status.reboot_packages:
             shown = ", ".join(status.reboot_packages[:3])
             if len(status.reboot_packages) > 3:
@@ -390,7 +476,7 @@ class UpdatesPageBuilder:
             desc = _("Core system components were updated (%s). Restart your computer to apply them.") % _ltr(shown)
         else:
             desc = _("System updates were installed. Restart your computer to apply them.")
-        tc.append(ellipsize_label(desc, lines=2, css=["store-card-summary"]))
+        tc.append(ellipsize_label(desc, lines=2, css=["updates-row-sub"]))
         row.append(tc)
 
         rb_btn = Gtk.Button(label=_("Restart Now"))
@@ -402,7 +488,8 @@ class UpdatesPageBuilder:
         card.append(row)
         return card
 
-    def _build_system_updates_card(
+    # ── 4. Conditional System packages · N Group ────────────────────────────
+    def _build_system_packages_group(
         self,
         *,
         sys_status: SystemUpdateSnapshot | None,
@@ -411,162 +498,113 @@ class UpdatesPageBuilder:
         progress: SystemUpgradeProgress,
         is_primary: bool = True,
     ) -> Gtk.Widget:
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        card.add_css_class("glass-card")
+        group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
-        # Card Header Row
-        hdr = Gtk.Box(spacing=12)
-        hdr.set_margin_top(16)
-        hdr.set_margin_bottom(14)
-        hdr.set_margin_start(16)
-        hdr.set_margin_end(16)
+        hdr = Gtk.Box(spacing=10)
         hdr.set_hexpand(True)
-
-        ic = Gtk.Image.new_from_icon_name("computer-symbolic")
-        ic.set_pixel_size(24)
-        ic.set_valign(Gtk.Align.CENTER)
-        hdr.append(ic)
-
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-        tc.set_hexpand(True)
-        tc.set_valign(Gtk.Align.CENTER)
-
-        title_row = Gtk.Box(spacing=8)
-        title_row.append(ellipsize_label(_("System Updates"), css=["store-section-title"]))
         if sys_status is not None and sys_status.update_count > 0:
-            cnt_lbl = Gtk.Label(
-                label=_("1 package") if sys_status.update_count == 1 else _("%d packages") % sys_status.update_count
-            )
-            cnt_lbl.add_css_class("badge-tag-pill")
-            cnt_lbl.set_valign(Gtk.Align.CENTER)
-            title_row.append(cnt_lbl)
-            if sys_status.security_count > 0:
-                sec_lbl = Gtk.Label(
-                    label=_("%d security") % sys_status.security_count
-                )
-                sec_lbl.add_css_class("updates-security-pill")
-                sec_lbl.set_valign(Gtk.Align.CENTER)
-                title_row.append(sec_lbl)
-        tc.append(title_row)
-
-        if progress.active:
-            sub_txt = self._phase_status_text(progress)
-        elif loading and sys_status is None:
-            sub_txt = _("Checking installed APT packages...")
-        elif has_error and sys_status is None:
-            sub_txt = _("Could not query system update status.")
-        elif sys_status is not None and sys_status.update_count > 0:
-            dl_str = format_bytes(sys_status.total_download_bytes)
-            sub_txt = _("Download size: %s · Administrator password required") % _ltr(dl_str)
+            hdr_title = _("System packages · %d") % sys_status.update_count
         else:
-            sub_txt = _("Operating system packages and security patches (APT)")
-        sys_sub_lbl = ellipsize_label(sub_txt, lines=2, css=["store-card-summary"])
-        self._sys_card_subtitle = sys_sub_lbl
-        tc.append(sys_sub_lbl)
-        hdr.append(tc)
+            hdr_title = _("System packages")
+        title_lbl = ellipsize_label(hdr_title, css=["updates-group-title"])
+        title_lbl.set_hexpand(True)
+        title_lbl.set_valign(Gtk.Align.CENTER)
+        hdr.append(title_lbl)
 
-        # Dedicated "Update System" Action Button
         if progress.active:
             act_btn = Gtk.Button(label=_("Updating..."))
             act_btn.add_css_class("btn-get-soft")
             act_btn.set_sensitive(False)
+            act_btn.set_valign(Gtk.Align.CENTER)
+            hdr.append(act_btn)
         elif sys_status is not None and sys_status.apt_busy:
             act_btn = Gtk.Button(label=_("APT Busy"))
             act_btn.add_css_class("btn-get-soft")
             act_btn.set_sensitive(False)
             act_btn.set_tooltip_text(_("Another package operation is currently in progress."))
+            act_btn.set_valign(Gtk.Align.CENTER)
+            hdr.append(act_btn)
         elif sys_status is not None and sys_status.update_count > 0:
             act_btn = Gtk.Button(label=_("Update System"))
             act_btn.add_css_class("btn-primary-pill" if is_primary else "btn-get-soft")
             act_btn.set_sensitive(not loading)
+            act_btn.set_valign(Gtk.Align.CENTER)
             act_btn.connect("clicked", lambda _b: self.on_upgrade_system())
-        else:
-            act_btn = Gtk.Button(label=_("Up to Date"))
-            act_btn.add_css_class("btn-get-soft")
-            act_btn.set_sensitive(False)
-        act_btn.set_valign(Gtk.Align.CENTER)
-        hdr.append(act_btn)
-        card.append(hdr)
+            hdr.append(act_btn)
 
-        # Card Body: Active Progress OR Package List OR Calm Up-to-Date Row
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        body.set_margin_start(16)
-        body.set_margin_end(16)
-        body.set_margin_bottom(14)
+        group.append(hdr)
 
         if progress.active:
-            body.append(self._build_system_progress_block(progress))
-        elif loading and sys_status is None:
-            sp_row = Gtk.Box(spacing=10)
-            sp_row.set_margin_top(6)
-            sp_row.set_margin_bottom(6)
+            group.append(self._build_system_progress_block(progress))
+            return group
+
+        if loading and sys_status is None:
+            listbox = Gtk.ListBox()
+            listbox.set_selection_mode(Gtk.SelectionMode.NONE)
+            listbox.add_css_class("updates-boxed-list")
             sp = Gtk.Spinner(spinning=True)
-            sp.set_size_request(18, 18)
-            sp_row.append(sp)
-            sp_row.append(ellipsize_label(_("Reading system package status..."), css=["store-muted"]))
-            body.append(sp_row)
-        elif has_error and sys_status is None:
-            err_row = Gtk.Box(spacing=10)
-            err_row.append(Gtk.Image.new_from_icon_name("dialog-warning-symbolic"))
-            lbl = ellipsize_label(_("Unable to read system updates. Click Check for Updates to retry."), lines=2, css=["store-muted"])
-            lbl.set_hexpand(True)
-            err_row.append(lbl)
-            body.append(err_row)
-        elif sys_status is not None and sys_status.update_count > 0:
-            if sys_status.on_metered_network or sys_status.low_battery:
-                notes: list[str] = []
-                if sys_status.on_metered_network:
-                    notes.append(_("Metered network detected"))
-                if sys_status.low_battery:
-                    notes.append(_("Low battery — consider plugging in power before upgrading"))
-                warn_row = Gtk.Box(spacing=8)
-                warn_ic = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
-                warn_ic.set_pixel_size(14)
-                warn_row.append(warn_ic)
-                warn_row.append(ellipsize_label(" · ".join(notes), lines=2, css=["store-subtle"]))
-                body.append(warn_row)
-
-            pkg_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-            limit = len(sys_status.upgradable) if self._expanded_packages else DEFAULT_VISIBLE_PACKAGES
-            for pkg in sys_status.upgradable[:limit]:
-                pkg_list.append(self._build_package_row(pkg))
-            body.append(pkg_list)
-
-            if len(sys_status.upgradable) > DEFAULT_VISIBLE_PACKAGES:
-                toggle_lbl = (
-                    _("Show fewer packages")
-                    if self._expanded_packages
-                    else _("Show all %d packages") % len(sys_status.upgradable)
+            sp.set_size_request(16, 16)
+            listbox.append(
+                self._make_boxed_row(
+                    title=_("Checking installed APT packages..."),
+                    subtitle=_("Reading system package status..."),
+                    suffix=sp,
                 )
-                more_btn = Gtk.Button(label=toggle_lbl)
-                more_btn.add_css_class("flat")
-                more_btn.set_halign(Gtk.Align.START)
-                more_btn.connect("clicked", lambda _b: self._toggle_expand_packages())
-                body.append(more_btn)
+            )
+            group.append(listbox)
+            return group
 
-            if sys_status.kept_back:
-                kept_txt = (
-                    _("1 package held back to preserve installed software.")
-                    if len(sys_status.kept_back) == 1
-                    else _("%d packages held back to preserve installed software.") % len(sys_status.kept_back)
+        if has_error and sys_status is None:
+            listbox = Gtk.ListBox()
+            listbox.set_selection_mode(Gtk.SelectionMode.NONE)
+            listbox.add_css_class("updates-boxed-list")
+            listbox.append(
+                self._make_boxed_row(
+                    title=_("Could not query system update status."),
+                    subtitle=_("Unable to read system updates. Click Check for Updates to retry."),
                 )
-                body.append(ellipsize_label(kept_txt, lines=2, css=["store-subtle"]))
-        elif sys_status is not None:
-            ok_row = Gtk.Box(spacing=8)
-            ok_ic = Gtk.Image.new_from_icon_name("object-select-symbolic")
-            ok_ic.set_pixel_size(16)
-            ok_ic.add_css_class("updates-btrfs-icon")
-            ok_row.append(ok_ic)
-            ok_row.append(ellipsize_label(_("System packages are up to date."), css=["store-muted"]))
-            body.append(ok_row)
+            )
+            group.append(listbox)
+            return group
 
-        card.append(body)
+        assert sys_status is not None
+        listbox = Gtk.ListBox()
+        listbox.set_selection_mode(Gtk.SelectionMode.NONE)
+        listbox.add_css_class("updates-boxed-list")
+        limit = len(sys_status.upgradable) if self._expanded_packages else DEFAULT_VISIBLE_PACKAGES
+        for pkg in sys_status.upgradable[:limit]:
+            listbox.append(self._build_package_row(pkg))
+        group.append(listbox)
 
-        # Bottom Protection & Automation Strip (Btrfs Snapshot Status + Auto Security Updates Toggle)
-        if sys_status is not None:
-            card.append(self._build_protection_strip(sys_status, busy=progress.active))
+        if len(sys_status.upgradable) > DEFAULT_VISIBLE_PACKAGES:
+            toggle_lbl = (
+                _("Show fewer packages")
+                if self._expanded_packages
+                else _("Show all %d packages") % len(sys_status.upgradable)
+            )
+            more_btn = Gtk.Button(label=toggle_lbl)
+            more_btn.add_css_class("flat")
+            more_btn.set_halign(Gtk.Align.START)
+            more_btn.connect("clicked", lambda _b: self._toggle_expand_packages())
+            group.append(more_btn)
 
-        return card
+        if sys_status.on_metered_network or sys_status.low_battery:
+            notes: list[str] = []
+            if sys_status.on_metered_network:
+                notes.append(_("Metered network detected"))
+            if sys_status.low_battery:
+                notes.append(_("Low battery — consider plugging in power before upgrading"))
+            group.append(ellipsize_label(" · ".join(notes), lines=2, css=["updates-row-sub"]))
+
+        if sys_status.kept_back:
+            kept_txt = (
+                _("1 package held back to preserve installed software.")
+                if len(sys_status.kept_back) == 1
+                else _("%d packages held back to preserve installed software.") % len(sys_status.kept_back)
+            )
+            group.append(ellipsize_label(kept_txt, lines=2, css=["updates-row-sub"]))
+
+        return group
 
     def _toggle_expand_packages(self) -> None:
         self._expanded_packages = not self._expanded_packages
@@ -577,57 +615,34 @@ class UpdatesPageBuilder:
             container.remove(child)
         self.populate(container)
 
-    def _build_package_row(self, pkg: SystemUpdatePackage) -> Gtk.Widget:
-        row = Gtk.Box(spacing=10)
-        row.add_css_class("updates-pkg-row")
-
-        inner = Gtk.Box(spacing=10)
-        inner.set_margin_top(8)
-        inner.set_margin_bottom(8)
-        inner.set_margin_start(12)
-        inner.set_margin_end(12)
-        inner.set_hexpand(True)
-
-        ic_name = "security-high-symbolic" if pkg.is_security else "package-x-generic-symbolic"
-        ic = Gtk.Image.new_from_icon_name(ic_name)
-        ic.set_pixel_size(18)
-        ic.set_valign(Gtk.Align.CENTER)
-        inner.append(ic)
-
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        tc.set_hexpand(True)
-        tc.set_valign(Gtk.Align.CENTER)
-
-        top = Gtk.Box(spacing=6)
-        top.append(ellipsize_label(_ltr(pkg.name), css=["store-card-title"], max_chars=42))
-        if pkg.is_security:
-            sec = Gtk.Label(label=_("Security"))
-            sec.add_css_class("updates-security-pill")
-            sec.set_valign(Gtk.Align.CENTER)
-            top.append(sec)
-        tc.append(top)
-
-        if pkg.summary:
-            tc.append(ellipsize_label(pkg.summary, css=["store-card-summary"], max_chars=64))
-        inner.append(tc)
-
-        meta = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, halign=Gtk.Align.END, valign=Gtk.Align.CENTER)
+    def _build_package_row(self, pkg: SystemUpdatePackage) -> Gtk.ListBoxRow:
+        """Single boxed-list system package row: ZERO icon, inline red '· Security', plain size."""
         ver_text = (
             f"{_ltr(pkg.current_version)} → {_ltr(pkg.candidate_version)}"
             if pkg.current_version and pkg.candidate_version
             else _ltr(pkg.candidate_version or pkg.current_version)
         )
-        ver_lbl = ellipsize_label(ver_text, css=["store-subtle"], max_chars=44)
-        ver_lbl.set_xalign(1.0)
-        meta.append(ver_lbl)
-        if pkg.download_bytes > 0:
-            sz_lbl = ellipsize_label(_ltr(format_bytes(pkg.download_bytes)), css=["store-subtle"], max_chars=14)
-            sz_lbl.set_xalign(1.0)
-            meta.append(sz_lbl)
-        inner.append(meta)
+        sub_box = Gtk.Box(spacing=0)
+        sub_box.append(ellipsize_label(ver_text, css=["updates-row-sub"], max_chars=48))
+        if pkg.is_security:
+            sec_lbl = Gtk.Label(label=f" · {_('Security')}")
+            sec_lbl.add_css_class("updates-sec-inline")
+            sec_lbl.set_valign(Gtk.Align.CENTER)
+            sub_box.append(sec_lbl)
 
-        row.append(inner)
-        return row
+        size_widget: Gtk.Widget | None = None
+        if pkg.download_bytes > 0:
+            sz_lbl = Gtk.Label(label=_ltr(format_bytes(pkg.download_bytes)))
+            sz_lbl.add_css_class("updates-row-sub")
+            sz_lbl.set_valign(Gtk.Align.CENTER)
+            size_widget = sz_lbl
+
+        return self._make_boxed_row(
+            title=_ltr(pkg.name),
+            subtitle_widget=sub_box,
+            suffix=size_widget,
+            tooltip=pkg.summary or "",
+        )
 
     def _phase_status_text(self, progress: SystemUpgradeProgress) -> str:
         if progress.phase == "authenticating":
@@ -654,25 +669,27 @@ class UpdatesPageBuilder:
         return _("Installing system updates...")
 
     def _build_system_progress_block(self, progress: SystemUpgradeProgress) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        box.add_css_class("updates-pkg-row")
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        card.add_css_class("glass-card")
 
-        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        inner.set_margin_top(12)
-        inner.set_margin_bottom(12)
-        inner.set_margin_start(14)
-        inner.set_margin_end(14)
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        inner.set_margin_top(14)
+        inner.set_margin_bottom(14)
+        inner.set_margin_start(18)
+        inner.set_margin_end(18)
 
         top = Gtk.Box(spacing=10)
-        status_lbl = ellipsize_label(self._phase_status_text(progress), css=["store-card-title"])
+        phase_text = self._phase_status_text(progress)
+        status_lbl = ellipsize_label(phase_text, css=["updates-row-title"])
         status_lbl.set_hexpand(True)
         status_lbl.set_valign(Gtk.Align.CENTER)
         self._sys_progress_label = status_lbl
+        self._sys_card_subtitle = status_lbl
         top.append(status_lbl)
 
         indeterminate = progress.phase in ("authenticating", "lock_wait")
         pct_lbl = Gtk.Label(label=f"{int(round(max(0.0, min(100.0, progress.percent))))}%")
-        pct_lbl.add_css_class("store-subtle")
+        pct_lbl.add_css_class("updates-row-sub")
         pct_lbl.set_valign(Gtk.Align.CENTER)
         pct_lbl.set_visible(not indeterminate)
         self._sys_progress_pct = pct_lbl
@@ -699,17 +716,12 @@ class UpdatesPageBuilder:
             self._ensure_pulse_timer()
         inner.append(bar)
 
-        snap_pill = Gtk.Box(spacing=6, halign=Gtk.Align.START)
-        snap_pill.add_css_class("updates-btrfs-pill")
-        s_ic = Gtk.Image.new_from_icon_name("security-high-symbolic")
-        s_ic.set_pixel_size(14)
-        snap_pill.append(s_ic)
-        snap_pill.append(Gtk.Label(label=_("System snapshot saved")))
-        snap_pill.set_visible(bool(progress.snapshot_id))
+        snap_lbl = ellipsize_label(_("System snapshot saved"), css=["updates-row-sub"])
+        snap_lbl.set_visible(bool(progress.snapshot_id))
         if progress.snapshot_id:
-            snap_pill.set_tooltip_text(progress.snapshot_id)
-        self._sys_snapshot_pill = snap_pill
-        inner.append(snap_pill)
+            snap_lbl.set_tooltip_text(progress.snapshot_id)
+        self._sys_snapshot_lbl = snap_lbl
+        inner.append(snap_lbl)
 
         exp = Gtk.Expander(label=_("Show Details"))
         exp.set_expanded(self._log_expanded)
@@ -740,223 +752,129 @@ class UpdatesPageBuilder:
         exp.set_child(log_well)
         inner.append(exp)
 
-        box.append(inner)
-        return box
+        card.append(inner)
+        return card
 
-    def _build_protection_strip(self, status: SystemUpdateSnapshot, *, busy: bool) -> Gtk.Widget:
-        wrap = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-
-        div = Gtk.Box()
-        div.add_css_class("updates-divider")
-        wrap.append(div)
-
-        strip = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        strip.set_margin_top(12)
-        strip.set_margin_bottom(14)
-        strip.set_margin_start(16)
-        strip.set_margin_end(16)
-
-        if status.btrfs_snapshots_active:
-            btrfs_row = Gtk.Box(spacing=10)
-            b_ic = Gtk.Image.new_from_icon_name("security-high-symbolic")
-            b_ic.set_pixel_size(18)
-            b_ic.set_valign(Gtk.Align.CENTER)
-            b_ic.add_css_class("updates-btrfs-icon")
-            btrfs_row.append(b_ic)
-
-            btc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-            btc.set_hexpand(True)
-            btc.append(ellipsize_label(_("Automatic Btrfs Snapshots Active"), css=["store-card-title"]))
-            btc.append(
-                ellipsize_label(
-                    _("A system snapshot is saved automatically before every system upgrade."),
-                    lines=2,
-                    css=["store-subtle"],
-                )
-            )
-            btrfs_row.append(btc)
-            strip.append(btrfs_row)
-
-        auto_row = Gtk.Box(spacing=12)
-        a_ic = Gtk.Image.new_from_icon_name("emblem-system-symbolic")
-        a_ic.set_pixel_size(18)
-        a_ic.set_valign(Gtk.Align.CENTER)
-        a_ic.add_css_class("store-subtle")
-        auto_row.append(a_ic)
-
-        atc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-        atc.set_hexpand(True)
-        atc.append(ellipsize_label(_("Automatic Security Updates"), css=["store-card-title"]))
-        atc.append(
-            ellipsize_label(
-                _("Install important security patches automatically in the background."),
-                lines=2,
-                css=["store-subtle"],
-            )
-        )
-        auto_row.append(atc)
-
-        sw = Gtk.Switch(valign=Gtk.Align.CENTER)
-        self._syncing_switch = True
-        sw.set_active(status.unattended_enabled)
-        self._syncing_switch = False
-        sw.set_sensitive(not busy and not self._is_toggling_unattended())
-        sw.connect("state-set", self._on_unattended_state_set)
-        self._unattended_switch = sw
-        auto_row.append(sw)
-        strip.append(auto_row)
-
-        wrap.append(strip)
-        return wrap
-
-    def _on_unattended_state_set(self, _sw: Gtk.Switch, state: bool) -> bool:
-        if self._syncing_switch:
-            return False
-        self.on_toggle_unattended(bool(state))
-        return True
-
-    def _build_flatpak_updates_card(
+    # ── 5. Conditional Apps · N Group ───────────────────────────────────────
+    def _build_apps_group(
         self,
         *,
-        installed_count: int,
         updatable_apps: list[AppEntry],
         is_primary: bool = False,
     ) -> Gtk.Widget:
-        checking = self._is_checking_fp()
         updating_all = self._is_fp_updating_all()
-        checked = self._has_checked_fp()
+        checking = self._is_checking_fp()
         update_count = len(updatable_apps)
 
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        card.add_css_class("glass-card")
+        group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
-        hdr = Gtk.Box(spacing=12)
-        hdr.set_margin_top(16)
-        hdr.set_margin_bottom(14)
-        hdr.set_margin_start(16)
-        hdr.set_margin_end(16)
+        hdr = Gtk.Box(spacing=10)
         hdr.set_hexpand(True)
+        hdr_title = _("Apps · %d") % update_count if update_count > 0 else _("Apps")
+        title_lbl = ellipsize_label(hdr_title, css=["updates-group-title"])
+        title_lbl.set_hexpand(True)
+        title_lbl.set_valign(Gtk.Align.CENTER)
+        hdr.append(title_lbl)
 
-        ic = Gtk.Image.new_from_icon_name("folder-download-symbolic")
-        ic.set_pixel_size(24)
-        ic.set_valign(Gtk.Align.CENTER)
-        hdr.append(ic)
-
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-        tc.set_hexpand(True)
-        tc.set_valign(Gtk.Align.CENTER)
-
-        title_row = Gtk.Box(spacing=8)
-        title_row.append(ellipsize_label(_("App Updates"), css=["store-section-title"]))
-        if update_count > 0:
-            badge_txt = _("1 update") if update_count == 1 else _("%d updates") % update_count
-            pill = Gtk.Label(label=badge_txt)
-            pill.add_css_class("badge-new-pill")
-            pill.set_valign(Gtk.Align.CENTER)
-            title_row.append(pill)
-        tc.append(title_row)
-
-        if updating_all:
-            sub = _("Updating installed Flatpak apps...")
-        elif checking:
-            sub = _("Checking Flathub for available Flatpak updates...")
-        elif update_count > 0:
-            sub = (
-                _("1 installed Flatpak app has a newer version available.")
-                if update_count == 1
-                else _("%d installed Flatpak apps have newer versions available.") % update_count
-            )
-        elif installed_count == 0:
-            sub = _("No Flatpak apps installed yet.")
-        elif self._has_fp_error():
-            sub = _("Could not check for Flatpak updates.")
-        elif checked:
-            sub = _("All installed Flatpak apps are up to date.")
-        else:
-            sub = _("Flatpak applications installed from Flathub.")
-        tc.append(ellipsize_label(sub, lines=2, css=["store-card-summary"]))
-        hdr.append(tc)
-
-        up_to_date = (installed_count == 0) or (checked and update_count == 0 and not checking and not updating_all)
-        if updating_all:
-            btn_lbl = _("Updating...")
-        elif up_to_date:
-            btn_lbl = _("Up to Date")
-        elif update_count > 0:
-            btn_lbl = _("Update Apps (%d)") % update_count
-        else:
-            btn_lbl = _("Update Apps")
-        upd_btn = Gtk.Button(label=btn_lbl)
-        upd_btn.add_css_class("btn-primary-pill" if (is_primary and update_count > 0 and not updating_all) else "btn-get-soft")
-        upd_btn.set_sensitive(not checking and not updating_all and not up_to_date)
+        upd_btn = Gtk.Button(label=_("Updating...") if updating_all else _("Update All"))
+        upd_btn.add_css_class(
+            "btn-primary-pill" if (is_primary and update_count > 0 and not updating_all) else "btn-get-soft"
+        )
+        upd_btn.set_sensitive(not checking and not updating_all and update_count > 0)
         upd_btn.set_valign(Gtk.Align.CENTER)
         upd_btn.connect("clicked", lambda _b: self.on_update_all_flatpaks())
         hdr.append(upd_btn)
-        card.append(hdr)
+        group.append(hdr)
 
         if updatable_apps:
-            grid = Gtk.Grid(column_homogeneous=True, column_spacing=12, row_spacing=12)
-            grid.set_margin_start(16)
-            grid.set_margin_end(16)
-            grid.set_margin_bottom(16)
-            for idx, app in enumerate(updatable_apps):
-                grid.attach(self._build_flatpak_update_row(app, updating_all=updating_all), idx % 2, idx // 2, 1, 1)
-            card.append(grid)
-        elif checked and installed_count > 0 and not checking:
-            ok_row = Gtk.Box(spacing=8)
-            ok_row.set_margin_start(16)
-            ok_row.set_margin_end(16)
-            ok_row.set_margin_bottom(14)
-            ok_ic = Gtk.Image.new_from_icon_name("object-select-symbolic")
-            ok_ic.set_pixel_size(16)
-            ok_ic.add_css_class("updates-btrfs-icon")
-            ok_row.append(ok_ic)
-            ok_row.append(ellipsize_label(_("All installed Flatpak apps are up to date."), css=["store-muted"]))
-            card.append(ok_row)
+            listbox = Gtk.ListBox()
+            listbox.set_selection_mode(Gtk.SelectionMode.NONE)
+            listbox.add_css_class("updates-boxed-list")
+            for app in updatable_apps:
+                listbox.append(self._build_flatpak_update_row(app, updating_all=updating_all))
+            group.append(listbox)
 
-        return card
+        return group
 
-    def _build_flatpak_update_row(self, app: AppEntry, *, updating_all: bool) -> Gtk.Widget:
-        row = Gtk.Box(spacing=10)
-        row.add_css_class("updates-pkg-row")
-        row.set_hexpand(True)
+    def _build_flatpak_update_row(self, app: AppEntry, *, updating_all: bool) -> Gtk.ListBoxRow:
+        """Single boxed-list Flatpak app row with 32px app icon and right-aligned Update button."""
+        if app.installed_version and app.version and app.installed_version != app.version:
+            ver_sub = f"{_ltr(app.installed_version)} → {_ltr(app.version)}"
+        else:
+            ver_sub = _ltr(app.installed_version or app.version) if (app.installed_version or app.version) else _("Update ready")
 
-        info = Gtk.Box(spacing=10)
-        info.set_margin_top(10)
-        info.set_margin_bottom(10)
-        info.set_margin_start(12)
-        info.set_hexpand(True)
-        attach_card_activation(info, lambda a=app: self.on_open_app(a))
-        info.append(make_app_icon(app, 38))
-
-        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        tc.set_hexpand(True)
-        tc.set_valign(Gtk.Align.CENTER)
-        nr = Gtk.Box(spacing=5)
-        nr.append(ellipsize_label(app.name, css=["store-card-title"]))
-        if app.verified:
-            pub = app.verified_by or app.developer or _("Official Publisher")
-            nr.append(make_verified_medal(14, _("Verified by %s") % pub))
-        tc.append(nr)
-        ver_sub = app.installed_version or app.version or _("Update ready")
-        tc.append(ellipsize_label(ver_sub, css=["store-subtle"]))
-        info.append(tc)
-        row.append(info)
-
-        act_wrap = Gtk.Box(valign=Gtk.Align.CENTER)
-        act_wrap.set_margin_end(12)
         prog = self._get_fp_progress(app.app_id)
         status = self._get_fp_status(app.app_id)
         if prog is not None:
-            pill = Gtk.Label(label=_("Queued") if status == "queued" else f"{prog}%")
-            pill.set_name(f"tx-prog:{app.app_id}")
-            pill.add_css_class("badge-standard")
-            act_wrap.append(pill)
+            suffix: Gtk.Widget = Gtk.Label(label=_("Queued") if status == "queued" else f"{prog}%")
+            suffix.set_name(f"tx-prog:{app.app_id}")
+            suffix.add_css_class("badge-standard")
+            suffix.set_valign(Gtk.Align.CENTER)
         else:
             ub = Gtk.Button(label=_("Update"))
             ub.add_css_class("btn-get-soft")
             ub.set_sensitive(not updating_all)
+            ub.set_valign(Gtk.Align.CENTER)
             ub.connect("clicked", lambda _b, a=app: self.on_update_app(a))
-            act_wrap.append(ub)
-        row.append(act_wrap)
+            suffix = ub
+
+        return self._make_boxed_row(
+            title=app.name,
+            subtitle=ver_sub,
+            prefix=make_app_icon(app, 32),
+            suffix=suffix,
+            on_activate_info=lambda a=app: self.on_open_app(a),
+        )
+
+    # ── Unified Boxed-List Row Helper (>=56px height, aligned 18px inset) ───
+    @staticmethod
+    def _make_boxed_row(
+        *,
+        title: str,
+        subtitle: str = "",
+        subtitle_widget: Gtk.Widget | None = None,
+        prefix: Gtk.Widget | None = None,
+        suffix: Gtk.Widget | None = None,
+        tooltip: str = "",
+        on_activate_info: Callable[[], None] | None = None,
+    ) -> Gtk.ListBoxRow:
+        row = Gtk.ListBoxRow()
+        row.set_activatable(False)
+        row.set_selectable(False)
+        if tooltip:
+            row.set_tooltip_text(tooltip)
+
+        outer = Gtk.Box(spacing=12)
+        outer.set_margin_top(10)
+        outer.set_margin_bottom(10)
+        outer.set_margin_start(18)
+        outer.set_margin_end(18)
+        outer.set_hexpand(True)
+
+        info = Gtk.Box(spacing=12)
+        info.set_hexpand(True)
+        info.set_valign(Gtk.Align.CENTER)
+        if on_activate_info is not None:
+            attach_card_activation(info, on_activate_info)
+
+        if prefix is not None:
+            prefix.set_valign(Gtk.Align.CENTER)
+            info.append(prefix)
+
+        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        tc.set_hexpand(True)
+        tc.set_valign(Gtk.Align.CENTER)
+        tc.append(ellipsize_label(title, css=["updates-row-title"], max_chars=52))
+        if subtitle_widget is not None:
+            tc.append(subtitle_widget)
+        elif subtitle:
+            tc.append(ellipsize_label(subtitle, lines=2, css=["updates-row-sub"]))
+        info.append(tc)
+        outer.append(info)
+
+        if suffix is not None:
+            suffix.set_valign(Gtk.Align.CENTER)
+            outer.append(suffix)
+
+        row.set_child(outer)
         return row

@@ -22,6 +22,7 @@ from .models import (
     AppEntry,
     LiveDiscoverFeeds,
     format_count,
+    format_license,
 )
 from .widgets import (
     CATEGORIES,
@@ -148,15 +149,13 @@ class DiscoverFeedBuilder:
         container.append(ribbon)
         self.rendered_sections.append("quick_chips")
 
-        # 2. [L] Apps of the Week (3-Col 16:9 Live Screenshot Showcase)
+        # 2. [L] Apps of the Week (3-Col 16:9 Live Screenshot Showcase, zero noisy badge)
         visual_picks = self._select_weekly_picks(feeds, hero_first_id=heroes[0].app_id if heroes else "")
         if visual_picks:
             container.append(
                 self.build_visual_spotlight_row(
                     _("Apps of the Week"),
                     visual_picks,
-                    badge_text=_("WEEKLY PICKS"),
-                    badge_css="badge-verified-pill",
                     see_all_cat="create",
                     see_all_label=_("Create & Media →"),
                 )
@@ -347,28 +346,33 @@ class DiscoverFeedBuilder:
         left.set_hexpand(True)
         left.set_valign(Gtk.Align.CENTER)
 
+        eyebrow_txt = _("APP OF THE DAY") if (idx_cur == 0 and is_aotd_first) else _("APP OF THE WEEK")
+        left.append(ellipsize_label(eyebrow_txt, css=["hero-eyebrow"]))
+
         top_row = Gtk.Box(spacing=14)
-        top_row.append(make_app_icon(app, 68))
+        top_row.append(make_app_icon(app, 64))
         meta = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         meta.set_valign(Gtk.Align.CENTER)
-
-        pill_row = Gtk.Box(spacing=6)
-        if idx_cur == 0 and is_aotd_first:
-            ep = Gtk.Label(label=f"★ {_('APP OF THE DAY')}")
-            ep.add_css_class("badge-aotd-pill")
-        else:
-            ep = Gtk.Label(label=_("APP OF THE WEEK"))
-            ep.add_css_class("badge-verified-pill")
-        pill_row.append(ep)
-        if app.verified:
-            vp_box = Gtk.Box(spacing=4)
-            vp_box.append(make_verified_medal(15, format_verified_publisher(app)))
-            vl = Gtk.Label(label=_("Verified"))
-            vl.add_css_class("badge-verified")
-            vp_box.append(vl)
-            pill_row.append(vp_box)
-        meta.append(pill_row)
         meta.append(ellipsize_label(app.name, css=["store-hero-title"]))
+
+        # Plain read-only metadata line (clearly distinct from clickable buttons below)
+        meta_row = Gtk.Box(spacing=6)
+        if app.verified:
+            meta_row.append(make_verified_medal(14, format_verified_publisher(app)))
+        meta_parts: list[str] = []
+        pub_name = (app.verified_by or app.developer or "").strip()
+        if pub_name:
+            meta_parts.append(pub_name)
+        if app.monthly_installs >= 100:
+            meta_parts.append(_("%s/mo") % format_count(app.monthly_installs))
+        lic = format_license(app.license)
+        if lic and len(lic) <= 24:
+            meta_parts.append(lic)
+        if meta_parts:
+            meta_row.append(ellipsize_label(" · ".join(meta_parts), css=["store-subtle"]))
+        if meta_row.get_first_child() is not None:
+            meta.append(meta_row)
+
         top_row.append(meta)
         left.append(top_row)
 
@@ -392,12 +396,6 @@ class DiscoverFeedBuilder:
         info_btn.connect("clicked", lambda _b, a=app: self.on_open_app(a))
         btn_row.append(info_btn)
 
-        if app.monthly_installs > 0:
-            mi = Gtk.Label(label=_("%s/mo") % format_count(app.monthly_installs))
-            mi.add_css_class("badge-tag-pill")
-            mi.set_valign(Gtk.Align.CENTER)
-            btn_row.append(mi)
-
         left.append(btn_row)
         card.append(left)
 
@@ -407,7 +405,15 @@ class DiscoverFeedBuilder:
         shot_wrap.set_margin_end(20)
         shot_wrap.set_hexpand(True)
         shot_wrap.set_valign(Gtk.Align.CENTER)
-        media = make_async_media_frame(self.engine, app, app.thumb_url, 424, 222, min_width=220)
+        media = make_async_media_frame(
+            self.engine,
+            app,
+            app.thumb_url,
+            424,
+            222,
+            min_width=220,
+            fallback_show_icon=False,
+        )
         attach_card_activation(media, lambda a=app: self.on_open_app(a))
         shot_wrap.append(media)
         card.append(shot_wrap)
@@ -429,31 +435,29 @@ class DiscoverFeedBuilder:
         self._populate_hero(heroes, is_aotd_first=is_aotd_first)
 
     def _build_quick_jump_ribbon(self) -> Gtk.Widget:
-        row = Gtk.Box(spacing=8)
-        chips: list[tuple[str, str, Callable[[], object]]] = [
-            ("starred-symbolic", _("Trending"), lambda: self.scroll_to_anchor("trending")),
-            ("view-grid-symbolic", _("Collections"), lambda: self.scroll_to_anchor("collections")),
-            ("emote-love-symbolic", _("Favorites"), lambda: self.scroll_to_anchor("favorites")),
-            ("software-update-available-symbolic", _("Fresh Arrivals"), lambda: self.scroll_to_anchor("fresh")),
-            ("view-list-symbolic", _("Top Charts"), lambda: self.on_select_nav("charts")),
-            ("input-gaming-symbolic", _("Play & Games →"), lambda: self.on_select_nav("cat:play")),
-            ("applications-engineering-symbolic", _("Develop →"), lambda: self.on_select_nav("cat:develop")),
+        bar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        bar.add_css_class("seg-bar")
+        row = Gtk.Box(spacing=4)
+        tabs: list[tuple[str, bool, Callable[[], object]]] = [
+            (_("Featured"), True, lambda: self._hero_box and self.on_scroll_to_widget(self._hero_box)),
+            (_("Trending"), False, lambda: self.scroll_to_anchor("trending")),
+            (_("Collections"), False, lambda: self.scroll_to_anchor("collections")),
+            (_("Favorites"), False, lambda: self.scroll_to_anchor("favorites")),
+            (_("Fresh Arrivals"), False, lambda: self.scroll_to_anchor("fresh")),
+            (_("Top Charts"), False, lambda: self.on_select_nav("charts")),
         ]
-        for icon_name, label, cb in chips:
-            b = Gtk.Button()
-            b.add_css_class("quick-chip")
-            inner = Gtk.Box(spacing=6)
-            ic = Gtk.Image.new_from_icon_name(icon_name)
-            ic.set_pixel_size(14)
-            inner.append(ic)
-            inner.append(Gtk.Label(label=label))
-            b.set_child(inner)
+        for label, is_active, cb in tabs:
+            b = Gtk.Button(label=label)
+            b.add_css_class("seg-tab")
+            if is_active:
+                b.add_css_class("seg-tab-active")
             b.connect("clicked", lambda _b, fn=cb: fn())
             row.append(b)
         sc = Gtk.ScrolledWindow()
         sc.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
         sc.set_child(row)
-        return sc
+        bar.append(sc)
+        return bar
 
     def build_visual_spotlight_row(
         self,
@@ -483,25 +487,32 @@ class DiscoverFeedBuilder:
 
         grid = Gtk.Grid(column_homogeneous=True, column_spacing=14)
         for idx, app in enumerate(apps[:3]):
-            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
             card.add_css_class("glass-card-interactive")
+            card.set_overflow(Gtk.Overflow.HIDDEN)
             card.set_hexpand(True)
 
-            inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-            inner.set_margin_top(11)
-            inner.set_margin_bottom(12)
-            inner.set_margin_start(11)
-            inner.set_margin_end(11)
-
-            media = make_async_media_frame(self.engine, app, app.thumb_url, 260, 150)
+            media = make_async_media_frame(
+                self.engine,
+                app,
+                app.thumb_url,
+                260,
+                148,
+                frameless=True,
+                fallback_show_icon=False,
+            )
             attach_card_activation(media, lambda a=app: self.on_open_app(a))
-            inner.append(media)
+            card.append(media)
 
             meta = Gtk.Box(spacing=10)
+            meta.add_css_class("poster-footer")
             info_click = Gtk.Box(spacing=10)
+            info_click.set_margin_top(11)
+            info_click.set_margin_bottom(11)
+            info_click.set_margin_start(12)
             info_click.set_hexpand(True)
             attach_card_activation(info_click, lambda a=app: self.on_open_app(a))
-            info_click.append(make_app_icon(app, 38))
+            info_click.append(make_app_icon(app, 36))
 
             tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
             tc.set_hexpand(True)
@@ -515,7 +526,9 @@ class DiscoverFeedBuilder:
             info_click.append(tc)
             meta.append(info_click)
 
-            meta.append(
+            act_wrap = Gtk.Box(valign=Gtk.Align.CENTER)
+            act_wrap.set_margin_end(12)
+            act_wrap.append(
                 make_status_or_action_widget(
                     app,
                     on_action=self.on_quick_action,
@@ -524,8 +537,8 @@ class DiscoverFeedBuilder:
                     task_status=self._get_status(app.app_id),
                 )
             )
-            inner.append(meta)
-            card.append(inner)
+            meta.append(act_wrap)
+            card.append(meta)
             grid.attach(card, idx, 0, 1, 1)
 
         sec.append(grid)
@@ -574,10 +587,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Trending Now"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("RISING"))
-        pb.add_css_class("badge-trend-pill")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
         hdr.append(ellipsize_label(_("Fastest-growing on Flathub this week"), css=["store-subtle"]))
         sec.append(hdr)
@@ -640,10 +649,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Editor's Spotlight · Create & Stream"), css=["store-section-title"]))
-        b = Gtk.Label(label=_("PRO PICKS"))
-        b.add_css_class("badge-verified-pill")
-        b.set_valign(Gtk.Align.CENTER)
-        hdr.append(b)
         hdr.append(Gtk.Box(hexpand=True))
         sa = Gtk.Button(label=_("Create & Media →"))
         sa.add_css_class("flat")
@@ -704,10 +709,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Curated Collections"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("STORIES"))
-        pb.add_css_class("badge-verified-pill")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
         hdr.append(ellipsize_label(_("Handpicked starter kits for AnduinOS"), css=["store-subtle"]))
         sec.append(hdr)
@@ -756,10 +757,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Community Favorites"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("MOST LOVED"))
-        pb.add_css_class("badge-fav-pill")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
         hdr.append(ellipsize_label(_("Highest hearted gems on Flathub"), css=["store-subtle"]))
         sec.append(hdr)
@@ -815,9 +812,13 @@ class DiscoverFeedBuilder:
             sp_hdr = Gtk.Box()
             sp_hdr.append(ellipsize_label(_("60-Day Install Pulse"), css=["store-subtle"]))
             sp_hdr.append(Gtk.Box(hexpand=True))
-            avg = Gtk.Label(label=f"~{format_count(feeds.featured_fav_avg_daily)} / {_('day')}")
-            avg.add_css_class("badge-verified-pill")
-            sp_hdr.append(avg)
+            fav_avg = feeds.featured_fav_avg_daily
+            if fav_avg <= 0:
+                fav_avg = int(round(sum(feeds.featured_fav_series) / len(feeds.featured_fav_series)))
+            if fav_avg > 0:
+                avg = Gtk.Label(label=f"~{format_count(fav_avg)} / {_('day')}")
+                avg.add_css_class("store-subtle")
+                sp_hdr.append(avg)
             li.append(sp_hdr)
             li.append(make_sparkline_widget(feeds.featured_fav_series, 46))
 
@@ -869,10 +870,6 @@ class DiscoverFeedBuilder:
 
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("New on Flathub"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("NEW ARRIVALS"))
-        pb.add_css_class("badge-new-pill")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
         hdr.append(ellipsize_label(_("Recently added on Flathub"), css=["store-subtle"]))
         inner.append(hdr)
@@ -900,10 +897,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Fresh Releases & Major Updates"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("JUST UPDATED"))
-        pb.add_css_class("badge-standard")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         sec.append(hdr)
 
         grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=12)
@@ -960,10 +953,6 @@ class DiscoverFeedBuilder:
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Top Charts · Most Popular Worldwide"), css=["store-section-title"]))
-        pb = Gtk.Label(label=_("TOP 9"))
-        pb.add_css_class("badge-aotd-pill")
-        pb.set_valign(Gtk.Align.CENTER)
-        hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
         sa = Gtk.Button(label=_("Full Charts →"))
         sa.add_css_class("flat")

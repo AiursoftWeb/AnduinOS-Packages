@@ -520,7 +520,7 @@ class FlathubSourceDialog(Adw.PreferencesDialog):
             self.status_icon.add_css_class("error")
             self.status_icon.set_visible(True)
         else:
-            self.status.add_css_class("heading")
+            self.status.add_css_class("dim-label")
             self.status_spinner.set_spinning(False)
             self.status_spinner.set_visible(False)
             self.status_icon.set_visible(False)

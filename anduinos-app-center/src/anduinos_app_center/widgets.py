@@ -246,6 +246,7 @@ def make_dominant_fallback_canvas(
     height: int,
     *,
     frameless: bool = False,
+    show_icon: bool = True,
 ) -> Gtk.Widget:
     """High-craft frosted gradient canvas tinted by the app icon's dominant color (zero grey boxes)."""
     r, g, b = extract_dominant_rgb(app.icon_path)
@@ -267,47 +268,76 @@ def make_dominant_fallback_canvas(
         # Base soft diagonal brand gradient
         lin = cairo.LinearGradient(0.0, 0.0, float(w), float(h))
         if is_dark:
-            lin.add_color_stop_rgba(0.0, r * 0.48 + 0.05, g * 0.48 + 0.06, b * 0.48 + 0.09, 1.0)
-            lin.add_color_stop_rgba(0.55, r * 0.24 + 0.06, g * 0.24 + 0.08, b * 0.24 + 0.12, 1.0)
-            lin.add_color_stop_rgba(1.0, 0.07, 0.09, 0.14, 1.0)
+            lin.add_color_stop_rgba(0.0, r * 0.42 + 0.06, g * 0.42 + 0.07, b * 0.42 + 0.11, 1.0)
+            lin.add_color_stop_rgba(0.55, r * 0.20 + 0.06, g * 0.20 + 0.08, b * 0.20 + 0.13, 1.0)
+            lin.add_color_stop_rgba(1.0, 0.07, 0.09, 0.15, 1.0)
         else:
-            lin.add_color_stop_rgba(0.0, 0.80 + r * 0.16, 0.82 + g * 0.14, 0.86 + b * 0.12, 1.0)
-            lin.add_color_stop_rgba(0.6, 0.90 + r * 0.07, 0.91 + g * 0.06, 0.93 + b * 0.05, 1.0)
-            lin.add_color_stop_rgba(1.0, 0.94, 0.95, 0.97, 1.0)
+            lin.add_color_stop_rgba(0.0, 0.82 + r * 0.14, 0.84 + g * 0.12, 0.88 + b * 0.10, 1.0)
+            lin.add_color_stop_rgba(0.6, 0.90 + r * 0.06, 0.91 + g * 0.05, 0.94 + b * 0.04, 1.0)
+            lin.add_color_stop_rgba(1.0, 0.94, 0.95, 0.98, 1.0)
         cr.set_source(lin)
         cr.rectangle(0, 0, w, h)
         cr.fill()
 
-        # Soft radial brand halo behind centered icon
+        # Soft radial ambient glow
         cx, cy = w * 0.5, h * 0.5
         rad = max(w, h) * 0.52
         halo = cairo.RadialGradient(cx, cy, 4.0, cx, cy, rad)
         if is_dark:
-            halo.add_color_stop_rgba(0.0, min(1.0, r * 1.15), min(1.0, g * 1.15), min(1.0, b * 1.15), 0.36)
+            halo.add_color_stop_rgba(0.0, min(1.0, r * 1.15), min(1.0, g * 1.15), min(1.0, b * 1.15), 0.34)
             halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
         else:
-            halo.add_color_stop_rgba(0.0, r, g, b, 0.24)
+            halo.add_color_stop_rgba(0.0, r, g, b, 0.22)
             halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
         cr.set_source(halo)
         cr.rectangle(0, 0, w, h)
         cr.fill()
 
-        # Frosted icon medallion plate
-        plate_r = min(w, h) * 0.28
-        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
-        if is_dark:
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.09)
-        else:
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.64)
-        cr.fill()
+        if show_icon:
+            # Frosted icon medallion plate
+            plate_r = min(w, h) * 0.28
+            cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+            if is_dark:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.09)
+            else:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.64)
+            cr.fill()
 
-        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
-        if is_dark:
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.18)
+            cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+            if is_dark:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.18)
+            else:
+                cr.set_source_rgba(r * 0.6, g * 0.6, b * 0.6, 0.22)
+            cr.set_line_width(1.2)
+            cr.stroke()
         else:
-            cr.set_source_rgba(r * 0.6, g * 0.6, b * 0.6, 0.22)
-        cr.set_line_width(1.2)
-        cr.stroke()
+            # Abstract calm app-window silhouette (avoids duplicating the adjacent app icon)
+            pad_x, pad_y = w * 0.14, h * 0.18
+            rw, rh = max(24.0, w - 2 * pad_x), max(24.0, h - 2 * pad_y)
+            cr.rectangle(pad_x, pad_y, rw, rh)
+            if is_dark:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.05)
+            else:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.45)
+            cr.fill()
+            cr.rectangle(pad_x, pad_y, rw, rh)
+            if is_dark:
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.11)
+            else:
+                cr.set_source_rgba(r * 0.5, g * 0.5, b * 0.5, 0.18)
+            cr.set_line_width(1.0)
+            cr.stroke()
+            # Subtle abstract inner bar accent
+            bar_w = rw * 0.44
+            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.26, bar_w, max(6.0, rh * 0.08))
+            cr.set_source_rgba(r, g, b, 0.42 if is_dark else 0.34)
+            cr.fill()
+            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.44, rw * 0.68, max(5.0, rh * 0.06))
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.12 if is_dark else 0.42)
+            cr.fill()
+            cr.rectangle(pad_x + rw * 0.10, pad_y + rh * 0.58, rw * 0.52, max(5.0, rh * 0.06))
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.08 if is_dark else 0.32)
+            cr.fill()
 
     da.set_draw_func(_draw)
     dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
@@ -324,11 +354,12 @@ def make_dominant_fallback_canvas(
     da.connect("destroy", _cleanup)
     overlay.set_child(da)
 
-    icon_px = max(40, min(68, int(min(width, height) * 0.38)))
-    icon_widget = make_app_icon(app, icon_px)
-    icon_widget.set_halign(Gtk.Align.CENTER)
-    icon_widget.set_valign(Gtk.Align.CENTER)
-    overlay.add_overlay(icon_widget)
+    if show_icon:
+        icon_px = max(40, min(68, int(min(width, height) * 0.38)))
+        icon_widget = make_app_icon(app, icon_px)
+        icon_widget.set_halign(Gtk.Align.CENTER)
+        icon_widget.set_valign(Gtk.Align.CENTER)
+        overlay.add_overlay(icon_widget)
 
     if not frameless:
         overlay.set_overflow(Gtk.Overflow.HIDDEN)
@@ -347,6 +378,7 @@ def make_async_media_frame(
     frameless: bool = False,
     smart_fit: bool = True,
     content_fit: Gtk.ContentFit | None = None,
+    fallback_show_icon: bool = True,
 ) -> Gtk.Widget:
     """Smart aspect-ratio screenshot frame with zero-flicker cache fast-path and dominant-color fallback."""
     frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -394,7 +426,9 @@ def make_async_media_frame(
                 frame.append(pic_now)
                 return frame
 
-    fallback = make_dominant_fallback_canvas(app, width, height, frameless=frameless)
+    fallback = make_dominant_fallback_canvas(
+        app, width, height, frameless=frameless, show_icon=fallback_show_icon
+    )
     frame.append(fallback)
 
     if not url or engine.api.screenshot_circuit_open:
@@ -422,8 +456,19 @@ def make_async_media_frame(
     return frame
 
 
+def _resolve_accent_rgb(style_mgr: Adw.StyleManager, *, is_dark: bool) -> tuple[float, float, float]:
+    """Read the live Libadwaita accent RGB with safe fallback for older runtimes."""
+    try:
+        rgba = style_mgr.get_accent_color_rgba()
+        if rgba is not None and rgba.alpha > 0.0:
+            return float(rgba.red), float(rgba.green), float(rgba.blue)
+    except Exception:
+        pass
+    return (0.36, 0.67, 0.98) if is_dark else (0.15, 0.43, 0.92)
+
+
 def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingArea:
-    """Native Cairo glowing 60-day install-trend sparkline adapting live to dark and light modes."""
+    """Native Cairo 60-day install-trend sparkline following system accent color and dark/light mode."""
     da = Gtk.DrawingArea()
     da.set_content_height(height)
     da.set_hexpand(True)
@@ -433,6 +478,7 @@ def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingAre
         if not series or len(series) < 2 or width < 20 or h < 16:
             return
         is_dark = bool(style_mgr.get_dark())
+        ar, ag, ab = _resolve_accent_rgb(style_mgr, is_dark=is_dark)
         pad_x, pad_y = 6.0, 8.0
         w = width - 2 * pad_x
         ch = h - 2 * pad_y
@@ -457,14 +503,10 @@ def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingAre
         cr.line_to(width - pad_x, h - pad_y)
         cr.stroke()
 
-        # Gradient fill beneath curve
+        # Accent-tinted gradient fill beneath curve
         pat = cairo.LinearGradient(0, pad_y, 0, h - pad_y)
-        if is_dark:
-            pat.add_color_stop_rgba(0.0, 0.36, 0.67, 0.98, 0.36)
-            pat.add_color_stop_rgba(1.0, 0.36, 0.67, 0.98, 0.0)
-        else:
-            pat.add_color_stop_rgba(0.0, 0.15, 0.43, 0.92, 0.28)
-            pat.add_color_stop_rgba(1.0, 0.15, 0.43, 0.92, 0.0)
+        pat.add_color_stop_rgba(0.0, ar, ag, ab, 0.30 if is_dark else 0.22)
+        pat.add_color_stop_rgba(1.0, ar, ag, ab, 0.0)
         cr.new_path()
         cr.move_to(pts[0][0], h - pad_y)
         for x, y in pts:
@@ -474,15 +516,15 @@ def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingAre
         cr.set_source(pat)
         cr.fill()
 
-        # Glowing curve stroke
+        # Accent curve stroke
         cr.new_path()
         cr.move_to(*pts[0])
         for x, y in pts[1:]:
             cr.line_to(x, y)
-        if is_dark:
-            cr.set_source_rgba(0.45, 0.78, 1.0, 0.96)
-        else:
-            cr.set_source_rgba(0.14, 0.39, 0.90, 0.94)
+        stroke_r = min(1.0, ar * 1.12 + (0.08 if is_dark else 0.0))
+        stroke_g = min(1.0, ag * 1.12 + (0.08 if is_dark else 0.0))
+        stroke_b = min(1.0, ab * 1.12 + (0.08 if is_dark else 0.0))
+        cr.set_source_rgba(stroke_r, stroke_g, stroke_b, 0.95)
         cr.set_line_width(2.2)
         cr.set_line_join(cairo.LINE_JOIN_ROUND)
         cr.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -490,30 +532,32 @@ def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingAre
 
         # Highlight end-point dot
         ex, ey = pts[-1]
-        if is_dark:
-            cr.set_source_rgba(0.45, 0.78, 1.0, 0.35)
-        else:
-            cr.set_source_rgba(0.14, 0.39, 0.90, 0.24)
+        cr.set_source_rgba(stroke_r, stroke_g, stroke_b, 0.30 if is_dark else 0.22)
         cr.arc(ex, ey, 6.0, 0, 2 * math.pi)
         cr.fill()
-        if is_dark:
-            cr.set_source_rgba(0.70, 0.92, 1.0, 1.0)
-        else:
-            cr.set_source_rgba(0.11, 0.31, 0.85, 1.0)
+        cr.set_source_rgba(stroke_r, stroke_g, stroke_b, 1.0)
         cr.arc(ex, ey, 3.0, 0, 2 * math.pi)
         cr.fill()
 
     da.set_draw_func(_draw)
     dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
+    accent_hid = 0
+    try:
+        accent_hid = style_mgr.connect("notify::accent-color", lambda *_a: da.queue_draw())
+    except Exception:
+        accent_hid = 0
 
     def _cleanup(*_args: object) -> None:
-        nonlocal dark_hid
-        if dark_hid:
-            try:
-                style_mgr.disconnect(dark_hid)
-            except Exception:
-                pass
-            dark_hid = 0
+        nonlocal dark_hid, accent_hid
+        for hid_name in ("dark", "accent"):
+            hid = dark_hid if hid_name == "dark" else accent_hid
+            if hid:
+                try:
+                    style_mgr.disconnect(hid)
+                except Exception:
+                    pass
+        dark_hid = 0
+        accent_hid = 0
 
     da.connect("destroy", _cleanup)
     return da
@@ -566,7 +610,7 @@ def make_status_or_action_widget(
     if app.installed:
         if installed_as_open:
             btn = Gtk.Button(label=_("Open"))
-            btn.add_css_class("btn-get-soft")
+            btn.add_css_class("btn-primary-pill" if primary else "btn-get-soft")
             btn.set_tooltip_text(_("Open %s") % app.name)
             btn.set_valign(Gtk.Align.CENTER)
             btn.connect("clicked", lambda _b, a=app: on_action(a))
@@ -588,7 +632,9 @@ def make_app_card(
     on_open: Callable[[AppEntry], None],
     on_action: Callable[[AppEntry], None],
     show_monthly: bool = False,
+    show_version: bool = False,
     rank_num: int | None = None,
+    icon_size: int = 48,
     active_progress: int | None = None,
     task_status: str | None = None,
     installed_as_open: bool = False,
@@ -599,11 +645,12 @@ def make_app_card(
     outer.set_hexpand(True)
 
     main_area = Gtk.Box(spacing=12)
-    main_area.set_margin_top(13)
-    main_area.set_margin_bottom(13)
+    pad_v = 12 if icon_size <= 42 else 13
+    main_area.set_margin_top(pad_v)
+    main_area.set_margin_bottom(pad_v)
     main_area.set_margin_start(14)
     main_area.set_hexpand(True)
-    main_area.set_size_request(-1, 66)
+    main_area.set_size_request(-1, 58 if icon_size <= 42 else 66)
     attach_card_activation(main_area, lambda a=app: on_open(a))
 
     if rank_num is not None:
@@ -612,7 +659,7 @@ def make_app_card(
         rl.set_valign(Gtk.Align.CENTER)
         main_area.append(rl)
 
-    main_area.append(make_app_icon(app, 48))
+    main_area.append(make_app_icon(app, icon_size))
 
     text_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
     text_col.set_hexpand(True)
@@ -625,9 +672,12 @@ def make_app_card(
     text_col.append(name_row)
 
     sub = app.summary or app.app_id
-    if show_monthly and app.monthly_installs >= 100:
+    if show_version and (app.installed_version or app.version):
+        ver = app.installed_version or app.version
+        sub = f"{sub} · {ver}"
+    elif show_monthly and app.monthly_installs >= 100:
         sub = f"{_('%s/mo') % format_count(app.monthly_installs)} · {sub}"
-    text_col.append(ellipsize_label(sub, lines=2, css=["store-card-summary"]))
+    text_col.append(ellipsize_label(sub, lines=1 if show_version else 2, css=["store-card-summary"]))
     main_area.append(text_col)
     outer.append(main_area)
 
@@ -670,7 +720,9 @@ def make_cinema_poster_card(
 
     overlay = Gtk.Overlay()
     overlay.set_child(
-        make_async_media_frame(engine, app, app.thumb_url, shot_w, shot_h, frameless=True)
+        make_async_media_frame(
+            engine, app, app.thumb_url, shot_w, shot_h, frameless=True, fallback_show_icon=False
+        )
     )
     attach_card_activation(overlay, lambda a=app: on_open(a))
 
@@ -858,7 +910,9 @@ def make_showcase_card(
 
     overlay = Gtk.Overlay()
     overlay.set_child(
-        make_async_media_frame(engine, app, app.thumb_url, shot_w, shot_h, frameless=True)
+        make_async_media_frame(
+            engine, app, app.thumb_url, shot_w, shot_h, frameless=True, fallback_show_icon=False
+        )
     )
     attach_card_activation(overlay, lambda a=app: on_open(a))
 

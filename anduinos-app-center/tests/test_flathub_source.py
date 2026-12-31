@@ -163,6 +163,7 @@ class FlathubSourceUnitAndSecurityTests(unittest.TestCase):
             ("https://a.example/repo/config", "ftp://a.example/config"),
             ("https://a.example/repo/config", "https://user:pass@a.example/config"),
             ("https://a.example/repo/config", "https://a.example/../secret"),
+            ("https://a.example/repo/config", "https://a.example/repo\u00a0/config"),
         ):
             with self.subTest(orig=orig, target=target), self.assertRaises(ValueError):
                 _validate_redirect_url(orig, target)

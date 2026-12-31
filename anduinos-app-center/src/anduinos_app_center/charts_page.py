@@ -72,54 +72,43 @@ class ChartsPageBuilder:
                     apps = list(self.engine.apps.values())[:30]
                 offline_fallback = bool(apps)
 
-        # 1. Clean Glass Header + 5-Chart Pill Ribbon
-        header_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        header_card.add_css_class("glass-card")
-        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        inner.set_margin_top(16)
-        inner.set_margin_bottom(16)
-        inner.set_margin_start(18)
-        inner.set_margin_end(18)
+        # 1. Clean Header + Lightweight Segmented 5-Chart Switcher
+        header_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        header_box.add_css_class("seg-bar")
 
         title_row = Gtk.Box(spacing=10)
-        ic = Gtk.Image.new_from_icon_name("view-list-symbolic")
-        ic.set_pixel_size(22)
-        ic.set_valign(Gtk.Align.CENTER)
-        title_row.append(ic)
         title_row.append(ellipsize_label(_(raw_title), css=["store-section-title"]))
-
         if apps:
-            badge_txt = _("Top %d") % len(apps)
-            badge = Gtk.Label(label=badge_txt)
-            badge.add_css_class("badge-aotd-pill" if key == "popular" else "badge-tag-pill")
-            badge.set_valign(Gtk.Align.CENTER)
-            title_row.append(badge)
+            top_lbl = Gtk.Label(label=_("Top %d") % len(apps))
+            top_lbl.add_css_class("store-subtle")
+            top_lbl.set_valign(Gtk.Align.CENTER)
+            title_row.append(top_lbl)
         if offline_fallback:
-            off_pill = Gtk.Label(label=_("Offline Picks"))
-            off_pill.add_css_class("badge-tag-pill")
-            off_pill.set_valign(Gtk.Align.CENTER)
-            title_row.append(off_pill)
-        inner.append(title_row)
+            off_lbl = Gtk.Label(label=_("Offline Picks"))
+            off_lbl.add_css_class("store-subtle")
+            off_lbl.set_valign(Gtk.Align.CENTER)
+            title_row.append(off_lbl)
+        title_row.append(Gtk.Box(hexpand=True))
+        title_row.append(ellipsize_label(_(raw_subtitle), lines=1, css=["store-subtle"]))
+        header_box.append(title_row)
 
-        inner.append(ellipsize_label(_(raw_subtitle), lines=2, css=["store-card-summary"]))
-
-        # Wrap-friendly 5-chart pill bar (zero overflow even at 780px narrow width!)
+        # Wrap-friendly lightweight 5-chart segmented bar (zero giant primary-pill wall)
         pill_flow = Gtk.FlowBox()
         pill_flow.set_selection_mode(Gtk.SelectionMode.NONE)
-        pill_flow.set_row_spacing(6)
-        pill_flow.set_column_spacing(8)
+        pill_flow.set_row_spacing(4)
+        pill_flow.set_column_spacing(4)
         pill_flow.set_max_children_per_line(5)
         pill_flow.set_min_children_per_line(2)
         pill_flow.set_homogeneous(False)
         for ck, label, _sub, _ep_url in CHART_TABS:
             btn = Gtk.Button(label=_(label))
-            btn.add_css_class("btn-primary-pill" if ck == key else "btn-get-soft")
+            btn.add_css_class("seg-tab")
+            if ck == key:
+                btn.add_css_class("seg-tab-active")
             btn.connect("clicked", lambda _b, c=ck: self.on_select_chart(c))
             pill_flow.append(btn)
-        inner.append(pill_flow)
-
-        header_card.append(inner)
-        container.append(header_card)
+        header_box.append(pill_flow)
+        container.append(header_box)
 
         # 2. Loading / Error / Empty states
         if loading and not apps:
@@ -152,31 +141,23 @@ class ChartsPageBuilder:
             container.append(status)
             return 0
 
-        # 3. Top 3 Visual AppStream Podium + 2-Column Ranked Glass Card Grid (#4 .. #N)
+        # 3. Clean Top 3 Visual Podium + 2-Column Ranked Glass Card Grid (#4 .. #N)
         show_monthly = key in ("popular", "trending", "favorites")
         podium_count = 3 if len(apps) >= 3 else 0
         if podium_count:
             podium_styles = ("poster-badge-gold", "poster-badge-silver", "poster-badge-bronze")
             podium_grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=14)
             for idx, app in enumerate(apps[:3]):
-                sec_badge = ""
-                if show_monthly and app.monthly_installs >= 100:
-                    sec_badge = _("%s/mo") % format_count(app.monthly_installs)
-                elif key == "recently-updated" and app.version:
-                    ver = app.version.strip()
-                    sec_badge = ver if ver.startswith("v") else f"v{ver}"
-                elif key == "recently-added":
-                    sec_badge = _("NEW")
                 card = make_showcase_card(
                     self.engine,
                     app,
                     shot_w=300,
-                    shot_h=162,
+                    shot_h=156,
                     floating_badge=f"#{idx + 1}",
                     floating_css=podium_styles[idx],
-                    secondary_badge=sec_badge,
-                    summary_lines=2,
-                    show_meta_line=True,
+                    secondary_badge="",
+                    summary_lines=1,
+                    show_meta_line=False,
                     primary_action=(idx == 0),
                     on_open=self.on_open_app,
                     on_action=self.on_quick_action,
