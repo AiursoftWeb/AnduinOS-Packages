@@ -88,14 +88,20 @@ class AboutDialogGuiTests(unittest.TestCase):
             model = win.menu_button.get_menu_model()
             self.assertIsNotNone(model)
             assert model is not None
-            self.assertGreaterEqual(model.get_n_items(), 1)
-            action_var = model.get_item_attribute_value(0, "action", GLib.VariantType.new("s"))
-            label_var = model.get_item_attribute_value(0, "label", GLib.VariantType.new("s"))
-            self.assertIsNotNone(action_var)
-            self.assertIsNotNone(label_var)
-            assert action_var is not None and label_var is not None
-            self.assertEqual(action_var.get_string(), "app.about")
-            self.assertEqual(label_var.get_string(), "About App Center")
+            items = [
+                (
+                    model.get_item_attribute_value(i, "label", GLib.VariantType.new("s")).get_string(),
+                    model.get_item_attribute_value(i, "action", GLib.VariantType.new("s")).get_string(),
+                )
+                for i in range(model.get_n_items())
+            ]
+            self.assertEqual(
+                items,
+                [
+                    ("Flathub Software Source…", "app.flathub-source"),
+                    ("About App Center", "app.about"),
+                ],
+            )
 
             fake_proc = subprocess.CompletedProcess(
                 args=["dpkg-query", "-W", "-f=${Version}", "anduinos-app-center"],
@@ -162,9 +168,11 @@ class AboutDialogGuiTests(unittest.TestCase):
                 self.assertEqual(win.menu_button.get_tooltip_text(), "主菜单")
                 model = win.menu_button.get_menu_model()
                 assert model is not None
-                label_var = model.get_item_attribute_value(0, "label", GLib.VariantType.new("s"))
-                assert label_var is not None
-                self.assertEqual(label_var.get_string(), "关于应用中心")
+                labels = [
+                    model.get_item_attribute_value(i, "label", GLib.VariantType.new("s")).get_string()
+                    for i in range(model.get_n_items())
+                ]
+                self.assertEqual(labels, ["Flathub 软件源…", "关于应用中心"])
 
                 dialog = app.show_about_dialog(version="0.8.1-12+resolute")
                 _pump()
