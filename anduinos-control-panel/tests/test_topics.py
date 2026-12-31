@@ -41,6 +41,8 @@ class TopicCatalogTests(unittest.TestCase):
             "监管域": "network.wireless-region",
             "软件源": "programs.software-source",
             "mirror": "programs.software-source",
+            "app center": "programs.app-center",
+            "应用中心": "programs.app-center",
             "system updates": "programs.system-updates",
             "系统更新": "programs.system-updates",
             "安全更新": "programs.system-updates",
@@ -84,6 +86,13 @@ class TopicCatalogTests(unittest.TestCase):
         self.assertEqual(
             [topic.identifier for topic in results], ["system.virtual-memory"]
         )
+
+    def test_software_source_topic_is_apt_only(self):
+        topic = get_topic("programs.software-source")
+        self.assertIsNotNone(topic)
+        self.assertEqual(topic.category, "components")
+        self.assertNotIn("flathub", topic.keywords)
+        self.assertNotIn("flatpak", topic.keywords)
 
     def test_all_topics_use_full_color_icons(self):
         for topic in topics():

@@ -13,16 +13,19 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 from .model import (
+    ANDUINOS_APP_CENTER_EXECUTABLE,
     BOTTLES_APP_ID,
     KIOSK_PACKAGE,
     OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
+    app_center_command,
+    app_center_installed,
     flatpak_installed,
     is_x86_64_host,
     package_installed,
     store_installed_apps_command,
 )
-from .topics import ControlPanelTopic, PRO_ONLY_TOPICS, get_topic, search_topics
+from .topics import ControlPanelTopic, PRO_ONLY_TOPICS, _, get_topic, search_topics
 
 try:
     from anduinos_license.state import is_system_licensed
@@ -92,7 +95,7 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
     if topic.identifier == "programs.system-updates":
         return (
             shutil.which("anduinos-system-updater") is not None
-            and shutil.which("anduinos-app-center") is not None
+            and shutil.which(ANDUINOS_APP_CENTER_EXECUTABLE) is not None
         )
     if not topic.availability_command:
         return True
@@ -118,12 +121,17 @@ def _result_metas(
         topic = get_topic(identifier)
         if topic is None or not _topic_is_searchable(topic):
             continue
+        name = topic.title
+        icon = topic.icon
+        if identifier == "programs.app-center" and not app_center_installed(shutil.which):
+            name = _("Software")
+            icon = "org.gnome.Software"
         metas.append(
             {
                 "id": GLib.Variant("s", topic.identifier),
-                "name": GLib.Variant("s", topic.title),
+                "name": GLib.Variant("s", name),
                 "description": GLib.Variant("s", topic.description),
-                "gicon": GLib.Variant("s", topic.icon),
+                "gicon": GLib.Variant("s", icon),
             }
         )
     return metas
@@ -140,6 +148,8 @@ def _activation_arguments(identifier: str) -> list[str] | None:
     topic = get_topic(identifier)
     if topic is None or not _topic_is_searchable(topic):
         return None
+    if identifier == "programs.app-center":
+        return app_center_command(shutil.which)
     if identifier == "programs.uninstall":
         return store_installed_apps_command(shutil.which)
     if topic.command and (

@@ -369,13 +369,7 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(_result_metas(results), [])
             self.assertIsNone(_activation_arguments(identifier))
 
-    def test_app_center_and_deb_installer_are_not_control_panel_topics(self):
-        # Strictly follow the Windows mental model:
-        # App Center home stays in the app launcher (not Control Panel),
-        # and the .deb installer is triggered by double-clicking .deb files (not Control Panel).
-        # The only topic delegating to anduinos-app-center is `programs.system-updates`
-        # (Windows Update equivalent), which opens directly to `--page=updates` and is
-        # dynamically gated on `anduinos-system-updater`.
+    def test_app_center_topic_switches_between_app_center_and_software_and_excludes_deb_installer(self):
         from anduinos_control_panel.topics import topics as all_topics
 
         store_topics = [t for t in all_topics() if t.command and t.command[0] == "anduinos-app-center"]
@@ -385,6 +379,30 @@ class SearchProviderTests(unittest.TestCase):
 
         commands = {t.command[0] for t in all_topics() if t.command}
         self.assertNotIn("anduinos-deb-installer", commands)
+
+        identifier = "programs.app-center"
+        with patch("anduinos_control_panel.search_provider.shutil.which") as which_mock:
+            # 2.2+ with App Center installed
+            which_mock.side_effect = (
+                lambda cmd: f"/usr/bin/{cmd}" if cmd == "anduinos-app-center" else None
+            )
+            self.assertIn(identifier, _result_ids(["app center"]))
+            metas = _result_metas([identifier])
+            self.assertEqual(len(metas), 1)
+            self.assertEqual(metas[0]["name"].unpack(), "App Center")
+            self.assertEqual(metas[0]["gicon"].unpack(), "com.anduinos.AppCenter")
+            self.assertEqual(_activation_arguments(identifier), ["anduinos-app-center"])
+
+            # 2.0/2.1 fallback without App Center -> GNOME Software ("Software")
+            which_mock.side_effect = (
+                lambda cmd: f"/usr/bin/{cmd}" if cmd == "gnome-software" else None
+            )
+            self.assertIn(identifier, _result_ids(["software"]))
+            metas = _result_metas([identifier])
+            self.assertEqual(len(metas), 1)
+            self.assertEqual(metas[0]["name"].unpack(), "Software")
+            self.assertEqual(metas[0]["gicon"].unpack(), "org.gnome.Software")
+            self.assertEqual(_activation_arguments(identifier), ["gnome-software"])
 
 
 if __name__ == "__main__":

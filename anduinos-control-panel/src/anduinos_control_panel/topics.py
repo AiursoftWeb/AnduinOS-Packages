@@ -359,7 +359,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
         ),
         _topic(
             "programs.software-source",
-            "programs",
+            "components",
             N_("Software Source"),
             N_("Security patches and the latest features are just a click away."),
             (
@@ -367,8 +367,6 @@ def topics() -> tuple[ControlPanelTopic, ...]:
                 "mirror",
                 "repository",
                 "apt",
-                "flatpak",
-                "flathub",
                 "update",
                 "软件源",
                 "镜像源",
@@ -379,7 +377,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
         ),
         _topic(
             "programs.system-updates",
-            "programs",
+            "components",
             N_("System Updates"),
             N_("Check and install system and security updates"),
             (
@@ -400,6 +398,27 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             availability_command="anduinos-system-updater",
         ),
         _topic(
+            "programs.app-center",
+            "programs",
+            N_("App Center"),
+            N_("Browse and install applications"),
+            (
+                "app center",
+                "store",
+                "software",
+                "apps",
+                "install",
+                "flatpak",
+                "flathub",
+                "应用中心",
+                "应用商店",
+                "软件",
+                "安装应用",
+            ),
+            "com.anduinos.AppCenter",
+            handler="app-center",
+        ),
+        _topic(
             "programs.uninstall",
             "programs",
             N_("Uninstall Applications"),
@@ -410,7 +429,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
         ),
         _topic(
             "programs.system-apps",
-            "programs",
+            "components",
             N_("System Apps"),
             N_("View and safely remove preinstalled APT applications"),
             (
@@ -441,7 +460,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
         ),
         _topic(
             "programs.offline-update",
-            "programs",
+            "components",
             N_("Offline Update"),
             N_("Open an offline update package"),
             ("offline", "update", "atgz", "离线更新", "離線更新"),
@@ -468,8 +487,8 @@ def topics() -> tuple[ControlPanelTopic, ...]:
         ),
         _topic(
             "compatibility.gaming",
-            "hardware",
-            N_("Gaming"),
+            "compatibility",
+            N_("Gaming Mode"),
             N_("Check gaming readiness, optional tools, and Game Mode"),
             (
                 "gaming",

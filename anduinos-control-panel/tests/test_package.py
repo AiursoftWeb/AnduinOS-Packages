@@ -174,7 +174,7 @@ class LaunchTests(unittest.TestCase):
                     self.window.reset_mock()
                     app.ControlPanelWindow._rebuild_categories(self.window)
                     actions = next(call.args[2] for call in self.window._append_category.call_args_list
-                                   if call.args[0] == "Programs")
+                                   if call.args[0] == "System Components")
                     entries = [action for action in actions if action[0] == "Offline Update"]
                     if licensed and installed:
                         self.assertEqual(len(entries), 1)
@@ -435,6 +435,50 @@ class LaunchTests(unittest.TestCase):
             "Deja Dup Backups", f"{app.DEJA_DUP_APP_ID}.desktop"
         )
 
+    def test_app_center_entry_prefers_app_center_and_falls_back_to_gnome_software(self):
+        from anduinos_control_panel import model
+
+        self.assertEqual(model.ANDUINOS_APP_CENTER_EXECUTABLE, "anduinos-app-center")
+        self.assertFalse(hasattr(model, "ANDUINOS_STORE_EXECUTABLE"))
+        self.assertTrue((ROOT / "resources/icons/com.anduinos.AppCenter.svg").is_file())
+
+        self.window._open_app_center.side_effect = lambda: (
+            app.ControlPanelWindow._open_app_center(self.window)
+        )
+        cases = [
+            ({"anduinos-app-center"}, "App Center", ["anduinos-app-center"]),
+            ({"anduinos-app-center", "gnome-software"}, "App Center", ["anduinos-app-center"]),
+            ({"gnome-software"}, "Software", ["gnome-software"]),
+            (set(), "Software", ["gnome-software"]),
+        ]
+        for available, expected_title, expected_cmd in cases:
+            with self.subTest(available=sorted(available)):
+                self.window.reset_mock()
+                self.window._topic_icons_by_title = {}
+                with (
+                    patch.object(app, "is_system_licensed", return_value=False),
+                    patch.object(app, "package_installed", return_value=False),
+                    patch.object(app, "flatpak_installed", return_value=False),
+                    patch.object(
+                        app,
+                        "command_available",
+                        side_effect=lambda cmd, av=available: cmd in av,
+                    ),
+                    patch(
+                        "anduinos_control_panel.model.shutil.which",
+                        side_effect=lambda cmd, av=available: f"/usr/bin/{cmd}" if cmd in av else None,
+                    ),
+                ):
+                    app.ControlPanelWindow._rebuild_categories(self.window)
+                    actions = next(
+                        call.args[2]
+                        for call in self.window._append_category.call_args_list
+                        if call.args[0] == "User Applications"
+                    )
+                    self.assertEqual(actions[0][0], expected_title)
+                    app.ControlPanelWindow._activate_topic(self.window, "programs.app-center")
+                self.window._launch.assert_called_once_with(expected_cmd)
+
     def test_uninstall_applications_uses_gnome_software_or_anduinos_app_center(self):
         self.window._open_uninstall_applications.side_effect = lambda: (
             app.ControlPanelWindow._open_uninstall_applications(self.window)
@@ -524,13 +568,13 @@ class LaunchTests(unittest.TestCase):
                 actions = next(
                     call.args[2]
                     for call in self.window._append_category.call_args_list
-                    if call.args[0] == "Programs"
+                    if call.args[0] == "System Components"
                 )
                 titles = [action[0] for action in actions]
                 entries = [action for action in actions if action[0] == "System Updates"]
                 if expected:
                     self.assertEqual(len(entries), 1)
-                    # Placed right next to Software Sources inside Programs
+                    # Placed right next to Software Source inside System Components
                     self.assertEqual(
                         titles.index("System Updates"),
                         titles.index("Software Source") + 1,
