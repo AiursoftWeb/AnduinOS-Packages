@@ -1076,6 +1076,23 @@ class DiskCredentialWizardTests(unittest.TestCase):
                 with self.assertRaises((ValueError, FrontendPlanError)):
                     self.make_plan(values)
 
+    def test_first_box_surfaces_unmappable_and_non_ascii_before_mismatch(self):
+        from frontend import prepare_encryption_credentials
+        from installer_core.encryption import UnmappablePassphraseError
+
+        de_values = self.encrypted_state()
+        de_values.update(keyboard="de", keyboard_variant="",
+                         disk_password="Pass<", disk_password_confirmation="")
+        with self.assertRaises(UnmappablePassphraseError) as err:
+            prepare_encryption_credentials(de_values)
+        self.assertEqual(err.exception.unmappable_chars, ("<",))
+
+        ru_values = self.encrypted_state()
+        ru_values.update(keyboard="ru", keyboard_variant="",
+                         disk_password="привет123", disk_password_confirmation="")
+        with self.assertRaisesRegex(ValueError, "printable ASCII"):
+            prepare_encryption_credentials(ru_values)
+
     def test_plain_empty_inputs_preserve_default_policy(self):
         from installer_core.model import EncryptionMode, SwapEncryption
         plan = self.make_plan(state())

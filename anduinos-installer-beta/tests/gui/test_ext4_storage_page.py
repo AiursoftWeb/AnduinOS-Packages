@@ -175,6 +175,14 @@ class DiskEncryptionPageTests(unittest.TestCase):
             entries = [w for w in widgets if isinstance(w, Adw.PasswordEntryRow)]
             saved = next(w for w in widgets if isinstance(w, Gtk.CheckButton))
             footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
+            # Typing unmappable char in the first box alone surfaces immediately before mismatch.
+            entries[0].set_text("Pass<")
+            first_box_errors = [
+                w.get_text() for w in widgets
+                if isinstance(w, Gtk.Label) and w.get_visible() and w.has_css_class("error")
+            ]
+            self.assertTrue(any("<" in text and "keyboard layout" in text for text in first_box_errors), first_box_errors)
+            self.assertFalse(footer.next_button.get_sensitive())
             entries[0].set_text("Pass<Word>1")
             entries[1].set_text("Pass<Word>1")
             saved.set_active(True)
