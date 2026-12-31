@@ -15,7 +15,7 @@ PORTAL_URL = "https://licenses.anduinos.com"
 PORTAL_MY_LICENSES_URL = "https://licenses.anduinos.com/MyLicenses"
 PORTAL_MY_SUPPORT_URL = "https://licenses.anduinos.com/MySupport"
 OSS_URL = "https://github.com/AiursoftWeb/AnduinOS-2/blob/master/OSS.md"
-SUPPORT_EMAIL = "leadership@aiursoft.com"
+SUPPORT_EMAIL = "support@aiursoft.com"
 
 # Cloudflare blocks Python's default urllib User-Agent on licenses.anduinos.com.
 USER_AGENT = "AnduinOS-LicenseClient/1.0"

@@ -94,7 +94,7 @@ _ERROR_MESSAGES: dict[str, str] = {
         "This activation code has reached its active device limit. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
     ),
     "LIFETIME_LIMIT_REACHED": N_(
-        "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
+        "This activation code has reached its device activation limit. Please contact official support at support@aiursoft.com or use a new activation code."
     ),
     "PREVIEW_ENDED": N_(
         "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
