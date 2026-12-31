@@ -1,0 +1,11 @@
+[Unit]
+Description=AnduinOS Driver Center — Check Cached Firmware Updates & Notify Desktop Session
+After=graphical-session.target
+ConditionPathExists=!/usr/bin/gnome-software
+ConditionEnvironment=|DISPLAY
+ConditionEnvironment=|WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/libexec/anduinos-driver-center/firmware-notify

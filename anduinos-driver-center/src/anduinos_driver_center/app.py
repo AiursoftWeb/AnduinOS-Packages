@@ -54,6 +54,7 @@ from .firmware import (
     FirmwareManager,
     FirmwareSnapshot,
 )
+from .firmware_notify import clear_firmware_notification
 
 try:
     from anduinos_secureboot.ui import create_secure_boot_page
@@ -984,6 +985,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         return _("Ready"), subtitle, "success-pill"
 
     def _firmware_state_changed(self, state: FirmwareSnapshot) -> None:
+        if state.connected and not state.loading and state.error is None and len(state.updates) == 0:
+            clear_firmware_notification()
         if self._firmware_row is not None:
             summary = self._firmware_navigation_summary(state)
             self._firmware_row.subtitle_label.set_label(summary)
