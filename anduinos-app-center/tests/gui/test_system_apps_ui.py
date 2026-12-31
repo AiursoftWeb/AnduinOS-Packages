@@ -212,7 +212,8 @@ class SystemAppsCompanionGuiTests(unittest.TestCase):
             _pump(24)
 
             self.assertEqual(win.current_nav, "system_apps")
-            self.assertEqual(win.page_title_lbl.get_text(), "System Apps")
+            self.assertEqual(win.get_title(), "App Center")
+            self.assertFalse(hasattr(win, "page_title_lbl"))
             self.assertIsNotNone(win._system_apps)
             self.assertEqual(len(win._system_apps or []), 3)
 

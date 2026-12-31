@@ -338,23 +338,35 @@ class StoreWindow(Adw.ApplicationWindow):
         outer.set_margin_start(12)
         outer.set_margin_end(12)
 
-        # Start-side window controls (invisible when controls are right-aligned; seamless on left-aligned)
+        # Host start-side window controls (macOS/left-side mode) cleanly with 0px overhead on right-side mode.
+        self._start_controls_handle = Gtk.WindowHandle()
+        self._start_controls_handle.add_css_class("store-sidebar-controls")
         self._start_controls = Gtk.WindowControls(side=Gtk.PackType.START)
-        self._start_controls.add_css_class("store-sidebar-controls")
         self._start_controls.set_halign(Gtk.Align.START)
-        outer.append(self._start_controls)
+        self._start_controls_handle.set_child(self._start_controls)
 
+        def _sync_start_controls(*_args: object) -> None:
+            has_controls = not self._start_controls.get_empty()
+            self._start_controls_handle.set_visible(has_controls)
+
+        self._start_controls.connect("notify::empty", _sync_start_controls)
+        _sync_start_controls()
+        outer.append(self._start_controls_handle)
+
+        # Wrap brand header in WindowHandle so left sidebar header aligns cleanly with right HeaderBar
+        self._brand_handle = Gtk.WindowHandle()
         brand = Gtk.Box(spacing=10)
         brand.set_margin_top(6)
-        brand.set_margin_bottom(14)
+        brand.set_margin_bottom(12)
         brand.set_margin_start(6)
-        brand.append(make_brand_emblem(32))
+        brand.append(make_brand_emblem(30))
         tb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
         tb.set_valign(Gtk.Align.CENTER)
         tb.append(ellipsize_label(_(APP_NAME), css=["store-brand-title"]))
         tb.append(ellipsize_label(_("Flathub · AnduinOS"), css=["store-subtle"]))
         brand.append(tb)
-        outer.append(brand)
+        self._brand_handle.set_child(brand)
+        outer.append(self._brand_handle)
 
         self.nav_list = Gtk.ListBox()
         self.nav_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
@@ -370,14 +382,20 @@ class StoreWindow(Adw.ApplicationWindow):
         self._add_nav_row("charts", _("Top Charts"), "view-list-symbolic")
 
         self.installed_badge = Gtk.Label(label="0")
+        self.installed_badge.set_valign(Gtk.Align.CENTER)
+        self.installed_badge.set_halign(Gtk.Align.END)
         self.installed_badge.add_css_class("badge-tag-pill")
+        self.installed_badge.add_css_class("store-nav-badge")
         self._add_nav_row("installed", _("Installed"), "folder-download-symbolic", badge=self.installed_badge)
 
         # Runtime-probed optional companion tabs (hidden completely when companions are not installed)
         self.updates_badge: Gtk.Label | None = None
         if self.companions.system_updater:
             self.updates_badge = Gtk.Label(label="")
+            self.updates_badge.set_valign(Gtk.Align.CENTER)
+            self.updates_badge.set_halign(Gtk.Align.END)
             self.updates_badge.add_css_class("badge-updates-alert")
+            self.updates_badge.add_css_class("store-nav-badge")
             self.updates_badge.set_visible(False)
             self._add_nav_row(
                 "updates",
@@ -476,8 +494,11 @@ class StoreWindow(Adw.ApplicationWindow):
         box.append(ic)
         lbl = ellipsize_label(label, css=["store-nav-label"])
         lbl.set_hexpand(True)
+        lbl.set_valign(Gtk.Align.CENTER)
         box.append(lbl)
         if badge is not None:
+            badge.set_valign(Gtk.Align.CENTER)
+            badge.set_halign(Gtk.Align.END)
             box.append(badge)
         row.set_child(box)
         self.nav_list.append(row)
@@ -544,10 +565,6 @@ class StoreWindow(Adw.ApplicationWindow):
             GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
         )
         hb.pack_start(self._sidebar_toggle)
-
-        self.page_title_lbl = ellipsize_label(_("Discover"), css=["store-header-title"])
-        self.page_title_lbl.set_margin_start(6)
-        hb.pack_start(self.page_title_lbl)
 
         self.search_entry = Gtk.SearchEntry()
         self.search_entry.add_css_class("spotlight-search")
@@ -947,7 +964,6 @@ class StoreWindow(Adw.ApplicationWindow):
             self._apply_tint_for_current_nav()
             self._render_current()
             return
-        self.page_title_lbl.set_text(_("Search"))
         self._clear_sidebar_selection()
         self.active_tint = set_window_category_tint(self, None)
         exe_matches, apps = self.engine.search_apps(
@@ -1060,13 +1076,11 @@ class StoreWindow(Adw.ApplicationWindow):
     def _render_current(self) -> None:
         self._clear_content()
         if self.current_nav == "discover":
-            self.page_title_lbl.set_text(_("Discover"))
             if not self.engine.apps:
                 self.content_box.append(self._build_empty_catalog_state())
             else:
                 self.discover_builder.populate_discover(self.content_box)
         elif self.current_nav == "charts":
-            self.page_title_lbl.set_text(_("Top Charts"))
             if not self.engine.apps:
                 self.content_box.append(self._build_empty_catalog_state())
             else:
@@ -1078,22 +1092,17 @@ class StoreWindow(Adw.ApplicationWindow):
                     self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
                 self.charts_builder.populate(self.content_box, self._active_chart_key)
         elif self.current_nav == "installed":
-            self.page_title_lbl.set_text(_("Installed"))
             count = self.installed_builder.populate(self.content_box)
             self.installed_badge.set_text(str(count))
         elif self.current_nav.startswith("col:"):
             cid = self.current_nav.split(":", 1)[1]
             col = next((c for c in CURATED_COLLECTIONS if c["id"] == cid), None)
             if col is not None:
-                self.page_title_lbl.set_text(_(col["title"]))
                 self.showcase_builder.populate_collection(self.content_box, col)
             else:
                 self.select_nav("discover")
         elif self.current_nav.startswith("cat:"):
             ck = self.current_nav.split(":", 1)[1]
-            label_map = {k: _(lbl) for k, lbl, _ic, _sub in CATEGORIES}
-            label = label_map.get(ck, ck.title())
-            self.page_title_lbl.set_text(label)
             if not self.engine.apps:
                 self.content_box.append(self._build_empty_catalog_state())
             else:
@@ -1105,7 +1114,6 @@ class StoreWindow(Adw.ApplicationWindow):
                     is_live_ranked=(ck in self.engine.category_live_order),
                 )
         elif self.current_nav == "updates" and self.companions.system_updater:
-            self.page_title_lbl.set_text(_("Updates"))
             if (
                 self._system_updates is None
                 and not self._system_updates_loading
@@ -1116,7 +1124,6 @@ class StoreWindow(Adw.ApplicationWindow):
             self.updates_builder.populate(self.content_box)
             self._sync_updates_badge()
         elif self.current_nav == "system_apps" and self.companions.apt_apps_manager:
-            self.page_title_lbl.set_text(_("System Apps"))
             if self._system_apps is None and not self._system_apps_loading and not self._system_apps_error:
                 self.load_system_apps_async(force=True, rerender_now=False)
             self.system_apps_builder.populate(self.content_box)
