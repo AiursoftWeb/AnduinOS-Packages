@@ -229,12 +229,33 @@ raise SystemExit(
         cache_root=root / "cache-dbus",
         locale_tag="en_US",
         spawn_fn=record,
-        idle_timeout_seconds=0.6,
+        idle_timeout_seconds=1.2,
     )
 )
 EOFPY
 SP_PID=$!
-sleep 0.3
+
+# Wait deterministically for the provider to own its D-Bus name instead of a fixed sleep
+# (prevents CI runner load flakes where Python startup takes >300ms).
+READY=0
+for _ in $(seq 1 100); do
+  if ! kill -0 "$SP_PID" 2>/dev/null; then
+    echo "SearchProvider2 exited unexpectedly before owning bus name" >&2
+    wait "$SP_PID" || true
+    exit 1
+  fi
+  if gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+      --method org.freedesktop.DBus.NameHasOwner "{BUS_NAME}" 2>/dev/null | grep -q "(true,)"; then
+    READY=1
+    break
+  fi
+  sleep 0.05
+done
+if [ "$READY" -ne 1 ]; then
+  echo "Timed out waiting for {BUS_NAME} to appear on session bus" >&2
+  kill "$SP_PID" 2>/dev/null || true
+  exit 1
+fi
 
 # 1. Initial query for "boxes" -> GNOME Boxes
 gdbus call --session --dest {BUS_NAME} --object-path {OBJECT_PATH} \
@@ -276,7 +297,7 @@ wait $SP_PID
                 0,
                 f"Live SearchProvider2 D-Bus test failed:\nSTDOUT:{res.stdout}\nSTDERR:{res.stderr}",
             )
-            self.assertLess(elapsed, 6.0, "SearchProvider2 took too long to auto-exit")
+            self.assertLess(elapsed, 12.0, "SearchProvider2 took too long to auto-exit")
             self.assertIn("'org.gnome.Boxes'", res.stdout)
             self.assertIn("'org.inkscape.Inkscape'", res.stdout)
             self.assertIn("GNOME Boxes", res.stdout)

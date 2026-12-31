@@ -159,6 +159,7 @@ class VisualP1SixPageTests(unittest.TestCase):
             )
             win._system_updates = snap
             win._system_updates_loaded_at = 9e9
+            win._system_updates_loading = False
             win._updates_checked = True
             win._render_current()
             _pump()
@@ -214,6 +215,7 @@ class VisualP1SixPageTests(unittest.TestCase):
             )
             win._system_updates = snap
             win._system_updates_loaded_at = 9e9
+            win._system_updates_loading = False
             win._updates_checked = True
             win._render_current()
             _pump()
