@@ -398,14 +398,23 @@ def prepare_encryption_credentials(state: dict[str, object]) -> EncryptionCreden
         raise FrontendPlanError("Encrypted installation is not available yet")
     if state.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
         raise FrontendPlanError("Disk encryption requires a supported installation mode")
-    if password != confirmation:
-        raise FrontendPlanError("The disk passwords do not match")
     credentials = EncryptionCredentials(password, str(state.get("disk_recovery_key") or ""))
     try:
-        credentials.validate(
-            keyboard_layout=str(state.get("keyboard") or "us"),
-            keyboard_variant=str(state.get("keyboard_variant") or ""),
-        )
+        # Validate printable ASCII and layout mappability on the first box
+        # before comparing against confirmation so invalid characters surface
+        # immediately while typing.
+        if password:
+            credentials.validate(
+                keyboard_layout=str(state.get("keyboard") or "us"),
+                keyboard_variant=str(state.get("keyboard_variant") or ""),
+            )
+        if password != confirmation:
+            raise FrontendPlanError("The disk passwords do not match")
+        if not password:
+            credentials.validate(
+                keyboard_layout=str(state.get("keyboard") or "us"),
+                keyboard_variant=str(state.get("keyboard_variant") or ""),
+            )
         if not state.get("disk_recovery_key_saved"):
             raise FrontendPlanError("Save the emergency recovery key before continuing")
     except Exception:

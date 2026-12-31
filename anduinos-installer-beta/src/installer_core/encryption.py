@@ -144,22 +144,26 @@ class EncryptionCredentials:
     recovery_key: str = field(repr=False)
 
     def validate(self, *, keyboard_layout: str = "", keyboard_variant: str = "") -> None:
-        if (not isinstance(self.passphrase, str)
-                or not re.fullmatch(r"[ -~]{8,128}", self.passphrase)):
+        if not isinstance(self.passphrase, str) or any(
+            ord(ch) < 0x20 or ord(ch) > 0x7E for ch in self.passphrase
+        ):
+            raise ValueError("Disk password must contain 8 to 128 printable ASCII characters")
+        analysis = None
+        if keyboard_layout and self.passphrase:
+            analysis = inspect_passphrase_keymap(
+                self.passphrase, keyboard_layout, keyboard_variant,
+            )
+            if analysis.unmappable_chars:
+                raise UnmappablePassphraseError(analysis.unmappable_chars)
+        if not (8 <= len(self.passphrase) <= 128):
             raise ValueError("Disk password must contain 8 to 128 printable ASCII characters")
         if (not isinstance(self.recovery_key, str)
                 or not MODERN_RECOVERY_KEY_RE.fullmatch(self.recovery_key)):
             raise ValueError("A generated 48-character recovery key is required")
         if self.passphrase == self.recovery_key:
             raise ValueError("Disk password and recovery key must differ")
-        if keyboard_layout:
-            analysis = inspect_passphrase_keymap(
-                self.passphrase, keyboard_layout, keyboard_variant,
-            )
-            if analysis.unmappable_chars:
-                raise UnmappablePassphraseError(analysis.unmappable_chars)
-            if analysis.needs_keymap_slot and analysis.us_equivalent == self.recovery_key:
-                raise ValueError("Disk password and recovery key must differ")
+        if analysis is not None and analysis.needs_keymap_slot and analysis.us_equivalent == self.recovery_key:
+            raise ValueError("Disk password and recovery key must differ")
 
     def clear(self) -> None:
         # Drop retained references; Python cannot promise physical memory erasure.

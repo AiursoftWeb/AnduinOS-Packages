@@ -37,6 +37,10 @@ OPTIONAL_ROLES = {"password_keymap"}
 ALL_ROLES = ROLES | OPTIONAL_ROLES
 RECOVERY_FORMATS = {"hex48", "alpha48"}
 SLOT_RE = re.compile(r"[0-9]|[12][0-9]|3[01]")
+LAYOUT_ID_RE = re.compile(
+    r"^[A-Za-z0-9_][A-Za-z0-9_-]{0,31}"
+    r"(?:\([A-Za-z0-9_][A-Za-z0-9_-]{0,31}\)|\+[A-Za-z0-9_][A-Za-z0-9_-]{0,31})?$"
+)
 HUMAN_PBKDF = (
     "--pbkdf", "argon2id", "--pbkdf-memory", "65536",
     "--pbkdf-parallel", "1", "--iter-time", "1000",
@@ -182,8 +186,35 @@ def _safe_layout_differs_from_us(layout: str, variant: str = "") -> bool:
         return False
 
 
-def _resolve_target_layout():
+def _parse_requested_layout(request):
+    """Strictly validate an optional desktop-session XKB layout ID from the frontend."""
+    if request is None:
+        return None
+    if not isinstance(request, dict):
+        raise CredentialError("invalid-request")
+    raw = request.get("keyboard_layout", "")
+    if raw is None or raw == "":
+        return None
+    if not isinstance(raw, str) or not LAYOUT_ID_RE.fullmatch(raw):
+        raise CredentialError("invalid-request")
+    if "+" in raw and "(" not in raw:
+        layout, variant = raw.split("+", 1)
+    else:
+        layout, variant = parse_layout_id(raw)
+    try:
+        # Verify the requested layout compiles against installed XKB data.
+        layout_differs_from_us(layout, variant)
+    except ValueError:
+        raise CredentialError("invalid-request") from None
+    return layout, variant
+
+
+def _resolve_target_layout(requested_layout=None):
     legacy_keyboard = _read_legacy_keyboard()
+    if requested_layout is not None:
+        target_layout, target_variant = requested_layout
+        target_layout_id = format_layout_id(target_layout, target_variant)
+        return legacy_keyboard, target_layout_id, target_layout, target_variant, target_layout_id
     system_layout, system_variant = detect_system_xkb_layout()
     system_layout_id = format_layout_id(system_layout, system_variant)
     if _safe_layout_differs_from_us(system_layout, system_variant):
@@ -400,12 +431,18 @@ def _sync_keymap_slot(volume, token_id, token, auth_slot, auth_secret, analysis,
                 save(volume, token_id, token, previous)
 
 
-def inspect_volume(volume):
+def inspect_volume(volume, request=None):
+    if request is not None:
+        if not isinstance(request, dict) or set(request) - {"keyboard_layout"}:
+            raise CredentialError("invalid-request")
+    requested_layout = _parse_requested_layout(request)
     header = volume.header()
     _, token = managed_token(header)
     if token is None and set(header["keyslots"]) != {"0", "1", "2"}:
         raise CredentialError("unsupported-layout")
-    legacy_keyboard, system_layout_id, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+    legacy_keyboard, system_layout_id, target_layout, target_variant, target_layout_id = _resolve_target_layout(
+        requested_layout
+    )
     token_keymap_layout = token.get("keymap_layout", "") if token is not None else ""
     recovery_format = token.get("recovery_format", "hex48") if token is not None else "hex48"
     differs = _safe_layout_differs_from_us(target_layout, target_variant)
@@ -428,10 +465,11 @@ def inspect_volume(volume):
 
 def migrate_keymap(volume, request):
     required = {"current", "legacy_recovery"}
-    if not isinstance(request, dict) or set(request) != required:
+    if not isinstance(request, dict) or not required <= set(request) or set(request) - required - {"keyboard_layout"}:
         raise CredentialError("invalid-request")
     if any(not isinstance(request[key], str) for key in required):
         raise CredentialError("invalid-request")
+    requested_layout = _parse_requested_layout(request)
     current = request["current"]
     if not re.fullmatch(r"[ -~]{8,128}", current) or len(request["legacy_recovery"]) > 128:
         raise CredentialError("invalid-request")
@@ -443,7 +481,9 @@ def migrate_keymap(volume, request):
     for slot in volume.header()["keyslots"]:
         if slot != token["roles"]["password"] and volume.test(slot, current):
             raise CredentialError("unsupported-layout")
-    legacy_keyboard, _, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+    legacy_keyboard, _, target_layout, target_variant, target_layout_id = _resolve_target_layout(
+        requested_layout
+    )
     analysis = inspect_passphrase_keymap(current, target_layout, target_variant)
     if analysis.unmappable_chars:
         raise CredentialError(
@@ -471,7 +511,7 @@ def migrate_keymap(volume, request):
 def change(volume, request):
     required = {"role", "current", "replacement", "legacy_recovery"}
     if (not isinstance(request, dict) or not required <= set(request)
-            or set(request) - required - {"authentication"}):
+            or set(request) - required - {"authentication", "keyboard_layout"}):
         raise CredentialError("invalid-request")
     role = request["role"]
     if role not in {"password", "recovery"} or any(not isinstance(request[key], str) for key in ("current", "replacement", "legacy_recovery")):
@@ -480,6 +520,7 @@ def change(volume, request):
     if (not isinstance(authentication, str) or authentication not in {"password", "recovery"}
             or (authentication == "recovery" and role != "password")):
         raise CredentialError("invalid-request")
+    requested_layout = _parse_requested_layout(request)
     current, replacement = request["current"], request["replacement"]
     replacement_ok = (
         bool(re.fullmatch(r"[ -~]{8,128}", replacement))
@@ -493,7 +534,9 @@ def change(volume, request):
     analysis = None
     target_layout_id = ""
     if role == "password":
-        _, _, target_layout, target_variant, target_layout_id = _resolve_target_layout()
+        _, _, target_layout, target_variant, target_layout_id = _resolve_target_layout(
+            requested_layout
+        )
         analysis = inspect_passphrase_keymap(replacement, target_layout, target_variant)
         if analysis.unmappable_chars:
             raise CredentialError(
@@ -572,7 +615,11 @@ def main(operation, stream):
                 raise CredentialError("busy") from None
             volume = current_volume()
             if operation == "inspect":
-                result = inspect_volume(volume)
+                raw = stream.readline(1025) if stream is not None else ""
+                if len(raw) > 1024:
+                    raise CredentialError("invalid-request")
+                payload = json.loads(raw) if raw.strip() else None
+                result = inspect_volume(volume, payload)
             else:
                 raw = stream.readline(8193)
                 if not raw or len(raw) > 8192:
