@@ -55,7 +55,7 @@ impl Health {
         } else if self.needs_attention() {
             i18n("Review the other firewall manager before changing UFW. Disabling UFW does not disable these other managers.")
         } else if !self.errors.is_empty() {
-            i18n("Some checks could not be completed. Use Refresh to retry and authorize the inspection if prompted.")
+            i18n("Some checks could not be completed. Use Retry to try again and authorize the inspection if prompted.")
         } else if self.has_other_manager_installed() {
             i18n("Installation alone does not mean another firewall is active.")
         } else {
