@@ -3890,7 +3890,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
     def _action_error(self, message: str) -> None:
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading=_("Driver operation failed: ").rstrip(": "),
+            heading=_("Driver operation failed: ").rstrip(":： "),
         )
         details = Gtk.TextView(
             editable=False,
