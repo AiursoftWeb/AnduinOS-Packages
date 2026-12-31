@@ -429,7 +429,7 @@ def create_gaming_window(owner):
             super().__init__(
                 transient_for=parent,
                 modal=True,
-                title=_("Gaming"),
+                title=_("Gaming Mode"),
                 default_width=680,
                 default_height=700,
             )

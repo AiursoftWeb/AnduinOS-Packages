@@ -121,25 +121,29 @@ GLASS_CSS = """
 }
 
 /* Per-category whisper-subtle ambient canvas tints (matched to each category icon) */
-.cp-window.cp-dark.cp-tab-home       { --cp-canvas-tint: #3d69a1; }
-.cp-window.cp-dark.cp-tab-security   { --cp-canvas-tint: #586f8c; }
-.cp-window.cp-dark.cp-tab-network    { --cp-canvas-tint: #227c9c; }
-.cp-window.cp-dark.cp-tab-hardware   { --cp-canvas-tint: #427c4c; }
-.cp-window.cp-dark.cp-tab-programs   { --cp-canvas-tint: #4869c9; }
-.cp-window.cp-dark.cp-tab-appearance { --cp-canvas-tint: #745ba8; }
-.cp-window.cp-dark.cp-tab-accounts   { --cp-canvas-tint: #2b77bd; }
-.cp-window.cp-dark.cp-tab-ai         { --cp-canvas-tint: #268c62; }
-.cp-window.cp-dark.cp-tab-recovery   { --cp-canvas-tint: #9e7335; }
+.cp-window.cp-dark.cp-tab-home          { --cp-canvas-tint: #3d69a1; }
+.cp-window.cp-dark.cp-tab-security      { --cp-canvas-tint: #586f8c; }
+.cp-window.cp-dark.cp-tab-components    { --cp-canvas-tint: #367b8f; }
+.cp-window.cp-dark.cp-tab-network       { --cp-canvas-tint: #227c9c; }
+.cp-window.cp-dark.cp-tab-hardware      { --cp-canvas-tint: #427c4c; }
+.cp-window.cp-dark.cp-tab-programs      { --cp-canvas-tint: #4869c9; }
+.cp-window.cp-dark.cp-tab-compatibility { --cp-canvas-tint: #9a527c; }
+.cp-window.cp-dark.cp-tab-appearance    { --cp-canvas-tint: #745ba8; }
+.cp-window.cp-dark.cp-tab-accounts      { --cp-canvas-tint: #2b77bd; }
+.cp-window.cp-dark.cp-tab-ai            { --cp-canvas-tint: #268c62; }
+.cp-window.cp-dark.cp-tab-recovery      { --cp-canvas-tint: #9e7335; }
 
-.cp-window.cp-light.cp-tab-home       { --cp-canvas-tint: #bfd6f6; }
-.cp-window.cp-light.cp-tab-security   { --cp-canvas-tint: #c2cfe0; }
-.cp-window.cp-light.cp-tab-network    { --cp-canvas-tint: #9ed6ea; }
-.cp-window.cp-light.cp-tab-hardware   { --cp-canvas-tint: #b4dab8; }
-.cp-window.cp-light.cp-tab-programs   { --cp-canvas-tint: #b8c8f6; }
-.cp-window.cp-light.cp-tab-appearance { --cp-canvas-tint: #d2c3f0; }
-.cp-window.cp-light.cp-tab-accounts   { --cp-canvas-tint: #aad3f5; }
-.cp-window.cp-light.cp-tab-ai         { --cp-canvas-tint: #a4e0c5; }
-.cp-window.cp-light.cp-tab-recovery   { --cp-canvas-tint: #ebd0a5; }
+.cp-window.cp-light.cp-tab-home          { --cp-canvas-tint: #bfd6f6; }
+.cp-window.cp-light.cp-tab-security      { --cp-canvas-tint: #c2cfe0; }
+.cp-window.cp-light.cp-tab-components    { --cp-canvas-tint: #abd7e5; }
+.cp-window.cp-light.cp-tab-network       { --cp-canvas-tint: #9ed6ea; }
+.cp-window.cp-light.cp-tab-hardware      { --cp-canvas-tint: #b4dab8; }
+.cp-window.cp-light.cp-tab-programs      { --cp-canvas-tint: #b8c8f6; }
+.cp-window.cp-light.cp-tab-compatibility { --cp-canvas-tint: #e8bed6; }
+.cp-window.cp-light.cp-tab-appearance    { --cp-canvas-tint: #d2c3f0; }
+.cp-window.cp-light.cp-tab-accounts      { --cp-canvas-tint: #aad3f5; }
+.cp-window.cp-light.cp-tab-ai            { --cp-canvas-tint: #a4e0c5; }
+.cp-window.cp-light.cp-tab-recovery      { --cp-canvas-tint: #ebd0a5; }
 
 .cp-window headerbar {
   background: transparent;
@@ -334,7 +338,7 @@ button.cp-banner-btn:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
-/* Home Category Glass Card (2-column balanced 4x2 grid) */
+/* Home Category Glass Card (2-column balanced 5x2 grid) */
 .cp-cat-card {
   background-color: var(--cp-surface);
   border: 1px solid var(--cp-surface-border);
@@ -556,9 +560,11 @@ _INSTALLED_DISPLAYS: set[int] = set()
 TAB_TINT_SLUGS: tuple[str, ...] = (
     "home",
     "security",
+    "components",
     "network",
     "hardware",
     "programs",
+    "compatibility",
     "appearance",
     "accounts",
     "ai",

@@ -57,22 +57,47 @@ class GlassCardViewsUiTests(unittest.TestCase):
                 self.assertEqual(window.view_mode, "category")
 
                 cat_cards = self._children(window.grid)
-                self.assertEqual(len(cat_cards), 8)
+                self.assertEqual(len(cat_cards), 10)
                 expected_titles = [
                     "System and Security",
-                    "Network and Internet",
+                    "System Components",
+                    "Backup and Recovery",
+                    "User Applications",
                     "Hardware and Drivers",
-                    "Programs",
+                    "Network and Internet",
+                    "AI Stack",
+                    "Compatibility and Performance",
                     "Appearance",
                     "User Accounts",
-                    "AI Stack",
-                    "Backup and Recovery",
                 ]
                 actual_titles = [
                     window._category_pages[f"cat:{i}"][0]
                     for i in range(len(cat_cards))
                 ]
                 self.assertEqual(actual_titles, expected_titles)
+                # System and Security omits the duplicate About AnduinOS item (kept in top banner)
+                sec_titles = [
+                    str(rec["title"])
+                    for rec in window._all_item_records
+                    if str(rec["category_title"]) == "System and Security"
+                ]
+                self.assertNotIn("About AnduinOS", sec_titles)
+                self.assertEqual(sec_titles[0], "System Settings")
+                self.assertEqual(len(sec_titles), 6)
+                with patch.object(window, "_launch") as launch:
+                    window._activate_topic("system.about")
+                launch.assert_called_once_with(["aosver"])
+                # Search and every detail clamp align to 790px (matching Home)
+                self.assertEqual(window.search_clamp.get_maximum_size(), 790)
+                for i in range(len(cat_cards)):
+                    detail_scroll = window._category_pages[f"cat:{i}"][1]
+                    viewport_or_clamp = detail_scroll.get_child()
+                    detail_clamp = (
+                        viewport_or_clamp.get_child()
+                        if isinstance(viewport_or_clamp, app.Gtk.Viewport)
+                        else viewport_or_clamp
+                    )
+                    self.assertEqual(detail_clamp.get_maximum_size(), 790)
                 self.assertIsInstance(window._nav_list, app.Gtk.ListBox)
                 self.assertTrue(window._nav_list.has_css_class("navigation-sidebar"))
                 self.assertEqual(len(window._nav_rows), len(expected_titles) + 1)
@@ -160,13 +185,15 @@ class GlassCardViewsUiTests(unittest.TestCase):
                 expected_sequence = [
                     ("home", "home"),
                     ("cat:0", "security"),
-                    ("cat:1", "network"),
-                    ("cat:2", "hardware"),
+                    ("cat:1", "components"),
+                    ("cat:2", "recovery"),
                     ("cat:3", "programs"),
-                    ("cat:4", "appearance"),
-                    ("cat:5", "accounts"),
+                    ("cat:4", "hardware"),
+                    ("cat:5", "network"),
                     ("cat:6", "ai"),
-                    ("cat:7", "recovery"),
+                    ("cat:7", "compatibility"),
+                    ("cat:8", "appearance"),
+                    ("cat:9", "accounts"),
                 ]
                 seen_tints: set[str] = set()
                 for page_key, expected_slug in expected_sequence:
@@ -388,7 +415,7 @@ class GlassCardViewsUiTests(unittest.TestCase):
                     ]
                     if installed:
                         self.assertEqual(len(records), 1)
-                        self.assertEqual(str(records[0]["category_title"]), "Programs")
+                        self.assertEqual(str(records[0]["category_title"]), "System Components")
                         window.search.set_text("System Apps")
                         window._search_changed(window.search)
                         self.assertEqual(window.active_page, "search")

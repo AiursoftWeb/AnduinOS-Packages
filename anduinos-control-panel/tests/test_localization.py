@@ -197,6 +197,24 @@ class LocalizationTests(unittest.TestCase):
                         f"{locale}: {message}",
                     )
 
+    def test_three_group_refactor_entries_are_localized_in_every_non_english_catalog(self):
+        messages = (
+            "System Components",
+            "User Applications",
+            "Compatibility and Performance",
+            "App Center",
+            "Browse and install applications",
+            "Gaming Mode",
+        )
+        for locale, translations in self.catalogs.items():
+            if not locale.startswith("en_"):
+                for message in messages:
+                    self.assertNotEqual(
+                        translations.gettext(message),
+                        message,
+                        f"{locale}: {message}",
+                    )
+
     def test_template_is_reproducible_from_python_and_desktop_sources(self):
         with tempfile.TemporaryDirectory() as directory:
             extracted = Path(directory) / "messages.pot"

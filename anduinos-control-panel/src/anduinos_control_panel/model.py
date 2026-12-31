@@ -32,7 +32,7 @@ BOTTLES_APP_ID = "com.usebottles.bottles"
 DEJA_DUP_APP_ID = "org.gnome.DejaDup"
 FLATSEAL_APP_ID = "com.github.tchx84.Flatseal"
 GNOME_SOFTWARE_EXECUTABLE = "gnome-software"
-ANDUINOS_STORE_EXECUTABLE = "anduinos-app-center"
+ANDUINOS_APP_CENTER_EXECUTABLE = "anduinos-app-center"
 SNAPSHOT_PACKAGE = "anduinos-btrfs-snapshots-manager"
 OFFLINE_UPDATER_PACKAGE = "anduinos-offline-updater"
 KIOSK_PACKAGE = "anduinos-kiosk"
@@ -119,6 +119,28 @@ def is_x86_64_host(machine: str | None = None) -> bool:
     return raw in {"x86_64", "amd64"}
 
 
+def app_center_installed(
+    which: Callable[[str], str | None] | None = None,
+) -> bool:
+    """Return whether the native AnduinOS App Center executable is installed."""
+
+    resolve = shutil.which if which is None else which
+    return resolve(ANDUINOS_APP_CENTER_EXECUTABLE) is not None
+
+
+def app_center_command(
+    which: Callable[[str], str | None] | None = None,
+) -> list[str]:
+    """Return the command to open App Center, falling back to GNOME Software."""
+
+    resolve = shutil.which if which is None else which
+    if resolve(ANDUINOS_APP_CENTER_EXECUTABLE):
+        return [ANDUINOS_APP_CENTER_EXECUTABLE]
+    if resolve(GNOME_SOFTWARE_EXECUTABLE):
+        return [GNOME_SOFTWARE_EXECUTABLE]
+    return [GNOME_SOFTWARE_EXECUTABLE]
+
+
 def store_installed_apps_command(
     which: Callable[[str], str | None] | None = None,
 ) -> list[str]:
@@ -131,8 +153,8 @@ def store_installed_apps_command(
     resolve = shutil.which if which is None else which
     if resolve(GNOME_SOFTWARE_EXECUTABLE):
         return [GNOME_SOFTWARE_EXECUTABLE, "--mode=installed"]
-    if resolve(ANDUINOS_STORE_EXECUTABLE):
-        return [ANDUINOS_STORE_EXECUTABLE, "--page=installed"]
+    if resolve(ANDUINOS_APP_CENTER_EXECUTABLE):
+        return [ANDUINOS_APP_CENTER_EXECUTABLE, "--page=installed"]
     return [GNOME_SOFTWARE_EXECUTABLE, "--mode=installed"]
 
 
@@ -145,8 +167,8 @@ def store_details_command(
     resolve = shutil.which if which is None else which
     if resolve(GNOME_SOFTWARE_EXECUTABLE):
         return [GNOME_SOFTWARE_EXECUTABLE, f"--details={software_id}"]
-    if resolve(ANDUINOS_STORE_EXECUTABLE):
-        return [ANDUINOS_STORE_EXECUTABLE, f"--details={software_id}"]
+    if resolve(ANDUINOS_APP_CENTER_EXECUTABLE):
+        return [ANDUINOS_APP_CENTER_EXECUTABLE, f"--details={software_id}"]
     return [GNOME_SOFTWARE_EXECUTABLE, f"--details={software_id}"]
 
 

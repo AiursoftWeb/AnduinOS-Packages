@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 05:55+0000\n"
+"POT-Creation-Date: 2026-12-31 04:39+0000\n"
 "PO-Revision-Date: 2026-09-09 12:08+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15,94 +15,84 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/anduinos_control_panel/app.py:86
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Друже, цей параметр дозволяє пропустити оплату й одразу користуватися "
-"платними функціями AnduinOS, і це цілком законно. Сам AnduinOS поважає "
-"ліцензію GPL. Якщо ви переживаєте скрутні часи або терміново потребуєте цих "
-"функцій, ви можете так зробити. Однак це залишає нашу команду без винагороди "
-"за розробку. Тож якщо в майбутньому ваші справи підуть краще, будь ласка, "
-"поверніться та придбайте ліцензію Pro (https://www.anduinos.com/pro). Щиро "
-"дякуємо, що обрали нашу систему."
+#: src/anduinos_control_panel/app.py:89
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Друже, цей параметр дозволяє пропустити оплату й одразу користуватися платними функціями AnduinOS, і це цілком законно. Сам AnduinOS поважає ліцензію GPL. Якщо ви переживаєте скрутні часи або терміново потребуєте цих функцій, ви можете так зробити. Однак це залишає нашу команду без винагороди за розробку. Тож якщо в майбутньому ваші справи підуть краще, будь ласка, поверніться та придбайте ліцензію Pro (https://www.anduinos.com/pro). Щиро дякуємо, що обрали нашу систему."
 
-#: src/anduinos_control_panel/app.py:252 src/anduinos_control_panel/app.py:356
-#: src/anduinos_control_panel/app.py:473
+#: src/anduinos_control_panel/app.py:261 src/anduinos_control_panel/app.py:366
+#: src/anduinos_control_panel/app.py:483
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "Панель керування"
 
-#: src/anduinos_control_panel/app.py:353
+#: src/anduinos_control_panel/app.py:279 src/anduinos_control_panel/app.py:884
+#: src/anduinos_control_panel/search_provider.py:127
+msgid "Software"
+msgstr "Програми"
+
+#: src/anduinos_control_panel/app.py:363
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:368
+#: src/anduinos_control_panel/app.py:378
 msgid "Search settings"
 msgstr "Пошук налаштувань"
 
-#: src/anduinos_control_panel/app.py:369 src/anduinos_control_panel/app.py:3424
+#: src/anduinos_control_panel/app.py:379 src/anduinos_control_panel/app.py:3460
 msgid "Search Control Panel"
 msgstr "Пошук у Панелі керування"
 
-#: src/anduinos_control_panel/app.py:389 src/anduinos_control_panel/app.py:467
-#: src/anduinos_control_panel/app.py:710
+#: src/anduinos_control_panel/app.py:399 src/anduinos_control_panel/app.py:477
+#: src/anduinos_control_panel/app.py:721
 msgid "Control Panel Home"
 msgstr "Головна сторінка Панелі керування"
 
-#: src/anduinos_control_panel/app.py:405 src/anduinos_control_panel/app.py:491
-#: src/anduinos_control_panel/app.py:661
+#: src/anduinos_control_panel/app.py:415 src/anduinos_control_panel/app.py:501
+#: src/anduinos_control_panel/app.py:672
 #: src/anduinos_control_panel/topics.py:85
 msgid "About AnduinOS"
 msgstr "Про AnduinOS"
 
-#: src/anduinos_control_panel/app.py:492
+#: src/anduinos_control_panel/app.py:502
 msgid "About Control Panel"
 msgstr "Про Панель керування"
 
-#: src/anduinos_control_panel/app.py:495
+#: src/anduinos_control_panel/app.py:505
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: src/anduinos_control_panel/app.py:528
+#: src/anduinos_control_panel/app.py:538
 msgid "Adjust your computer's settings"
 msgstr "Налаштуйте параметри вашого комп’ютера"
 
-#: src/anduinos_control_panel/app.py:536
+#: src/anduinos_control_panel/app.py:546
 msgid "View by:"
 msgstr "Перегляд:"
 
-#: src/anduinos_control_panel/app.py:542
+#: src/anduinos_control_panel/app.py:552
 msgid "Category"
 msgstr "Категорія"
 
-#: src/anduinos_control_panel/app.py:545
+#: src/anduinos_control_panel/app.py:555
 msgid "Large Icons"
 msgstr "Великі значки"
 
-#: src/anduinos_control_panel/app.py:607
+#: src/anduinos_control_panel/app.py:618
 msgid "No settings found"
 msgstr "Налаштувань не знайдено"
 
-#: src/anduinos_control_panel/app.py:608
+#: src/anduinos_control_panel/app.py:619
 msgid "Try a different search."
 msgstr "Спробуйте інший пошук."
 
-#: src/anduinos_control_panel/app.py:813
+#: src/anduinos_control_panel/app.py:827
 #: src/anduinos_control_panel/gaming.py:1344
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/anduinos_control_panel/app.py:815
+#: src/anduinos_control_panel/app.py:829
 #: src/anduinos_control_panel/gaming.py:1181
 #: src/anduinos_control_panel/gaming.py:1327
 #: src/anduinos_control_panel/gaming.py:1350
@@ -112,210 +102,213 @@ msgstr "Встановлено"
 msgid "Not installed"
 msgstr "Не встановлено"
 
-#: src/anduinos_control_panel/app.py:826
+#: src/anduinos_control_panel/app.py:840
 msgid "GameMode"
 msgstr "GameMode"
 
-#: src/anduinos_control_panel/app.py:867
-#: src/anduinos_control_panel/topics.py:437
+#: src/anduinos_control_panel/app.py:893
+#: src/anduinos_control_panel/topics.py:456
 msgid "Manage application permissions with Flatseal"
 msgstr "Керувати дозволами застосунків за допомогою Flatseal"
 
-#: src/anduinos_control_panel/app.py:869
+#: src/anduinos_control_panel/app.py:895
 msgid "Install Flatseal to manage application permissions"
 msgstr "Встановити Flatseal, щоб керувати дозволами застосунків"
 
-#: src/anduinos_control_panel/app.py:878
-msgid "Open your Windows application environments"
-msgstr "Відкрити середовища застосунків Windows"
-
-#: src/anduinos_control_panel/app.py:880
-msgid "Install Bottles to run Windows applications"
-msgstr "Встановити Bottles, щоб запускати застосунки Windows"
-
-#: src/anduinos_control_panel/app.py:894
+#: src/anduinos_control_panel/app.py:906
 msgid "Scan documents and select a scanner"
 msgstr "Скануйте документи та виберіть сканер"
 
-#: src/anduinos_control_panel/app.py:896
+#: src/anduinos_control_panel/app.py:908
 msgid "Install Document Scanner"
 msgstr "Встановити Сканер документів"
 
-#: src/anduinos_control_panel/app.py:907
+#: src/anduinos_control_panel/app.py:919
+msgid "Open your Windows application environments"
+msgstr "Відкрити середовища застосунків Windows"
+
+#: src/anduinos_control_panel/app.py:921
+msgid "Install Bottles to run Windows applications"
+msgstr "Встановити Bottles, щоб запускати застосунки Windows"
+
+#: src/anduinos_control_panel/app.py:933
 msgid "Configure microphone, language, shortcut, and microphone test"
 msgstr "Налаштування мікрофона, мови, комбінації клавіш і перевірки мікрофона"
 
-#: src/anduinos_control_panel/app.py:909
+#: src/anduinos_control_panel/app.py:935
 msgid "Install private, offline speech-to-text"
 msgstr "Встановити конфіденційне офлайн-розпізнавання мовлення"
 
-#: src/anduinos_control_panel/app.py:927
+#: src/anduinos_control_panel/app.py:953
 #: src/anduinos_control_panel/topics.py:262
 msgid "Configure NetworkManager connection profiles"
 msgstr "Налаштувати профілі з’єднань NetworkManager"
 
-#: src/anduinos_control_panel/app.py:929
+#: src/anduinos_control_panel/app.py:955
 msgid "Install Advanced Network Configuration"
 msgstr "Встановити розширені налаштування мережі"
 
-#: src/anduinos_control_panel/app.py:940
+#: src/anduinos_control_panel/app.py:966
 msgid "System and Security"
 msgstr "Система та безпека"
 
-#: src/anduinos_control_panel/app.py:941
-msgid "Network and Internet"
-msgstr "Мережа та інтернет"
+#: src/anduinos_control_panel/app.py:967
+msgid "System Components"
+msgstr "Компоненти системи"
 
-#: src/anduinos_control_panel/app.py:942
-msgid "Hardware and Drivers"
-msgstr "Апаратне забезпечення та драйвери"
-
-#: src/anduinos_control_panel/app.py:943
-msgid "Programs"
-msgstr "Програми"
-
-#: src/anduinos_control_panel/app.py:944
-msgid "Appearance"
-msgstr "Вигляд"
-
-#: src/anduinos_control_panel/app.py:945
-msgid "User Accounts"
-msgstr "Облікові записи користувачів"
-
-#: src/anduinos_control_panel/app.py:946
-msgid "AI Stack"
-msgstr "Стек ШІ"
-
-#: src/anduinos_control_panel/app.py:947
+#: src/anduinos_control_panel/app.py:968
 msgid "Backup and Recovery"
 msgstr "Резервне копіювання та відновлення"
 
-#: src/anduinos_control_panel/app.py:999
+#: src/anduinos_control_panel/app.py:970
+msgid "User Applications"
+msgstr "Програми користувача"
+
+#: src/anduinos_control_panel/app.py:974
+msgid "Hardware and Drivers"
+msgstr "Апаратне забезпечення та драйвери"
+
+#: src/anduinos_control_panel/app.py:975
+msgid "Network and Internet"
+msgstr "Мережа та інтернет"
+
+#: src/anduinos_control_panel/app.py:976
+msgid "AI Stack"
+msgstr "Стек ШІ"
+
+#: src/anduinos_control_panel/app.py:977
+msgid "Compatibility and Performance"
+msgstr "Сумісність і продуктивність"
+
+#: src/anduinos_control_panel/app.py:978
+msgid "Appearance"
+msgstr "Вигляд"
+
+#: src/anduinos_control_panel/app.py:979
+msgid "User Accounts"
+msgstr "Облікові записи користувачів"
+
+#: src/anduinos_control_panel/app.py:1031
 msgid "Open Deja Dup backups"
 msgstr "Відкрити резервні копії Deja Dup"
 
-#: src/anduinos_control_panel/app.py:1001
+#: src/anduinos_control_panel/app.py:1033
 msgid "Install Deja Dup from the app store"
 msgstr "Встановити Deja Dup з магазину програм"
 
-#: src/anduinos_control_panel/app.py:1012
-#: src/anduinos_control_panel/app.py:1017
-#: src/anduinos_control_panel/app.py:1022
-#: src/anduinos_control_panel/app.py:1025
-#: src/anduinos_control_panel/app.py:1030
-#: src/anduinos_control_panel/app.py:1035
-#: src/anduinos_control_panel/app.py:1040
-#: src/anduinos_control_panel/app.py:1060
-#: src/anduinos_control_panel/app.py:1082
-#: src/anduinos_control_panel/app.py:3479
+#: src/anduinos_control_panel/app.py:1044
+#: src/anduinos_control_panel/app.py:1049
+#: src/anduinos_control_panel/app.py:1054
+#: src/anduinos_control_panel/app.py:1057
+#: src/anduinos_control_panel/app.py:1062
+#: src/anduinos_control_panel/app.py:1067
+#: src/anduinos_control_panel/app.py:1072
+#: src/anduinos_control_panel/app.py:1093
+#: src/anduinos_control_panel/app.py:1115
+#: src/anduinos_control_panel/app.py:3515
 msgid "Setting not found"
 msgstr "Налаштування не знайдено"
 
-#: src/anduinos_control_panel/app.py:1467
+#: src/anduinos_control_panel/app.py:1503
 msgid "Search Results"
 msgstr "Результати пошуку"
 
-#: src/anduinos_control_panel/app.py:1483
-#: src/anduinos_control_panel/app.py:1494
-#: src/anduinos_control_panel/app.py:1503
+#: src/anduinos_control_panel/app.py:1519
+#: src/anduinos_control_panel/app.py:1530
+#: src/anduinos_control_panel/app.py:1539
 msgid "Could not open this setting"
 msgstr "Не вдалося відкрити це налаштування"
 
-#: src/anduinos_control_panel/app.py:1502
-#: src/anduinos_control_panel/app.py:1674
+#: src/anduinos_control_panel/app.py:1538
+#: src/anduinos_control_panel/app.py:1710
 msgid "The application exited before it could be opened."
 msgstr "Застосунок завершив роботу, перш ніж його вдалося відкрити."
 
-#: src/anduinos_control_panel/app.py:1509
+#: src/anduinos_control_panel/app.py:1545
 msgid "OK"
 msgstr "Гаразд"
 
-#: src/anduinos_control_panel/app.py:1515
-#: src/anduinos_control_panel/app.py:1532
-#: src/anduinos_control_panel/app.py:2430
+#: src/anduinos_control_panel/app.py:1551
+#: src/anduinos_control_panel/app.py:1568
+#: src/anduinos_control_panel/app.py:2466
 #, python-format
 msgid "Install %s?"
 msgstr "Встановити %s?"
 
-#: src/anduinos_control_panel/app.py:1517
+#: src/anduinos_control_panel/app.py:1553
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
-msgstr ""
-"%s — рекомендований компонент, але його не встановлено. Ви можете "
-"перевстановити його зараз."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
+msgstr "%s — рекомендований компонент, але його не встановлено. Ви можете перевстановити його зараз."
 
-#: src/anduinos_control_panel/app.py:1522
-#: src/anduinos_control_panel/app.py:1654
-#: src/anduinos_control_panel/app.py:2357
-#: src/anduinos_control_panel/app.py:2433
-#: src/anduinos_control_panel/app.py:2535
-#: src/anduinos_control_panel/app.py:2770
-#: src/anduinos_control_panel/app.py:2996
-#: src/anduinos_control_panel/app.py:3203
+#: src/anduinos_control_panel/app.py:1558
+#: src/anduinos_control_panel/app.py:1690
+#: src/anduinos_control_panel/app.py:2393
+#: src/anduinos_control_panel/app.py:2469
+#: src/anduinos_control_panel/app.py:2571
+#: src/anduinos_control_panel/app.py:2806
+#: src/anduinos_control_panel/app.py:3032
+#: src/anduinos_control_panel/app.py:3239
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/anduinos_control_panel/app.py:1523
-#: src/anduinos_control_panel/app.py:2998
+#: src/anduinos_control_panel/app.py:1559
+#: src/anduinos_control_panel/app.py:3034
 #: src/anduinos_control_panel/gaming.py:1351
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
 msgstr "Встановити"
 
-#: src/anduinos_control_panel/app.py:1543
+#: src/anduinos_control_panel/app.py:1579
 #, python-format
 msgid "Installing %s…"
 msgstr "Встановлення %s…"
 
-#: src/anduinos_control_panel/app.py:1551
-#: src/anduinos_control_panel/app.py:2503
-#: src/anduinos_control_panel/app.py:2738
-#: src/anduinos_control_panel/app.py:2966
-#: src/anduinos_control_panel/app.py:3171
+#: src/anduinos_control_panel/app.py:1587
+#: src/anduinos_control_panel/app.py:2539
+#: src/anduinos_control_panel/app.py:2774
+#: src/anduinos_control_panel/app.py:3002
+#: src/anduinos_control_panel/app.py:3207
 #: src/anduinos_control_panel/gaming.py:824
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:518
 msgid "Advanced Output"
 msgstr "Розширений вивід"
 
-#: src/anduinos_control_panel/app.py:1554
-#: src/anduinos_control_panel/app.py:1905
-#: src/anduinos_control_panel/app.py:2608
-#: src/anduinos_control_panel/app.py:2843
-#: src/anduinos_control_panel/app.py:3095
-#: src/anduinos_control_panel/app.py:3288
+#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1941
+#: src/anduinos_control_panel/app.py:2644
+#: src/anduinos_control_panel/app.py:2879
+#: src/anduinos_control_panel/app.py:3131
+#: src/anduinos_control_panel/app.py:3324
 #: src/anduinos_control_panel/gaming.py:859
 #: src/anduinos_control_panel/wireless_region.py:549
 msgid "Close"
 msgstr "Закрити"
 
-#: src/anduinos_control_panel/app.py:1580
+#: src/anduinos_control_panel/app.py:1616
 msgid "Installation failed"
 msgstr "Встановлення не вдалося"
 
-#: src/anduinos_control_panel/app.py:1584
+#: src/anduinos_control_panel/app.py:1620
 #: src/anduinos_control_panel/gaming.py:1430
 #, python-format
 msgid "%s installed"
 msgstr "%s встановлено"
 
-#: src/anduinos_control_panel/app.py:1588
+#: src/anduinos_control_panel/app.py:1624
 msgid "The recommended component could not be installed."
 msgstr "Не вдалося встановити рекомендований компонент."
 
-#: src/anduinos_control_panel/app.py:1618
-#: src/anduinos_control_panel/app.py:1823
-#: src/anduinos_control_panel/software_sources.py:615
-#: src/anduinos_control_panel/software_sources.py:672
+#: src/anduinos_control_panel/app.py:1654
+#: src/anduinos_control_panel/app.py:1859
+#: src/anduinos_control_panel/software_sources.py:418
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: src/anduinos_control_panel/app.py:1621
-#: src/anduinos_control_panel/app.py:1984
+#: src/anduinos_control_panel/app.py:1657
+#: src/anduinos_control_panel/app.py:2020
 #, python-format
 msgid "%d second"
 msgid_plural "%d seconds"
@@ -323,215 +316,200 @@ msgstr[0] "%d с"
 msgstr[1] "%d с"
 msgstr[2] "%d с"
 
-#: src/anduinos_control_panel/app.py:1623
-#: src/anduinos_control_panel/app.py:1981
+#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:2017
 msgid "Wait indefinitely"
 msgstr "Чекати необмежено"
 
-#: src/anduinos_control_panel/app.py:1637
+#: src/anduinos_control_panel/app.py:1673
 msgid "Legacy setting (pending confirmation)"
 msgstr "Попереднє налаштування (очікує підтвердження)"
 
-#: src/anduinos_control_panel/app.py:1641
-#: src/anduinos_control_panel/app.py:2149
+#: src/anduinos_control_panel/app.py:1677
+#: src/anduinos_control_panel/app.py:2185
 msgid "Custom setting (unchanged)"
 msgstr "Користувацьке налаштування (без змін)"
 
-#: src/anduinos_control_panel/app.py:1652
+#: src/anduinos_control_panel/app.py:1688
 msgid "Save or close any open work before restarting."
 msgstr "Збережіть або закрийте всі відкриті документи перед перезавантаженням."
 
-#: src/anduinos_control_panel/app.py:1655
+#: src/anduinos_control_panel/app.py:1691
 msgid "Restart Now"
 msgstr "Перезавантажити зараз"
 
-#: src/anduinos_control_panel/app.py:1668
-#: src/anduinos_control_panel/app.py:1676
+#: src/anduinos_control_panel/app.py:1704
+#: src/anduinos_control_panel/app.py:1712
 msgid "Could not schedule restart"
 msgstr "Не вдалося запланувати перезавантаження"
 
-#: src/anduinos_control_panel/app.py:1704
+#: src/anduinos_control_panel/app.py:1740
 #: src/anduinos_control_panel/topics.py:118
 msgid "Startup and Boot"
 msgstr "Завантаження та запуск"
 
-#: src/anduinos_control_panel/app.py:1734
+#: src/anduinos_control_panel/app.py:1770
 msgid "Boot menu"
 msgstr "Меню завантаження"
 
-#: src/anduinos_control_panel/app.py:1736
+#: src/anduinos_control_panel/app.py:1772
 msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"Оберіть, скільки часу меню завантаження чекає перед запуском системи за "
-"замовчуванням."
+msgstr "Оберіть, скільки часу меню завантаження чекає перед запуском системи за замовчуванням."
 
-#: src/anduinos_control_panel/app.py:1741
+#: src/anduinos_control_panel/app.py:1777
 msgid "Default operating system"
 msgstr "Операційна система за замовчуванням"
 
-#: src/anduinos_control_panel/app.py:1742
+#: src/anduinos_control_panel/app.py:1778
 msgid "Starts automatically when the boot menu wait time ends."
-msgstr ""
-"Запускається автоматично після закінчення часу очікування в меню "
-"завантаження."
+msgstr "Запускається автоматично після закінчення часу очікування в меню завантаження."
 
-#: src/anduinos_control_panel/app.py:1744
-#: src/anduinos_control_panel/app.py:2152
+#: src/anduinos_control_panel/app.py:1780
+#: src/anduinos_control_panel/app.py:2188
 msgid "Current setting (unchanged)"
 msgstr "Поточне налаштування (без змін)"
 
-#: src/anduinos_control_panel/app.py:1749
-#: src/anduinos_control_panel/app.py:2624
-#: src/anduinos_control_panel/app.py:2859
-#: src/anduinos_control_panel/app.py:3113
-#: src/anduinos_control_panel/app.py:3309
+#: src/anduinos_control_panel/app.py:1785
+#: src/anduinos_control_panel/app.py:2660
+#: src/anduinos_control_panel/app.py:2895
+#: src/anduinos_control_panel/app.py:3149
+#: src/anduinos_control_panel/app.py:3345
 msgid "Retry"
 msgstr "Повторити"
 
-#: src/anduinos_control_panel/app.py:1754
+#: src/anduinos_control_panel/app.py:1790
 msgid "Authentication is required to read the boot menu."
 msgstr "Для перегляду меню завантаження потрібна автентифікація."
 
-#: src/anduinos_control_panel/app.py:1759
+#: src/anduinos_control_panel/app.py:1795
 msgid "Boot menu wait time"
 msgstr "Час очікування меню завантаження"
 
-#: src/anduinos_control_panel/app.py:1760
+#: src/anduinos_control_panel/app.py:1796
 msgid "Time before starting the default operating system."
 msgstr "Час перед запуском операційної системи за замовчуванням."
 
-#: src/anduinos_control_panel/app.py:1775
+#: src/anduinos_control_panel/app.py:1811
 msgid "System information"
 msgstr "Інформація про систему"
 
-#: src/anduinos_control_panel/app.py:1788
+#: src/anduinos_control_panel/app.py:1824
 msgid "Operating systems"
 msgstr "Операційні системи"
 
-#: src/anduinos_control_panel/app.py:1789
+#: src/anduinos_control_panel/app.py:1825
 msgid "Boot failure detection"
 msgstr "Виявлення збоїв завантаження"
 
-#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:1827
 msgid "Effective boot menu timeout"
 msgstr "Фактичний час очікування меню завантаження"
 
-#: src/anduinos_control_panel/app.py:1793
+#: src/anduinos_control_panel/app.py:1829
 msgid "Menu visibility"
 msgstr "Видимість меню"
 
-#: src/anduinos_control_panel/app.py:1803
+#: src/anduinos_control_panel/app.py:1839
 msgid "Boot display"
 msgstr "Відображення під час завантаження"
 
-#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1841
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Оберіть розмір меню GRUB та логотипу завантаження."
 
-#: src/anduinos_control_panel/app.py:1809
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"Висока роздільна здатність може зробити текст меню дрібним на екранах 4K; "
-"під час завантаження рідна роздільна здатність екрана не гарантується."
+#: src/anduinos_control_panel/app.py:1845
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "Висока роздільна здатність може зробити текст меню дрібним на екранах 4K; під час завантаження рідна роздільна здатність екрана не гарантується."
 
-#: src/anduinos_control_panel/app.py:1813
+#: src/anduinos_control_panel/app.py:1849
 msgid "Display mode"
 msgstr "Режим відображення"
 
-#: src/anduinos_control_panel/app.py:1822
+#: src/anduinos_control_panel/app.py:1858
 msgid "High resolution (if available)"
 msgstr "Висока роздільна здатність (за наявності)"
 
-#: src/anduinos_control_panel/app.py:1824
+#: src/anduinos_control_panel/app.py:1860
 msgid "Large text mode"
 msgstr "Режим великого тексту"
 
-#: src/anduinos_control_panel/app.py:1825
+#: src/anduinos_control_panel/app.py:1861
 msgid "Text console (compatibility)"
 msgstr "Текстова консоль (сумісність)"
 
-#: src/anduinos_control_panel/app.py:1837
+#: src/anduinos_control_panel/app.py:1873
 msgid "Next startup"
 msgstr "Наступний запуск"
 
-#: src/anduinos_control_panel/app.py:1839
-#: src/anduinos_control_panel/app.py:1851
+#: src/anduinos_control_panel/app.py:1875
+#: src/anduinos_control_panel/app.py:1887
 msgid "Restart to Boot Loader Menu"
 msgstr "Перезавантажити до меню завантажувача"
 
-#: src/anduinos_control_panel/app.py:1840
-#: src/anduinos_control_panel/app.py:1852
+#: src/anduinos_control_panel/app.py:1876
+#: src/anduinos_control_panel/app.py:1888
 msgid "Open the boot loader menu once on the next restart."
-msgstr ""
-"Одноразово відкрити меню завантажувача під час наступного перезавантаження."
+msgstr "Одноразово відкрити меню завантажувача під час наступного перезавантаження."
 
-#: src/anduinos_control_panel/app.py:1858
-#: src/anduinos_control_panel/app.py:1872
+#: src/anduinos_control_panel/app.py:1894
+#: src/anduinos_control_panel/app.py:1908
 msgid "Restart to UEFI Firmware Settings"
 msgstr "Перезавантажити до налаштувань прошивки UEFI"
 
-#: src/anduinos_control_panel/app.py:1860
-#: src/anduinos_control_panel/app.py:1874
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
-msgstr ""
-"Відкриває налаштування UEFI материнської плати під час наступного "
-"перезавантаження. Не відкриває меню відновлення GRUB."
+#: src/anduinos_control_panel/app.py:1896
+#: src/anduinos_control_panel/app.py:1910
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+msgstr "Відкриває налаштування UEFI материнської плати під час наступного перезавантаження. Не відкриває меню відновлення GRUB."
 
-#: src/anduinos_control_panel/app.py:1907
-#: src/anduinos_control_panel/app.py:3205
-#: src/anduinos_control_panel/app.py:3209
+#: src/anduinos_control_panel/app.py:1943
+#: src/anduinos_control_panel/app.py:3241
+#: src/anduinos_control_panel/app.py:3245
 #: src/anduinos_control_panel/wireless_region.py:553
 msgid "Apply"
 msgstr "Застосувати"
 
-#: src/anduinos_control_panel/app.py:1922
-#: src/anduinos_control_panel/app.py:1940
-#: src/anduinos_control_panel/app.py:1959
-#: src/anduinos_control_panel/app.py:1960
-#: src/anduinos_control_panel/app.py:1965
-#: src/anduinos_control_panel/app.py:1992
+#: src/anduinos_control_panel/app.py:1958
+#: src/anduinos_control_panel/app.py:1976
+#: src/anduinos_control_panel/app.py:1995
+#: src/anduinos_control_panel/app.py:1996
+#: src/anduinos_control_panel/app.py:2001
+#: src/anduinos_control_panel/app.py:2028
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:627
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/anduinos_control_panel/app.py:1924
+#: src/anduinos_control_panel/app.py:1960
 msgid "Multiple detected"
 msgstr "Виявлено декілька"
 
-#: src/anduinos_control_panel/app.py:1926
+#: src/anduinos_control_panel/app.py:1962
 msgid "Single system"
 msgstr "Одна система"
 
-#: src/anduinos_control_panel/app.py:1930
+#: src/anduinos_control_panel/app.py:1966
 msgid "Available"
 msgstr "Доступно"
 
-#: src/anduinos_control_panel/app.py:1933
+#: src/anduinos_control_panel/app.py:1969
 #: src/anduinos_control_panel/gaming.py:1348
 msgid "Unavailable"
 msgstr "Недоступно"
 
-#: src/anduinos_control_panel/app.py:1936
+#: src/anduinos_control_panel/app.py:1972
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
-msgstr ""
-"Не підтримується, коли /boot/grub розташовано на Btrfs, зашифрованому "
-"сховищі або LVM."
+msgstr "Не підтримується, коли /boot/grub розташовано на Btrfs, зашифрованому сховищі або LVM."
 
-#: src/anduinos_control_panel/app.py:1956
-#: src/anduinos_control_panel/app.py:1957
+#: src/anduinos_control_panel/app.py:1992
+#: src/anduinos_control_panel/app.py:1993
 msgid "Externally managed"
 msgstr "Керується ззовні"
 
-#: src/anduinos_control_panel/app.py:1969
+#: src/anduinos_control_panel/app.py:2005
 msgid "Wait indefinitely (recovery)"
 msgstr "Чекати необмежено (відновлення)"
 
-#: src/anduinos_control_panel/app.py:1974
+#: src/anduinos_control_panel/app.py:2010
 #, python-format
 msgid "%d second (recovery)"
 msgid_plural "%d seconds (recovery)"
@@ -539,504 +517,402 @@ msgstr[0] "%d с (відновлення)"
 msgstr[1] "%d с (відновлення)"
 msgstr[2] "%d с (відновлення)"
 
-#: src/anduinos_control_panel/app.py:1988
+#: src/anduinos_control_panel/app.py:2024
 msgid "Visible"
 msgstr "Видиме"
 
-#: src/anduinos_control_panel/app.py:1990
+#: src/anduinos_control_panel/app.py:2026
 msgid "Hidden"
 msgstr "Приховане"
 
-#: src/anduinos_control_panel/app.py:2007
+#: src/anduinos_control_panel/app.py:2043
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d second."
-msgid_plural ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
-msgstr[0] ""
-"Виявлено перерваний запуск. Під час наступного завантаження меню відновлення "
-"відображатиметься протягом %d с."
-msgstr[1] ""
-"Виявлено перерваний запуск. Під час наступного завантаження меню відновлення "
-"відображатиметься протягом %d с."
-msgstr[2] ""
-"Виявлено перерваний запуск. Під час наступного завантаження меню відновлення "
-"відображатиметься протягом %d с."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d second."
+msgid_plural "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr[0] "Виявлено перерваний запуск. Під час наступного завантаження меню відновлення відображатиметься протягом %d с."
+msgstr[1] "Виявлено перерваний запуск. Під час наступного завантаження меню відновлення відображатиметься протягом %d с."
+msgstr[2] "Виявлено перерваний запуск. Під час наступного завантаження меню відновлення відображатиметься протягом %d с."
 
-#: src/anduinos_control_panel/app.py:2021
+#: src/anduinos_control_panel/app.py:2057
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"second."
-msgid_plural ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
-msgstr[0] ""
-"Активна політика безпеки драйвера вимагає видимого меню завантаження "
-"щонайменше протягом %d с."
-msgstr[1] ""
-"Активна політика безпеки драйвера вимагає видимого меню завантаження "
-"щонайменше протягом %d с."
-msgstr[2] ""
-"Активна політика безпеки драйвера вимагає видимого меню завантаження "
-"щонайменше протягом %d с."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d second."
+msgid_plural "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr[0] "Активна політика безпеки драйвера вимагає видимого меню завантаження щонайменше протягом %d с."
+msgstr[1] "Активна політика безпеки драйвера вимагає видимого меню завантаження щонайменше протягом %d с."
+msgstr[2] "Активна політика безпеки драйвера вимагає видимого меню завантаження щонайменше протягом %d с."
 
-#: src/anduinos_control_panel/app.py:2033
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"Попередній фактичний час очікування збережено після оновлення. Виберіть "
-"«Автоматично» або конкретний час, щоб підтвердити налаштування."
+#: src/anduinos_control_panel/app.py:2069
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "Попередній фактичний час очікування збережено після оновлення. Виберіть «Автоматично» або конкретний час, щоб підтвердити налаштування."
 
-#: src/anduinos_control_panel/app.py:2039
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"У вашій системі використовується стандартний завантажувач GRUB. Перейдіть на "
-"завантажувач AnduinOS у розділі «Стан безпечного завантаження», щоб "
-"скористатися єдиною автоматичною політикою завантаження."
+#: src/anduinos_control_panel/app.py:2075
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "У вашій системі використовується стандартний завантажувач GRUB. Перейдіть на завантажувач AnduinOS у розділі «Стан безпечного завантаження», щоб скористатися єдиною автоматичною політикою завантаження."
 
-#: src/anduinos_control_panel/app.py:2045
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
-msgstr ""
-"Файли конфігурації завантаження на диску змінилися та ще не застосовані до "
-"меню завантаження."
+#: src/anduinos_control_panel/app.py:2081
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+msgstr "Файли конфігурації завантаження на диску змінилися та ще не застосовані до меню завантаження."
 
-#: src/anduinos_control_panel/app.py:2055
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"При значенні 0 секунд меню завантаження пропускається під час звичайного "
-"запуску, і вибрати інші ОС у GRUB неможливо."
+#: src/anduinos_control_panel/app.py:2091
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "При значенні 0 секунд меню завантаження пропускається під час звичайного запуску, і вибрати інші ОС у GRUB неможливо."
 
-#: src/anduinos_control_panel/app.py:2061
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"При значенні 0 секунд меню завантаження пропускається під час звичайного "
-"запуску. Автоматичне виявлення збоїв завантаження недоступне для цієї схеми "
-"сховища."
+#: src/anduinos_control_panel/app.py:2097
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "При значенні 0 секунд меню завантаження пропускається під час звичайного запуску. Автоматичне виявлення збоїв завантаження недоступне для цієї схеми сховища."
 
-#: src/anduinos_control_panel/app.py:2067
+#: src/anduinos_control_panel/app.py:2103
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
-msgstr ""
-"При значенні 0 секунд меню завантаження пропускається під час звичайного "
-"запуску."
+msgstr "При значенні 0 секунд меню завантаження пропускається під час звичайного запуску."
 
-#: src/anduinos_control_panel/app.py:2164
+#: src/anduinos_control_panel/app.py:2200
 msgid "Only operating systems already in the boot menu are listed."
-msgstr ""
-"Перелічено лише операційні системи, вже наявні у завантажувальному меню."
+msgstr "Перелічено лише операційні системи, вже наявні у завантажувальному меню."
 
-#: src/anduinos_control_panel/app.py:2167
+#: src/anduinos_control_panel/app.py:2203
 msgid "No supported operating systems were found in the boot menu."
-msgstr ""
-"У завантажувальному меню не знайдено жодної підтримуваної операційної "
-"системи."
+msgstr "У завантажувальному меню не знайдено жодної підтримуваної операційної системи."
 
-#: src/anduinos_control_panel/app.py:2171
-#: src/anduinos_control_panel/app.py:2176
+#: src/anduinos_control_panel/app.py:2207
+#: src/anduinos_control_panel/app.py:2212
 msgid "The boot menu could not be read."
 msgstr "Не вдалося прочитати меню завантаження."
 
-#: src/anduinos_control_panel/app.py:2174
-#: src/anduinos_control_panel/app.py:2291
-#: src/anduinos_control_panel/app.py:3382
+#: src/anduinos_control_panel/app.py:2210
+#: src/anduinos_control_panel/app.py:2327
+#: src/anduinos_control_panel/app.py:3418
 #: src/anduinos_control_panel/gaming.py:1528
-#: src/anduinos_control_panel/software_sources.py:1092
+#: src/anduinos_control_panel/software_sources.py:668
 #: src/anduinos_control_panel/wireless_region.py:692
 msgid "Authentication was cancelled."
 msgstr "Автентифікацію скасовано."
 
-#: src/anduinos_control_panel/app.py:2187
+#: src/anduinos_control_panel/app.py:2223
 msgid "Reading the boot menu…"
 msgstr "Читання завантажувального меню…"
 
-#: src/anduinos_control_panel/app.py:2247
+#: src/anduinos_control_panel/app.py:2283
 msgid "Updating the boot menu…"
 msgstr "Оновлення меню завантаження…"
 
-#: src/anduinos_control_panel/app.py:2283
+#: src/anduinos_control_panel/app.py:2319
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Налаштування завантаження оновлено. Зміна набуде чинності під час наступного "
-"завантаження."
+msgstr "Налаштування завантаження оновлено. Зміна набуде чинності під час наступного завантаження."
 
-#: src/anduinos_control_panel/app.py:2286
+#: src/anduinos_control_panel/app.py:2322
 msgid "Boot settings updated"
 msgstr "Налаштування завантаження оновлено"
 
-#: src/anduinos_control_panel/app.py:2293
+#: src/anduinos_control_panel/app.py:2329
 msgid "The boot setting could not be changed."
 msgstr "Не вдалося змінити налаштування завантаження."
 
-#: src/anduinos_control_panel/app.py:2341
+#: src/anduinos_control_panel/app.py:2377
 msgid "Bootloader Upgrade Recommended"
 msgstr "Рекомендується оновити завантажувач"
 
-#: src/anduinos_control_panel/app.py:2343
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"Цей комп’ютер досі використовує застарілий завантажувач Ubuntu, який більше "
-"не рекомендується для AnduinOS. Оновлення оригінального завантажувача Ubuntu "
-"мають обмеження, зокрема припинення підтримки завантаження з Btrfs у "
-"майбутніх випусках. Перейдіть на завантажувач AnduinOS у Центрі драйверів, "
-"щоб система залишалася готовою до майбутніх оновлень."
+#: src/anduinos_control_panel/app.py:2379
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Цей комп’ютер досі використовує застарілий завантажувач Ubuntu, який більше не рекомендується для AnduinOS. Оновлення оригінального завантажувача Ubuntu мають обмеження, зокрема припинення підтримки завантаження з Btrfs у майбутніх випусках. Перейдіть на завантажувач AnduinOS у Центрі драйверів, щоб система залишалася готовою до майбутніх оновлень."
 
-#: src/anduinos_control_panel/app.py:2353
+#: src/anduinos_control_panel/app.py:2389
 msgid "Learn why this upgrade is recommended"
 msgstr "Дізнайтеся, чому рекомендується це оновлення"
 
-#: src/anduinos_control_panel/app.py:2358
+#: src/anduinos_control_panel/app.py:2394
 msgid "Upgrade"
 msgstr "Виправити"
 
-#: src/anduinos_control_panel/app.py:2431
+#: src/anduinos_control_panel/app.py:2467
 msgid "This application is available from the app store."
 msgstr "Цей застосунок доступний у магазині програм."
 
-#: src/anduinos_control_panel/app.py:2434
+#: src/anduinos_control_panel/app.py:2470
 msgid "Open App Store"
 msgstr "Відкрити магазин програм"
 
-#: src/anduinos_control_panel/app.py:2460
+#: src/anduinos_control_panel/app.py:2496
 msgid "Windows Compatibility"
 msgstr "Сумісність із Windows"
 
-#: src/anduinos_control_panel/app.py:2479
+#: src/anduinos_control_panel/app.py:2515
 #: src/anduinos_control_panel/gaming.py:634
 #: src/anduinos_control_panel/gaming.py:1453
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2481
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Запуск застосунків Windows в ізольованих середовищах сумісності на базі Wine "
-"та Bottles."
+#: src/anduinos_control_panel/app.py:2517
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Запуск застосунків Windows в ізольованих середовищах сумісності на базі Wine та Bottles."
 
-#: src/anduinos_control_panel/app.py:2486
+#: src/anduinos_control_panel/app.py:2522
 msgid "Install Bottles"
 msgstr "Встановити Bottles"
 
-#: src/anduinos_control_panel/app.py:2487
+#: src/anduinos_control_panel/app.py:2523
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Завантажує Bottles та його середовище виконання з Flathub"
 
-#: src/anduinos_control_panel/app.py:2537
-#: src/anduinos_control_panel/app.py:2772
+#: src/anduinos_control_panel/app.py:2573
+#: src/anduinos_control_panel/app.py:2808
 msgid "Start"
 msgstr "Почати"
 
-#: src/anduinos_control_panel/app.py:2579
-#: src/anduinos_control_panel/app.py:2814
-#: src/anduinos_control_panel/app.py:3035
+#: src/anduinos_control_panel/app.py:2615
+#: src/anduinos_control_panel/app.py:2850
+#: src/anduinos_control_panel/app.py:3071
 msgid "Installing…"
 msgstr "Встановлення…"
 
-#: src/anduinos_control_panel/app.py:2581
+#: src/anduinos_control_panel/app.py:2617
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Завантаження та встановлення Bottles… Це може тривати кілька хвилин."
 
-#: src/anduinos_control_panel/app.py:2586
+#: src/anduinos_control_panel/app.py:2622
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Підготовка до встановлення Flathub та Bottles…"
 
-#: src/anduinos_control_panel/app.py:2600
+#: src/anduinos_control_panel/app.py:2636
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles готовий."
 
-#: src/anduinos_control_panel/app.py:2604
-#: src/anduinos_control_panel/app.py:2839
-#: src/anduinos_control_panel/app.py:3062
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:2640
+#: src/anduinos_control_panel/app.py:2875
+#: src/anduinos_control_panel/app.py:3098
+#: src/anduinos_control_panel/app.py:3320
 msgid "✓ Installation completed successfully."
 msgstr "✓ Встановлення успішно завершено."
 
-#: src/anduinos_control_panel/app.py:2606
+#: src/anduinos_control_panel/app.py:2642
 msgid "Open Bottles"
 msgstr "Відкрити Bottles"
 
-#: src/anduinos_control_panel/app.py:2611
+#: src/anduinos_control_panel/app.py:2647
 msgid "Bottles installed"
 msgstr "Bottles встановлено"
 
-#: src/anduinos_control_panel/app.py:2617
-#: src/anduinos_control_panel/app.py:2852
-#: src/anduinos_control_panel/app.py:3106
+#: src/anduinos_control_panel/app.py:2653
+#: src/anduinos_control_panel/app.py:2888
+#: src/anduinos_control_panel/app.py:3142
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Встановлення не вдалося. Перегляньте розширений вивід."
 
-#: src/anduinos_control_panel/app.py:2622
-#: src/anduinos_control_panel/app.py:2857
-#: src/anduinos_control_panel/app.py:3111
-#: src/anduinos_control_panel/app.py:3307
-#: src/anduinos_control_panel/software_sources.py:773
+#: src/anduinos_control_panel/app.py:2658
+#: src/anduinos_control_panel/app.py:2893
+#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:3343
 msgid "✗ Operation failed: "
 msgstr "✗ Не вдалося виконати операцію: "
 
-#: src/anduinos_control_panel/app.py:2657
+#: src/anduinos_control_panel/app.py:2693
 msgid "Deja Dup Backups"
 msgstr "Резервне копіювання Deja Dup"
 
-#: src/anduinos_control_panel/app.py:2667
-#: src/anduinos_control_panel/app.py:2674
+#: src/anduinos_control_panel/app.py:2703
+#: src/anduinos_control_panel/app.py:2710
 msgid "Factory Reset Is Not Available"
 msgstr "Скидання до заводських налаштувань недоступне"
 
-#: src/anduinos_control_panel/app.py:2669
-msgid ""
-"This system uses Btrfs, but anduinos-btrfs-snapshots-manager is not "
-"installed. Install or repair it to enable factory reset."
-msgstr ""
-"Ця система використовує Btrfs, але пакунок anduinos-btrfs-snapshots-manager "
-"не встановлено. Встановіть або відновіть його, щоб увімкнути скидання до "
-"заводських налаштувань."
+#: src/anduinos_control_panel/app.py:2705
+msgid "This system uses Btrfs, but anduinos-btrfs-snapshots-manager is not installed. Install or repair it to enable factory reset."
+msgstr "Ця система використовує Btrfs, але пакунок anduinos-btrfs-snapshots-manager не встановлено. Встановіть або відновіть його, щоб увімкнути скидання до заводських налаштувань."
 
-#: src/anduinos_control_panel/app.py:2676
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Ця система не підтримує скидання до заводських налаштувань. Перевстановіть "
-"AnduinOS і виберіть файлову систему Btrfs, щоб увімкнути цю функцію."
+#: src/anduinos_control_panel/app.py:2712
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Ця система не підтримує скидання до заводських налаштувань. Перевстановіть AnduinOS і виберіть файлову систему Btrfs, щоб увімкнути цю функцію."
 
-#: src/anduinos_control_panel/app.py:2695
-#: src/anduinos_control_panel/topics.py:436
+#: src/anduinos_control_panel/app.py:2731
+#: src/anduinos_control_panel/topics.py:455
 msgid "Permission Settings"
 msgstr "Налаштування дозволів"
 
-#: src/anduinos_control_panel/app.py:2714
+#: src/anduinos_control_panel/app.py:2750
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2716
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Перегляньте та керуйте доступом застосунків Flatpak до файлів, пристроїв, "
-"мережевих з’єднань і служб."
+#: src/anduinos_control_panel/app.py:2752
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Перегляньте та керуйте доступом застосунків Flatpak до файлів, пристроїв, мережевих з’єднань і служб."
 
-#: src/anduinos_control_panel/app.py:2721
+#: src/anduinos_control_panel/app.py:2757
 msgid "Install Flatseal"
 msgstr "Встановити Flatseal"
 
-#: src/anduinos_control_panel/app.py:2723
+#: src/anduinos_control_panel/app.py:2759
 msgid "Administrator authentication is required when installation starts"
 msgstr "Для початку встановлення потрібна автентифікація адміністратора"
 
-#: src/anduinos_control_panel/app.py:2815
+#: src/anduinos_control_panel/app.py:2851
 msgid "Downloading and installing Flatseal…"
 msgstr "Завантаження та встановлення Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2820
+#: src/anduinos_control_panel/app.py:2856
 msgid "Preparing Flatseal installation…"
 msgstr "Підготовка до встановлення Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2835
+#: src/anduinos_control_panel/app.py:2871
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal готовий."
 
-#: src/anduinos_control_panel/app.py:2841
+#: src/anduinos_control_panel/app.py:2877
 msgid "Open Flatseal"
 msgstr "Відкрити Flatseal"
 
-#: src/anduinos_control_panel/app.py:2846
+#: src/anduinos_control_panel/app.py:2882
 msgid "Flatseal installed"
 msgstr "Flatseal встановлено"
 
-#: src/anduinos_control_panel/app.py:2912
+#: src/anduinos_control_panel/app.py:2948
 msgid "Install Voice Typing"
 msgstr "Встановити голосове введення"
 
-#: src/anduinos_control_panel/app.py:2931
+#: src/anduinos_control_panel/app.py:2967
 msgid "Offline Voice Typing"
 msgstr "Офлайн-голосове введення"
 
-#: src/anduinos_control_panel/app.py:2933
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Натисніть Super + H, щоб диктувати текст у браузерах, редакторах, "
-"повідомленнях, терміналах та інших застосунках. Аудіо залишається на цьому "
-"комп’ютері."
+#: src/anduinos_control_panel/app.py:2969
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Натисніть Super + H, щоб диктувати текст у браузерах, редакторах, повідомленнях, терміналах та інших застосунках. Аудіо залишається на цьому комп’ютері."
 
-#: src/anduinos_control_panel/app.py:2938
+#: src/anduinos_control_panel/app.py:2974
 msgid "Private by default"
 msgstr "Приватне за замовчуванням"
 
-#: src/anduinos_control_panel/app.py:2939
+#: src/anduinos_control_panel/app.py:2975
 msgid "Speech is recognized locally with whisper.cpp"
-msgstr ""
-"Розпізнавання мовлення відбувається на цьому комп’ютері за допомогою "
-"whisper.cpp"
+msgstr "Розпізнавання мовлення відбувається на цьому комп’ютері за допомогою whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:2944
+#: src/anduinos_control_panel/app.py:2980
 msgid "About 180 MB to download"
 msgstr "Близько 180 МБ для завантаження"
 
-#: src/anduinos_control_panel/app.py:2946
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
-msgstr ""
-"Включає багатомовну модель Base; додаткові моделі стануть доступні пізніше"
+#: src/anduinos_control_panel/app.py:2982
+msgid "Includes the multilingual Base model; optional models are available later"
+msgstr "Включає багатомовну модель Base; додаткові моделі стануть доступні пізніше"
 
-#: src/anduinos_control_panel/app.py:2955
+#: src/anduinos_control_panel/app.py:2991
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "Для початку встановлення потрібна автентифікація адміністратора."
 
-#: src/anduinos_control_panel/app.py:3040
+#: src/anduinos_control_panel/app.py:3076
 msgid "Downloading the local engine and multilingual speech model…"
-msgstr ""
-"Завантаження локального рушія та багатомовної моделі розпізнавання мовлення…"
+msgstr "Завантаження локального рушія та багатомовної моделі розпізнавання мовлення…"
 
-#: src/anduinos_control_panel/app.py:3046
+#: src/anduinos_control_panel/app.py:3082
 msgid "Preparing Voice Typing installation…"
 msgstr "Підготовка до встановлення голосового введення…"
 
-#: src/anduinos_control_panel/app.py:3089
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Встановлено. Один раз вийдіть із системи та знову увійдіть, а потім "
-"натисніть Super + H, щоб розпочати голосове введення."
+#: src/anduinos_control_panel/app.py:3125
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Встановлено. Один раз вийдіть із системи та знову увійдіть, а потім натисніть Super + H, щоб розпочати голосове введення."
 
-#: src/anduinos_control_panel/app.py:3093
+#: src/anduinos_control_panel/app.py:3129
 msgid "Open Settings"
 msgstr "Відкрити налаштування"
 
-#: src/anduinos_control_panel/app.py:3099
+#: src/anduinos_control_panel/app.py:3135
 msgid "Voice Typing installed — sign out to finish"
-msgstr ""
-"Голосове введення встановлено — вийдіть із системи, щоб завершити "
-"встановлення"
+msgstr "Голосове введення встановлено — вийдіть із системи, щоб завершити встановлення"
 
-#: src/anduinos_control_panel/app.py:3130
-#: src/anduinos_control_panel/topics.py:454
+#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/topics.py:473
 msgid "On-device AI"
 msgstr "ШІ на пристрої"
 
-#: src/anduinos_control_panel/app.py:3149
+#: src/anduinos_control_panel/app.py:3185
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3151
-msgid ""
-"Run the Why AI assistant locally. Enabling downloads about 3.1 GB; turning "
-"it off removes the local Why AI package."
-msgstr ""
-"Запускайте асистента Why AI локально. Увімкнення завантажує близько 3,1 ГБ; "
-"вимкнення видаляє локальний пакунок Why AI."
+#: src/anduinos_control_panel/app.py:3187
+msgid "Run the Why AI assistant locally. Enabling downloads about 3.1 GB; turning it off removes the local Why AI package."
+msgstr "Запускайте асистента Why AI локально. Увімкнення завантажує близько 3,1 ГБ; вимкнення видаляє локальний пакунок Why AI."
 
-#: src/anduinos_control_panel/app.py:3156
+#: src/anduinos_control_panel/app.py:3192
 msgid "Install on-device AI"
 msgstr "Встановити ШІ на пристрої"
 
-#: src/anduinos_control_panel/app.py:3157
+#: src/anduinos_control_panel/app.py:3193
 msgid "Install or remove the local Why AI package (about 3.1 GB)"
 msgstr "Встановити або видалити локальний пакунок Why AI (близько 3,1 ГБ)"
 
-#: src/anduinos_control_panel/app.py:3251
+#: src/anduinos_control_panel/app.py:3287
 msgid "Applying…"
 msgstr "Застосування…"
 
-#: src/anduinos_control_panel/app.py:3253
-msgid ""
-"Downloading and installing Why AI (about 3.1 GB)… This may take about 10 "
-"minutes."
-msgstr ""
-"Завантаження та встановлення Why AI (близько 3,1 ГБ)… Це може зайняти "
-"близько 10 хвилин."
+#: src/anduinos_control_panel/app.py:3289
+msgid "Downloading and installing Why AI (about 3.1 GB)… This may take about 10 minutes."
+msgstr "Завантаження та встановлення Why AI (близько 3,1 ГБ)… Це може зайняти близько 10 хвилин."
 
-#: src/anduinos_control_panel/app.py:3255
+#: src/anduinos_control_panel/app.py:3291
 msgid "Removing the local Why AI package…"
 msgstr "Видалення локального пакунка Why AI…"
 
-#: src/anduinos_control_panel/app.py:3262
+#: src/anduinos_control_panel/app.py:3298
 msgid "Preparing package operation…"
 msgstr "Підготовка до операції з пакетом…"
 
-#: src/anduinos_control_panel/app.py:3276
+#: src/anduinos_control_panel/app.py:3312
 msgid "✓ On-device AI is ready."
 msgstr "✓ ШІ на пристрої готовий."
 
-#: src/anduinos_control_panel/app.py:3278
+#: src/anduinos_control_panel/app.py:3314
 msgid "✓ Local Why AI package removed."
 msgstr "✓ Локальний пакунок Why AI видалено."
 
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:3320
 msgid "✓ Change completed successfully."
 msgstr "✓ Зміну успішно завершено."
 
-#: src/anduinos_control_panel/app.py:3293
+#: src/anduinos_control_panel/app.py:3329
 msgid "On-device AI enabled"
 msgstr "ШІ на пристрої увімкнено"
 
-#: src/anduinos_control_panel/app.py:3295
+#: src/anduinos_control_panel/app.py:3331
 msgid "Local Why AI removed"
 msgstr "Локальний Why AI видалено"
 
-#: src/anduinos_control_panel/app.py:3303
+#: src/anduinos_control_panel/app.py:3339
 msgid "✗ Package operation failed. Review Advanced Output."
-msgstr ""
-"✗ Операцію з пакетом не вдалося виконати. Перегляньте розширений вивід."
+msgstr "✗ Операцію з пакетом не вдалося виконати. Перегляньте розширений вивід."
 
-#: src/anduinos_control_panel/app.py:3384
+#: src/anduinos_control_panel/app.py:3420
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "Команда {command} завершилася з кодом виходу {status}"
 
-#: src/anduinos_control_panel/app.py:3416
+#: src/anduinos_control_panel/app.py:3452
 msgid "Open a Control Panel topic"
 msgstr "Відкрити елемент Панелі керування"
 
-#: src/anduinos_control_panel/app.py:3417
+#: src/anduinos_control_panel/app.py:3453
 msgid "TOPIC"
 msgstr "ЕЛЕМЕНТ"
 
-#: src/anduinos_control_panel/app.py:3425
+#: src/anduinos_control_panel/app.py:3461
 msgid "TERMS"
 msgstr "ТЕРМІНИ"
 
-#: src/anduinos_control_panel/app.py:3432
+#: src/anduinos_control_panel/app.py:3468
 msgid "Skip offline Pro license gating (respects GPL)"
 msgstr "Пропустити офлайн-перевірку ліцензії Pro (відповідно до GPL)"
 
-#: src/anduinos_control_panel/app.py:3500
+#: src/anduinos_control_panel/app.py:3536
 msgid "AnduinOS Control Panel"
 msgstr "Панель керування AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3502
+#: src/anduinos_control_panel/app.py:3538
 msgid "AnduinOS Team"
 msgstr "Команда AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3504
+#: src/anduinos_control_panel/app.py:3540
 msgid "Find and manage AnduinOS system settings."
 msgstr "Знаходьте системні налаштування AnduinOS і керуйте ними."
 
 #: src/anduinos_control_panel/gaming.py:432
-#: src/anduinos_control_panel/topics.py:472
-msgid "Gaming"
-msgstr "Ігри"
+#: src/anduinos_control_panel/topics.py:491
+msgid "Gaming Mode"
+msgstr "Ігровий режим"
 
 #: src/anduinos_control_panel/gaming.py:508
 msgid "System Readiness"
@@ -1079,12 +955,8 @@ msgstr "Платформи та інструменти"
 
 #: src/anduinos_control_panel/gaming.py:608
 #: src/anduinos_control_panel/gaming.py:1137
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Ізольовані застосунки Flatpak містять власні 32-бітні графічні бібліотеки "
-"без зміни системних пакетів."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Ізольовані застосунки Flatpak містять власні 32-бітні графічні бібліотеки без зміни системних пакетів."
 
 #: src/anduinos_control_panel/gaming.py:614
 #: src/anduinos_control_panel/gaming.py:1441
@@ -1093,19 +965,12 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:617
-msgid ""
-"Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
-msgstr ""
-"Клієнт Steam із Flathub із вбудованими 32-бітними бібліотеками Vulkan і "
-"графіки."
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "Клієнт Steam із Flathub із вбудованими 32-бітними бібліотеками Vulkan і графіки."
 
 #: src/anduinos_control_panel/gaming.py:637
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"Запуск автономних ігор і лаунчерів Windows в ізольованих середовищах "
-"сумісності."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "Запуск автономних ігор і лаунчерів Windows в ізольованих середовищах сумісності."
 
 #: src/anduinos_control_panel/gaming.py:654
 #: src/anduinos_control_panel/gaming.py:1459
@@ -1114,8 +979,7 @@ msgstr "ProtonUp-Qt"
 
 #: src/anduinos_control_panel/gaming.py:657
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
-msgstr ""
-"Установлення та керування збірками сумісності GE-Proton і Wine від спільноти."
+msgstr "Установлення та керування збірками сумісності GE-Proton і Wine від спільноти."
 
 #: src/anduinos_control_panel/gaming.py:684
 msgid "Readiness & Tools"
@@ -1140,14 +1004,8 @@ msgstr "Як ігри активують GameMode"
 
 #: src/anduinos_control_panel/gaming.py:737
 #: src/anduinos_control_panel/gaming.py:1243
-msgid ""
-"In Steam (including Flatpak) and other launchers, set a game's launch "
-"options to gamemoderun %command%. Flatpak relays requests through the "
-"desktop GameMode portal."
-msgstr ""
-"У Steam (включно з Flatpak) та інших лаунчерах укажіть у параметрах запуску "
-"гри gamemoderun %command%. Flatpak передає запити через портал GameMode "
-"стільниці."
+msgid "In Steam (including Flatpak) and other launchers, set a game's launch options to gamemoderun %command%. Flatpak relays requests through the desktop GameMode portal."
+msgstr "У Steam (включно з Flatpak) та інших лаунчерах укажіть у параметрах запуску гри gamemoderun %command%. Flatpak передає запити через портал GameMode стільниці."
 
 #: src/anduinos_control_panel/gaming.py:750
 msgid "Performance Tuning"
@@ -1155,12 +1013,8 @@ msgstr "Налаштування продуктивності"
 
 #: src/anduinos_control_panel/gaming.py:753
 #: src/anduinos_control_panel/gaming.py:1263
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
-msgstr ""
-"Необов'язкові оптимізації на рівні системи, керовані через оборотні файли "
-"конфігурації."
+msgid "Optional system-level optimizations managed via reversible configuration files."
+msgstr "Необов'язкові оптимізації на рівні системи, керовані через оборотні файли конфігурації."
 
 #: src/anduinos_control_panel/gaming.py:759
 msgid "Disable Intel split-lock throttling (Not recommended)"
@@ -1168,16 +1022,8 @@ msgstr "Вимкнути тротлінг split-lock для Intel (не реко
 
 #: src/anduinos_control_panel/gaming.py:762
 #: src/anduinos_control_panel/gaming.py:1279
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"Перевага: усуває сильні підгальмовування в деяких старих іграх Windows і "
-"Proton на процесорах Intel. Ціна: знімає обмеження блокування шини в ядрі, "
-"через що несправний або ненадійний застосунок може ненадовго сповільнити всю "
-"систему (kernel.split_lock_mitigate=0)."
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "Перевага: усуває сильні підгальмовування в деяких старих іграх Windows і Proton на процесорах Intel. Ціна: знімає обмеження блокування шини в ядрі, через що несправний або ненадійний застосунок може ненадовго сповільнити всю систему (kernel.split_lock_mitigate=0)."
 
 #: src/anduinos_control_panel/gaming.py:775
 msgid "Foreground Resource Protection"
@@ -1197,13 +1043,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "Установити графічний драйвер NVIDIA"
 
 #: src/anduinos_control_panel/gaming.py:951
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"Ваш ГП NVIDIA зараз використовує базовий відкритий драйвер nouveau. "
-"Установіть рекомендований драйвер у Центрі драйверів для повної "
-"продуктивності в іграх."
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "Ваш ГП NVIDIA зараз використовує базовий відкритий драйвер nouveau. Установіть рекомендований драйвер у Центрі драйверів для повної продуктивності в іграх."
 
 #: src/anduinos_control_panel/gaming.py:954
 msgid "Open Driver Center"
@@ -1214,33 +1055,20 @@ msgid "Controller Permissions Missing"
 msgstr "Бракує дозволів для контролерів"
 
 #: src/anduinos_control_panel/gaming.py:966
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"Пакет правил udev steam-devices було вилучено. Перевстановіть його, щоб "
-"відновити автоматичний доступ для контролерів PlayStation, Nintendo та "
-"сторонніх виробників."
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "Пакет правил udev steam-devices було вилучено. Перевстановіть його, щоб відновити автоматичний доступ для контролерів PlayStation, Nintendo та сторонніх виробників."
 
 #: src/anduinos_control_panel/gaming.py:977
 msgid "Ready for Gaming (ARM64)"
 msgstr "Готово до ігор (ARM64)"
 
 #: src/anduinos_control_panel/gaming.py:981
-msgid ""
-"Controller support and kernel optimizations are active. Steam, Bottles, and "
-"ProtonUp-Qt on Flathub require x86_64."
-msgstr ""
-"Підтримка контролерів і оптимізації ядра активні. Steam, Bottles і ProtonUp-"
-"Qt у Flathub потребують x86_64."
+msgid "Controller support and kernel optimizations are active. Steam, Bottles, and ProtonUp-Qt on Flathub require x86_64."
+msgstr "Підтримка контролерів і оптимізації ядра активні. Steam, Bottles і ProtonUp-Qt у Flathub потребують x86_64."
 
 #: src/anduinos_control_panel/gaming.py:987
-msgid ""
-"Controller support is active. Steam, Bottles, and ProtonUp-Qt on Flathub "
-"require x86_64."
-msgstr ""
-"Підтримка контролерів активна. Steam, Bottles і ProtonUp-Qt у Flathub "
-"потребують x86_64."
+msgid "Controller support is active. Steam, Bottles, and ProtonUp-Qt on Flathub require x86_64."
+msgstr "Підтримка контролерів активна. Steam, Bottles і ProtonUp-Qt у Flathub потребують x86_64."
 
 #: src/anduinos_control_panel/gaming.py:991
 #: src/anduinos_control_panel/gaming.py:998
@@ -1248,19 +1076,12 @@ msgid "Ready for Gaming"
 msgstr "Готово до ігор"
 
 #: src/anduinos_control_panel/gaming.py:994
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
-msgstr ""
-"Графіка, підтримка контролерів та оптимізації продуктивності ядра активні."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
+msgstr "Графіка, підтримка контролерів та оптимізації продуктивності ядра активні."
 
 #: src/anduinos_control_panel/gaming.py:1001
-msgid ""
-"Graphics and controller support are active. Optional kernel sync "
-"optimization is not active on this kernel."
-msgstr ""
-"Підтримка графіки й контролерів активна. Необов'язкова оптимізація "
-"синхронізації ядра в цьому ядрі неактивна."
+msgid "Graphics and controller support are active. Optional kernel sync optimization is not active on this kernel."
+msgstr "Підтримка графіки й контролерів активна. Необов'язкова оптимізація синхронізації ядра в цьому ядрі неактивна."
 
 #: src/anduinos_control_panel/gaming.py:1005
 msgid "Open Steam"
@@ -1271,12 +1092,8 @@ msgid "Install Steam"
 msgstr "Установити Steam"
 
 #: src/anduinos_control_panel/gaming.py:1022
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"Виявлено ГП NVIDIA з відкритим драйвером nouveau — установіть рекомендований "
-"драйвер для повної продуктивності Vulkan."
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "Виявлено ГП NVIDIA з відкритим драйвером nouveau — установіть рекомендований драйвер для повної продуктивності Vulkan."
 
 #: src/anduinos_control_panel/gaming.py:1036
 #, python-format
@@ -1293,23 +1110,16 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "Контролери PlayStation, Nintendo Switch, 8BitDo, Valve та VR (%s)."
 
 #: src/anduinos_control_panel/gaming.py:1073
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"Пакунок steam-devices не встановлено. Доступ без прав root до сирих HID-"
-"контролерів і /dev/uinput може бути недоступний."
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "Пакунок steam-devices не встановлено. Доступ без прав root до сирих HID-контролерів і /dev/uinput може бути недоступний."
 
 #: src/anduinos_control_panel/gaming.py:1086
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "Покращений драйвер Bluetooth і вібрації (xpadneo) установлено."
 
 #: src/anduinos_control_panel/gaming.py:1100
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
-msgstr ""
-"Додаткова покращена підтримка Bluetooth і вібрації для бездротових "
-"контролерів Xbox."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgstr "Додаткова покращена підтримка Bluetooth і вібрації для бездротових контролерів Xbox."
 
 #: src/anduinos_control_panel/gaming.py:1105
 msgid "Optional"
@@ -1337,56 +1147,32 @@ msgid "Partial"
 msgstr "Частково"
 
 #: src/anduinos_control_panel/gaming.py:1145
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
-msgstr ""
-"Steam, Bottles та ProtonUp-Qt наразі публікуються на Flathub лише для x86_64."
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr "Steam, Bottles та ProtonUp-Qt наразі публікуються на Flathub лише для x86_64."
 
 #: src/anduinos_control_panel/gaming.py:1173
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"Встановлює нативний 64-бітний gamemode (без i386) та додає ваш обліковий "
-"запис до групи gamemode. Після встановлення один раз вийдіть із сеансу для "
-"активації прав керування CPU."
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Встановлює нативний 64-бітний gamemode (без i386) та додає ваш обліковий запис до групи gamemode. Після встановлення один раз вийдіть із сеансу для активації прав керування CPU."
 
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"Встановлює GameMode і додає ваш обліковий запис до групи gamemode. Вийдіть "
-"із системи та увійдіть знову після встановлення, щоб активувати права "
-"керування частотою ЦП."
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Встановлює GameMode і додає ваш обліковий запис до групи gamemode. Вийдіть із системи та увійдіть знову після встановлення, щоб активувати права керування частотою ЦП."
 
 #: src/anduinos_control_panel/gaming.py:1183
 msgid "Install GameMode"
 msgstr "Установити GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1190
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"Установлено, але ваш обліковий запис ще не входить до групи gamemode для "
-"автоматичного керування регулятором ЦП і дозволами nice."
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "Установлено, але ваш обліковий запис ще не входить до групи gamemode для автоматичного керування регулятором ЦП і дозволами nice."
 
 #: src/anduinos_control_panel/gaming.py:1199
 msgid "Grant Permissions"
 msgstr "Надати дозволи"
 
 #: src/anduinos_control_panel/gaming.py:1206
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"Встановлено й обліковий запис додано до групи gamemode. Перезавантаження не "
-"потрібне — один раз вийдіть і знову увійдіть у систему, щоб сеанс отримав "
-"права CPU та nice."
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "Встановлено й обліковий запис додано до групи gamemode. Перезавантаження не потрібне — один раз вийдіть і знову увійдіть у систему, щоб сеанс отримав права CPU та nice."
 
 #: src/anduinos_control_panel/gaming.py:1212
 msgid "Sign out to finish"
@@ -1410,39 +1196,24 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "Готово на вимогу — нульове фонове навантаження в простої."
 
 #: src/anduinos_control_panel/gaming.py:1251
-msgid ""
-"Launch games with gamemoderun <command> or set launcher options to "
-"gamemoderun %command%. Flatpak apps relay requests through the desktop "
-"GameMode portal."
-msgstr ""
-"Запускайте ігри командою gamemoderun <command> або вкажіть у параметрах "
-"лаунчера gamemoderun %command%. Застосунки Flatpak передають запити через "
-"портал GameMode стільниці."
+msgid "Launch games with gamemoderun <command> or set launcher options to gamemoderun %command%. Flatpak apps relay requests through the desktop GameMode portal."
+msgstr "Запускайте ігри командою gamemoderun <command> або вкажіть у параметрах лаунчера gamemoderun %command%. Застосунки Flatpak передають запити через портал GameMode стільниці."
 
 #: src/anduinos_control_panel/gaming.py:1271
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
-msgstr ""
-"Системна пріоритезація ресурсів для активних ігор і сеансів робочого столу."
+msgid "System-level resource prioritization for active games and desktop sessions."
+msgstr "Системна пріоритезація ресурсів для активних ігор і сеансів робочого столу."
 
 #: src/anduinos_control_panel/gaming.py:1290
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
-msgstr ""
-"Не застосовується на цьому процесорі або ядрі (параметр "
-"kernel.split_lock_mitigate недоступний)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+msgstr "Не застосовується на цьому процесорі або ядрі (параметр kernel.split_lock_mitigate недоступний)."
 
 #: src/anduinos_control_panel/gaming.py:1300
 msgid "Prioritizes your active desktop and games over background services."
 msgstr "Надає пріоритет активній стільниці та іграм над фоновими службами."
 
 #: src/anduinos_control_panel/gaming.py:1314
-msgid ""
-"anduinos-uresourced is installed, but uresourced.service is not running."
-msgstr ""
-"Пакунок anduinos-uresourced встановлено, але служба uresourced.service не "
-"запущена."
+msgid "anduinos-uresourced is installed, but uresourced.service is not running."
+msgstr "Пакунок anduinos-uresourced встановлено, але служба uresourced.service не запущена."
 
 #: src/anduinos_control_panel/gaming.py:1319
 #: src/anduinos_control_panel/wireless_region.py:634
@@ -1496,13 +1267,8 @@ msgid "Installing Feral GameMode…"
 msgstr "Установлення Feral GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1475
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"GameMode встановлено й обліковий запис додано до групи gamemode. "
-"Перезавантаження не потрібне — один раз вийдіть і увійдіть знову для "
-"активації повних прав."
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "GameMode встановлено й обліковий запис додано до групи gamemode. Перезавантаження не потрібне — один раз вийдіть і увійдіть знову для активації повних прав."
 
 #: src/anduinos_control_panel/gaming.py:1477
 msgid "GameMode installed — sign out to finish"
@@ -1513,12 +1279,8 @@ msgid "Updating GameMode group membership…"
 msgstr "Оновлення членства в групі GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1484
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"Обліковий запис додано до групи gamemode. Перезавантаження не потрібне — "
-"один раз вийдіть і увійдіть знову для активації повних прав."
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Обліковий запис додано до групи gamemode. Перезавантаження не потрібне — один раз вийдіть і увійдіть знову для активації повних прав."
 
 #: src/anduinos_control_panel/gaming.py:1497
 msgid "Updating split-lock kernel setting…"
@@ -1543,26 +1305,16 @@ msgid "Bash Command Predictions"
 msgstr "Прогнозування команд Bash"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Локально прогнозує команди за вашою історією та поточним контекстом. Не "
-"потребує завантаження моделі або локальної LLM."
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Локально прогнозує команди за вашою історією та поточним контекстом. Не потребує завантаження моделі або локальної LLM."
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
-msgstr ""
-"Налаштуйте параметри нижче, потім установіть компонент для використання "
-"підказок."
+msgstr "Налаштуйте параметри нижче, потім установіть компонент для використання підказок."
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Зміни діють у нових терміналах Bash. Збережені налаштування мають пріоритет "
-"над попередніми змінними середовища."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Зміни діють у нових терміналах Bash. Збережені налаштування мають пріоритет над попередніми змінними середовища."
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1577,37 +1329,24 @@ msgid "Learn from command history"
 msgstr "Навчатися з історії команд"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
-msgstr ""
-"Персоналізувати підказки за історією Bash, частотою, каталогами та "
-"послідовностями команд."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
+msgstr "Персоналізувати підказки за історією Bash, частотою, каталогами та послідовностями команд."
 
 #: src/anduinos_control_panel/prediction_settings.py:59
 msgid "Remember my usage habits"
 msgstr "Запам’ятовувати мої звички"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Зберігати вивчені звички на цьому комп’ютері для прогнозування після "
-"закриття термінала. Якщо вимкнено, історія команд Bash усе одно "
-"використовується."
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Зберігати вивчені звички на цьому комп’ютері для прогнозування після закриття термінала. Якщо вимкнено, історія команд Bash усе одно використовується."
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Очистити збережені дані навчання"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Зберігає історію Bash і налаштування. Відкрийте наявні термінали знову, щоб "
-"відкинути дані навчання з їхньої пам’яті."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Зберігає історію Bash і налаштування. Відкрийте наявні термінали знову, щоб відкинути дані навчання з їхньої пам’яті."
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1627,12 +1366,8 @@ msgid "Restore Defaults"
 msgstr "Відновити типові значення"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"Наприкінці рядка натисніть стрілку вправо або End, щоб прийняти підказку. "
-"Натисніть Enter для виконання команди."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "Наприкінці рядка натисніть стрілку вправо або End, щоб прийняти підказку. Натисніть Enter для виконання команди."
 
 #: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
@@ -1641,9 +1376,7 @@ msgstr "Не вдалося оновити налаштування прогно
 
 #: src/anduinos_control_panel/prediction_settings.py:136
 msgid "Default settings restored. Reopen Bash terminals to apply them."
-msgstr ""
-"Типові налаштування відновлено. Відкрийте термінали Bash знову для їх "
-"застосування."
+msgstr "Типові налаштування відновлено. Відкрийте термінали Bash знову для їх застосування."
 
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Clear saved learning?"
@@ -1651,23 +1384,15 @@ msgstr "Очистити збережені дані навчання?"
 
 #: src/anduinos_control_panel/prediction_settings.py:143
 msgid "Only prediction learning is removed. Your Bash command history is kept."
-msgstr ""
-"Видаляються лише дані навчання прогнозування. Історія команд Bash "
-"зберігається."
+msgstr "Видаляються лише дані навчання прогнозування. Історія команд Bash зберігається."
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Дані навчання очищено. Старі термінали не можуть записати їх знову; "
-"відкрийте їх заново для відновлення збереження."
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Дані навчання очищено. Старі термінали не можуть записати їх знову; відкрийте їх заново для відновлення збереження."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
-msgstr ""
-"Встановлення завершено. Відкрийте новий термінал Bash для використання "
-"підказок."
+msgstr "Встановлення завершено. Відкрийте новий термінал Bash для використання підказок."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Package installation could not be confirmed. Please retry."
@@ -1678,224 +1403,174 @@ msgstr "Не вдалося підтвердити встановлення па
 msgid "Installation failed: {error}"
 msgstr "Помилка встановлення: {error}"
 
-#: src/anduinos_control_panel/software_sources.py:538
+#: src/anduinos_control_panel/software_sources.py:348
 msgid "Current mirror"
 msgstr "Поточне дзеркало"
 
-#: src/anduinos_control_panel/software_sources.py:555
-#: src/anduinos_control_panel/software_sources.py:602
-#: src/anduinos_control_panel/software_sources.py:618
+#: src/anduinos_control_panel/software_sources.py:365
+#: src/anduinos_control_panel/software_sources.py:405
+#: src/anduinos_control_panel/software_sources.py:421
 #: src/anduinos_control_panel/topics.py:363
 msgid "Software Source"
 msgstr "Джерело програмного забезпечення"
 
-#: src/anduinos_control_panel/software_sources.py:619
-#: src/anduinos_control_panel/software_sources.py:678
+#: src/anduinos_control_panel/software_sources.py:422
 msgid "  Switch to Fastest Mirror  "
 msgstr "  Перемкнутися на найшвидше дзеркало  "
 
-#: src/anduinos_control_panel/software_sources.py:629
+#: src/anduinos_control_panel/software_sources.py:432
 msgid "Keep Your System Up to Date"
 msgstr "Оновлюйте свою систему в актуальному стані"
 
-#: src/anduinos_control_panel/software_sources.py:630
+#: src/anduinos_control_panel/software_sources.py:433
 #: src/anduinos_control_panel/topics.py:364
 msgid "Security patches and the latest features are just a click away."
 msgstr "Виправлення безпеки та останні функції доступні одним натисканням."
 
-#: src/anduinos_control_panel/software_sources.py:632
-#: src/anduinos_control_panel/software_sources.py:1270
-#: src/anduinos_control_panel/software_sources.py:1313
-#: src/anduinos_control_panel/software_sources.py:1332
+#: src/anduinos_control_panel/software_sources.py:435
+#: src/anduinos_control_panel/software_sources.py:846
+#: src/anduinos_control_panel/software_sources.py:889
+#: src/anduinos_control_panel/software_sources.py:908
 msgid "  Check for Updates  "
 msgstr "  Перевірити наявність оновлень  "
 
-#: src/anduinos_control_panel/software_sources.py:641
-#: src/anduinos_control_panel/software_sources.py:686
+#: src/anduinos_control_panel/software_sources.py:444
 msgid "Advanced"
 msgstr "Додатково"
 
-#: src/anduinos_control_panel/software_sources.py:649
-#: src/anduinos_control_panel/software_sources.py:690
-#: src/anduinos_control_panel/software_sources.py:867
-#: src/anduinos_control_panel/software_sources.py:955
+#: src/anduinos_control_panel/software_sources.py:452
+#: src/anduinos_control_panel/software_sources.py:536
 msgid "Custom address…"
 msgstr "Власна адреса…"
 
-#: src/anduinos_control_panel/software_sources.py:662
-#: src/anduinos_control_panel/software_sources.py:698
+#: src/anduinos_control_panel/software_sources.py:465
 msgid "Test selected mirror"
 msgstr "Перевірити вибране дзеркало"
 
-#: src/anduinos_control_panel/software_sources.py:665
-#: src/anduinos_control_panel/software_sources.py:701
-#: src/anduinos_control_panel/software_sources.py:884
-#: src/anduinos_control_panel/software_sources.py:1210
+#: src/anduinos_control_panel/software_sources.py:468
+#: src/anduinos_control_panel/software_sources.py:786
 msgid "Apply selected mirror"
 msgstr "Застосувати вибране дзеркало"
 
-#: src/anduinos_control_panel/software_sources.py:675
-msgid "Flathub software source"
-msgstr "Джерело програм Flathub"
-
-#: src/anduinos_control_panel/software_sources.py:707
+#: src/anduinos_control_panel/software_sources.py:473
 msgid "Terminal Output"
 msgstr "Вивід терміналу"
 
-#: src/anduinos_control_panel/software_sources.py:770
-msgid "Could not read the Flathub source."
-msgstr "Не вдалося прочитати джерело Flathub."
-
-#: src/anduinos_control_panel/software_sources.py:773
-#: src/anduinos_control_panel/software_sources.py:858
-#: src/anduinos_control_panel/software_sources.py:1097
-#: src/anduinos_control_panel/software_sources.py:1155
-#: src/anduinos_control_panel/software_sources.py:1305
-msgid "Review Terminal Output for details."
-msgstr "Докладні відомості див. у виводі термінала."
-
-#: src/anduinos_control_panel/software_sources.py:787
-msgid "Flathub is not configured."
-msgstr "Flathub не налаштовано."
-
-#: src/anduinos_control_panel/software_sources.py:801
-msgid "Official Flathub"
-msgstr "Офіційний Flathub"
-
-#: src/anduinos_control_panel/software_sources.py:801
-msgid "SJTU (China)"
-msgstr "SJTU (Китай)"
-
-#: src/anduinos_control_panel/software_sources.py:801
-msgid "USTC (China)"
-msgstr "USTC (Китай)"
-
-#: src/anduinos_control_panel/software_sources.py:828
-#: src/anduinos_control_panel/software_sources.py:838
-#: src/anduinos_control_panel/software_sources.py:1125
-#: src/anduinos_control_panel/software_sources.py:1172
-msgid "Enter a valid HTTP or HTTPS mirror address."
-msgstr "Введіть коректну HTTP- або HTTPS-адресу дзеркала."
-
-#: src/anduinos_control_panel/software_sources.py:841
-#: src/anduinos_control_panel/software_sources.py:1133
-#: src/anduinos_control_panel/software_sources.py:1178
-msgid "Testing mirrors…"
-msgstr "Тестування дзеркал…"
-
-#: src/anduinos_control_panel/software_sources.py:858
-#: src/anduinos_control_panel/software_sources.py:1159
-msgid "✗ Mirror test failed: "
-msgstr "✗ Перевірка дзеркала не вдалася: "
-
-#: src/anduinos_control_panel/software_sources.py:870
-#: src/anduinos_control_panel/software_sources.py:958
+#: src/anduinos_control_panel/software_sources.py:539
 msgid "Mirror speed test complete."
 msgstr "Перевірку швидкості дзеркал завершено."
 
-#: src/anduinos_control_panel/software_sources.py:878
-#: src/anduinos_control_panel/software_sources.py:1199
-msgid "Latency"
-msgstr "Затримка"
-
-#: src/anduinos_control_panel/software_sources.py:878
-#: src/anduinos_control_panel/software_sources.py:1200
-msgid "Bandwidth"
-msgstr "Пропускна здатність"
-
-#: src/anduinos_control_panel/software_sources.py:887
-#: src/anduinos_control_panel/software_sources.py:1216
-msgid "Keep Current"
-msgstr "Зберегти поточне"
-
-#: src/anduinos_control_panel/software_sources.py:888
-#: src/anduinos_control_panel/software_sources.py:1217
-msgid "Switch"
-msgstr "Перемкнути"
-
-#: src/anduinos_control_panel/software_sources.py:898
-#: src/anduinos_control_panel/software_sources.py:1227
-msgid "Switching mirror…"
-msgstr "Перемикання дзеркала…"
-
-#: src/anduinos_control_panel/software_sources.py:909
-#: src/anduinos_control_panel/software_sources.py:1276
-msgid "✗ Switch failed: "
-msgstr "✗ Помилка перемикання: "
-
-#: src/anduinos_control_panel/software_sources.py:912
-msgid "Flathub source switched."
-msgstr "Джерело Flathub змінено."
-
-#: src/anduinos_control_panel/software_sources.py:1094
+#: src/anduinos_control_panel/software_sources.py:670
 msgid "The original source was restored, but refreshing it failed."
-msgstr ""
-"Початкове джерело програмного забезпечення відновлено, але оновити його не "
-"вдалося."
+msgstr "Початкове джерело програмного забезпечення відновлено, але оновити його не вдалося."
 
-#: src/anduinos_control_panel/software_sources.py:1096
+#: src/anduinos_control_panel/software_sources.py:672
 msgid "The original source was restored."
 msgstr "Початкове джерело програмного забезпечення відновлено."
 
-#: src/anduinos_control_panel/software_sources.py:1135
+#: src/anduinos_control_panel/software_sources.py:673
+#: src/anduinos_control_panel/software_sources.py:731
+#: src/anduinos_control_panel/software_sources.py:881
+msgid "Review Terminal Output for details."
+msgstr "Докладні відомості див. у виводі термінала."
+
+#: src/anduinos_control_panel/software_sources.py:701
+#: src/anduinos_control_panel/software_sources.py:748
+msgid "Enter a valid HTTP or HTTPS mirror address."
+msgstr "Введіть коректну HTTP- або HTTPS-адресу дзеркала."
+
+#: src/anduinos_control_panel/software_sources.py:709
+#: src/anduinos_control_panel/software_sources.py:754
+msgid "Testing mirrors…"
+msgstr "Тестування дзеркал…"
+
+#: src/anduinos_control_panel/software_sources.py:711
 msgid "=== Testing mirror speeds ==="
 msgstr "=== Тестування швидкості дзеркал ==="
 
-#: src/anduinos_control_panel/software_sources.py:1153
+#: src/anduinos_control_panel/software_sources.py:729
 msgid "No Ubuntu archive mirror is reachable."
 msgstr "Немає доступних дзеркал архіву Ubuntu."
 
-#: src/anduinos_control_panel/software_sources.py:1186
+#: src/anduinos_control_panel/software_sources.py:735
+msgid "✗ Mirror test failed: "
+msgstr "✗ Перевірка дзеркала не вдалася: "
+
+#: src/anduinos_control_panel/software_sources.py:762
 msgid "Could not validate this mirror for the current system."
 msgstr "Не вдалося перевірити це дзеркало для поточної системи."
 
-#: src/anduinos_control_panel/software_sources.py:1205
+#: src/anduinos_control_panel/software_sources.py:775
+msgid "Latency"
+msgstr "Затримка"
+
+#: src/anduinos_control_panel/software_sources.py:776
+msgid "Bandwidth"
+msgstr "Пропускна здатність"
+
+#: src/anduinos_control_panel/software_sources.py:781
 msgid "This is already your current mirror."
 msgstr "Це вже поточне дзеркало."
 
-#: src/anduinos_control_panel/software_sources.py:1210
+#: src/anduinos_control_panel/software_sources.py:786
 msgid "Fastest Mirror Found"
 msgstr "Знайдено найшвидше дзеркало"
 
-#: src/anduinos_control_panel/software_sources.py:1213
+#: src/anduinos_control_panel/software_sources.py:789
 msgid "Switch to this mirror and run apt update?"
 msgstr "Перемкнутися на це дзеркало та запустити apt update?"
 
-#: src/anduinos_control_panel/software_sources.py:1268
-#: src/anduinos_control_panel/software_sources.py:1313
+#: src/anduinos_control_panel/software_sources.py:792
+msgid "Keep Current"
+msgstr "Зберегти поточне"
+
+#: src/anduinos_control_panel/software_sources.py:793
+msgid "Switch"
+msgstr "Перемкнути"
+
+#: src/anduinos_control_panel/software_sources.py:803
+msgid "Switching mirror…"
+msgstr "Перемикання дзеркала…"
+
+#: src/anduinos_control_panel/software_sources.py:844
+#: src/anduinos_control_panel/software_sources.py:889
 msgid "  Install Updates  "
 msgstr "  Встановити оновлення  "
 
-#: src/anduinos_control_panel/software_sources.py:1273
+#: src/anduinos_control_panel/software_sources.py:849
 msgid "✓ Mirror switched and package lists refreshed."
 msgstr "✓ Дзеркало перемкнено, списки пакунків оновлено."
 
-#: src/anduinos_control_panel/software_sources.py:1285
+#: src/anduinos_control_panel/software_sources.py:852
+msgid "✗ Switch failed: "
+msgstr "✗ Помилка перемикання: "
+
+#: src/anduinos_control_panel/software_sources.py:861
 msgid "Installing updates…"
 msgstr "Встановлення оновлень…"
 
-#: src/anduinos_control_panel/software_sources.py:1288
+#: src/anduinos_control_panel/software_sources.py:864
 msgid "Checking for updates…"
 msgstr "Перевірка наявності оновлень…"
 
-#: src/anduinos_control_panel/software_sources.py:1296
-#: src/anduinos_control_panel/software_sources.py:1305
+#: src/anduinos_control_panel/software_sources.py:872
+#: src/anduinos_control_panel/software_sources.py:881
 msgid "✗ Check failed: "
 msgstr "✗ Перевірка не вдалася: "
 
-#: src/anduinos_control_panel/software_sources.py:1316
+#: src/anduinos_control_panel/software_sources.py:892
 msgid "Updates are available."
 msgstr "Доступні оновлення."
 
-#: src/anduinos_control_panel/software_sources.py:1318
+#: src/anduinos_control_panel/software_sources.py:894
 msgid "✓ System is up to date."
 msgstr "✓ Система в актуальному стані."
 
-#: src/anduinos_control_panel/software_sources.py:1334
+#: src/anduinos_control_panel/software_sources.py:910
 msgid "✓ Updates installed successfully!"
 msgstr "✓ Оновлення успішно встановлено!"
 
-#: src/anduinos_control_panel/software_sources.py:1337
+#: src/anduinos_control_panel/software_sources.py:913
 msgid "✗ Installation failed: "
 msgstr "✗ Помилка встановлення: "
 
@@ -1929,8 +1604,7 @@ msgstr "Режим кіоску"
 
 #: src/anduinos_control_panel/topics.py:163
 msgid "Turn this PC into a dedicated TV, signage, or appliance"
-msgstr ""
-"Перетворіть цей ПК на виділений телевізор, інформаційний екран або пристрій"
+msgstr "Перетворіть цей ПК на виділений телевізор, інформаційний екран або пристрій"
 
 #: src/anduinos_control_panel/topics.py:186
 msgid "Secure Boot Status"
@@ -2041,84 +1715,91 @@ msgstr "Шпалери та акцентний колір"
 msgid "Choose the desktop background, style, and accent color"
 msgstr "Виберіть фон робочого столу, стиль та акцентний колір"
 
-#: src/anduinos_control_panel/topics.py:383
+#: src/anduinos_control_panel/topics.py:381
 msgid "System Updates"
 msgstr "Оновлення системи"
 
-#: src/anduinos_control_panel/topics.py:384
+#: src/anduinos_control_panel/topics.py:382
 msgid "Check and install system and security updates"
 msgstr "Перевірка та встановлення оновлень системи й безпеки"
 
-#: src/anduinos_control_panel/topics.py:405
+#: src/anduinos_control_panel/topics.py:403
+msgid "App Center"
+msgstr "Центр програм"
+
+#: src/anduinos_control_panel/topics.py:404
+msgid "Browse and install applications"
+msgstr "Перегляд і встановлення програм"
+
+#: src/anduinos_control_panel/topics.py:424
 msgid "Uninstall Applications"
 msgstr "Видалити програми"
 
-#: src/anduinos_control_panel/topics.py:406
+#: src/anduinos_control_panel/topics.py:425
 msgid "Review and remove installed applications"
 msgstr "Перегляньте та видаліть встановлені застосунки"
 
-#: src/anduinos_control_panel/topics.py:414
+#: src/anduinos_control_panel/topics.py:433
 msgid "System Apps"
 msgstr "Системні програми"
 
-#: src/anduinos_control_panel/topics.py:415
+#: src/anduinos_control_panel/topics.py:434
 msgid "View and safely remove preinstalled APT applications"
 msgstr "Переглядайте та безпечно вилучайте попередньо встановлені програми APT"
 
-#: src/anduinos_control_panel/topics.py:445
+#: src/anduinos_control_panel/topics.py:464
 msgid "Offline Update"
 msgstr "Офлайн-оновлення"
 
-#: src/anduinos_control_panel/topics.py:446
+#: src/anduinos_control_panel/topics.py:465
 msgid "Open an offline update package"
 msgstr "Відкрити пакет офлайн-оновлення"
 
-#: src/anduinos_control_panel/topics.py:455
+#: src/anduinos_control_panel/topics.py:474
 msgid "Configure private AI features that run on this device"
 msgstr "Налаштуйте приватні функції ШІ, які працюють на цьому пристрої"
 
-#: src/anduinos_control_panel/topics.py:463
+#: src/anduinos_control_panel/topics.py:482
 msgid "Configure Bottles"
 msgstr "Налаштування Bottles"
 
-#: src/anduinos_control_panel/topics.py:464
+#: src/anduinos_control_panel/topics.py:483
 msgid "Run Windows applications in compatibility environments"
 msgstr "Запуск застосунків Windows у середовищах сумісності"
 
-#: src/anduinos_control_panel/topics.py:473
+#: src/anduinos_control_panel/topics.py:492
 msgid "Check gaming readiness, optional tools, and Game Mode"
-msgstr ""
-"Перевірка готовності до ігор, додаткових інструментів та Ігрового режиму"
+msgstr "Перевірка готовності до ігор, додаткових інструментів та Ігрового режиму"
 
-#: src/anduinos_control_panel/topics.py:500
+#: src/anduinos_control_panel/topics.py:519
 msgid "System Snapshots"
 msgstr "Системні знімки"
 
-#: src/anduinos_control_panel/topics.py:501
+#: src/anduinos_control_panel/topics.py:520
 msgid "Create, browse, and roll back system snapshots"
 msgstr "Створюйте, переглядайте та відкатуйте знімки системи"
 
-#: src/anduinos_control_panel/topics.py:509
+#: src/anduinos_control_panel/topics.py:528
 msgid "Recovery Environment"
 msgstr "Середовище відновлення"
 
-#: src/anduinos_control_panel/topics.py:510
+#: src/anduinos_control_panel/topics.py:529
 msgid "Manage the independent offline recovery environment"
 msgstr "Керування незалежним автономним середовищем відновлення"
 
-#: src/anduinos_control_panel/topics.py:529
+#: src/anduinos_control_panel/topics.py:548
 msgid "Factory Reset"
 msgstr "Скидання до заводських налаштувань"
 
-#: src/anduinos_control_panel/topics.py:530
+#: src/anduinos_control_panel/topics.py:549
 msgid "Return system files and applications to their initial state"
 msgstr "Повернути системні файли та програми до початкового стану"
 
-#: src/anduinos_control_panel/topics.py:546
+#: src/anduinos_control_panel/topics.py:565
 msgid "Back Up Home Folder"
 msgstr "Резервне копіювання домашнього каталогу"
 
-#: src/anduinos_control_panel/topics.py:547
+#: src/anduinos_control_panel/topics.py:566
 msgid "Protect personal files with Deja Dup backups"
 msgstr "Захищайте особисті файли за допомогою резервних копій Deja Dup"
 
@@ -2127,12 +1808,8 @@ msgid "World (Default)"
 msgstr "Світовий (типово)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"Встановіть anduinos-network-tweaks для автоматичного налаштування "
-"регуляторного домену Wi-Fi під час завантаження та зміни часового поясу."
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "Встановіть anduinos-network-tweaks для автоматичного налаштування регуляторного домену Wi-Fi під час завантаження та зміни часового поясу."
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -2159,24 +1836,16 @@ msgid "Wireless region"
 msgstr "Регіон Wi-Fi"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"Виберіть, чи мають канали Wi-Fi та потужність передавача відповідати "
-"часовому поясу системи, чи використовувати фіксований код країни."
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "Виберіть, чи мають канали Wi-Fi та потужність передавача відповідати часовому поясу системи, чи використовувати фіксований код країни."
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "Визначати автоматично за часовим поясом"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"Зіставляє часовий пояс системи для розблокування дозволених каналів Wi-Fi 5 "
-"ГГц і 6 ГГц."
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "Зіставляє часовий пояс системи для розблокування дозволених каналів Wi-Fi 5 ГГц і 6 ГГц."
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -2191,16 +1860,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "Wi-Fi адаптер із керуванням у прошивці"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"System regulatory changes apply immediately without restarting, though "
-"firmware-managed Wi-Fi adapters may continue using their hardware-detected "
-"region. Remove anduinos-network-tweaks via APT if you prefer to manage "
-"regulatory settings manually."
-msgstr ""
-"Системні зміни регуляторного домену застосовуються одразу без "
-"перезавантаження, однак Wi-Fi-адаптери з керуванням у прошивці можуть і "
-"надалі використовувати апаратно визначений регіон. Видаліть anduinos-network-"
-"tweaks через APT, якщо бажаєте керувати налаштуваннями вручну."
+msgid "System regulatory changes apply immediately without restarting, though firmware-managed Wi-Fi adapters may continue using their hardware-detected region. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "Системні зміни регуляторного домену застосовуються одразу без перезавантаження, однак Wi-Fi-адаптери з керуванням у прошивці можуть і надалі використовувати апаратно визначений регіон. Видаліть anduinos-network-tweaks через APT, якщо бажаєте керувати налаштуваннями вручну."
 
 #: src/anduinos_control_panel/wireless_region.py:605
 msgid "No Wi-Fi adapter detected"
@@ -2224,14 +1885,8 @@ msgstr "країну не задано"
 
 #: src/anduinos_control_panel/wireless_region.py:643
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"Ваш бездротовий адаптер (%s) самостійно керує регуляторним доменом у "
-"прошивці (наприклад, Intel LAR). Зміни тут оновлюють глобальний домен "
-"системи, але адаптер може й надалі застосовувати регіон, визначений апаратно."
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "Ваш бездротовий адаптер (%s) самостійно керує регуляторним доменом у прошивці (наприклад, Intel LAR). Зміни тут оновлюють глобальний домен системи, але адаптер може й надалі застосовувати регіон, визначений апаратно."
 
 #: src/anduinos_control_panel/wireless_region.py:678
 msgid "Applying wireless region…"
@@ -2242,20 +1897,12 @@ msgid "Could not update wireless region."
 msgstr "Не вдалося оновити бездротовий регіон."
 
 #: src/anduinos_control_panel/wireless_region.py:710
-msgid ""
-"Manual override cleared. Install anduinos-network-tweaks to apply the time "
-"zone region automatically."
-msgstr ""
-"Ручне перевизначення очищено. Встановіть anduinos-network-tweaks для "
-"автоматичного застосування регіону часового поясу."
+msgid "Manual override cleared. Install anduinos-network-tweaks to apply the time zone region automatically."
+msgstr "Ручне перевизначення очищено. Встановіть anduinos-network-tweaks для автоматичного застосування регіону часового поясу."
 
 #: src/anduinos_control_panel/wireless_region.py:717
-msgid ""
-"Manual override cleared. Your current time zone has no country mapping, so "
-"the wireless region was not changed automatically."
-msgstr ""
-"Ручне перевизначення очищено. Поточний часовий пояс не прив’язаний до "
-"країни, тому бездротовий регіон не було змінено автоматично."
+msgid "Manual override cleared. Your current time zone has no country mapping, so the wireless region was not changed automatically."
+msgstr "Ручне перевизначення очищено. Поточний часовий пояс не прив’язаний до країни, тому бездротовий регіон не було змінено автоматично."
 
 #: src/anduinos_control_panel/wireless_region.py:722
 msgid "Wireless region updated."

@@ -23,6 +23,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango  #
 from . import __version__
 from .glass import apply_glass_window, set_window_tab_tint
 from .model import (
+    ANDUINOS_APP_CENTER_EXECUTABLE,
     BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
     DEJA_DUP_APP_ID,
@@ -37,6 +38,8 @@ from .model import (
     VOICE_TYPING_PACKAGE,
     WHY_AI_PACKAGE,
     WHY_PLACEHOLDER_PACKAGE,
+    app_center_command,
+    app_center_installed,
     apply_saved_choice_to_inspection,
     command_available,
     flatpak_installed,
@@ -174,24 +177,30 @@ def _applet_icon_widget(
 
 _CATEGORY_SIDEBAR_ICONS: dict[str, str] = {
     "preferences-system.svg": "security-high-symbolic",
-    "gnome-software.svg": "application-x-executable-symbolic",
-    "com.anduinos.DriverCenter.svg": "computer-symbolic",
-    "applications-science.svg": "audio-input-microphone-symbolic",
+    "system-software-update.svg": "software-update-available-symbolic",
     "preferences-system-backup.svg": "drive-harddisk-symbolic",
-    "cs-user-accounts.svg": "system-users-symbolic",
+    "com.anduinos.AppCenter.svg": "view-app-grid-symbolic",
+    "gnome-software.svg": "view-app-grid-symbolic",
+    "com.anduinos.DriverCenter.svg": "computer-symbolic",
     "preferences-system-network-connection.svg": "network-wired-symbolic",
+    "applications-science.svg": "audio-input-microphone-symbolic",
+    "anduinos-exe-runner.svg": "input-gaming-symbolic",
     "anduinos-appearance.svg": "preferences-desktop-wallpaper-symbolic",
+    "cs-user-accounts.svg": "system-users-symbolic",
 }
 
 _CATEGORY_TAB_TINTS: dict[str, str] = {
     "preferences-system.svg": "security",
-    "preferences-system-network-connection.svg": "network",
-    "com.anduinos.DriverCenter.svg": "hardware",
+    "system-software-update.svg": "components",
+    "preferences-system-backup.svg": "recovery",
+    "com.anduinos.AppCenter.svg": "programs",
     "gnome-software.svg": "programs",
+    "com.anduinos.DriverCenter.svg": "hardware",
+    "preferences-system-network-connection.svg": "network",
+    "applications-science.svg": "ai",
+    "anduinos-exe-runner.svg": "compatibility",
     "anduinos-appearance.svg": "appearance",
     "cs-user-accounts.svg": "accounts",
-    "applications-science.svg": "ai",
-    "preferences-system-backup.svg": "recovery",
 }
 
 
@@ -267,6 +276,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._topic_icons_by_title: dict[str, str] = {
             item.title: item.icon for item in topics()
         }
+        self._topic_icons_by_title[_("Software")] = "gnome-software"
         self._ai_window: Adw.Window | None = None
         self._prediction_window: Adw.Window | None = None
         self._wireless_region_window: Adw.Window | None = None
@@ -588,7 +598,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
         )
         search_scroll.set_overlay_scrolling(False)
-        search_clamp = Adw.Clamp(maximum_size=760, tightening_threshold=620)
+        search_clamp = Adw.Clamp(maximum_size=790, tightening_threshold=620)
+        self.search_clamp = search_clamp
         search_scroll.set_child(search_clamp)
 
         search_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -783,9 +794,12 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         seahorse_installed = command_available("seahorse")
         apt_apps_manager_installed = command_available("anduinos-apt-apps-manager")
+        has_app_center = app_center_installed(
+            lambda cmd: cmd if command_available(cmd) else None
+        )
         system_updates_available = command_available(
             "anduinos-system-updater"
-        ) and command_available("anduinos-app-center")
+        ) and has_app_center
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
         pro_licensed = _window_pro_licensed(self)
         pro_offline_available = pro_licensed and package_installed(
@@ -839,9 +853,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 topic.keywords,
             )
 
-        # 8 balanced Windows 7-inspired categories paired by item count across 4 rows (5-6/4-5, 3/3, 3/3, 2/2)
+        # 10 balanced Windows 7-inspired categories paired by item count across 5 rows (2x5)
         system_security_actions = [
-            action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
             action("security.secure-boot"),
@@ -852,15 +865,27 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         if pro_kiosk_available:
             system_security_actions.append(action("system.kiosk"))
 
-        programs_actions = [
+        system_components_actions = [
             action("programs.software-source"),
         ]
         if system_updates_available:
-            programs_actions.append(action("programs.system-updates"))
-        programs_actions.append(action("programs.uninstall"))
+            system_components_actions.append(action("programs.system-updates"))
         if apt_apps_manager_installed:
-            programs_actions.append(action("programs.system-apps"))
-        programs_actions.append(
+            system_components_actions.append(action("programs.system-apps"))
+        if pro_offline_available:
+            system_components_actions.append(action("programs.offline-update"))
+
+        app_center_topic = get_topic("programs.app-center")
+        if app_center_topic is None:
+            raise ValueError("Unknown Control Panel topic: programs.app-center")
+        user_applications_actions: list[ControlAction] = [
+            (
+                app_center_topic.title if has_app_center else _("Software"),
+                app_center_topic.description,
+                lambda: self._activate_topic("programs.app-center"),
+                app_center_topic.keywords,
+            ),
+            action("programs.uninstall"),
             action(
                 "programs.permissions",
                 (
@@ -868,25 +893,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     if flatseal_installed
                     else _("Install Flatseal to manage application permissions")
                 ),
-            )
-        )
-        if bottles_available:
-            programs_actions.append(
-                action(
-                    "compatibility.windows",
-                    (
-                        _("Open your Windows application environments")
-                        if bottles_installed
-                        else _("Install Bottles to run Windows applications")
-                    ),
-                )
-            )
-        if pro_offline_available:
-            programs_actions.append(action("programs.offline-update"))
+            ),
+        ]
 
         hardware_actions = [
             action("hardware.drivers"),
-            action("compatibility.gaming"),
             action("hardware.printers"),
             action(
                 "hardware.scanners",
@@ -897,6 +908,20 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 ),
             ),
         ]
+
+        compatibility_actions: list[ControlAction] = []
+        if bottles_available:
+            compatibility_actions.append(
+                action(
+                    "compatibility.windows",
+                    (
+                        _("Open your Windows application environments")
+                        if bottles_installed
+                        else _("Install Bottles to run Windows applications")
+                    ),
+                )
+            )
+        compatibility_actions.append(action("compatibility.gaming"))
 
         ai_actions = [
             action("ai.on-device"),
@@ -938,13 +963,19 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         categories = [
             (_("System and Security"), "preferences-system.svg", system_security_actions),
-            (_("Network and Internet"), "preferences-system-network-connection.svg", network_actions),
+            (_("System Components"), "system-software-update.svg", system_components_actions),
+            (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed, pro_licensed=pro_licensed)),
+            (
+                _("User Applications"),
+                "com.anduinos.AppCenter.svg" if has_app_center else "gnome-software.svg",
+                user_applications_actions,
+            ),
             (_("Hardware and Drivers"), "com.anduinos.DriverCenter.svg", hardware_actions),
-            (_("Programs"), "gnome-software.svg", programs_actions),
+            (_("Network and Internet"), "preferences-system-network-connection.svg", network_actions),
+            (_("AI Stack"), "applications-science.svg", ai_actions),
+            (_("Compatibility and Performance"), "anduinos-exe-runner.svg", compatibility_actions),
             (_("Appearance"), "anduinos-appearance.svg", appearance_actions),
             (_("User Accounts"), "cs-user-accounts.svg", accounts_actions),
-            (_("AI Stack"), "applications-science.svg", ai_actions),
-            (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed, pro_licensed=pro_licensed)),
         ]
 
         for title, icon, actions in categories:
@@ -1035,7 +1066,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self._show_error(_("Setting not found"), topic.title)
             return
         if identifier == "programs.system-updates" and not command_available(
-            "anduinos-app-center"
+            ANDUINOS_APP_CENTER_EXECUTABLE
         ):
             self._show_error(_("Setting not found"), topic.title)
             return
@@ -1043,6 +1074,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         handlers: dict[str, Callable[[], None]] = {
             "boot-settings": self._show_boot_settings,
             "software-source": self._open_software_source,
+            "app-center": self._open_app_center,
             "uninstall-applications": self._open_uninstall_applications,
             "voice-typing": self._open_voice_typing,
             "flatseal": self._open_flatseal,
@@ -1091,6 +1123,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
             self._software_source_window.connect("close-request", closed)
         self._software_source_window.present()
+
+    def _open_app_center(self) -> None:
+        self._launch(app_center_command())
 
     def _open_uninstall_applications(self) -> None:
         self._launch(store_installed_apps_command())
@@ -1165,7 +1200,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
         )
         detail_scroll.set_overlay_scrolling(False)
-        detail_clamp = Adw.Clamp(maximum_size=760, tightening_threshold=620)
+        detail_clamp = Adw.Clamp(maximum_size=790, tightening_threshold=620)
         detail_scroll.set_child(detail_clamp)
         detail_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         detail_page.set_margin_top(14)

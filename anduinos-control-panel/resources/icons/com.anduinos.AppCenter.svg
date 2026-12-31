@@ -1,0 +1,31 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="store-glass-b">
+      <rect x="11" y="23" width="46" height="35" rx="8"/>
+    </clipPath>
+    <filter id="store-blur-b" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
+  </defs>
+  <!-- Proud arch shopping bag handle clearly breaking above top edge -->
+  <path d="M21 24v-7.5a10 10 0 0 1 20 0V24" fill="none" stroke="#198ee6" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Saturated vibrant Royal Azure back bag shifted top-left -->
+  <rect x="7" y="18" width="44" height="35" rx="8" fill="#198ee6"/>
+  <!-- Colorful peek cards tucked inside bag opening -->
+  <rect x="36" y="15.5" width="14" height="11" rx="3.5" fill="#ff8f2b"/>
+  <rect x="22" y="16.5" width="15" height="9" rx="3.5" fill="#14b8a6"/>
+  <!-- Frosted acrylic bag front breaking out right & bottom -->
+  <rect x="11" y="23" width="46" height="35" rx="8" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped acrylic color bleed -->
+  <g clip-path="url(#store-glass-b)">
+    <rect x="7" y="18" width="44" height="35" rx="8" fill="#198ee6" fill-opacity="0.54" filter="url(#store-blur-b)"/>
+    <circle cx="45" cy="23" r="11" fill="#ff8f2b" fill-opacity="0.34" filter="url(#store-blur-b)"/>
+    <circle cx="25" cy="24" r="9" fill="#14b8a6" fill-opacity="0.28" filter="url(#store-blur-b)"/>
+  </g>
+  <!-- Crisp 1.25px pure white inner bevel rim -->
+  <rect x="11.75" y="23.75" width="44.5" height="33.5" rx="7.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Minimalist shopping-bag smile strap + subtle sparkle dot (pure Fluent clean!) -->
+  <path d="M24 31.5a10 10 0 0 0 20 0" fill="none" stroke="#198ee6" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="24" cy="31.5" r="2.2" fill="#198ee6"/>
+  <circle cx="44" cy="31.5" r="2.2" fill="#198ee6"/>
+</svg>
