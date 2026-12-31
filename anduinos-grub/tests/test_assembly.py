@@ -189,10 +189,11 @@ done
         legacy_keyboard = (ROOT / "unlock/legacy-keyboard.cfg").read_text()
         legacy_menu = (ROOT / "unlock/legacy-menu.cfg").read_text()
 
-        # Primary unlock path: zero ESP writes, native GOP resolution, $5 sentinel only.
+        # Primary unlock path: zero ESP writes, 1080p cap + auto fallback, silent Esc backdoor, $5 sentinel only.
         self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', functions)
         self.assertIn("keystatus --shift", functions)
-        self.assertIn("set gfxmode=auto", functions)
+        self.assertIn("elif ! sleep --interruptible 1; then", functions)
+        self.assertIn("set gfxmode=1920x1080,auto", functions)
         self.assertIn("source (memdisk)/anduinos-unlock/legacy-keyboard.cfg", functions)
         self.assertIn('anduinos_unlock_legacy "$1" "$2" "$3" "$4" "$5"', functions)
         for removed in (
@@ -210,21 +211,26 @@ done
             self.assertNotIn(removed, functions, f"Unexpected removed symbol in functions.cfg: {removed}")
 
         # Primary menu.cfg has a single minimal 'Unlock disk' entry.
+        # timeout=1 is required so GRUB renders theme.txt before auto-entering; timeout=0 skips the theme.
         self.assertEqual(menu.count("menuentry "), 1)
+        self.assertIn("set timeout=1", menu)
         self.assertIn("menuentry 'Unlock disk'", menu)
         self.assertIn("anduinos_unlock_root", menu)
         self.assertNotIn("try_graphics", menu)
         self.assertNotIn("text mode fallback", menu)
 
-        # Isolated legacy $5 path: zero ESP writes, gfxmode=auto, keeps compatibility probes.
+        # Isolated legacy $5 path: zero ESP writes, 1080p cap + auto fallback, keeps compatibility probes.
         self.assertTrue(legacy_keyboard.startswith("# ISOLATED LEGACY"))
         self.assertTrue(legacy_menu.startswith("# ISOLATED LEGACY"))
         self.assertIn("set anduinos_unlock_keyboard=$5", legacy_keyboard)
         self.assertIn("anduinos_keyboard_us_tip", legacy_keyboard)
         self.assertIn('load_env -f "$fw_path/unlock-grubenv" anduinos_unlock_mode', legacy_keyboard)
-        self.assertIn("set gfxmode=auto", legacy_keyboard)
-        self.assertNotIn("Hold Shift", functions)
-        self.assertNotIn("Hold Shift", legacy_keyboard)
+        self.assertIn("elif ! sleep --interruptible 1; then", legacy_keyboard)
+        self.assertIn("set gfxmode=1920x1080,auto", legacy_keyboard)
+        for forbidden_hint in ("Hold Shift", "Press Esc", "text mode"):
+            self.assertNotIn(forbidden_hint, functions, f"Unexpected on-screen hint in functions.cfg: {forbidden_hint}")
+        for forbidden_hint in ("Hold Shift", "text mode"):
+            self.assertNotIn(forbidden_hint, legacy_keyboard, f"Unexpected on-screen hint in legacy-keyboard.cfg: {forbidden_hint}")
         # Keep boot_menu strictly inside the 30%..30%+400 terminal box at every resolution (incl. 4K).
         theme = (ROOT / "unlock/theme.txt").read_text()
         self.assertIn('terminal-height: "400"', theme)
