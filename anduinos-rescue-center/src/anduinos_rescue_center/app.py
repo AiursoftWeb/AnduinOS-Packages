@@ -406,10 +406,10 @@ class RescueWindow(Adw.ApplicationWindow):
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         self.content.set_margin_top(20)
         self.content.set_margin_bottom(32)
-        self.content.set_margin_start(28)
-        self.content.set_margin_end(28)
+        self.content.set_margin_start(24)
+        self.content.set_margin_end(24)
         self.content.set_vexpand(True)
-        selector = Adw.Clamp(maximum_size=920)
+        selector = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         selector.set_child(self.content)
         selector.set_vexpand(True)
         self.stack.add_named(_scrolled(selector), "content")
@@ -1113,7 +1113,7 @@ class RescueWindow(Adw.ApplicationWindow):
 
     @staticmethod
     def _wrap_page(page: Gtk.Widget, *, max_size: int = 900) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=max_size)
+        clamp = Adw.Clamp(maximum_size=max_size, tightening_threshold=680)
         clamp.set_child(page)
         return _scrolled(clamp)
 
@@ -1649,7 +1649,7 @@ class FileBrowserPage(Gtk.Box):
         scroll.set_child(self.listbox)
         self.page.append(scroll)
 
-        clamp = Adw.Clamp(maximum_size=1200)
+        clamp = Adw.Clamp(maximum_size=1200, tightening_threshold=680)
         clamp.set_child(self.page)
         self.stack.add_named(clamp, "files")
 
@@ -1832,7 +1832,7 @@ class BootRepairPage(Gtk.Box):
         self.report_output.set_child(report_scroll)
         page.append(self.report_output)
 
-        clamp = Adw.Clamp(maximum_size=900)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         clamp.set_child(page)
         self.stack.add_named(_scrolled(clamp), "report")
 
@@ -2244,7 +2244,7 @@ class SnapshotPage(Gtk.Box):
         self.listbox.add_css_class("boxed-list")
         page.append(self.listbox)
 
-        clamp = Adw.Clamp(maximum_size=900)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         clamp.set_child(page)
         self.stack.add_named(_scrolled(clamp), "snapshots")
 
