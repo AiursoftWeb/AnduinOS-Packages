@@ -43,6 +43,11 @@ CLIENT_FEATURE_FLAGS = (1 << 2) | (1 << 4) | (1 << 5)
 UPDATE_STATE_NEEDS_REBOOT = 4
 
 
+def is_managed_device_flags(flags: int) -> bool:
+    """Return True when fwupd device flags indicate an updatable or supported device."""
+    return bool(int(flags) & (DEVICE_FLAG_UPDATABLE | DEVICE_FLAG_SUPPORTED))
+
+
 def _fwupd_bindings():
     if Fwupd is None:
         raise RuntimeError(
@@ -338,8 +343,7 @@ class FirmwareManager:
                 return
             managed = []
             for raw_device in raw_devices:
-                flags = int(raw_device.get_flags())
-                if flags & (DEVICE_FLAG_UPDATABLE | DEVICE_FLAG_SUPPORTED):
+                if is_managed_device_flags(raw_device.get_flags()):
                     managed.append(raw_device)
             context["pending_upgrades"] = len(managed)
             context["devices_done"] = True

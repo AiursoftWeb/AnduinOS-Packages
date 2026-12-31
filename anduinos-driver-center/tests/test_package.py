@@ -15,6 +15,9 @@ class PackageTests(unittest.TestCase):
         for source in sources:
             if not source.is_file():
                 continue
+            if source.suffix == ".sh":
+                subprocess.run(["sh", "-n", str(source)], check=True)
+                continue
             compile(source.read_text(), str(source), "exec")
 
     def test_driver_illustrations_are_parseable_local_svg_files(self):
@@ -75,6 +78,7 @@ class PackageTests(unittest.TestCase):
                     str(ROOT / "src" / "anduinos_driver_center" / "encryption_ui.py"),
                     str(ROOT / "src" / "anduinos_driver_center" / "fingerprint_ui.py"),
                     str(ROOT / "src" / "anduinos_driver_center" / "displays_ui.py"),
+                    str(ROOT / "src" / "anduinos_driver_center" / "firmware_notify.py"),
                     str(toolkit_ui),
                 ],
                 check=True,
@@ -139,6 +143,29 @@ class PackageTests(unittest.TestCase):
         aosproj = (ROOT / "anduinos-driver-center.aosproj").read_text(encoding="utf-8")
         self.assertIn('Include="data/com.anduinos.DriverCenter.service"', aosproj)
         self.assertIn('Target="/usr/share/dbus-1/services/com.anduinos.DriverCenter.service"', aosproj)
+
+    def test_firmware_notify_user_timer_and_maintainer_scripts_contract(self):
+        svc = (ROOT / "data/anduinos-driver-center-firmware-notify.service").read_text(encoding="utf-8")
+        self.assertIn("Type=oneshot", svc)
+        self.assertIn("ConditionPathExists=!/usr/bin/gnome-software", svc)
+        self.assertIn("ConditionEnvironment=|DISPLAY", svc)
+        self.assertIn("ConditionEnvironment=|WAYLAND_DISPLAY", svc)
+        self.assertIn("ExecStart=/usr/libexec/anduinos-driver-center/firmware-notify", svc)
+
+        tmr = (ROOT / "data/anduinos-driver-center-firmware-notify.timer").read_text(encoding="utf-8")
+        self.assertIn("OnStartupSec=5min", tmr)
+        self.assertIn("OnUnitActiveSec=12h", tmr)
+        self.assertIn("WantedBy=timers.target", tmr)
+
+        aosproj = (ROOT / "anduinos-driver-center.aosproj").read_text(encoding="utf-8")
+        self.assertIn('Include="scripts/firmware-notify"', aosproj)
+        self.assertIn('Target="/usr/libexec/anduinos-driver-center/firmware-notify"', aosproj)
+        self.assertIn('Include="data/anduinos-driver-center-firmware-notify.service"', aosproj)
+        self.assertIn('Include="data/anduinos-driver-center-firmware-notify.timer"', aosproj)
+
+        for script_name in ("postinst.sh", "prerm.sh", "postrm.sh"):
+            text = (ROOT / "scripts" / script_name).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?m)^\s*exit\s+0\s*$")
 
     def test_desktop_and_po_do_not_mistranslate_hardware_driver_as_vehicle_driver(self):
         forbidden = {

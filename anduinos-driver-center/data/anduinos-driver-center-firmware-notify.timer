@@ -1,0 +1,12 @@
+[Unit]
+Description=AnduinOS Driver Center — Desktop Session Firmware Update Notification Timer
+After=graphical-session.target
+
+[Timer]
+OnStartupSec=5min
+OnUnitActiveSec=12h
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

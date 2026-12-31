@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-updater</PackageName>
-    <PackageVersion>0.2.0-7+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.2.0-8+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS System Updater — lightweight zero-daemon headless APT update checker, Polkit online upgrader, JSON IPC contract, and 29-language desktop notifier.</PackageDescription>
     <Section>admin</Section>
@@ -46,7 +46,6 @@
     <IncludeFile Include="src/anduinos_system_updater/models.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/models.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/environment.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/environment.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/apt_probe.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/apt_probe.py" Mode="644" />
-    <IncludeFile Include="src/anduinos_system_updater/firmware_probe.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/firmware_probe.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/refresh.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/refresh.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/notifier.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/notifier.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/privileged.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/privileged.py" Mode="644" />

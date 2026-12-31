@@ -9,13 +9,8 @@ from typing import Sequence
 
 from . import APP_NAME, __version__
 from .apt_probe import collect_system_update_status
-from .firmware_probe import collect_firmware_update_status
 from .i18n import _
-from .notifier import (
-    dispatch_firmware_notification,
-    dispatch_update_notification,
-    reset_notify_state,
-)
+from .notifier import dispatch_update_notification, reset_notify_state
 from .reboot import get_reboot_info, request_reboot
 from .refresh import run_refresh_cache
 from .runner import SystemUpdaterRunner
@@ -171,23 +166,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.check_and_notify:
         status = collect_system_update_status()
         res = dispatch_update_notification(status, force=args.force)
-        try:
-            fw_status = collect_firmware_update_status()
-            fw_res = dispatch_firmware_notification(
-                fw_status,
-                environment=status.environment,
-                force=args.force,
-            )
-        except Exception:
-            fw_res = {"action": "skip", "reason": "fwupd_unavailable", "delivered": False}
         if args.as_json:
-            payload = dict(res)
-            payload["firmware"] = fw_res
-            print(json.dumps(payload, ensure_ascii=False))
+            print(json.dumps(res, ensure_ascii=False))
         else:
             print(f"check-and-notify: {res.get('action')} ({res.get('reason')})")
-            if fw_res.get("action") != "skip":
-                print(f"firmware-notify: {fw_res.get('action')} ({fw_res.get('reason')})")
         return 0
 
     # Default & `--status-json`: emit schema-v1 JSON snapshot cleanly

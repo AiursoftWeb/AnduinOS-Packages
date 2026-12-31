@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Headless firmware update notification check for AnduinOS Driver Center (zero GTK)."""
+
+from anduinos_driver_center.firmware_notify import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
