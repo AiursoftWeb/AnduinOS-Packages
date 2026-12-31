@@ -33,6 +33,7 @@ from .widgets import (
     make_app_icon,
     make_async_media_frame,
     make_cinema_poster_card,
+    make_hero_ambient_backdrop,
     make_leaderboard_row,
     make_sparkline_widget,
     make_status_or_action_widget,
@@ -335,9 +336,13 @@ class DiscoverFeedBuilder:
         idx_cur = self.hero_index % len(heroes)
         app = heroes[idx_cur]
 
-        card = Gtk.Box(spacing=22)
+        card = Gtk.Overlay()
+        card.set_overflow(Gtk.Overflow.HIDDEN)
         card.add_css_class("hero-glass-aotd" if (idx_cur == 0 and is_aotd_first) else "hero-glass-card")
-        card.set_size_request(-1, 258)
+        card.set_size_request(-1, 264)
+        card.set_child(make_hero_ambient_backdrop(app))
+
+        inner = Gtk.Box(spacing=22)
 
         left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         left.set_margin_top(22)
@@ -397,35 +402,47 @@ class DiscoverFeedBuilder:
         btn_row.append(info_btn)
 
         left.append(btn_row)
-        card.append(left)
+        inner.append(left)
 
         shot_wrap = Gtk.Box()
-        shot_wrap.set_margin_top(16)
-        shot_wrap.set_margin_bottom(16)
-        shot_wrap.set_margin_end(20)
+        shot_wrap.set_margin_top(14)
+        shot_wrap.set_margin_bottom(14)
+        shot_wrap.set_margin_end(18)
         shot_wrap.set_hexpand(True)
         shot_wrap.set_valign(Gtk.Align.CENTER)
         media = make_async_media_frame(
             self.engine,
             app,
             app.thumb_url,
-            424,
-            222,
+            436,
+            228,
             min_width=220,
+            frameless=True,
+            hero_mode=True,
             fallback_show_icon=False,
         )
         attach_card_activation(media, lambda a=app: self.on_open_app(a))
         shot_wrap.append(media)
-        card.append(shot_wrap)
+        inner.append(shot_wrap)
+        card.add_overlay(inner)
+        card.set_measure_overlay(inner, True)
         self._hero_box.append(card)
 
         if len(heroes) > 1:
-            dots = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
+            dots = Gtk.Box(spacing=2, halign=Gtk.Align.CENTER)
+            dots.set_margin_top(4)
             for idx, h_app in enumerate(heroes):
-                db = Gtk.Button(label="●" if idx == idx_cur else "○")
-                db.add_css_class("flat")
+                db = Gtk.Button()
                 db.add_css_class("hero-dot-btn")
+                if idx == idx_cur:
+                    db.add_css_class("hero-dot-active")
                 db.set_tooltip_text(h_app.name)
+                db.update_property([Gtk.AccessibleProperty.LABEL], [h_app.name])
+                pip = Gtk.Box()
+                pip.add_css_class("hero-dot-pip")
+                pip.set_halign(Gtk.Align.CENTER)
+                pip.set_valign(Gtk.Align.CENTER)
+                db.set_child(pip)
                 db.connect("clicked", lambda _b, i=idx, hs=heroes, af=is_aotd_first: self._switch_hero(i, hs, af))
                 dots.append(db)
             self._hero_box.append(dots)
@@ -437,24 +454,39 @@ class DiscoverFeedBuilder:
     def _build_quick_jump_ribbon(self) -> Gtk.Widget:
         bar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         bar.add_css_class("seg-bar")
-        row = Gtk.Box(spacing=4)
-        tabs: list[tuple[str, bool, Callable[[], object]]] = [
-            (_("Featured"), True, lambda: self._hero_box and self.on_scroll_to_widget(self._hero_box)),
-            (_("Trending"), False, lambda: self.scroll_to_anchor("trending")),
-            (_("Collections"), False, lambda: self.scroll_to_anchor("collections")),
-            (_("Favorites"), False, lambda: self.scroll_to_anchor("favorites")),
-            (_("Fresh Arrivals"), False, lambda: self.scroll_to_anchor("fresh")),
-            (_("Top Charts"), False, lambda: self.on_select_nav("charts")),
+        row = Gtk.Box(spacing=3)
+        row.set_halign(Gtk.Align.START)
+        row.add_css_class("seg-track")
+        tabs: list[tuple[str, bool, bool, Callable[[], object]]] = [
+            (_("Featured"), True, True, lambda: self._hero_box and self.on_scroll_to_widget(self._hero_box)),
+            (_("Trending"), False, True, lambda: self.scroll_to_anchor("trending")),
+            (_("Collections"), False, True, lambda: self.scroll_to_anchor("collections")),
+            (_("Favorites"), False, True, lambda: self.scroll_to_anchor("favorites")),
+            (_("Fresh Arrivals"), False, True, lambda: self.scroll_to_anchor("fresh")),
+            (_("Top Charts"), False, False, lambda: self.on_select_nav("charts")),
         ]
-        for label, is_active, cb in tabs:
+        seg_buttons: list[Gtk.Button] = []
+
+        def _on_tab_click(clicked: Gtk.Button, stays_on_page: bool, fn: Callable[[], object]) -> None:
+            if stays_on_page:
+                for other in seg_buttons:
+                    if other is clicked:
+                        other.add_css_class("seg-tab-active")
+                    else:
+                        other.remove_css_class("seg-tab-active")
+            fn()
+
+        for label, is_active, stays_on_page, cb in tabs:
             b = Gtk.Button(label=label)
             b.add_css_class("seg-tab")
             if is_active:
                 b.add_css_class("seg-tab-active")
-            b.connect("clicked", lambda _b, fn=cb: fn())
+            b.connect("clicked", lambda btn, stay=stays_on_page, fn=cb: _on_tab_click(btn, stay, fn))
+            seg_buttons.append(b)
             row.append(b)
         sc = Gtk.ScrolledWindow()
         sc.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
+        sc.set_propagate_natural_height(True)
         sc.set_child(row)
         bar.append(sc)
         return bar
@@ -497,7 +529,7 @@ class DiscoverFeedBuilder:
                 app,
                 app.thumb_url,
                 260,
-                148,
+                164,
                 frameless=True,
                 fallback_show_icon=False,
             )

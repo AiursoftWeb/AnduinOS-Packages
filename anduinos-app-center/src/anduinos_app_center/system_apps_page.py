@@ -262,8 +262,8 @@ class SystemAppsPageBuilder:
         protected_count = sum(1 for a in apps if a.is_protected)
         removable_count = total - protected_count
 
-        pills_box = Gtk.Box(spacing=4, valign=Gtk.Align.CENTER)
-        pills_box.set_hexpand(True)
+        pills_box = Gtk.Box(spacing=3, valign=Gtk.Align.CENTER, halign=Gtk.Align.START)
+        pills_box.add_css_class("seg-track")
         for key, label in (
             ("all", _("All (%d)") % total),
             ("removable", _("Removable (%d)") % removable_count),
@@ -277,6 +277,7 @@ class SystemAppsPageBuilder:
             self._filter_buttons[key] = btn
             pills_box.append(btn)
         bar.append(pills_box)
+        bar.append(Gtk.Box(hexpand=True))
 
         entry = Gtk.SearchEntry()
         entry.set_placeholder_text(_("Filter system apps..."))

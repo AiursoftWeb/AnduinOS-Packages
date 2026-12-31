@@ -20,7 +20,7 @@ TINT_KEYS: tuple[str, ...] = (
     "utilities",
 )
 
-# Glass Card v1.3 Airy thin skin (<=125 non-blank lines; public CSS variables only, zero private selectors).
+# Glass Card v1.3 Airy thin skin (<=165 non-blank lines; public CSS variables only, zero private selectors).
 STORE_CSS = """
 window.store-window { --headerbar-bg-color: transparent; --headerbar-backdrop-color: transparent; --headerbar-shade-color: transparent; --headerbar-border-color: transparent; --view-bg-color: transparent; --card-shade-color: transparent; }
 window.store-window headerbar, .store-sidebar { background: transparent; box-shadow: none; }
@@ -36,6 +36,7 @@ window.store-window.store-dark {
   --card-bg-color: rgb(255 255 255 / 5%);
   --store-surface: rgb(255 255 255 / 5%);
   --store-surface-hover: rgb(255 255 255 / 9%);
+  --store-nav-hover: rgb(255 255 255 / 4%);
   --store-border: rgb(255 255 255 / 9%);
   --store-border-hover: rgb(255 255 255 / 18%);
   --store-glint: inset 0 1px 0 rgb(255 255 255 / 14%);
@@ -63,6 +64,7 @@ window.store-window.store-light {
   --card-bg-color: rgb(255 255 255 / 78%);
   --store-surface: rgb(255 255 255 / 78%);
   --store-surface-hover: rgb(255 255 255 / 94%);
+  --store-nav-hover: rgb(15 23 42 / 4%);
   --store-border: rgb(15 23 42 / 8%);
   --store-border-hover: rgb(15 23 42 / 16%);
   --store-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
@@ -85,19 +87,23 @@ window.store-window.store-light {
 .spotlight-search { min-width: 300px; }
 
 list.store-nav-list { background-color: transparent; padding: 2px 0; }
-list.store-nav-list > row { min-height: 36px; border-radius: 10px; padding: 2px 10px; margin: 1px 0; border: 1px solid transparent; background-color: transparent; transition: background-color 120ms ease, border-color 120ms ease; }
-list.store-nav-list > row:hover:not(:selected) { background-color: var(--store-surface); }
-list.store-nav-list > row:selected { background-color: var(--store-active-bg); border-color: var(--store-active-border); box-shadow: inset 3px 0 0 var(--accent-bg-color); }
-list.store-nav-list > row:selected image { color: var(--accent-color); }
-list.store-nav-list > row:selected .store-nav-label { font-weight: 700; }
+list.navigation-sidebar.store-nav-list > row, list.navigation-sidebar.store-nav-list > row.activatable { min-height: 36px; border-radius: 10px; padding: 2px 10px; margin: 1px 0; border: 1px solid transparent; background-color: transparent; transition: background-color 120ms ease, border-color 120ms ease; }
+list.navigation-sidebar.store-nav-list > row.activatable:hover:not(:selected) { background-color: var(--store-nav-hover); }
+list.navigation-sidebar.store-nav-list > row:selected, list.navigation-sidebar.store-nav-list > row.activatable:selected:hover { background-color: var(--store-active-bg); border-color: var(--store-active-border); box-shadow: inset 3px 0 0 var(--accent-bg-color); }
+list.navigation-sidebar.store-nav-list > row:selected image { color: var(--accent-color); }
+list.navigation-sidebar.store-nav-list > row:selected .store-nav-label { font-weight: 700; }
 .store-nav-label { font-size: 13px; font-weight: 500; }
 .store-nav-cat-hdr, .drawer-stat-label, .collection-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--store-subtle); }
 .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--accent-color); }
 .store-nav-badge { min-height: 20px; min-width: 20px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
-.seg-bar { border-bottom: 1px solid var(--store-border); padding-bottom: 8px; }
-button.seg-tab { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 12px; min-height: 30px; font-size: 13px; font-weight: 500; color: var(--store-muted); box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }
-button.seg-tab:hover { background-color: var(--store-surface); color: inherit; }
-button.seg-tab-active { background-color: var(--store-active-bg); border-color: var(--store-active-border); color: inherit; font-weight: 600; }
+.seg-bar { border-bottom: none; padding: 2px 0; }
+.seg-track { background-color: rgb(0 0 0 / 26%); border: 1px solid rgb(255 255 255 / 9%); border-radius: 999px; padding: 4px; box-shadow: inset 0 1px 2px rgb(0 0 0 / 22%); }
+window.store-window.store-light .seg-track { background-color: rgb(15 23 42 / 6%); border-color: rgb(15 23 42 / 8%); box-shadow: none; }
+button.seg-tab { background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 5px 15px; min-height: 30px; font-size: 13px; font-weight: 500; color: var(--store-muted); box-shadow: none; transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease; }
+button.seg-tab:hover { background-color: rgb(255 255 255 / 6%); color: rgba(255, 255, 255, 0.92); }
+window.store-window.store-light button.seg-tab:hover { background-color: rgb(255 255 255 / 55%); color: rgba(15, 23, 42, 0.92); }
+button.seg-tab-active { background-color: rgb(255 255 255 / 13%); border-color: rgb(255 255 255 / 18%); color: rgba(255, 255, 255, 0.98); font-weight: 700; box-shadow: 0 2px 6px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 18%); }
+window.store-window.store-light button.seg-tab-active { background-color: #ffffff; border-color: rgb(15 23 42 / 10%); color: rgba(15, 23, 42, 0.96); font-weight: 700; box-shadow: 0 1px 4px rgb(15 23 42 / 10%); }
 .updates-status-title { font-size: 15px; font-weight: 650; }
 .updates-row-title { font-size: 13.5px; font-weight: 500; }
 .updates-row-sub, .updates-group-title { font-size: 12.5px; font-weight: 400; color: var(--store-muted); }
@@ -110,18 +116,29 @@ list.updates-boxed-list { background-color: var(--store-surface); border: 1px so
 list.updates-boxed-list > row { min-height: 56px; padding: 0; border-bottom: 1px solid var(--store-border); background-color: transparent; }
 list.updates-boxed-list > row:last-child { border-bottom: none; }
 
-.glass-card, .glass-card-interactive, .cinema-poster-card, .hero-glass-card, .hero-glass-aotd, .exe-banner-card, .fav-spotlight-card, .shelf-container-emerald, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities, .collection-card-purple, .collection-card-green, .collection-card-blue, .cat-portal-create, .cat-portal-develop, .cat-portal-play, .cat-portal-work, .cat-portal-chat, .cat-portal-utilities { background-color: var(--store-surface); border: 1px solid var(--store-border); border-radius: 14px; box-shadow: var(--store-glint); padding: 0; transition: background-color 130ms ease, border-color 130ms ease; }
+.glass-card, .glass-card-interactive, .cinema-poster-card, .exe-banner-card, .fav-spotlight-card, .shelf-container-emerald, .collection-card-purple, .collection-card-green, .collection-card-blue, .cat-portal-create, .cat-portal-develop, .cat-portal-play, .cat-portal-work, .cat-portal-chat, .cat-portal-utilities { background-color: var(--store-surface); border: 1px solid var(--store-border); border-radius: 14px; box-shadow: var(--store-glint); padding: 0; transition: background-color 130ms ease, border-color 130ms ease; }
 .glass-card-interactive:hover, .cinema-poster-card:hover, .collection-card-purple:hover, .collection-card-green:hover, .collection-card-blue:hover, .cat-portal-create:hover, .cat-portal-develop:hover, .cat-portal-play:hover, .cat-portal-work:hover, .cat-portal-chat:hover, .cat-portal-utilities:hover { background-color: var(--store-surface-hover); border-color: var(--store-border-hover); }
-.hero-glass-card, .hero-glass-aotd, .cinema-poster-card, .shelf-container-emerald, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities { border-radius: 18px; }
+.cinema-poster-card, .shelf-container-emerald { border-radius: 18px; }
+.hero-glass-card, .hero-glass-aotd, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities { background-color: transparent; border: 1px solid rgb(255 255 255 / 13%); border-radius: 20px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%); padding: 0; }
+window.store-window.store-light .hero-glass-card, window.store-window.store-light .hero-glass-aotd, window.store-window.store-light .showcase-hero-create, window.store-window.store-light .showcase-hero-play, window.store-window.store-light .showcase-hero-chat, window.store-window.store-light .showcase-hero-develop, window.store-window.store-light .showcase-hero-work, window.store-window.store-light .showcase-hero-utilities { border-color: rgb(15 23 42 / 10%); box-shadow: 0 2px 10px rgb(15 23 42 / 6%), inset 0 1px 0 rgb(255 255 255 / 92%); }
 .updates-reboot-banner { background-color: var(--store-surface); border: 1px solid var(--store-warning); border-radius: 14px; box-shadow: var(--store-glint); }
 .drawer-glass-pane { background-color: var(--popover-bg-color); border-left: 1px solid var(--store-border-hover); box-shadow: -12px 0 32px rgb(0 0 0 / 28%); }
 window.store-window.store-light .drawer-glass-pane { box-shadow: -10px 0 24px rgb(15 23 42 / 12%); }
 .showcase-masthead-icon { min-width: 44px; min-height: 44px; border-radius: 12px; }
 .poster-footer { background-color: var(--store-surface); border-top: 1px solid var(--store-border); }
-.shot-frame, .updates-log-well, .collection-icon-dock { background-color: var(--store-well); border: 1px solid var(--store-border); border-radius: 10px; }
+.updates-log-well, .collection-icon-dock { background-color: var(--store-well); border: 1px solid var(--store-border); border-radius: 10px; }
 .updates-log-well { padding: 8px 10px; }
 .collection-icon-dock { padding: 6px 8px; }
-.shot-frame-frameless, .shot-stage-contain { background-color: var(--store-well); border: none; border-radius: 0; }
+.shot-frame { background-color: transparent; border: 1px solid var(--store-border); border-radius: 12px; }
+.shot-frame-frameless, .shot-frame-hero { background-color: transparent; border: none; border-radius: 0; }
+.shot-floating-alpha { filter: drop-shadow(0 10px 22px rgb(0 0 0 / 42%)); }
+window.store-window.store-light .shot-floating-alpha { filter: drop-shadow(0 8px 18px rgb(15 23 42 / 16%)); }
+.shot-window-mount { border-radius: 9px; border: 1px solid rgb(255 255 255 / 16%); box-shadow: 0 8px 22px rgb(0 0 0 / 42%); }
+.shot-window-mount-hero { border-radius: 12px; border: 1px solid rgb(255 255 255 / 16%); box-shadow: 0 10px 26px rgb(0 0 0 / 44%); }
+window.store-window.store-light .shot-window-mount, window.store-window.store-light .shot-window-mount-hero { border-color: rgb(15 23 42 / 12%); box-shadow: 0 6px 18px rgb(15 23 42 / 15%); }
+.shot-window-clip { border-radius: 8px; }
+.shot-window-clip-hero { border-radius: 11px; }
+window.store-window.store-dark .shot-bright-tamed { filter: brightness(0.93); }
 .lightbox-btn { padding: 0; border: none; background: transparent; box-shadow: none; }
 textview.updates-log-view, textview.updates-log-view text { background-color: transparent; font-size: 12px; }
 
@@ -144,10 +161,16 @@ textview.updates-log-view, textview.updates-log-view text { background-color: tr
 .badge-fav-pill { color: var(--store-danger); font-weight: 700; }
 .poster-badge-floating, .poster-badge-flame, .poster-badge-violet, .poster-badge-gold, .poster-badge-silver, .poster-badge-bronze { background-color: rgb(15 23 42 / 78%); color: #ffffff; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
 
-button.btn-get-soft, button.quick-chip, button.showcase-nav-btn, button.showcase-slide-chip, button.drawer-back-btn, button.hero-dot-btn, button.updates-reboot-btn { background-color: var(--store-pill-bg); border: 1px solid var(--store-border); border-radius: 999px; padding: 4px 13px; min-height: 28px; font-size: 12px; font-weight: 600; box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }
+button.btn-get-soft, button.quick-chip, button.showcase-nav-btn, button.showcase-slide-chip, button.drawer-back-btn, button.updates-reboot-btn { background-color: var(--store-pill-bg); border: 1px solid var(--store-border); border-radius: 999px; padding: 4px 13px; min-height: 28px; font-size: 12px; font-weight: 600; box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }
 button.btn-get-soft:hover, button.quick-chip:hover, button.showcase-nav-btn:hover, button.showcase-slide-chip:hover, button.drawer-back-btn:hover, button.updates-reboot-btn:hover { background-color: var(--store-pill-hover); border-color: var(--store-border-hover); }
 button.showcase-nav-btn { padding: 0; min-width: 30px; min-height: 30px; }
-button.hero-dot-btn { padding: 2px 6px; min-width: 24px; min-height: 24px; }
+button.hero-dot-btn { background: transparent; border: none; box-shadow: none; padding: 6px 4px; min-width: 0; min-height: 0; border-radius: 999px; }
+button.hero-dot-btn:hover { background: transparent; }
+.hero-dot-pip { min-width: 6px; min-height: 6px; border-radius: 999px; background-color: rgb(255 255 255 / 26%); transition: min-width 180ms ease, background-color 150ms ease; }
+window.store-window.store-light .hero-dot-pip { background-color: rgb(15 23 42 / 22%); }
+button.hero-dot-btn:hover .hero-dot-pip { background-color: rgb(255 255 255 / 55%); }
+window.store-window.store-light button.hero-dot-btn:hover .hero-dot-pip { background-color: rgb(15 23 42 / 48%); }
+button.hero-dot-active .hero-dot-pip, window.store-window.store-light button.hero-dot-active .hero-dot-pip, window.store-window.store-light button.hero-dot-active:hover .hero-dot-pip { min-width: 22px; background-color: var(--accent-bg-color); }
 button.showcase-slide-chip-active { background-color: var(--store-active-bg); border: 1px solid var(--accent-color); border-radius: 999px; padding: 4px 11px; min-height: 28px; font-size: 12px; font-weight: 700; box-shadow: none; }
 button.btn-primary-pill { background-color: var(--accent-bg-color); color: #ffffff; border: 1px solid transparent; border-radius: 999px; padding: 6px 18px; min-height: 30px; font-size: 12px; font-weight: 700; box-shadow: none; }
 button.btn-danger-pill { background-color: var(--store-pill-bg); color: var(--store-danger); border: 1px solid var(--store-border); border-radius: 999px; padding: 6px 14px; font-weight: 700; box-shadow: none; }

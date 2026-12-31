@@ -489,6 +489,7 @@ class StoreWindow(Adw.ApplicationWindow):
         badge: Gtk.Widget | None = None,
     ) -> Gtk.ListBoxRow:
         row = Gtk.ListBoxRow()
+        row.set_focus_on_click(False)
         box = Gtk.Box(spacing=10)
         ic = Gtk.Image.new_from_icon_name(icon_name)
         ic.set_pixel_size(16)
