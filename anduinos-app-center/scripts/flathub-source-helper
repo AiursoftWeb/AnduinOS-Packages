@@ -71,6 +71,7 @@ def switch_flathub(source: str) -> None:
 
 
 def main(arguments: list[str]) -> int:
+    os.umask(0o022)
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
         return 77

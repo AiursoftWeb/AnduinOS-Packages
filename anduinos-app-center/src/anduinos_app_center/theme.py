@@ -20,18 +20,10 @@ TINT_KEYS: tuple[str, ...] = (
     "utilities",
 )
 
-# Glass Card v1.3 Airy thin skin (~115 lines; public CSS variables only, zero private selectors).
+# Glass Card v1.3 Airy thin skin (<=125 non-blank lines; public CSS variables only, zero private selectors).
 STORE_CSS = """
-window.store-window {
-  --headerbar-bg-color: transparent;
-  --headerbar-backdrop-color: transparent;
-  --headerbar-shade-color: transparent;
-  --headerbar-border-color: transparent;
-  --view-bg-color: transparent;
-  --card-shade-color: transparent;
-}
-window.store-window headerbar { background: transparent; box-shadow: none; }
-.store-sidebar { background-color: transparent; }
+window.store-window { --headerbar-bg-color: transparent; --headerbar-backdrop-color: transparent; --headerbar-shade-color: transparent; --headerbar-border-color: transparent; --view-bg-color: transparent; --card-shade-color: transparent; }
+window.store-window headerbar, .store-sidebar { background: transparent; box-shadow: none; }
 
 window.store-window.store-dark {
   color: rgba(255, 255, 255, 0.94);
@@ -41,6 +33,7 @@ window.store-window.store-dark {
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
   --popover-bg-color: oklch(22% 0.024 255);
+  --card-bg-color: rgb(255 255 255 / 5%);
   --store-surface: rgb(255 255 255 / 5%);
   --store-surface-hover: rgb(255 255 255 / 9%);
   --store-border: rgb(255 255 255 / 9%);
@@ -54,6 +47,7 @@ window.store-window.store-dark {
   --store-subtle: rgba(255, 255, 255, 0.48);
   --store-well: rgb(0 0 0 / 22%);
   --store-success: #4ade80;
+  --store-success-bg: rgb(74 222 128 / 15%);
   --store-warning: #fbbf24;
   --store-danger: #f87171;
 }
@@ -66,6 +60,7 @@ window.store-window.store-light {
   --sidebar-shade-color: rgb(15 23 42 / 6%);
   --sidebar-border-color: rgb(15 23 42 / 8%);
   --popover-bg-color: oklch(99% 0.005 255);
+  --card-bg-color: rgb(255 255 255 / 78%);
   --store-surface: rgb(255 255 255 / 78%);
   --store-surface-hover: rgb(255 255 255 / 94%);
   --store-border: rgb(15 23 42 / 8%);
@@ -79,11 +74,13 @@ window.store-window.store-light {
   --store-subtle: rgba(15, 23, 42, 0.48);
   --store-well: rgb(15 23 42 / 5%);
   --store-success: #15803d;
+  --store-success-bg: rgb(21 128 61 / 12%);
   --store-warning: #b45309;
   --store-danger: #b91c1c;
 }
 
-.store-sidebar-divider, .updates-divider { background-color: var(--store-border); min-height: 1px; margin: 8px 6px 6px 6px; }
+.store-sidebar-divider, .updates-divider, .drawer-divider { background-color: var(--store-border); min-height: 1px; margin: 6px 0; }
+.drawer-stat-vdiv { background-color: var(--store-border); min-width: 1px; margin: 2px 0; }
 .store-brand-title { font-size: 15px; font-weight: 800; }
 .spotlight-search { min-width: 300px; }
 
@@ -95,9 +92,25 @@ list.store-nav-list > row:selected image { color: var(--accent-color); }
 list.store-nav-list > row:selected .store-nav-label { font-weight: 700; }
 .store-nav-label { font-size: 13px; font-weight: 500; }
 .store-nav-cat-hdr, .drawer-stat-label, .collection-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; color: var(--store-subtle); }
+.hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--accent-color); }
 .store-nav-badge { min-height: 20px; min-width: 20px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.seg-bar { border-bottom: 1px solid var(--store-border); padding-bottom: 8px; }
+button.seg-tab { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 5px 12px; min-height: 30px; font-size: 13px; font-weight: 500; color: var(--store-muted); box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }
+button.seg-tab:hover { background-color: var(--store-surface); color: inherit; }
+button.seg-tab-active { background-color: var(--store-active-bg); border-color: var(--store-active-border); color: inherit; font-weight: 600; }
+.updates-status-title { font-size: 15px; font-weight: 650; }
+.updates-row-title { font-size: 13.5px; font-weight: 500; }
+.updates-row-sub, .updates-group-title { font-size: 12.5px; font-weight: 400; color: var(--store-muted); }
+.updates-group-title { font-weight: 600; }
+.updates-sec-inline { font-size: 12.5px; font-weight: 500; color: var(--store-danger); }
+.updates-status-ok, .updates-status-pending { min-width: 28px; min-height: 28px; border-radius: 999px; }
+.updates-status-ok { background-color: var(--store-success-bg); color: var(--store-success); }
+.updates-status-pending { background-color: var(--store-pill-bg); color: var(--accent-color); }
+list.updates-boxed-list { background-color: var(--store-surface); border: 1px solid var(--store-border); border-radius: 14px; box-shadow: var(--store-glint); }
+list.updates-boxed-list > row { min-height: 56px; padding: 0; border-bottom: 1px solid var(--store-border); background-color: transparent; }
+list.updates-boxed-list > row:last-child { border-bottom: none; }
 
-.glass-card, .glass-card-interactive, .cinema-poster-card, .hero-glass-card, .hero-glass-aotd, .exe-banner-card, .fav-spotlight-card, .shelf-container-emerald, .updates-pkg-row, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities, .collection-card-purple, .collection-card-green, .collection-card-blue, .cat-portal-create, .cat-portal-develop, .cat-portal-play, .cat-portal-work, .cat-portal-chat, .cat-portal-utilities { background-color: var(--store-surface); border: 1px solid var(--store-border); border-radius: 14px; box-shadow: var(--store-glint); padding: 0; transition: background-color 130ms ease, border-color 130ms ease; }
+.glass-card, .glass-card-interactive, .cinema-poster-card, .hero-glass-card, .hero-glass-aotd, .exe-banner-card, .fav-spotlight-card, .shelf-container-emerald, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities, .collection-card-purple, .collection-card-green, .collection-card-blue, .cat-portal-create, .cat-portal-develop, .cat-portal-play, .cat-portal-work, .cat-portal-chat, .cat-portal-utilities { background-color: var(--store-surface); border: 1px solid var(--store-border); border-radius: 14px; box-shadow: var(--store-glint); padding: 0; transition: background-color 130ms ease, border-color 130ms ease; }
 .glass-card-interactive:hover, .cinema-poster-card:hover, .collection-card-purple:hover, .collection-card-green:hover, .collection-card-blue:hover, .cat-portal-create:hover, .cat-portal-develop:hover, .cat-portal-play:hover, .cat-portal-work:hover, .cat-portal-chat:hover, .cat-portal-utilities:hover { background-color: var(--store-surface-hover); border-color: var(--store-border-hover); }
 .hero-glass-card, .hero-glass-aotd, .cinema-poster-card, .shelf-container-emerald, .showcase-hero-create, .showcase-hero-play, .showcase-hero-chat, .showcase-hero-develop, .showcase-hero-work, .showcase-hero-utilities { border-radius: 18px; }
 .updates-reboot-banner { background-color: var(--store-surface); border: 1px solid var(--store-warning); border-radius: 14px; box-shadow: var(--store-glint); }
@@ -115,7 +128,7 @@ textview.updates-log-view, textview.updates-log-view text { background-color: tr
 .store-hero-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
 .drawer-app-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 .store-section-title, .collection-title { font-size: 17px; font-weight: 700; }
-.drawer-section-title { font-size: 15.5px; font-weight: 700; }
+.drawer-section-title { font-size: 14.5px; font-weight: 700; }
 .store-card-title { font-size: 13.5px; font-weight: 600; }
 .store-card-summary, .store-muted { font-size: 12.5px; color: var(--store-muted); }
 .store-subtle { font-size: 12px; color: var(--store-subtle); }
@@ -124,11 +137,11 @@ textview.updates-log-view, textview.updates-log-view text { background-color: tr
 .leaderboard-row { border-radius: 10px; padding: 6px 8px; border: 1px solid transparent; transition: background-color 120ms ease; }
 .leaderboard-row:hover { background-color: var(--store-surface-hover); border-color: var(--store-border); }
 
-.badge-tag-pill, .badge-verified-pill, .badge-installed-pill, .badge-safe, .badge-standard, .badge-broad, .badge-aotd-pill, .badge-trend-pill, .badge-fav-pill, .badge-new-pill, .badge-updates-alert, .updates-security-pill, .updates-btrfs-pill { background-color: var(--store-pill-bg); color: var(--store-muted); border: 1px solid var(--store-border); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; }
+.badge-tag-pill, .badge-verified-pill, .badge-installed-pill, .badge-safe, .badge-standard, .badge-broad, .badge-aotd-pill, .badge-trend-pill, .badge-fav-pill, .badge-new-pill, .badge-updates-alert { background-color: var(--store-pill-bg); color: var(--store-muted); border: 1px solid var(--store-border); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; }
 .badge-verified, .badge-verified-pill, .badge-standard, .badge-updates-alert, .badge-aotd-pill { color: var(--accent-color); font-weight: 700; }
-.badge-installed-pill, .badge-safe, .badge-new-pill, .badge-live-dot, .updates-btrfs-pill, .updates-btrfs-icon { color: var(--store-success); font-weight: 700; }
+.badge-installed-pill, .badge-safe, .badge-new-pill, .badge-live-dot { color: var(--store-success); font-weight: 700; }
 .badge-broad, .badge-trend-pill { color: var(--store-warning); font-weight: 700; }
-.badge-fav-pill, .updates-security-pill { color: var(--store-danger); font-weight: 700; }
+.badge-fav-pill { color: var(--store-danger); font-weight: 700; }
 .poster-badge-floating, .poster-badge-flame, .poster-badge-violet, .poster-badge-gold, .poster-badge-silver, .poster-badge-bronze { background-color: rgb(15 23 42 / 78%); color: #ffffff; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
 
 button.btn-get-soft, button.quick-chip, button.showcase-nav-btn, button.showcase-slide-chip, button.drawer-back-btn, button.hero-dot-btn, button.updates-reboot-btn { background-color: var(--store-pill-bg); border: 1px solid var(--store-border); border-radius: 999px; padding: 4px 13px; min-height: 28px; font-size: 12px; font-weight: 600; box-shadow: none; transition: background-color 120ms ease, border-color 120ms ease; }

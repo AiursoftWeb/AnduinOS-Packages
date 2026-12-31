@@ -214,10 +214,10 @@ class SystemAppsPageBuilder:
         title_row = Gtk.Box(spacing=8)
         title_row.append(ellipsize_label(_("System Apps"), css=["store-card-title"]))
         if apps is not None:
-            pill = Gtk.Label(label=_("%d apps") % len(apps))
-            pill.add_css_class("badge-tag-pill")
-            pill.set_valign(Gtk.Align.CENTER)
-            title_row.append(pill)
+            cnt = Gtk.Label(label=_("%d apps") % len(apps))
+            cnt.add_css_class("store-subtle")
+            cnt.set_valign(Gtk.Align.CENTER)
+            title_row.append(cnt)
         tc.append(title_row)
 
         tc.append(
@@ -255,13 +255,14 @@ class SystemAppsPageBuilder:
 
     def _build_filter_bar(self, apps: list[SystemAppItem]) -> Gtk.Widget:
         bar = Gtk.Box(spacing=10)
+        bar.add_css_class("seg-bar")
         bar.set_hexpand(True)
 
         total = len(apps)
         protected_count = sum(1 for a in apps if a.is_protected)
         removable_count = total - protected_count
 
-        pills_box = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
+        pills_box = Gtk.Box(spacing=4, valign=Gtk.Align.CENTER)
         pills_box.set_hexpand(True)
         for key, label in (
             ("all", _("All (%d)") % total),
@@ -269,7 +270,9 @@ class SystemAppsPageBuilder:
             ("protected", _("Protected (%d)") % protected_count),
         ):
             btn = Gtk.Button(label=label)
-            btn.add_css_class("btn-primary-pill" if key == self.filter_mode else "btn-get-soft")
+            btn.add_css_class("seg-tab")
+            if key == self.filter_mode:
+                btn.add_css_class("seg-tab-active")
             btn.connect("clicked", lambda _b, m=key: self._set_filter_mode(m))
             self._filter_buttons[key] = btn
             pills_box.append(btn)
@@ -293,11 +296,9 @@ class SystemAppsPageBuilder:
         self.filter_mode = mode
         for key, btn in self._filter_buttons.items():
             if key == mode:
-                btn.remove_css_class("btn-get-soft")
-                btn.add_css_class("btn-primary-pill")
+                btn.add_css_class("seg-tab-active")
             else:
-                btn.remove_css_class("btn-primary-pill")
-                btn.add_css_class("btn-get-soft")
+                btn.remove_css_class("seg-tab-active")
         apps = self._get_apps() or []
         self._rebuild_grid(apps)
 
@@ -348,8 +349,10 @@ class SystemAppsPageBuilder:
         tc.set_hexpand(True)
         tc.set_valign(Gtk.Align.CENTER)
 
-        title_row = Gtk.Box(spacing=5)
-        title_row.append(ellipsize_label(item.name, css=["store-card-title"], max_chars=18))
+        title_row = Gtk.Box(spacing=6)
+        name_lbl = ellipsize_label(item.name, css=["store-card-title"])
+        name_lbl.set_hexpand(False)
+        title_row.append(name_lbl)
         if item.is_protected:
             shield = Gtk.Image.new_from_icon_name("security-high-symbolic")
             shield.set_pixel_size(13)

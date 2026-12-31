@@ -264,16 +264,19 @@ class InstalledPageBuilder:
         hdr.append(ellipsize_label(_("Installed Flatpak Apps (%d)") % len(apps), css=["store-section-title"]))
         sec.append(hdr)
 
-        grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=14)
+        # Balanced 2-column grid so long app names display completely without truncation
+        grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=12)
         for idx, app in enumerate(apps):
             card = make_app_card(
                 app,
                 on_open=self.on_open_app,
                 on_action=self.on_quick_action,
+                icon_size=42,
+                show_version=True,
                 active_progress=self._get_progress(app.app_id),
                 task_status=self._get_status(app.app_id),
                 installed_as_open=True,
             )
-            grid.attach(card, idx % 3, idx // 3, 1, 1)
+            grid.attach(card, idx % 2, idx // 2, 1, 1)
         sec.append(grid)
         return sec

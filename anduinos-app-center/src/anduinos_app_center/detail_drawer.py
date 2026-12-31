@@ -274,21 +274,22 @@ class DetailDrawerController:
         self.drawer_scroll = scroll
 
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
-        body.set_margin_top(4)
+        body.set_margin_top(6)
         body.set_margin_bottom(28)
-        body.set_margin_start(16)
-        body.set_margin_end(16)
+        body.set_margin_start(20)
+        body.set_margin_end(20)
 
-        # 1. Top Hero Header Card
+        # 1. Clean borderless Hero Header with horizontal action bar below title
         body.append(self._build_hero_card(app))
         self.rendered_sections.append("hero_card")
 
-        # 2. 4-Stat Micro-Card Strip (Download Size / Installed Size / Flathub Installs / Version)
+        # 2. Borderless 4-column stats strip separated by 1px vertical hairlines
         body.append(self._build_stats_grid(app, live))
         self.rendered_sections.append("stats_grid")
 
-        # 3. Live 60-Day Install Trend Sparkline Card (Native Cairo)
+        # 3. Live 60-Day Install Trend Sparkline (accent-colored Cairo, flat editorial)
         if live is not None and len(live.daily_series) >= 5:
+            body.append(self._make_divider())
             body.append(self._build_sparkline_card(live))
             self.rendered_sections.append("sparkline")
 
@@ -296,19 +297,22 @@ class DetailDrawerController:
         raw_gallery = list(app.screenshots) if app.screenshots else ([app.thumb_url] if app.thumb_url else [])
         gallery_urls = list(dict.fromkeys(u.strip() for u in raw_gallery if u and u.strip()))
         if gallery_urls:
+            body.append(self._make_divider())
             body.append(self._build_gallery_card(app, gallery_urls[:6]))
             self.rendered_sections.append("gallery")
 
-        # 5. Live 'What's New' Release Notes Card
+        # 5. Live 'What's New' Release Notes (flat editorial typography)
         if live is not None and live.whats_new_text:
+            body.append(self._make_divider())
             body.append(self._build_whats_new_card(live))
             self.rendered_sections.append("whats_new")
 
-        # 6. Full About Description & Metadata Card
+        # 6. Full About Description & Metadata (flat editorial typography)
+        body.append(self._make_divider())
         body.append(self._build_about_card(app))
         self.rendered_sections.append("about")
 
-        # 7. Real Pre-Install 3-Tier Human Permissions & Safety Card
+        # 7. Real Pre-Install 3-Tier Human Permissions & Safety (sole semantic Glass Card)
         body.append(self._build_permissions_card(app, live))
         self.rendered_sections.append("permissions")
 
@@ -316,52 +320,59 @@ class DetailDrawerController:
         if live is not None and live.more_by_dev_ids:
             dev_apps = [a for a in self.engine.get_by_ids(live.more_by_dev_ids) if a.app_id != app.app_id]
             if dev_apps:
+                body.append(self._make_divider())
                 body.append(self._build_more_by_dev_card(app, live, dev_apps[:4]))
                 self.rendered_sections.append("more_by_dev")
 
         scroll.set_child(body)
         self.drawer_box.append(scroll)
 
+    @staticmethod
+    def _make_divider() -> Gtk.Widget:
+        div = Gtk.Box()
+        div.add_css_class("drawer-divider")
+        return div
+
     def _build_hero_card(self, app: AppEntry) -> Gtk.Widget:
-        top_card = Gtk.Box()
-        top_card.add_css_class("glass-card")
-        t_in = Gtk.Box(spacing=14)
-        t_in.set_margin_top(16)
-        t_in.set_margin_bottom(16)
-        t_in.set_margin_start(16)
-        t_in.set_margin_end(16)
+        t_in = Gtk.Box(spacing=16)
+        t_in.set_margin_top(4)
+        t_in.set_margin_bottom(4)
         t_in.set_hexpand(True)
-        t_in.append(make_app_icon(app, 68))
+
+        icon = make_app_icon(app, 68)
+        icon.set_valign(Gtk.Align.START)
+        t_in.append(icon)
 
         info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         info.set_hexpand(True)
-        info.set_valign(Gtk.Align.CENTER)
+        info.set_valign(Gtk.Align.START)
         info.append(ellipsize_label(app.name, lines=2, css=["drawer-app-title"]))
 
         pub_row = Gtk.Box(spacing=6)
         if app.verified:
             verified_text = format_verified_publisher(app)
-            pub_row.append(make_verified_medal(16, _("Verified official publisher")))
+            pub_row.append(make_verified_medal(15, _("Verified official publisher")))
             vl = ellipsize_label(verified_text, css=["badge-verified"])
             vl.set_tooltip_text(verified_text)
             pub_row.append(vl)
         else:
             remote_label = "Flathub" if (getattr(app, "remote_name", "") or "flathub").lower() == "flathub" else app.remote_name
             cp_text = _("Community packaged on %s") % remote_label
-            cp = ellipsize_label(cp_text, css=["badge-tag-pill"])
+            cp = ellipsize_label(cp_text, css=["store-subtle"])
             cp.set_tooltip_text(cp_text)
             pub_row.append(cp)
         info.append(pub_row)
         info.append(ellipsize_label(app.summary or app.app_id, lines=2, css=["store-card-summary"]))
+
+        # Horizontal action bar directly below title/summary (eliminates cramped 3-row right button tower)
+        act_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        act_row.set_margin_top(8)
+        self._action_col = act_row
+        self._populate_actions(act_row, app)
+        info.append(act_row)
+
         t_in.append(info)
-
-        act_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER)
-        self._action_col = act_col
-        self._populate_actions(act_col, app)
-        t_in.append(act_col)
-
-        top_card.append(t_in)
-        return top_card
+        return t_in
 
     def _populate_actions(self, box: Gtk.Box, app: AppEntry) -> None:
         self._action_progress_bar = None
@@ -419,7 +430,11 @@ class DetailDrawerController:
             or _("Latest")
         )
 
-        stats = Gtk.Grid(column_homogeneous=True, column_spacing=8, row_spacing=8)
+        wrap = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        wrap.append(self._make_divider())
+
+        strip = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
+        strip.set_hexpand(True)
         items = (
             (_("DOWNLOAD SIZE"), dl_str),
             (_("INSTALLED SIZE"), inst_str),
@@ -427,49 +442,48 @@ class DetailDrawerController:
             (_("VERSION"), ver_str),
         )
         for idx, (label, val) in enumerate(items):
-            tile = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            tile.add_css_class("glass-card")
-            ti = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-            ti.set_margin_top(9)
-            ti.set_margin_bottom(9)
-            ti.set_margin_start(11)
-            ti.set_margin_end(11)
-            ti.append(ellipsize_label(label, css=["drawer-stat-label"]))
+            if idx > 0:
+                vdiv = Gtk.Box()
+                vdiv.add_css_class("drawer-stat-vdiv")
+                strip.append(vdiv)
+            col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+            col.set_hexpand(True)
+            if idx > 0:
+                col.set_margin_start(12)
+            if idx < len(items) - 1:
+                col.set_margin_end(12)
+            col.append(ellipsize_label(label, css=["drawer-stat-label"]))
             val_lbl = ellipsize_label(val, css=["store-card-title"])
             if len(val) > 14:
                 val_lbl.set_tooltip_text(val)
-            ti.append(val_lbl)
-            tile.append(ti)
-            stats.attach(tile, idx % 2, idx // 2, 1, 1)
-        return stats
+            col.append(val_lbl)
+            strip.append(col)
+
+        wrap.append(strip)
+        return wrap
 
     def _build_sparkline_card(self, live: AppLiveDetail) -> Gtk.Widget:
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        card.add_css_class("glass-card")
-        si = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        si.set_margin_top(12)
-        si.set_margin_bottom(10)
-        si.set_margin_start(14)
-        si.set_margin_end(14)
+        si = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
         sh = Gtk.Box(spacing=8)
-        sh.append(ellipsize_label(_("Install Activity · Last 60 Days"), css=["store-card-title"]))
+        sh.append(ellipsize_label(_("Install Activity · Last 60 Days"), css=["drawer-section-title"]))
         sh.append(Gtk.Box(hexpand=True))
-        avg_lbl = Gtk.Label(label=f"~{format_count(live.avg_daily)} / {_('day')}")
-        avg_lbl.add_css_class("badge-verified-pill")
-        sh.append(avg_lbl)
+        avg_daily = live.avg_daily
+        if avg_daily <= 0 and live.daily_series:
+            avg_daily = int(round(sum(live.daily_series) / len(live.daily_series)))
+        if avg_daily > 0:
+            avg_lbl = Gtk.Label(label=f"~{format_count(avg_daily)} / {_('day')}")
+            avg_lbl.add_css_class("store-subtle")
+            avg_lbl.set_valign(Gtk.Align.CENTER)
+            sh.append(avg_lbl)
         si.append(sh)
 
         si.append(make_sparkline_widget(live.daily_series, height=62))
-        card.append(si)
-        return card
+        return si
 
     def _build_gallery_card(self, app: AppEntry, urls: list[str]) -> Gtk.Widget:
-        gal_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        gal_card.add_css_class("glass-card")
+        gal_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
-        # When screenshots are blocked/circuit-broken and none are cached locally,
-        # display a single clean brand-tinted frosted showcase instead of duplicate icons.
         cached_urls = [u for u in urls if self.engine.api.get_cached_screenshot_path(u) is not None]
         if self.engine.api.screenshot_circuit_open and not cached_urls:
             showcase = make_async_media_frame(
@@ -479,19 +493,13 @@ class DetailDrawerController:
                 520,
                 190,
                 min_width=240,
+                fallback_show_icon=False,
             )
-            showcase.set_margin_top(12)
-            showcase.set_margin_bottom(12)
-            showcase.set_margin_start(14)
-            showcase.set_margin_end(14)
-            gal_card.append(showcase)
-            return gal_card
+            gal_box.append(showcase)
+            return gal_box
 
         gal_hdr = Gtk.Box(spacing=8)
-        gal_hdr.set_margin_top(12)
-        gal_hdr.set_margin_start(14)
-        gal_hdr.set_margin_end(14)
-        gal_hdr.append(ellipsize_label(_("Screenshots (%d)") % len(urls), css=["store-card-title"]))
+        gal_hdr.append(ellipsize_label(_("Screenshots (%d)") % len(urls), css=["drawer-section-title"]))
         gal_hdr.append(Gtk.Box(hexpand=True))
         zoom_row = Gtk.Box(spacing=4)
         zic = Gtk.Image.new_from_icon_name("zoom-in-symbolic")
@@ -499,18 +507,13 @@ class DetailDrawerController:
         zoom_row.append(zic)
         zoom_row.append(ellipsize_label(_("Click to zoom"), css=["store-subtle"]))
         gal_hdr.append(zoom_row)
-        gal_card.append(gal_hdr)
+        gal_box.append(gal_hdr)
 
         gal_scroll = Gtk.ScrolledWindow()
         gal_scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
-        gal_scroll.set_min_content_height(228)
+        gal_scroll.set_min_content_height(216)
 
         gal_row = Gtk.Box(spacing=10)
-        gal_row.set_margin_top(4)
-        gal_row.set_margin_bottom(12)
-        gal_row.set_margin_start(14)
-        gal_row.set_margin_end(14)
-
         for idx, s_url in enumerate(urls):
             frame = make_async_media_frame(
                 self.engine,
@@ -524,17 +527,11 @@ class DetailDrawerController:
             gal_row.append(frame)
 
         gal_scroll.set_child(gal_row)
-        gal_card.append(gal_scroll)
-        return gal_card
+        gal_box.append(gal_scroll)
+        return gal_box
 
     def _build_whats_new_card(self, live: AppLiveDetail) -> Gtk.Widget:
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        card.add_css_class("glass-card")
         wi = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        wi.set_margin_top(14)
-        wi.set_margin_bottom(14)
-        wi.set_margin_start(16)
-        wi.set_margin_end(16)
 
         wh = Gtk.Box(spacing=8)
         ver = live.whats_new_version or _("Latest")
@@ -548,17 +545,10 @@ class DetailDrawerController:
         wl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
         wl.add_css_class("store-muted")
         wi.append(wl)
-        card.append(wi)
-        return card
+        return wi
 
     def _build_about_card(self, app: AppEntry) -> Gtk.Widget:
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        card.add_css_class("glass-card")
         di = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        di.set_margin_top(14)
-        di.set_margin_bottom(14)
-        di.set_margin_start(16)
-        di.set_margin_end(16)
 
         di.append(ellipsize_label(_("About"), css=["drawer-section-title"]))
         desc_text = app.description or app.summary or app.app_id
@@ -567,7 +557,6 @@ class DetailDrawerController:
         dl.add_css_class("store-muted")
         di.append(dl)
 
-        # Compact technical metadata strip (App ID · Remote · License)
         meta_bits = [app.app_id]
         if app.remote_name:
             meta_bits.append(app.remote_name)
@@ -586,8 +575,7 @@ class DetailDrawerController:
             hl.set_halign(Gtk.Align.START)
             di.append(hl)
 
-        card.append(di)
-        return card
+        return di
 
     def _build_permissions_card(self, app: AppEntry, live: AppLiveDetail | None) -> Gtk.Widget:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -651,13 +639,7 @@ class DetailDrawerController:
         live: AppLiveDetail,
         dev_apps: list[AppEntry],
     ) -> Gtk.Widget:
-        mc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        mc.add_css_class("glass-card")
         mi = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        mi.set_margin_top(14)
-        mi.set_margin_bottom(14)
-        mi.set_margin_start(16)
-        mi.set_margin_end(16)
 
         dev_label = live.developer_label or app.developer or _("Publisher")
         mi.append(ellipsize_label(_("More by %s") % dev_label, css=["drawer-section-title"]))
@@ -691,8 +673,7 @@ class DetailDrawerController:
             dg.attach(tile, idx % 2, idx // 2, 1, 1)
 
         mi.append(dg)
-        mc.append(mi)
-        return mc
+        return mi
 
     # ── Interactive Multi-Image Screenshot Lightbox (Adw.Dialog) ────────────
     def open_lightbox(self, app: AppEntry, urls: list[str], index: int = 0) -> Adw.Dialog | None:

@@ -266,17 +266,17 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
             self.assertNotIn("Flatpak App Updates", inst_labels)
             self.assertIn("Installed Flatpak Apps (1)", inst_labels)
 
-            # 3. Back to Updates page: verify exact approved button architecture
+            # 3. Back to Updates page: verify Updates v3 button & layout architecture
             win.select_nav("updates")
             _pump()
             buttons = {b.get_label(): b for b in _walk_widgets(win.content_box) if isinstance(b, Gtk.Button) and b.get_label()}
             self.assertIn("Check for Updates", buttons)
             self.assertIn("Restart Now", buttons)
             self.assertIn("Update System", buttons)
-            self.assertIn("Update Apps (1)", buttons)
+            self.assertIn("Update All", buttons)
             self.assertIn("Show all 12 packages", buttons)
-            # Never a combined "Update All" top button
-            self.assertNotIn("Update All", buttons)
+            # Never disabled "Up to Date" buttons on Updates v3
+            self.assertNotIn("Up to Date", buttons)
             # GNOME HIG calm visual hierarchy: strictly at most ONE primary accent CTA per screen!
             primary_buttons = [
                 b.get_label()
@@ -285,14 +285,19 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
             ]
             self.assertEqual(primary_buttons, ["Update System"])
             self.assertTrue(buttons["Restart Now"].has_css_class("updates-reboot-btn"))
-            self.assertTrue(buttons["Update Apps (1)"].has_css_class("btn-get-soft"))
+            self.assertTrue(buttons["Update All"].has_css_class("btn-get-soft"))
             self.assertTrue(buttons["Update"].has_css_class("btn-get-soft"))
 
             labels = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
+            self.assertIn("13 updates available", labels)
+            self.assertIn("Automatic", labels)
+            self.assertIn("Security updates", labels)
+            self.assertIn("Snapshot before upgrading", labels)
+            self.assertIn("On", labels)
+            self.assertIn("System packages · 12", labels)
+            self.assertIn("Apps · 1", labels)
             self.assertIn("Restart Required to Complete Updates", labels)
-            self.assertIn("3 security", labels)
-            self.assertIn("Automatic Btrfs Snapshots Active", labels)
-            self.assertIn("Automatic Security Updates", labels)
+            self.assertIn(" · Security", labels)
             self.assertTrue(any("held back" in t for t in labels))
             self.assertTrue(any("Metered network" in t for t in labels))
 
@@ -461,7 +466,7 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
                 for b in _walk_widgets(win.content_box)
                 if isinstance(b, Gtk.Button) and b.has_css_class("btn-primary-pill")
             ]
-            self.assertEqual(primary, ["Update Apps (1)"])
+            self.assertEqual(primary, ["Update All"])
         finally:
             win.close()
             _pump()
@@ -515,9 +520,9 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
                         _pump()
                         labels = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
                         self.assertTrue(labels)
-                        # Verify core headings are translated (not stuck in English)
-                        self.assertNotIn("System Updates", labels)
-                        self.assertNotIn("App Updates", labels)
+                        # Verify core Updates v3 headings are translated (not stuck in English)
+                        self.assertNotIn("Automatic", labels)
+                        self.assertNotIn("Security updates", labels)
                     finally:
                         win.close()
                         _pump()
