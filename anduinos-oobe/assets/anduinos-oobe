@@ -2198,7 +2198,7 @@ def _refresh_flathub_appstream(timeout=60):
 
 
 GNOME_SOFTWARE_EXECUTABLE = 'gnome-software'
-ANDUINOS_STORE_EXECUTABLE = 'anduinos-app-center'
+ANDUINOS_APP_CENTER_EXECUTABLE = 'anduinos-app-center'
 
 
 def _store_command(app_id=None, which=None):
@@ -2210,8 +2210,8 @@ def _store_command(app_id=None, which=None):
     resolve = shutil.which if which is None else which
     if resolve(GNOME_SOFTWARE_EXECUTABLE):
         executable = GNOME_SOFTWARE_EXECUTABLE
-    elif resolve(ANDUINOS_STORE_EXECUTABLE):
-        executable = ANDUINOS_STORE_EXECUTABLE
+    elif resolve(ANDUINOS_APP_CENTER_EXECUTABLE):
+        executable = ANDUINOS_APP_CENTER_EXECUTABLE
     else:
         executable = GNOME_SOFTWARE_EXECUTABLE
     if app_id:

@@ -17,12 +17,8 @@ class PackageContractTests(unittest.TestCase):
         self.assertEqual(tree.findtext(".//PackageName"), "anduinos-app-center")
         self.assertEqual(tree.findtext(".//TargetArchitectures"), "all")
         self.assertIn("gnome-software", tree.findtext(".//Conflicts") or "")
-        self.assertIn("anduinos-store", tree.findtext(".//Conflicts") or "")
         self.assertIn("gnome-software", tree.findtext(".//Replaces") or "")
-        self.assertIn("anduinos-store", tree.findtext(".//Replaces") or "")
-        provides = tree.findtext(".//Provides") or ""
-        self.assertIn("anduinos-store", provides)
-        self.assertNotIn("gnome-software", provides)
+        self.assertIsNone(tree.findtext(".//Provides"))
 
         deps = {elem.attrib.get("Include", "") for elem in tree.findall(".//Dependency")}
         for required in (
