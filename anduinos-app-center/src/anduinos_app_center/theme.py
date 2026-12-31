@@ -170,7 +170,7 @@ button.hero-dot-btn:hover { background: transparent; }
 window.store-window.store-light .hero-dot-pip { background-color: rgb(15 23 42 / 22%); }
 button.hero-dot-btn:hover .hero-dot-pip { background-color: rgb(255 255 255 / 55%); }
 window.store-window.store-light button.hero-dot-btn:hover .hero-dot-pip { background-color: rgb(15 23 42 / 48%); }
-button.hero-dot-active .hero-dot-pip, window.store-window.store-light button.hero-dot-active .hero-dot-pip, window.store-window.store-light button.hero-dot-active:hover .hero-dot-pip { min-width: 22px; background-color: var(--accent-bg-color); }
+button.hero-dot-active .hero-dot-pip, button.hero-dot-btn.hero-dot-active:hover .hero-dot-pip, window.store-window.store-light button.hero-dot-active .hero-dot-pip, window.store-window.store-light button.hero-dot-btn.hero-dot-active:hover .hero-dot-pip { min-width: 22px; background-color: var(--accent-bg-color); }
 button.showcase-slide-chip-active { background-color: var(--store-active-bg); border: 1px solid var(--accent-color); border-radius: 999px; padding: 4px 11px; min-height: 28px; font-size: 12px; font-weight: 700; box-shadow: none; }
 button.btn-primary-pill { background-color: var(--accent-bg-color); color: #ffffff; border: 1px solid transparent; border-radius: 999px; padding: 6px 18px; min-height: 30px; font-size: 12px; font-weight: 700; box-shadow: none; }
 button.btn-danger-pill { background-color: var(--store-pill-bg); color: var(--store-danger); border: 1px solid var(--store-border); border-radius: 999px; padding: 6px 14px; font-weight: 700; box-shadow: none; }

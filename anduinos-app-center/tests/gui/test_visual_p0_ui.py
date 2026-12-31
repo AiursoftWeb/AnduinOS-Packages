@@ -129,6 +129,11 @@ class VisualP0FoundationTests(unittest.TestCase):
             ".shot-stage-contain",
         ):
             self.assertNotIn(forbidden, STORE_CSS, f"Forbidden CSS pattern present: {forbidden}")
+        self.assertIn(
+            "button.hero-dot-btn.hero-dot-active:hover .hero-dot-pip",
+            STORE_CSS,
+            "Active Hero carousel dot must retain accent color when hovered in dark mode",
+        )
 
     def test_sidebar_window_handle_alignment_badges_and_no_redundant_header_title(self) -> None:
         engine = _StubP0Engine(self.tmp_path / "p0")

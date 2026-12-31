@@ -19,7 +19,14 @@ from anduinos_app_center.flathub_api import FlathubApiClient
 from anduinos_app_center.flatpak_env import FlatpakEnvironment
 from anduinos_app_center.i18n import reload_translations
 from anduinos_app_center.models import AppEntry, FlatpakRemote
-from anduinos_app_center.window import StoreApplication, StoreWindow, _parse_gui_command_line, _parse_gui_extras
+from anduinos_app_center.window import (
+    StoreApplication,
+    StoreWindow,
+    _extract_command_line_activation,
+    _is_wayland_display,
+    _parse_gui_command_line,
+    _parse_gui_extras,
+)
 
 PKG_ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -169,6 +176,191 @@ class DbusRouteGuiTests(unittest.TestCase):
             )
             win.present()
             _pump()
+            self.assertEqual(win.search_entry.get_text(), "blender")
+            win.destroy()
+            _pump()
+
+    def test_extract_command_line_activation_distinguishes_tokens_and_timestamps(self) -> None:
+        class _FakeCmdLine:
+            def __init__(self, platform: dict[str, object] | None = None, env: dict[str, str] | None = None) -> None:
+                self._platform = platform
+                self._env = env or {}
+
+            def get_platform_data(self):
+                if self._platform is None:
+                    return None
+                return GLib.Variant(
+                    "a{sv}",
+                    {k: GLib.Variant("s", v) for k, v in self._platform.items()},
+                )
+
+            def getenv(self, name: str) -> str | None:
+                return self._env.get(name)
+
+        self.assertEqual(_extract_command_line_activation(None), ("", 0))
+        self.assertEqual(
+            _extract_command_line_activation(_FakeCmdLine(platform={"desktop-startup-id": "_TIME4242"})),
+            ("", 4242),
+        )
+        # GLib >= 2.88 mirrors DESKTOP_STARTUP_ID="_TIME<n>" into activation-token; must NOT count as real token
+        self.assertEqual(
+            _extract_command_line_activation(
+                _FakeCmdLine(platform={"activation-token": "_TIME533014", "desktop-startup-id": "_TIME533014"})
+            ),
+            ("", 533014),
+        )
+        # Real Mutter xdg_activation_v1 tokens carry a compositor prefix before _TIME<n>
+        self.assertEqual(
+            _extract_command_line_activation(
+                _FakeCmdLine(platform={"activation-token": "e4b1c2d3-90af_TIME9988"})
+            ),
+            ("e4b1c2d3-90af_TIME9988", 0),
+        )
+        self.assertEqual(
+            _extract_command_line_activation(
+                _FakeCmdLine(platform={"activation-token": "mutter-token-abc", "desktop-startup-id": "_TIME12"})
+            ),
+            ("mutter-token-abc", 12),
+        )
+        self.assertEqual(
+            _extract_command_line_activation(_FakeCmdLine(env={"XDG_ACTIVATION_TOKEN": "env-token-xyz"})),
+            ("env-token-xyz", 0),
+        )
+        self.assertEqual(
+            _extract_command_line_activation(_FakeCmdLine(platform={"desktop-startup-id": "wayland-token-raw"})),
+            ("wayland-token-raw", 0),
+        )
+
+    def test_wayland_present_existing_window_remaps_inactive_without_token_and_preserves_maximized(self) -> None:
+        class _GdkWaylandDisplay:
+            def __init__(self) -> None:
+                self.flushed = 0
+
+            def flush(self) -> None:
+                self.flushed += 1
+
+        class _GdkX11Display:
+            def flush(self) -> None:
+                raise AssertionError("X11 path must not flush/remap")
+
+        class _FakeWindow:
+            def __init__(self, display: object, *, active: bool, maximized: bool) -> None:
+                self._destroyed = False
+                self._display = display
+                self._active = active
+                self._maximized = maximized
+                self.events: list[str] = []
+
+            def get_application(self) -> object:
+                return object()
+
+            def get_display(self) -> object:
+                return self._display
+
+            def is_active(self) -> bool:
+                return self._active
+
+            def is_maximized(self) -> bool:
+                return self._maximized
+
+            def set_visible(self, visible: bool) -> None:
+                self.events.append(f"visible:{visible}")
+                if not visible:
+                    self._maximized = False
+
+            def present(self) -> None:
+                self.events.append("present")
+
+            def maximize(self) -> None:
+                self._maximized = True
+                self.events.append("maximize")
+
+        class _FakeCmd:
+            def __init__(self, platform: dict[str, str] | None = None) -> None:
+                self._platform = platform or {}
+
+            def get_platform_data(self):
+                return GLib.Variant("a{sv}", {k: GLib.Variant("s", v) for k, v in self._platform.items()})
+
+            def getenv(self, _name: str) -> str | None:
+                return None
+
+        self.assertTrue(_is_wayland_display(_GdkWaylandDisplay()))
+        self.assertFalse(_is_wayland_display(_GdkX11Display()))
+        self.assertFalse(_is_wayland_display(None))
+
+        app = StoreApplication()
+        app._WAYLAND_REMAP_DELAY_MS = 10
+        holds: list[str] = []
+        app.hold = lambda: holds.append("hold")  # type: ignore[method-assign]
+        app.release = lambda: holds.append("release")  # type: ignore[method-assign]
+
+        # 1. Inactive Wayland window with only legacy _TIME startup id -> unmap, flush, remap, restore maximize
+        wl_disp = _GdkWaylandDisplay()
+        win = _FakeWindow(wl_disp, active=False, maximized=True)
+        app.window = win  # type: ignore[assignment]
+        app._present_existing_window(_FakeCmd({"desktop-startup-id": "_TIME4242"}))  # type: ignore[arg-type]
+        self.assertEqual(win.events, ["visible:False"])
+        self.assertEqual(wl_disp.flushed, 1)
+        self.assertEqual(holds, ["hold"])
+
+        # Rapid second activation while mid-remap must cancel prior timer cleanly and still restore maximize
+        app._present_existing_window(_FakeCmd({"desktop-startup-id": "_TIME4250"}))  # type: ignore[arg-type]
+        self.assertEqual(holds, ["hold", "release", "hold"])
+
+        loop = GLib.MainLoop()
+        GLib.timeout_add(60, lambda: (loop.quit(), False)[1])
+        loop.run()
+        self.assertEqual(win.events, ["visible:False", "visible:False", "present", "maximize"])
+        self.assertEqual(holds, ["hold", "release", "hold", "release"])
+        self.assertEqual(app._remap_source_id, 0)
+
+        # 2. Already-active Wayland window -> direct present(), zero unmap flicker
+        win_active = _FakeWindow(wl_disp, active=True, maximized=False)
+        app.window = win_active  # type: ignore[assignment]
+        app._present_existing_window(_FakeCmd({"desktop-startup-id": "_TIME4300"}))  # type: ignore[arg-type]
+        self.assertEqual(win_active.events, ["present"])
+
+        # 3. Inactive Wayland window WITH real compositor activation-token -> direct present(), zero unmap
+        win_tok = _FakeWindow(wl_disp, active=False, maximized=False)
+        app.window = win_tok  # type: ignore[assignment]
+        app._present_existing_window(_FakeCmd({"activation-token": "real-xdg-token"}))  # type: ignore[arg-type]
+        self.assertEqual(win_tok.events, ["present"])
+
+        # 4. Non-Wayland (X11) inactive window -> direct present(), zero unmap
+        win_x11 = _FakeWindow(_GdkX11Display(), active=False, maximized=False)
+        app.window = win_x11  # type: ignore[assignment]
+        app._present_existing_window(_FakeCmd({"desktop-startup-id": "_TIME4400"}))  # type: ignore[arg-type]
+        self.assertEqual(win_x11.events, ["present"])
+
+    def test_command_line_search_gui_closes_open_detail_drawer(self) -> None:
+        class _FakeSearchCmd:
+            def get_arguments(self) -> list[str]:
+                return ["anduinos-app-center", "--search-gui=blender"]
+
+            def get_cwd(self) -> str:
+                return "/"
+
+            def get_platform_data(self):
+                return GLib.Variant("a{sv}", {"desktop-startup-id": GLib.Variant("s", "_TIME99")})
+
+            def getenv(self, _name: str) -> str | None:
+                return None
+
+        with tempfile.TemporaryDirectory() as td:
+            engine = _RoutingStubEngine(pathlib.Path(td), locale_tag="en_US")
+            app = StoreApplication(engine=engine)
+            win = StoreWindow(app, engine=engine, auto_load=False, initial_target="org.videolan.VLC")
+            app.window = win
+            win._catalog_loaded = True
+            win.present()
+            _pump()
+            self.assertTrue(win.drawer_split.get_show_sidebar())
+
+            rc = app.do_command_line(_FakeSearchCmd())  # type: ignore[arg-type]
+            _pump()
+            self.assertEqual(rc, 0)
+            self.assertFalse(win.drawer_split.get_show_sidebar())
             self.assertEqual(win.search_entry.get_text(), "blender")
             win.destroy()
             _pump()
