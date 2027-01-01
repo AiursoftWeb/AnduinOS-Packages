@@ -512,6 +512,139 @@ class WindowScanTests(unittest.TestCase):
             finally:
                 window.destroy()
 
+    def test_credential_and_migration_dialogs_close_on_escape_when_idle_including_focused_entry(self):
+        import json
+        from gi.repository import Gdk
+        from anduinos_driver_center.encryption_ui import CredentialDialog, KeymapMigrationDialog
+
+        def pump():
+            while GLib.MainContext.default().iteration(False):
+                pass
+
+        inspect_ok = Mock(returncode=0, stdout=json.dumps({
+            "managed": True,
+            "pending": False,
+            "needs_keymap_migration": True,
+            "target_layout": "us",
+        }))
+
+        factories = (
+            ("credential", lambda win: CredentialDialog(win, "password")),
+            ("migration", lambda win: KeymapMigrationDialog(win)),
+        )
+        for name, make_dialog in factories:
+            for focus_entry in (False, True):
+                with self.subTest(dialog=name, focus_entry=focus_entry), \
+                     patch.object(app.DriverCenterWindow, "refresh"), \
+                     patch.object(app.FirmwareManager, "start"), \
+                     patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread, \
+                     patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)), \
+                     patch("anduinos_driver_center.encryption_ui.subprocess.run", return_value=inspect_ok):
+                    thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+                    window = app.DriverCenterWindow(self.application)
+                    dialog = make_dialog(window)
+                    try:
+                        dialog.present()
+                        pump()
+                        self.assertTrue(dialog.get_visible())
+                        self.assertEqual(
+                            dialog._escape_controller.get_propagation_phase(),
+                            Gtk.PropagationPhase.CAPTURE,
+                        )
+                        dialog.current.set_text("secret-pass")
+                        if focus_entry:
+                            dialog.current.grab_focus()
+                        else:
+                            dialog.cancel.grab_focus()
+                        pump()
+
+                        # Modified Escape (Ctrl+Esc) must not close the dialog.
+                        self.assertFalse(
+                            dialog._escape_controller.emit(
+                                "key-pressed", Gdk.KEY_Escape, 0, Gdk.ModifierType.CONTROL_MASK
+                            )
+                        )
+                        pump()
+                        self.assertTrue(dialog.get_visible())
+
+                        # Escape while busy must be swallowed without closing or clearing secrets.
+                        dialog.busy = True
+                        self.assertTrue(
+                            dialog._escape_controller.emit(
+                                "key-pressed", Gdk.KEY_Escape, 0, Gdk.ModifierType(0)
+                            )
+                        )
+                        pump()
+                        self.assertTrue(dialog.get_visible())
+                        self.assertEqual(dialog.current.get_text(), "secret-pass")
+                        dialog.busy = False
+
+                        # Plain Escape when idle closes the dialog and wipes entered secrets.
+                        self.assertTrue(
+                            dialog._escape_controller.emit(
+                                "key-pressed", Gdk.KEY_Escape, 0, Gdk.ModifierType(0)
+                            )
+                        )
+                        pump()
+                        self.assertFalse(dialog.get_visible())
+                        self.assertEqual(dialog.current.get_text(), "")
+                    finally:
+                        dialog.destroy()
+                        window.destroy()
+
+    def test_credential_and_migration_dialogs_close_on_cancelled_initial_polkit_auth(self):
+        import threading
+        import time
+        from anduinos_driver_center.encryption_ui import CredentialDialog, KeymapMigrationDialog
+
+        def pump_until(predicate):
+            deadline = time.monotonic() + 5
+            while not predicate() and time.monotonic() < deadline:
+                GLib.MainContext.default().iteration(False)
+                time.sleep(0.005)
+            self.assertTrue(predicate())
+
+        factories = (
+            ("credential", lambda win: CredentialDialog(win, "password")),
+            ("migration", lambda win: KeymapMigrationDialog(win)),
+        )
+        for name, make_dialog in factories:
+            for returncode in (126, 127):
+                with self.subTest(dialog=name, returncode=returncode), \
+                     patch.object(app.DriverCenterWindow, "refresh"), \
+                     patch.object(app.FirmwareManager, "start"):
+                    release = threading.Event()
+                    started = threading.Event()
+
+                    def cancelled_inspect(*_args, **_kwargs):
+                        started.set()
+                        release.wait(5)
+                        return Mock(returncode=returncode, stdout="", stderr="Error executing command as another user: Request dismissed")
+
+                    with patch("anduinos_driver_center.encryption_ui.subprocess.run", side_effect=cancelled_inspect):
+                        window = app.DriverCenterWindow(self.application)
+                        dialog = make_dialog(window)
+                        try:
+                            dialog.present()
+                            pump_until(started.is_set)
+                            self.assertTrue(dialog.busy)
+                            release.set()
+                            pump_until(lambda: not dialog.busy)
+                            while GLib.MainContext.default().iteration(False):
+                                pass
+                            self.assertTrue(dialog._dismissed)
+                            self.assertFalse(dialog.get_visible())
+                            self.assertIsNone(dialog.operation)
+                            self.assertFalse(window._operation_running)
+                            self.assertFalse(window.emit("close-request"))
+                            # Re-presenting a dismissed dialog remains a safe no-op.
+                            dialog.present()
+                            self.assertFalse(dialog.get_visible())
+                        finally:
+                            release.set()
+                            dialog.destroy()
+                            window.destroy()
+
     def test_missing_or_small_swap_disables_preparation_and_explains_the_blocker(self):
         messages = {
             "no-swap": "no ordinary swap partition",
