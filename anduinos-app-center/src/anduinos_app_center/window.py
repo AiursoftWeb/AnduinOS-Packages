@@ -1955,8 +1955,80 @@ def _parse_gui_extras(argv: list[str]) -> tuple[str | None, str | None]:
     return args.search_gui, args.system_app_notice
 
 
+def _is_real_activation_token(value: str) -> bool:
+    """Return True for a compositor-issued Wayland activation token (not synthetic `_TIME<n>`)."""
+    return bool(value) and not value.startswith("_TIME")
+
+
+def _extract_command_line_activation(
+    command_line: Gio.ApplicationCommandLine | None,
+) -> tuple[str, int]:
+    """Return `(wayland_activation_token, legacy_timestamp)` from a command-line invocation.
+
+    GNOME Shell's `SearchProvider2` D-Bus protocol only passes a `uint32` timestamp (no
+    `xdg_activation_v1` token). Legacy callers passing `DESKTOP_STARTUP_ID="_TIME<n>"` cause
+    GLib >= 2.88 to mirror `"_TIME<n>"` into `platform_data["activation-token"]` as well;
+    such synthetic `_TIME`-prefixed strings are not valid Mutter `xdg_activation_v1` tokens.
+    Real compositor tokens (e.g. `<uuid>_TIME<n>` or opaque hex/UUID tokens) never start with
+    `"_TIME"` and arrive via `platform_data["activation-token"]` or `XDG_ACTIVATION_TOKEN`.
+    """
+    if command_line is None:
+        return "", 0
+
+    platform: dict[str, object] = {}
+    try:
+        raw_platform = command_line.get_platform_data()
+        if raw_platform is not None:
+            unpacked = raw_platform.unpack()
+            if isinstance(unpacked, dict):
+                platform = unpacked
+    except Exception:
+        platform = {}
+
+    def _str_val(val: object) -> str:
+        return val.strip() if isinstance(val, str) else ""
+
+    raw_token = _str_val(platform.get("activation-token"))
+    if not _is_real_activation_token(raw_token):
+        try:
+            env_token = _str_val(command_line.getenv("XDG_ACTIVATION_TOKEN"))
+            raw_token = env_token if _is_real_activation_token(env_token) else ""
+        except Exception:
+            raw_token = ""
+    activation_token = raw_token if _is_real_activation_token(raw_token) else ""
+
+    startup_id = _str_val(platform.get("desktop-startup-id"))
+    if not startup_id:
+        try:
+            startup_id = _str_val(command_line.getenv("DESKTOP_STARTUP_ID"))
+        except Exception:
+            startup_id = ""
+
+    timestamp = 0
+    if "_TIME" in startup_id:
+        try:
+            parsed = int(startup_id.rsplit("_TIME", 1)[1])
+            if 0 < parsed < 2**32:
+                timestamp = parsed
+        except ValueError:
+            timestamp = 0
+
+    if not activation_token and _is_real_activation_token(startup_id):
+        # Non-synthetic desktop-startup-id can carry a compositor-issued Wayland activation token.
+        activation_token = startup_id
+
+    return activation_token, timestamp
+
+
+def _is_wayland_display(display: Gdk.Display | None) -> bool:
+    """Return True when the active GDK display uses the Wayland backend."""
+    return display is not None and "wayland" in type(display).__name__.lower()
+
+
 class StoreApplication(Adw.Application):
     """GTK4/Libadwaita single-instance application entry point for AnduinOS App Center."""
+
+    _WAYLAND_REMAP_DELAY_MS = 40
 
     def __init__(
         self,
@@ -1981,6 +2053,9 @@ class StoreApplication(Adw.Application):
         self.window: StoreWindow | None = None
         self.about_dialog: Adw.AboutDialog | None = None
         self.flathub_source_dialog: FlathubSourceDialog | None = None
+        self._remap_source_id: int = 0
+        self._remap_holding: bool = False
+        self._remap_was_maximized: bool = False
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
@@ -2050,6 +2125,71 @@ class StoreApplication(Adw.Application):
             and self.window.get_application() is not None
         )
 
+    def _cancel_pending_remap(self, *, preserve_maximized: bool = False) -> None:
+        if self._remap_source_id:
+            GLib.source_remove(self._remap_source_id)
+            self._remap_source_id = 0
+        if self._remap_holding:
+            self._remap_holding = False
+            self.release()
+        if not preserve_maximized:
+            self._remap_was_maximized = False
+
+    def _present_existing_window(
+        self,
+        command_line: Gio.ApplicationCommandLine | None = None,
+    ) -> None:
+        """Bring an already-open App Center window top-most cleanly on Wayland and X11.
+
+        When a real compositor `XDG_ACTIVATION_TOKEN` is present (e.g. `org.gnome.Software`
+        bridge or desktop notification), GTK4 consumes it natively on `window.present()`.
+        When invoked via GNOME Shell `SearchProvider2` (which only supplies a legacy `uint32`
+        timestamp and no Wayland activation token), Mutter blocks `present()` on an already-
+        mapped background surface. Flushing a brief unmap + re-present for an inactive Wayland
+        window creates a fresh `xdg_toplevel` that Mutter raises and focuses immediately while
+        preserving maximized state and keeping the application alive across the remap.
+        """
+        if not self._has_live_window() or self.window is None:
+            return
+        win = self.window
+        activation_token, _timestamp = _extract_command_line_activation(command_line)
+
+        if activation_token or not _is_wayland_display(win.get_display()):
+            self._cancel_pending_remap()
+            win.present()
+            return
+
+        if win.is_active() and self._remap_source_id == 0:
+            win.present()
+            return
+
+        was_maximized = self._remap_was_maximized or win.is_maximized()
+        self._cancel_pending_remap(preserve_maximized=True)
+        self._remap_was_maximized = was_maximized
+        self.hold()
+        self._remap_holding = True
+        win.set_visible(False)
+        display = win.get_display()
+        if display is not None:
+            display.flush()
+
+        def _finish_remap() -> bool:
+            self._remap_source_id = 0
+            restore_maximized = self._remap_was_maximized
+            self._remap_was_maximized = False
+            try:
+                if self._has_live_window() and self.window is not None:
+                    self.window.present()
+                    if restore_maximized:
+                        self.window.maximize()
+            finally:
+                if self._remap_holding:
+                    self._remap_holding = False
+                    self.release()
+            return False
+
+        self._remap_source_id = GLib.timeout_add(self._WAYLAND_REMAP_DELAY_MS, _finish_remap)
+
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         argv = list(command_line.get_arguments())[1:]
         page, target, color_scheme = _parse_gui_command_line(argv, cwd=command_line.get_cwd())
@@ -2079,6 +2219,7 @@ class StoreApplication(Adw.Application):
                 else:
                     self.window._pending_target = target
             if search_q is not None:
+                self.window.close_app_detail()
                 if self.window._catalog_loaded:
                     self.window.search_entry.set_text(search_q)
                     self.window.run_search_now()
@@ -2089,7 +2230,7 @@ class StoreApplication(Adw.Application):
                     self.window.show_system_app_notice(sys_notice)
                 else:
                     self.window._pending_notice = sys_notice
-            self.window.present()
+            self._present_existing_window(command_line)
         return 0
 
     def do_activate(self) -> None:
@@ -2119,6 +2260,7 @@ class StoreApplication(Adw.Application):
                     self.window._pending_target = self._initial_target
                 self._initial_target = None
             if self._initial_search:
+                self.window.close_app_detail()
                 if self.window._catalog_loaded:
                     self.window.search_entry.set_text(self._initial_search)
                     self.window.run_search_now()

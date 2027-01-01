@@ -17,6 +17,7 @@ import argparse
 import os
 import pathlib
 import re
+import sqlite3
 import warnings
 
 import gi
@@ -144,9 +145,13 @@ def serialize_app_gicon(app: AppEntry) -> str:
 
 
 def default_spawn(arguments: list[str], timestamp: int) -> None:
-    """Spawn App Center cleanly with Wayland/X11 startup timestamp propagation."""
+    """Spawn App Center cleanly with X11 startup timestamp propagation.
+
+    Under Wayland, GLib mirrors `DESKTOP_STARTUP_ID=_TIME<n>` into `platform_data["activation-token"]`,
+    which is not a compositor-issued `xdg_activation_v1` token and is rejected by Mutter.
+    """
     launcher = Gio.SubprocessLauncher.new(Gio.SubprocessFlags.NONE)
-    if timestamp:
+    if timestamp and not os.environ.get("WAYLAND_DISPLAY"):
         launcher.setenv("DESKTOP_STARTUP_ID", f"_TIME{timestamp}", True)
     launcher.spawnv(arguments)
 
@@ -348,7 +353,7 @@ class AppCenterSearchProvider:
                 "org.freedesktop.DBus.Error.UnknownMethod",
                 f"Unknown search provider method: {method_name}",
             )
-        except (GLib.Error, OSError, ValueError) as error:
+        except (GLib.Error, OSError, ValueError, sqlite3.Error) as error:
             invocation.return_dbus_error(
                 f"{BUS_NAME}.Error",
                 str(error),
