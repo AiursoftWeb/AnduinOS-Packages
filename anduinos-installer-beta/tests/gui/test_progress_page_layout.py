@@ -425,3 +425,31 @@ class ProgressPageLayoutTests(unittest.TestCase):
         self.assertIn("/dev/vda · Btrfs", pill_texts)
         self.assertIn("LUKS2", pill_texts)
         self.assertIn("UEFI", pill_texts)
+
+    def test_progress_page_reads_real_plan_recovery_enabled_property_for_slides(self):
+        from dataclasses import replace
+
+        for include_recovery in (False, True):
+            with self.subTest(include_recovery=include_recovery):
+                base_plan = valid_plan()
+                plan = replace(
+                    base_plan,
+                    storage=replace(base_plan.storage, include_recovery=include_recovery),
+                )
+                self.assertIs(plan.recovery_enabled, include_recovery)
+                with (
+                    patch("pages.load_slides", wraps=pages.load_slides) as mock_slides,
+                    patch("pages.threading.Thread"),
+                    patch("pages.GLib.timeout_add_seconds", return_value=0),
+                ):
+                    page = pages.build_progress_page(
+                        plan,
+                        {"lang": "en_US", "has_pro_entitlement": include_recovery},
+                        Adw.NavigationView(),
+                    )
+                self.assertIsInstance(page, Adw.NavigationPage)
+                mock_slides.assert_called_once()
+                self.assertIs(
+                    mock_slides.call_args.kwargs["include_recovery"],
+                    include_recovery,
+                )

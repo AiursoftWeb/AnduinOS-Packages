@@ -9326,11 +9326,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         getattr(getattr(plan, "storage", None), "encryption", None)
         is EncryptionMode.LUKS2
     )
-    _plan_recovery = bool(
-        plan.recovery_enabled()
-        if hasattr(plan, "recovery_enabled")
-        else False
-    )
+    _plan_recovery = bool(getattr(plan, "recovery_enabled", False))
     slides = load_slides(
         lang,
         include_pro=bool(shared.get("has_pro_entitlement")),

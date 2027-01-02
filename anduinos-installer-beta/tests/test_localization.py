@@ -252,6 +252,37 @@ class LocalizationTests(unittest.TestCase):
         }
         self.assertEqual(catalog_messages, source_messages)
 
+    def test_ko_th_tr_catalogs_have_no_foreign_script_leaks(self):
+        import re
+
+        checks = (
+            ("ko", re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]"), "Japanese/Han"),
+            ("th", re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]"), "CJK"),
+            ("tr", re.compile(r"[\u0400-\u04ff]"), "Cyrillic"),
+        )
+        for lang, pattern, label in checks:
+            catalog_path = LOCALE_DIR / lang / "LC_MESSAGES" / f"{DOMAIN}.mo"
+            with catalog_path.open("rb") as stream:
+                catalog = gettext.GNUTranslations(stream)
+            leaks = [
+                (msgid, msgstr)
+                for msgid, msgstr in catalog._catalog.items()
+                if isinstance(msgid, str)
+                and msgid
+                and isinstance(msgstr, str)
+                and pattern.search(msgstr)
+            ]
+            self.assertEqual(leaks, [], f"{lang} catalog contains {label} leaks: {leaks}")
+
+        clear_translation_cache()
+        self.assertEqual(_("Apply this manual disk layout?", "ko"), "이 수동 디스크 레이아웃을 적용하시겠습니까?")
+        self.assertEqual(_("Apply Layout and Install", "ko"), "레이아웃 적용 및 설치")
+        self.assertEqual(
+            _("New empty GPT — every existing partition will be deleted", "th"),
+            "GPT ว่างใหม่ — พาร์ติชันที่มีอยู่ทั้งหมดจะถูกลบออก",
+        )
+        self.assertEqual(_("Deploy recovery environment", "tr"), "Kurtarma ortamını kur")
+
     @classmethod
     def _literal_messages(cls, expression):
         if isinstance(expression, ast.Constant) and isinstance(

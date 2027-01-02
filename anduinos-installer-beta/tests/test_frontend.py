@@ -1144,3 +1144,25 @@ class DiskCredentialWizardTests(unittest.TestCase):
                 plan, lambda *_args: None, lambda *_args: None)
         self.assertFalse(ok)
         spawn.assert_not_called()
+
+    def test_pages_never_calls_install_plan_properties_as_methods(self):
+        import ast
+        from pathlib import Path
+        from installer_core.model import InstallPlan
+
+        plan_properties = {
+            name
+            for name, attr in vars(InstallPlan).items()
+            if isinstance(attr, property)
+        }
+        self.assertIn("recovery_enabled", plan_properties)
+        pages_path = Path(__file__).resolve().parents[1] / "src" / "pages.py"
+        tree = ast.parse(pages_path.read_text(encoding="utf-8"))
+        bad_calls = [
+            f"{node.lineno}:{node.func.attr}()"
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr in plan_properties
+        ]
+        self.assertEqual(bad_calls, [])

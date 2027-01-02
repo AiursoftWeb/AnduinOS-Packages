@@ -1413,7 +1413,7 @@ msgstr "계획된 결과"
 
 #: src/pages.py:4071
 msgid "Advanced: Manual Partitioning"
-msgstr "詳細: 手動パーティション"
+msgstr "고급: 수동 파티션 설정"
 
 #: src/pages.py:4104
 msgid "Windows was detected. Its partitions remain preserved unless you explicitly mark them for deletion."
@@ -1441,7 +1441,7 @@ msgstr "역할"
 
 #: src/pages.py:4267
 msgid "Available space"
-msgstr "利用可能なスペース"
+msgstr "사용 가능한 공간"
 
 #: src/pages.py:4268 src/pages.py:4560
 msgid "Start (MiB)"
@@ -1457,7 +1457,7 @@ msgstr "모두 사용"
 
 #: src/pages.py:4287
 msgid "Add Partition"
-msgstr "パーティションを追加"
+msgstr "파티션 추가"
 
 #: src/pages.py:4321 src/pages.py:5146
 msgid "Edit"
@@ -1595,7 +1595,7 @@ msgstr "계획된 크기: {size}"
 
 #: src/pages.py:5020
 msgid "Deleted by new GPT"
-msgstr "新しいGPTによって削除"
+msgstr "새 GPT에 의해 삭제됨"
 
 #: src/pages.py:5022
 msgid "Undo"
@@ -1603,7 +1603,7 @@ msgstr "실행 취소"
 
 #: src/pages.py:5024
 msgid "Delete"
-msgstr "削除"
+msgstr "삭제"
 
 #: src/pages.py:5029
 msgid "RESIZE"
@@ -1619,7 +1619,7 @@ msgstr "이 디스크에는 기존 파티션이 없습니다."
 
 #: src/pages.py:5079
 msgid "Create a new ESP partition"
-msgstr "新しいESPパーティションを作成"
+msgstr "새 ESP 파티션 만들기"
 
 #: src/pages.py:5136
 #, python-brace-format
@@ -1701,11 +1701,11 @@ msgstr "{path}를 재사용합니다. 검사만 하고 절대 포맷하지 마�
 
 #: src/pages.py:6330
 msgid "Create and format a new EFI System Partition."
-msgstr "新しいEFIシステムパーティションを作成してフォーマットします。"
+msgstr "새 EFI 시스템 파티션을 만들고 포맷합니다."
 
 #: src/pages.py:6334
 msgid "Advanced manual GPT"
-msgstr "詳細な手動GPT"
+msgstr "고급 수동 GPT"
 
 #: src/pages.py:6335
 msgid "Partition table"
@@ -1713,7 +1713,7 @@ msgstr "파티션 테이블"
 
 #: src/pages.py:6337
 msgid "Deleted partitions"
-msgstr "削除されたパーティション"
+msgstr "삭제된 파티션"
 
 #: src/pages.py:6338
 msgid "Resized partitions"
@@ -1733,11 +1733,11 @@ msgstr "⚠ 나열된 NTFS/ext4 크기 조정은 파일 시스템 데이터와 �
 
 #: src/pages.py:6606
 msgid "Apply this manual disk layout?"
-msgstr "この手動ディスクレイアウトを適用しますか?"
+msgstr "이 수동 디스크 레이아웃을 적용하시겠습니까?"
 
 #: src/pages.py:6607 src/pages.py:6735
 msgid "Apply Layout and Install"
-msgstr "レイアウトを適用してインストール"
+msgstr "레이아웃 적용 및 설치"
 
 #: src/pages.py:6630
 #, python-brace-format
@@ -1745,7 +1745,7 @@ msgid ""
 "AnduinOS will apply only the reviewed manual changes to {disk}.\n"
 "\n"
 msgstr ""
-"AnduinOSは{disk}にレビュー済みの手動変更のみを適用します。\n"
+"AnduinOS는 검토된 수동 변경 사항만 {disk}에 적용합니다.\n"
 "\n"
 
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
