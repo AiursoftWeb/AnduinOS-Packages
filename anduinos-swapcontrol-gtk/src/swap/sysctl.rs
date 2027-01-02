@@ -1,32 +1,8 @@
-use std::collections::HashMap;
 use std::fs;
 
 use super::exec;
 use crate::config;
 use crate::i18n::{i18n, i18n_fmt};
-
-/// Read our sysctl config file, returning key-value pairs.
-/// Returns an empty map if the file doesn't exist yet.
-pub fn read_sysctl_conf() -> HashMap<String, String> {
-    let mut params = HashMap::new();
-
-    let content = match fs::read_to_string(config::SYSCTL_CONF) {
-        Ok(c) => c,
-        Err(_) => return params,
-    };
-
-    for line in content.lines() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        if let Some((key, value)) = line.split_once('=') {
-            params.insert(key.trim().to_string(), value.trim().to_string());
-        }
-    }
-
-    params
-}
 
 /// Read a sysctl value from /proc/sys.
 pub fn read_sysctl_live(key: &str) -> Result<String, String> {
@@ -93,19 +69,10 @@ fn sysctl_proc_path(key: &str) -> String {
 
 // ─── Write operations (require pkexec) ─────────────────────────────────────
 
-/// Write key-value pairs to our sysctl config file.
-/// Creates /etc/sysctl.d/90-anduinos-swapcontrol.conf via pkexec tee.
-pub fn write_sysctl_conf(params: &HashMap<String, String>) -> Result<String, String> {
-    let mut content = String::from(
-        "# AnduinOS Swap Control — managed by anduinos-swapcontrol-gtk\n\
-         # Do not edit manually.\n\n",
-    );
-
-    for (key, value) in params {
-        content.push_str(&format!("{} = {}\n", key, value));
-    }
-
-    exec::write_sysfs(config::SYSCTL_CONF, &content)
+/// Persist vm.swappiness to /etc/sysctl.d/90-anduinos-swapcontrol.conf via
+/// the structured Polkit helper (never raw tee).
+pub fn write_swappiness_conf(value: u8) -> Result<String, String> {
+    exec::run_helper("write-swappiness", &[&value.to_string()])
 }
 
 /// Apply a single sysctl value immediately.
@@ -119,9 +86,7 @@ pub fn set_swappiness(value: u8) -> Result<String, String> {
     // Apply immediately
     let immediate = apply_live("vm.swappiness", &val_str);
     // Persist in config file
-    let mut params = read_sysctl_conf();
-    params.insert("vm.swappiness".to_string(), val_str);
-    let persisted = write_sysctl_conf(&params);
+    let persisted = write_swappiness_conf(value);
 
     // Surface ANY failure — never silently drop persistence or live errors.
     match (immediate, persisted) {

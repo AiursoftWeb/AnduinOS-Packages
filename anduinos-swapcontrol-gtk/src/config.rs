@@ -13,9 +13,6 @@ pub fn app_version() -> String {
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| VERSION.to_string())
 }
-// sysctl configuration
-pub const SYSCTL_CONF: &str = "/etc/sysctl.d/90-anduinos-swapcontrol.conf";
-
 // Swap file
 pub const SWAPFILE_PATH: &str = "/swapfile";
 
@@ -29,13 +26,9 @@ pub const ZSWAP_SHRINKER: &str = "/sys/module/zswap/parameters/shrinker_enabled"
 // zram sysfs base
 pub const ZRAM_SYSFS_DIR: &str = "/sys/block";
 
-// zram config file (written by GUI, read by vendor service)
-pub const ZRAM_CONFIG: &str = "/etc/default/anduinos-zram";
 // vendor zram service (provided by anduinos-swap-config package)
 pub const VENDOR_ZRAM_SERVICE: &str = "/usr/lib/systemd/system/anduinos-zram.service";
 
-// zswap config file (written by GUI, read by vendor service)
-pub const ZSWAP_CONFIG: &str = "/etc/default/anduinos-zswap";
 // vendor zswap service (provided by anduinos-swap-config package)
 pub const VENDOR_ZSWAP_SERVICE: &str = "/usr/lib/systemd/system/anduinos-zswap.service";
 

@@ -1,10 +1,115 @@
 #!/bin/bash
 # AnduinOS Swap Control helper — single polkit entry point.
 set -euo pipefail
+export LC_ALL=C
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 
 readonly SWAPFILE=/swapfile
 readonly FSTAB=/etc/fstab
+readonly SYSCTL_CONF=/etc/sysctl.d/90-anduinos-swapcontrol.conf
+readonly ZRAM_CONF=/etc/default/anduinos-zram
+readonly ZSWAP_CONF=/etc/default/anduinos-zswap
 readonly ROOT_RESERVE_BYTES=$((20 * 1024 * 1024 * 1024))
+readonly MAX_ZRAM_DEVICES=16
+
+reject_newlines() {
+    [[ "$1" != *$'\n'* && "$1" != *$'\r'* ]]
+}
+
+is_allowed_compressor() {
+    case "$1" in
+        lz4|lz4hc|zstd|lzo-rle|lzo|deflate|842) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+write_config_file() {
+    local target="$1" content="$2"
+    local parent_dir temporary
+    parent_dir=$(/usr/bin/dirname -- "$target")
+    [ ! -L "$parent_dir" ] || { echo "$parent_dir must not be a symbolic link" >&2; exit 1; }
+    [ -d "$parent_dir" ] || /usr/bin/mkdir -p -m 0755 -- "$parent_dir"
+    [ ! -L "$target" ] || { echo "$target must not be a symbolic link" >&2; exit 1; }
+    if [ -e "$target" ] && [ ! -f "$target" ]; then
+        echo "$target is not a regular file" >&2
+        exit 1
+    fi
+
+    temporary=$(/usr/bin/mktemp "${target}.anduinos-tmp.XXXXXX")
+    if ! /usr/bin/printf -- '%s' "$content" > "$temporary" || \
+       ! /usr/bin/chmod 0644 -- "$temporary" || \
+       ! /usr/bin/mv -f -- "$temporary" "$target"; then
+        /usr/bin/rm -f -- "$temporary" 2>/dev/null || true
+        exit 1
+    fi
+}
+
+write_swappiness_config() {
+    local value="$1"
+    reject_newlines "$value" || { echo "Swappiness must be an integer between 0 and 100" >&2; exit 2; }
+    [[ "$value" =~ ^([0-9]|[1-9][0-9]|100)$ ]] || { echo "Swappiness must be an integer between 0 and 100" >&2; exit 2; }
+    local content
+    printf -v content '# AnduinOS Swap Control — managed by anduinos-swapcontrol-gtk\n# Do not edit manually.\n\nvm.swappiness = %s\n' "$value"
+    write_config_file "$SYSCTL_CONF" "$content"
+}
+
+write_zram_config() {
+    local content
+    if [ "$#" -eq 1 ] && [ "$1" = "disable" ]; then
+        printf -v content '# Managed by anduinos-swapcontrol-gtk. Do not edit manually.\nZRAM_ENABLED=no\n'
+        write_config_file "$ZRAM_CONF" "$content"
+        return 0
+    fi
+
+    if [ "$#" -lt 1 ] || [ "$#" -gt "$MAX_ZRAM_DEVICES" ]; then
+        echo "Zram config requires 'disable' or 1..${MAX_ZRAM_DEVICES} device specs" >&2
+        exit 2
+    fi
+
+    printf -v content '# Managed by anduinos-swapcontrol-gtk. Do not edit manually.\nZRAM_ENABLED=yes\nZRAM_DEVICE_COUNT=%d\n' "$#"
+    local i=0 spec size_mb algo priority line
+    for spec in "$@"; do
+        reject_newlines "$spec" || { echo "Invalid zram device spec" >&2; exit 2; }
+        if [[ ! "$spec" =~ ^([1-9][0-9]{0,7}):([a-z0-9-]+):(-?[0-9]{1,5})$ ]]; then
+            echo "Invalid zram device spec" >&2
+            exit 2
+        fi
+        size_mb="${BASH_REMATCH[1]}"
+        algo="${BASH_REMATCH[2]}"
+        priority="${BASH_REMATCH[3]}"
+        is_allowed_compressor "$algo" || { echo "Unsupported zram algorithm: $algo" >&2; exit 2; }
+        [[ "$priority" =~ ^(0|-?[1-9][0-9]{0,4})$ ]] || { echo "Invalid zram priority" >&2; exit 2; }
+        (( size_mb >= 1 && size_mb <= 16777216 )) || { echo "Zram size out of range" >&2; exit 2; }
+        (( priority >= -32768 && priority <= 32767 )) || { echo "Zram priority out of range" >&2; exit 2; }
+        printf -v line 'ZRAM_%d_SIZE_MB=%s\nZRAM_%d_ALGORITHM=%s\nZRAM_%d_PRIORITY=%s\n' \
+            "$i" "$size_mb" "$i" "$algo" "$i" "$priority"
+        content+="$line"
+        i=$((i + 1))
+    done
+    write_config_file "$ZRAM_CONF" "$content"
+}
+
+write_zswap_config() {
+    local enabled="$1" compressor="$2" max_pool="$3" accept_threshold="$4" shrinker="$5"
+    reject_newlines "$enabled" && reject_newlines "$compressor" && \
+        reject_newlines "$max_pool" && reject_newlines "$accept_threshold" && \
+        reject_newlines "$shrinker" || { echo "Invalid zswap configuration" >&2; exit 2; }
+    case "$enabled" in
+        yes|no) ;;
+        *) echo "Zswap enabled must be yes or no" >&2; exit 2 ;;
+    esac
+    is_allowed_compressor "$compressor" || { echo "Unsupported zswap compressor" >&2; exit 2; }
+    [[ "$max_pool" =~ ^([0-9]|[1-9][0-9]|100)$ ]] || { echo "Zswap max pool percent must be 0..100" >&2; exit 2; }
+    [[ "$accept_threshold" =~ ^([0-9]|[1-9][0-9]|100)$ ]] || { echo "Zswap accept threshold must be 0..100" >&2; exit 2; }
+    case "$shrinker" in
+        Y|N) ;;
+        *) echo "Zswap shrinker must be Y or N" >&2; exit 2 ;;
+    esac
+    local content
+    printf -v content '# Managed by anduinos-swapcontrol-gtk. Do not edit manually.\nZSWAP_ENABLED=%s\nZSWAP_COMPRESSOR=%s\nZSWAP_MAX_POOL_PERCENT=%s\nZSWAP_ACCEPT_THRESHOLD=%s\nZSWAP_SHRINKER=%s\n' \
+        "$enabled" "$compressor" "$max_pool" "$accept_threshold" "$shrinker"
+    write_config_file "$ZSWAP_CONF" "$content"
+}
 
 swapfile_is_active() {
     /usr/sbin/swapon --show=NAME --noheadings --raw | /usr/bin/grep -Fxq "$SWAPFILE"
@@ -51,7 +156,8 @@ create_swapfile() {
 
 swapfile_resize() {
     local size_gib="$1"
-    [[ "$size_gib" =~ ^[0-9]+$ ]] || { echo "Swapfile size must be an integer number of GiB" >&2; exit 2; }
+    reject_newlines "$size_gib" || { echo "Swapfile size must be an integer number of GiB" >&2; exit 2; }
+    [[ "$size_gib" =~ ^(0|[1-9][0-9]?)$ ]] || { echo "Swapfile size must be an integer number of GiB" >&2; exit 2; }
     (( size_gib <= 64 )) || { echo "Swapfile size cannot exceed 64 GiB" >&2; exit 2; }
     [ ! -L "$SWAPFILE" ] || { echo "$SWAPFILE must not be a symbolic link" >&2; exit 1; }
     if [ -e "$SWAPFILE" ] && [ ! -f "$SWAPFILE" ]; then
@@ -201,21 +307,27 @@ case "$cmd" in
         ;;
     sysctl)
         [ "$#" -eq 2 ] && [ "$1" = "-w" ] || exit 2
+        reject_newlines "$2" || exit 2
         [[ "$2" =~ ^vm\.swappiness=([0-9]|[1-9][0-9]|100)$ ]] || exit 2
         /usr/sbin/sysctl -w "$2"
         ;;
-    tee)
+    write-swappiness)
         [ "$#" -eq 1 ] || exit 2
-        case "$1" in
-            /etc/sysctl.d/90-anduinos-swapcontrol.conf|/etc/default/anduinos-zram|/etc/default/anduinos-zswap)
-                /usr/bin/tee "$1" ;;
-            *) exit 2 ;;
-        esac
+        write_swappiness_config "$1"
+        ;;
+    write-zram-config)
+        [ "$#" -ge 1 ] || exit 2
+        write_zram_config "$@"
+        ;;
+    write-zswap-config)
+        [ "$#" -eq 5 ] || exit 2
+        write_zswap_config "$1" "$2" "$3" "$4" "$5"
         ;;
     systemctl)
         if [ "$#" -eq 1 ] && [ "$1" = "daemon-reload" ]; then
             /usr/bin/systemctl daemon-reload
-        elif [ "$#" -eq 2 ] && [[ "$1" =~ ^(unmask|enable|restart)$ ]] && \
+        elif [ "$#" -eq 2 ] && reject_newlines "$1" && reject_newlines "$2" && \
+             [[ "$1" =~ ^(unmask|enable|restart)$ ]] && \
              [[ "$2" =~ ^anduinos-(zram|zswap)\.service$ ]]; then
             /usr/bin/systemctl "$1" "$2"
         else
